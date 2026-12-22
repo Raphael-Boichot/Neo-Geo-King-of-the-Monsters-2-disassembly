@@ -414,7 +414,7 @@ loc_00F752:
 	moveq	#0x7,d0	| 00F752
 	move.w	d0,(wBackground-A5_BASE,a5)	| 00F754
 	move.w	#0x640,d1	| 00F758
-	jsr	(sub_00583E).l	| 00F75C
+	jsr	(Bg_Restart).l	| 00F75C
 	clr.b	(bScene4A-A5_BASE,a5)	| 00F762
 	rts	| 00F766
 sub_00F768:
@@ -790,7 +790,7 @@ sub_00FC92:
 	moveq	#0x7,d0	| 00FCBC
 	move.w	#0x0,d1	| 00FCBE
 	move.w	#0xB00,d2	| 00FCC2
-	jsr	(sub_00583E).l	| 00FCC6
+	jsr	(Bg_Restart).l	| 00FCC6
 	rts	| 00FCCC
 sub_00FCCE:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00FCCE
@@ -1080,7 +1080,7 @@ GameStep_28_Setup:
 	move.w	#0x7,d0	| 0100F6
 	move.w	#0x0,d1	| 0100FA
 	move.w	#0xA00,d2	| 0100FE
-	jsr	(sub_00583E).l	| 010102
+	jsr	(Bg_Restart).l	| 010102
 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 010108
 	jsr	(LSP_1ST).l	| 01010E
 	jsr	(Fix_ClearScreen).l	| 010114
@@ -1602,7 +1602,7 @@ loc_0107D8:
 	rts	| 0107E8
 sub_0107EA:
 	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 0107EA
-	jsr	(sub_004440).l	| 0107EE
+	jsr	(Sprite_AnimRunning).l	| 0107EE
 	tst.w	d0	| 0107F4
 	bne.w	loc_010804	| 0107F6
 	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 0107FA
@@ -1619,10 +1619,10 @@ loc_010806:
 	rts	| 010824
 sub_010826:
 	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 010826
-	jsr	(sub_004440).l	| 01082A
+	jsr	(Sprite_AnimRunning).l	| 01082A
 	move.w	d0,(bScene18-A5_BASE,a5)	| 010830
 	lea.l	(sprPool0_3-A5_BASE,a5),a1	| 010834
-	jsr	(sub_004440).l	| 010838
+	jsr	(Sprite_AnimRunning).l	| 010838
 	and.w	(bScene18-A5_BASE,a5),d0	| 01083E
 	bne.w	loc_010850	| 010842
 	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010846
@@ -1646,7 +1646,7 @@ loc_010882:
 	rts	| 010886
 loc_010888:
 	lea.l	(sprPool0_3-A5_BASE,a5),a1	| 010888
-	jsr	(sub_004440).l	| 01088C
+	jsr	(Sprite_AnimRunning).l	| 01088C
 	tst.w	d0	| 010892
 	bne.w	loc_0108BC	| 010894
 	move.w	#0x2,d1	| 010898
@@ -1891,16 +1891,16 @@ loc_010BB6:
 	rts	| 010C1A
 loc_010C1C:
 	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 010C1C
-	jsr	(sub_004440).l	| 010C20
+	jsr	(Sprite_AnimRunning).l	| 010C20
 	move.w	d0,(bScene18-A5_BASE,a5)	| 010C26
 	lea.l	(sprPool0_3-A5_BASE,a5),a1	| 010C2A
-	jsr	(sub_004440).l	| 010C2E
+	jsr	(Sprite_AnimRunning).l	| 010C2E
 	and.w	d0,(bScene18-A5_BASE,a5)	| 010C34
 	lea.l	(sprPool0_4-A5_BASE,a5),a1	| 010C38
-	jsr	(sub_004440).l	| 010C3C
+	jsr	(Sprite_AnimRunning).l	| 010C3C
 	and.w	d0,(bScene18-A5_BASE,a5)	| 010C42
 	lea.l	(sprPool0_5-A5_BASE,a5),a1	| 010C46
-	jsr	(sub_004440).l	| 010C4A
+	jsr	(Sprite_AnimRunning).l	| 010C4A
 	and.w	d0,(bScene18-A5_BASE,a5)	| 010C50
 	bne.w	loc_010C62	| 010C54
 	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010C58
@@ -2299,23 +2299,24 @@ sub_0111B6:
 	move.b	d0,(bScrollLock-A5_BASE,a5)	| 0111BC
 	btst.b	#0x1,(bVBlankCount-A5_BASE,a5)	| 0111C0
 	bne.w	loc_0111D6	| 0111C6
-	bsr.w	sub_0111E0	| 0111CA
-	bsr.w	sub_01122E	| 0111CE
+	bsr.w	Player1_Update	| 0111CA
+	bsr.w	Player2_Update	| 0111CE
 	bra.w	loc_0111DE	| 0111D2
 loc_0111D6:
-	bsr.w	sub_01122E	| 0111D6
-	bsr.w	sub_0111E0	| 0111DA
+	bsr.w	Player2_Update	| 0111D6
+	bsr.w	Player1_Update	| 0111DA
 loc_0111DE:
 	rts	| 0111DE
-sub_0111E0:
+| Player1_Update [C] player 1 and its double: one step of the action
+Player1_Update:
 	lea.l	(objPlayer1-A5_BASE,a5),a0	| 0111E0
 	moveq	#0x1,d7	| 0111E4
 loc_0111E6:
 	tst.b	(0.w,a0)	| 0111E6
 	beq.w	loc_011224	| 0111EA
 	move.l	d7,-(a7)	| 0111EE
-	jsr	(sub_0117E6,pc)	| 0111F0
-	jsr	(sub_01127C,pc)	| 0111F4
+	jsr	(Player_SandPull,pc)	| 0111F0
+	jsr	(Player_ChooseAction,pc)	| 0111F4
 	jsr	(Player_RunAction,pc)	| 0111F8
 	move.l	(a7)+,d7	| 0111FC
 	move.w	0x4(a0),d0	| 0111FE
@@ -2331,15 +2332,16 @@ loc_011224:
 	lea.l	0x80(a0),a0	| 011224
 	dbra	d7,loc_0111E6	| 011228
 	rts	| 01122C
-sub_01122E:
+| Player2_Update [C] player 2 and its double: one step of the action
+Player2_Update:
 	lea.l	(objPlayer2-A5_BASE,a5),a0	| 01122E
 	moveq	#0x1,d7	| 011232
 loc_011234:
 	tst.b	(0.w,a0)	| 011234
 	beq.w	loc_011272	| 011238
 	move.l	d7,-(a7)	| 01123C
-	jsr	(sub_0117E6,pc)	| 01123E
-	jsr	(sub_01127C,pc)	| 011242
+	jsr	(Player_SandPull,pc)	| 01123E
+	jsr	(Player_ChooseAction,pc)	| 011242
 	jsr	(Player_RunAction,pc)	| 011246
 	move.l	(a7)+,d7	| 01124A
 	move.w	0x4(a0),d0	| 01124C
@@ -2355,7 +2357,8 @@ loc_011272:
 	lea.l	0x80(a0),a0	| 011272
 	dbra	d7,loc_011234	| 011276
 	rts	| 01127A
-sub_01127C:
+| Player_ChooseAction [C] new action from the buttons, the scroll and the counters of the player
+Player_ChooseAction:
 	btst.b	#0x1,(bDebugSwitches-A5_BASE,a5)	| 01127C
 	beq.w	loc_01128C	| 011282
 	move.b	#0x7F,0x57(a0)	| 011286
@@ -2764,7 +2767,8 @@ loc_0117D6:
 loc_0117E0:
 	movem.l	(a7)+,d0-d1	| 0117E0
 	rts	| 0117E4
-sub_0117E6:
+| Player_SandPull [C] battle 4: the three sand pits pull the player, action $18 in the middle
+Player_SandPull:
 	tst.b	(bFreeze-A5_BASE,a5)	| 0117E6
 	bpl.w	loc_01196C	| 0117EA
 	cmpi.w	#0x4,(wBackground-A5_BASE,a5)	| 0117EE
@@ -2994,7 +2998,8 @@ Player_InitSprite:
 	move.b	#0xFF,0x4D(a1)	| 011AF8
 	move.b	#0xFF,(0.w,a1)	| 011AFE
 	rts	| 011B04
-sub_011B06:
+| Player_CheckEnergy [C] action $32 (beaten) when the energy is 0
+Player_CheckEnergy:
 	moveq	#0x0,d0	| 011B06
 	cmpi.w	#0x0,0x3C(a0)	| 011B08
 	bgt.w	loc_011B24	| 011B0E
@@ -3308,7 +3313,8 @@ sub_011EF6:
 	clr.l	(wStepVar0-A5_BASE,a5)	| 011EF6
 	clr.w	(lStepVar3-A5_BASE,a5)	| 011EFA
 	rts	| 011EFE
-sub_011F00:
+| StageScript_Update [C] next line of the stage script when a player is far enough, else runs the current command
+StageScript_Update:
 	movem.l	d0-d3/a3,-(a7)	| 011F00
 	tst.w	(wStepTimer-A5_BASE,a5)	| 011F04
 	bne.w	loc_011F64	| 011F08
@@ -3316,7 +3322,7 @@ loc_011F0C:
 	move.w	(wBackground-A5_BASE,a5),d0	| 011F0C
 	add.w	d0,d0	| 011F10
 	add.w	d0,d0	| 011F12
-	lea.l	(dat_04C946).l,a3	| 011F14
+	lea.l	(StageScripts).l,a3	| 011F14
 	movea.l	(a3,d0.w),a3	| 011F1A
 	move.w	(wStepVar0-A5_BASE,a5),d0	| 011F1E
 	lsl.w	#0x3,d0	| 011F22
@@ -3366,7 +3372,7 @@ loc_011FA6:
 loc_011FB4:
 	add.w	d0,d0	| 011FB4
 	add.w	d0,d0	| 011FB6
-	lea.l	(dat_041EC0).l,a3	| 011FB8
+	lea.l	(StageCommands).l,a3	| 011FB8
 	movea.l	(a3,d0.w),a3	| 011FBE
 	jsr	(a3)	| 011FC2
 	tst.w	(wStepTimer-A5_BASE,a5)	| 011FC4
@@ -3376,9 +3382,11 @@ loc_011FB4:
 loc_011FD4:
 	movem.l	(a7)+,d0-d3/a3	| 011FD4
 	rts	| 011FD8
-loc_011FDA:
+| StageCmd_00_End [C] stage command $00: nothing
+StageCmd_00_End:
 	rts	| 011FDA
-loc_011FDC:
+| StageCmd_01_MovePlayers [C] stage command $01: players walk to the point, no joystick; the 2 x is 32 less, y 32 more for player 2
+StageCmd_01_MovePlayers:
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 011FDC
 	move.w	(wStepVar2-A5_BASE,a5),d1	| 011FE0
 	andi.w	#0xFFFE,d0	| 011FE4
@@ -3595,7 +3603,8 @@ loc_0122E8:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0122E8
 loc_0122EC:
 	rts	| 0122EC
-loc_0122EE:
+| StageCmd_02_Pads [C] stage command $02: joystick values given to the players for one frame
+StageCmd_02_Pads:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 0122EE
 	beq.w	loc_012306	| 0122F2
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 0122F6
@@ -3612,14 +3621,16 @@ loc_012306:
 loc_01231E:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 01231E
 	rts	| 012322
-loc_012324:
+| StageCmd_03_NoWayBack [C] stage command $03: left limit of the scroll = the camera
+StageCmd_03_NoWayBack:
 	tst.b	(bBossFight-A5_BASE,a5)	| 012324
 	bmi.w	loc_012332	| 012328
 	move.w	(lCameraX-A5_BASE,a5),(wScrollMinX-A5_BASE,a5)	| 01232C
 loc_012332:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012332
 	rts	| 012336
-loc_012338:
+| StageCmd_04_MoveCamera [C] stage command $04: camera goes to x, y ($FFFF: unchanged)
+StageCmd_04_MoveCamera:
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012338
 	ori.b	#0xF0,(bScrollLock-A5_BASE,a5)	| 01233E
 	moveq	#0x3,d2	| 012344
@@ -3691,7 +3702,8 @@ loc_012414:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012434
 loc_012438:
 	rts	| 012438
-loc_01243A:
+| StageCmd_05_MoveUpWater [C] stage command $05: as 1, players come out of the water
+StageCmd_05_MoveUpWater:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01243A
 	beq.w	loc_012450	| 01243E
 	cmpi.w	#0xFFF0,(lPlayer1Height-A5_BASE,a5)	| 012442
@@ -3704,8 +3716,9 @@ loc_012450:
 	bge.w	loc_012466	| 01245E
 	addq.w	#0x1,(lPlayer2Height-A5_BASE,a5)	| 012462
 loc_012466:
-	jmp	(loc_011FDC,pc)	| 012466
-loc_01246A:
+	jmp	(StageCmd_01_MovePlayers,pc)	| 012466
+| StageCmd_06_MoveDownWater [C] stage command $06: as 1, players sink in the water
+StageCmd_06_MoveDownWater:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01246A
 	beq.w	loc_012480	| 01246E
 	cmpi.w	#0xFFA0,(lPlayer1Height-A5_BASE,a5)	| 012472
@@ -3718,8 +3731,9 @@ loc_012480:
 	ble.w	loc_012496	| 01248E
 	subq.w	#0x1,(lPlayer2Height-A5_BASE,a5)	| 012492
 loc_012496:
-	jmp	(loc_011FDC,pc)	| 012496
-loc_01249A:
+	jmp	(StageCmd_01_MovePlayers,pc)	| 012496
+| StageCmd_07_Wait [C] stage command $07: waits; second argument: scroll and invincibility left on or off
+StageCmd_07_Wait:
 	tst.b	(wStepVar2-A5_BASE,a5)	| 01249A
 	bne.w	loc_0124A8	| 01249E
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0124A2
@@ -3744,11 +3758,12 @@ loc_0124D8:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0124E6
 loc_0124EA:
 	rts	| 0124EA
-loc_0124EC:
+| StageCmd_08_RockWalls [C] stage command $08: starts the two walls of effect $06 and a scroll downwards
+StageCmd_08_RockWalls:
 	moveq	#0x0,d5	| 0124EC
 	moveq	#0x1,d7	| 0124EE
 loc_0124F0:
-	jsr	(sub_01ED0E).l	| 0124F0
+	jsr	(Obj_SpawnEffect).l	| 0124F0
 	tst.w	d0	| 0124F6
 	bmi.w	loc_012524	| 0124F8
 	move.w	#0x6,0x4(a1)	| 0124FC
@@ -3762,7 +3777,8 @@ loc_0124F0:
 loc_012524:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012524
 	rts	| 012528
-loc_01252A:
+| StageCmd_09_Whirlwind [C] stage command $09: waits for the camera, then effect $09 in the middle
+StageCmd_09_Whirlwind:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01252A
 	beq.w	loc_01253E	| 01252E
 	tst.b	(bBlinkP1-A5_BASE,a5)	| 012532
@@ -3781,7 +3797,7 @@ loc_012552:
 	move.w	(wStepVar2-A5_BASE,a5),d0	| 01255E
 	cmp.w	(lCameraY-A5_BASE,a5),d0	| 012562
 	bne.w	loc_01258C	| 012566
-	jsr	(sub_01ED0E).l	| 01256A
+	jsr	(Obj_SpawnEffect).l	| 01256A
 	tst.w	d0	| 012570
 	bmi.w	loc_01258C	| 012572
 	move.w	#0x9,0x4(a1)	| 012576
@@ -3790,7 +3806,8 @@ loc_012552:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012588
 loc_01258C:
 	rts	| 01258C
-loc_01258E:
+| StageCmd_0A_Actions [C] stage command $0A: sets the actions of players 1 and 2
+StageCmd_0A_Actions:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01258E
 	beq.w	loc_012610	| 012592
 	move.w	(wActionP1-A5_BASE,a5),d0	| 012596
@@ -3871,14 +3888,16 @@ loc_01269E:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0126AA
 loc_0126AE:
 	rts	| 0126AE
-loc_0126B0:
+| StageCmd_0B_PaletteFx [C] stage command $0B: starts a palette effect
+StageCmd_0B_PaletteFx:
 	move.w	(wStepVar1-A5_BASE,a5),(wPalFxType-A5_BASE,a5)	| 0126B0
 	move.w	(wStepVar2-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 0126B6
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 0126BC
 	jsr	(PalFx_Start).l	| 0126C2
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0126C8
 	rts	| 0126CC
-loc_0126CE:
+| StageCmd_0C_PaletteBlink [C] stage command $0C: starts palette effect 8 with values of a table
+StageCmd_0C_PaletteBlink:
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 0126CE
 	add.w	d0,d0	| 0126D2
 	add.w	d0,d0	| 0126D4
@@ -3895,20 +3914,23 @@ loc_0126CE:
 	jsr	(PalFx_Start).l	| 0126FC
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012702
 	rts	| 012706
-loc_012708:
+| StageCmd_0D_PaletteFxStop [C] stage command $0D: stops a palette effect
+StageCmd_0D_PaletteFxStop:
 	move.w	(wStepVar1-A5_BASE,a5),(wPalFxType-A5_BASE,a5)	| 012708
 	move.w	(wStepVar2-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 01270E
 	jsr	(PalFx_Stop).l	| 012714
 	clr.w	(wStepTimer-A5_BASE,a5)	| 01271A
 	rts	| 01271E
-loc_012720:
+| StageCmd_0E_Background [C] stage command $0E: the same background again at x, y
+StageCmd_0E_Background:
 	move.w	(wBackground-A5_BASE,a5),d0	| 012720
 	move.w	(wStepVar1-A5_BASE,a5),d1	| 012724
 	move.w	(wStepVar2-A5_BASE,a5),d2	| 012728
-	jsr	(sub_00583E).l	| 01272C
+	jsr	(Bg_Restart).l	| 01272C
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012732
 	rts	| 012736
-loc_012738:
+| StageCmd_0F_WaitBossCount [C] stage command $0F: waits until the number of bosses is the argument
+StageCmd_0F_WaitBossCount:
 	tst.w	(wStepVar2-A5_BASE,a5)	| 012738
 	bne.w	loc_012746	| 01273C
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012740
@@ -3920,7 +3942,8 @@ loc_012746:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012758
 loc_01275C:
 	rts	| 01275C
-loc_01275E:
+| StageCmd_10_WaitBossBehaviour [C] stage command $10: waits until a boss runs a behaviour ($FC: and is at the right)
+StageCmd_10_WaitBossBehaviour:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01275E
 	beq.w	loc_01278A	| 012762
 	tst.w	(wStepVar2-A5_BASE,a5)	| 012766
@@ -3973,7 +3996,8 @@ loc_012806:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012806
 loc_01280A:
 	rts	| 01280A
-loc_01280C:
+| StageCmd_11_Texts [C] stage command $11: starts and stops a text
+StageCmd_11_Texts:
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 01280C
 	bmi.w	loc_01281E	| 012810
 	move.w	d0,(wTextTask-A5_BASE,a5)	| 012814
@@ -3986,7 +4010,8 @@ loc_01281E:
 loc_012830:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012830
 	rts	| 012834
-loc_012836:
+| StageCmd_12_Sound [C] stage command $12: plays one or two sounds
+StageCmd_12_Sound:
 	move.w	(wStepVar1-A5_BASE,a5),(wSoundCode-A5_BASE,a5)	| 012836
 	jsr	(Sound_Request).l	| 01283C
 	move.w	(wStepVar2-A5_BASE,a5),d0	| 012842
@@ -4000,7 +4025,8 @@ loc_012836:
 loc_01286C:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 01286C
 	rts	| 012870
-loc_012872:
+| StageCmd_13_WaitText [C] stage command $13: waits for a time and for the end of a text
+StageCmd_13_WaitText:
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012872
 	tst.w	(wStepVar1-A5_BASE,a5)	| 012878
 	beq.w	loc_01288C	| 01287C
@@ -4016,14 +4042,16 @@ loc_01288C:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128A2
 loc_0128A6:
 	rts	| 0128A6
-loc_0128A8:
+| StageCmd_14_PlayerPalettes [C] stage command $14: palette effect on the players
+StageCmd_14_PlayerPalettes:
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 0128A8
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 0128AC
 	jsr	(sub_012CF2).l	| 0128B2
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128B8
 	rts	| 0128BC
-loc_0128BE:
-	jsr	(sub_01ED0E).l	| 0128BE
+| StageCmd_15_Effect [C] stage command $15: creates effect n with argument
+StageCmd_15_Effect:
+	jsr	(Obj_SpawnEffect).l	| 0128BE
 	tst.w	d0	| 0128C4
 	bmi.w	loc_0128D6	| 0128C6
 	move.w	(wStepVar1-A5_BASE,a5),0x4(a1)	| 0128CA
@@ -4031,7 +4059,8 @@ loc_0128BE:
 loc_0128D6:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128D6
 	rts	| 0128DA
-loc_0128DC:
+| StageCmd_16_WaitBossReady [C] stage command $16: waits until a boss has finished its way in
+StageCmd_16_WaitBossReady:
 	tst.w	(wStepVar2-A5_BASE,a5)	| 0128DC
 	bne.w	loc_0128EA	| 0128E0
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0128E4
@@ -4052,12 +4081,14 @@ loc_012912:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012918
 loc_01291C:
 	rts	| 01291C
-loc_01291E:
+| StageCmd_17_LoadColumn [C] stage command $17: creates the enemies and scenery of the column
+StageCmd_17_LoadColumn:
 	jsr	(sub_01CB34).l	| 01291E
 	jsr	(sub_01BBF4).l	| 012924
 	clr.w	(wStepTimer-A5_BASE,a5)	| 01292A
 	rts	| 01292E
-loc_012930:
+| StageCmd_18_WaitTimer [C] stage command $18: waits until the battle timer stops
+StageCmd_18_WaitTimer:
 	tst.b	(wStepVar2-A5_BASE,a5)	| 012930
 	beq.w	loc_012960	| 012934
 	tst.b	(objPlayer1-A5_BASE,a5)	| 012938
@@ -4100,7 +4131,8 @@ loc_0129AA:
 sub_0129AC:
 	movem.l	d0-d1/a1-a3,-(a7)	| 0129AC
 	bra.b	loc_01297C	| 0129B0
-sub_0129B2:
+| Player_LavaDamage [C] 1 energy every 4 s on ground with bit 11 (lava)
+Player_LavaDamage:
 	move.l	d1,-(a7)	| 0129B2
 	tst.b	0x3F(a0)	| 0129B4
 	bne.w	loc_012A30	| 0129B8
@@ -4116,7 +4148,7 @@ sub_0129B2:
 	bpl.w	loc_0129EA	| 0129E2
 	clr.w	0x3C(a0)	| 0129E6
 loc_0129EA:
-	jsr	(sub_011B06,pc)	| 0129EA
+	jsr	(Player_CheckEnergy,pc)	| 0129EA
 	tst.w	d0	| 0129EE
 	bne.w	loc_012A24	| 0129F0
 	cmpi.w	#0x1B,0x4(a0)	| 0129F4
@@ -4135,7 +4167,7 @@ loc_012A24:
 	bra.w	loc_012A54	| 012A2C
 loc_012A30:
 	clr.w	0x5C(a0)	| 012A30
-	jsr	(sub_004918).l	| 012A34
+	jsr	(Obj_LostGround).l	| 012A34
 	tst.w	d0	| 012A3A
 	beq.w	loc_012A52	| 012A3C
 	move.w	#0x21,0x4(a0)	| 012A40
@@ -4744,7 +4776,7 @@ Step_46_Init:
 	rts	| 0132B8
 | Step_46_Run [C] player action step $46 of table $042258
 Step_46_Run:
-	jsr	(sub_011B06).l	| 0132BA
+	jsr	(Player_CheckEnergy).l	| 0132BA
 	tst.w	d0	| 0132C0
 	bne.w	loc_01344E	| 0132C2
 	moveq	#0x0,d1	| 0132C6
@@ -5214,7 +5246,7 @@ loc_013992:
 	jsr	(Obj_HeavyLanding).l	| 013992
 	bra.w	loc_013A16	| 013998
 loc_01399C:
-	jsr	(sub_0060CC).l	| 01399C
+	jsr	(Obj_QuakeLanding).l	| 01399C
 	move.w	#0x1853,(wSoundCode-A5_BASE,a5)	| 0139A2
 	jsr	(Sound_Request).l	| 0139A8
 	move.b	(bFrameCountLow-A5_BASE,a5),d0	| 0139AE
@@ -6410,7 +6442,7 @@ loc_014A9A:
 loc_014ACE:
 	subq.w	#0x1,0x72(a0)	| 014ACE
 	bgt.w	loc_014B16	| 014AD2
-	jsr	(sub_00612A).l	| 014AD6
+	jsr	(Camera_QuakeLong).l	| 014AD6
 	jsr	(Player_FreeSprites).l	| 014ADC
 	clr.b	(0.w,a0)	| 014AE2
 	move.w	#0x1A7F,(wSoundCode-A5_BASE,a5)	| 014AE6
@@ -6766,7 +6798,7 @@ Step_57_Init:
 	rts	| 014FCA
 | Step_57_Run [C] player action step $57 of table $042258
 Step_57_Run:
-	jsr	(sub_011B06).l	| 014FCC
+	jsr	(Player_CheckEnergy).l	| 014FCC
 	tst.w	d0	| 014FD2
 	bne.w	loc_015088	| 014FD4
 	moveq	#0x0,d1	| 014FD8
@@ -7088,7 +7120,7 @@ loc_01546E:
 	rts	| 01546E
 | Step_01_Run [C] player action step $01 of table $042258
 Step_01_Run:
-	jsr	(sub_0129B2).l	| 015470
+	jsr	(Player_LavaDamage).l	| 015470
 	tst.w	d0	| 015476
 	bne.w	loc_015620	| 015478
 	moveq	#0x0,d1	| 01547C
@@ -7278,7 +7310,7 @@ loc_015726:
 	rts	| 015726
 | Step_03_Run [C] player action step $03 of table $042258
 Step_03_Run:
-	jsr	(sub_0129B2).l	| 015728
+	jsr	(Player_LavaDamage).l	| 015728
 	tst.w	d0	| 01572E
 	bne.w	loc_01592C	| 015730
 	moveq	#0x0,d1	| 015734
@@ -7390,7 +7422,7 @@ loc_0158AE:
 	move.l	d0,0x16(a0)	| 0158B4
 	move.l	d1,0x1A(a0)	| 0158B8
 loc_0158BC:
-	jsr	(sub_0044D2).l	| 0158BC
+	jsr	(Obj_MoveInBounds).l	| 0158BC
 	move.b	d0,0x5F(a0)	| 0158C2
 	jsr	(sub_0117A0).l	| 0158C6
 	move.l	0xA(a0),0x1C(a1)	| 0158CC
@@ -7439,7 +7471,7 @@ loc_01596E:
 	beq.w	loc_01597C	| 015972
 	move.b	#0xFF,0x4A(a1)	| 015976
 loc_01597C:
-	jsr	(sub_0079F6).l	| 01597C
+	jsr	(Hit_AreaP1).l	| 01597C
 	btst.b	#0x0,0x22(a0)	| 015982
 	bne.w	loc_0159A2	| 015988
 	move.w	#0xC8,(wSoundCode-A5_BASE,a5)	| 01598C
@@ -7453,7 +7485,7 @@ loc_0159A2:
 	move.w	#0x4F,0x4(a1)	| 0159B2
 	move.w	#0xFFFF,0x70(a0)	| 0159B8
 	movea.l	a3,a1	| 0159BE
-	jsr	(sub_008584).l	| 0159C0
+	jsr	(Hit_Score).l	| 0159C0
 loc_0159C6:
 	rts	| 0159C6
 | Step_04_Run [C] player action step $04 of table $042258
@@ -7532,7 +7564,7 @@ loc_015AD4:
 	beq.w	loc_015AE2	| 015AD8
 	move.b	#0xFF,0x4A(a1)	| 015ADC
 loc_015AE2:
-	jsr	(sub_0079F6).l	| 015AE2
+	jsr	(Hit_AreaP1).l	| 015AE2
 	btst.b	#0x0,0x22(a0)	| 015AE8
 	bne.w	loc_015B08	| 015AEE
 	move.w	#0xC8,(wSoundCode-A5_BASE,a5)	| 015AF2
@@ -7546,7 +7578,7 @@ loc_015B08:
 	move.w	#0x4F,0x4(a1)	| 015B18
 	move.w	#0xFFFF,0x70(a0)	| 015B1E
 	movea.l	a3,a1	| 015B24
-	jsr	(sub_008584).l	| 015B26
+	jsr	(Hit_Score).l	| 015B26
 loc_015B2C:
 	rts	| 015B2C
 | Step_05_Run [C] player action step $05 of table $042258
@@ -7802,7 +7834,7 @@ loc_015E98:
 	add.l	0x1A(a0),d1	| 015EA6
 	swap	d1	| 015EAA
 	add.w	d2,d1	| 015EAC
-	jsr	(sub_004464).l	| 015EAE
+	jsr	(Obj_MoveInTerrain).l	| 015EAE
 	jsr	(sub_0117A0).l	| 015EB4
 	btst.b	#0xA,d0	| 015EBA
 	beq.w	loc_015EC8	| 015EBE
@@ -8122,7 +8154,7 @@ loc_01632E:
 	subq.w	#0x1,d0	| 01634E
 	cmp.w	0xE(a1),d0	| 016350
 	bgt.w	loc_01636A	| 016354
-	jsr	(sub_011B06).l	| 016358
+	jsr	(Player_CheckEnergy).l	| 016358
 	tst.w	d0	| 01635E
 	bne.w	loc_01636A	| 016360
 	move.b	#0xF,0x26(a0)	| 016364
@@ -8165,7 +8197,7 @@ loc_0163DC:
 	subq.w	#0x1,d0	| 0163EA
 	cmp.w	0xE(a1),d0	| 0163EC
 	bgt.w	loc_016406	| 0163F0
-	jsr	(sub_011B06).l	| 0163F4
+	jsr	(Player_CheckEnergy).l	| 0163F4
 	tst.w	d0	| 0163FA
 	bne.w	loc_016406	| 0163FC
 	move.b	#0xF,0x26(a0)	| 016400
@@ -8232,7 +8264,7 @@ loc_0164D4:
 	beq.w	loc_0164E2	| 0164D8
 	move.b	#0xFF,0x4A(a1)	| 0164DC
 loc_0164E2:
-	jsr	(sub_0079F6).l	| 0164E2
+	jsr	(Hit_AreaP1).l	| 0164E2
 	btst.b	#0x0,0x22(a0)	| 0164E8
 	beq.w	loc_01651A	| 0164EE
 	move.b	0x4A(a1),0x23(a0)	| 0164F2
@@ -8241,7 +8273,7 @@ loc_0164E2:
 	move.w	#0x4F,0x4(a1)	| 016502
 	move.w	#0xFFFF,0x70(a0)	| 016508
 	movea.l	a3,a1	| 01650E
-	jsr	(sub_008584).l	| 016510
+	jsr	(Hit_Score).l	| 016510
 	bra.w	loc_016564	| 016516
 loc_01651A:
 	move.w	#0xCC,(wSoundCode-A5_BASE,a5)	| 01651A
@@ -8420,7 +8452,7 @@ loc_0167AA:
 	beq.w	loc_0167B8	| 0167AE
 	move.b	#0xFF,0x4A(a1)	| 0167B2
 loc_0167B8:
-	jsr	(sub_0079F6).l	| 0167B8
+	jsr	(Hit_AreaP1).l	| 0167B8
 	btst.b	#0x0,0x22(a0)	| 0167BE
 	bne.w	loc_0167DE	| 0167C4
 	move.w	#0xC0,(wSoundCode-A5_BASE,a5)	| 0167C8
@@ -8434,7 +8466,7 @@ loc_0167DE:
 	move.w	#0x4F,0x4(a1)	| 0167EE
 	move.w	#0xFFFF,0x70(a0)	| 0167F4
 	movea.l	a3,a1	| 0167FA
-	jsr	(sub_008584).l	| 0167FC
+	jsr	(Hit_Score).l	| 0167FC
 loc_016802:
 	rts	| 016802
 | Step_0D_Run [C] player action step $0D of table $042258
@@ -8514,7 +8546,7 @@ loc_016914:
 	beq.w	loc_016922	| 016918
 	move.b	#0xFF,0x4A(a1)	| 01691C
 loc_016922:
-	jsr	(sub_0079F6).l	| 016922
+	jsr	(Hit_AreaP1).l	| 016922
 	btst.b	#0x0,0x22(a0)	| 016928
 	bne.w	loc_016948	| 01692E
 	move.w	#0xC0,(wSoundCode-A5_BASE,a5)	| 016932
@@ -8528,7 +8560,7 @@ loc_016948:
 	move.w	#0x4F,0x4(a1)	| 016958
 	move.w	#0xFFFF,0x70(a0)	| 01695E
 	movea.l	a3,a1	| 016964
-	jsr	(sub_008584).l	| 016966
+	jsr	(Hit_Score).l	| 016966
 loc_01696C:
 	rts	| 01696C
 | Step_0E_Run [C] player action step $0E of table $042258
@@ -8673,7 +8705,7 @@ loc_016B68:
 	add.l	0x1A(a0),d1	| 016B76
 	swap	d1	| 016B7A
 	add.w	d2,d1	| 016B7C
-	jsr	(sub_004464).l	| 016B7E
+	jsr	(Obj_MoveInTerrain).l	| 016B7E
 	jsr	(sub_0117A0).l	| 016B84
 	btst.b	#0xA,d0	| 016B8A
 	beq.w	loc_016B98	| 016B8E
@@ -9084,7 +9116,7 @@ Step_13_Init:
 	rts	| 017188
 | Step_13_Run [C] player action step $13 of table $042258
 Step_13_Run:
-	jsr	(sub_0129B2).l	| 01718A
+	jsr	(Player_LavaDamage).l	| 01718A
 	tst.w	d0	| 017190
 	bne.w	loc_01729E	| 017192
 	moveq	#0x0,d1	| 017196
@@ -9235,7 +9267,7 @@ loc_0173A8:
 	move.l	d0,0x16(a0)	| 0173AE
 	move.l	d1,0x1A(a0)	| 0173B2
 loc_0173B6:
-	jsr	(sub_0044D2).l	| 0173B6
+	jsr	(Obj_MoveInBounds).l	| 0173B6
 	move.b	d0,0x5F(a0)	| 0173BC
 	jsr	(sub_0117A0).l	| 0173C0
 	move.l	0xA(a0),0x1C(a1)	| 0173C6
@@ -9589,7 +9621,7 @@ loc_0178CA:
 	move.b	#0xFF,0x4D(a1)	| 0178E0
 	clr.w	0xC(a2)	| 0178E6
 	move.w	#0x7FFF,0x10(a2)	| 0178EA
-	jsr	(sub_0060CC).l	| 0178F0
+	jsr	(Obj_QuakeLanding).l	| 0178F0
 	move.w	#0xC6,(wSoundCode-A5_BASE,a5)	| 0178F6
 	jsr	(Sound_Request).l	| 0178FC
 	move.w	#0x0,(wSoundCode-A5_BASE,a5)	| 017902
@@ -10265,7 +10297,7 @@ loc_0182B8:
 	jsr	(Sound_Request).l	| 0182DA
 	bra.w	loc_01834A	| 0182E0
 loc_0182E4:
-	jsr	(sub_0044D2).l	| 0182E4
+	jsr	(Obj_MoveInBounds).l	| 0182E4
 	move.b	d0,0x5F(a0)	| 0182EA
 	jsr	(sub_0117A0).l	| 0182EE
 	move.l	0xA(a0),0x1C(a1)	| 0182F4
@@ -11155,7 +11187,7 @@ loc_01900E:
 	addq.w	#0x1,0x24(a1)	| 019042
 	bra.w	loc_019094	| 019046
 loc_01904A:
-	jsr	(sub_011B06).l	| 01904A
+	jsr	(Player_CheckEnergy).l	| 01904A
 	tst.w	d0	| 019050
 	bne.w	loc_019094	| 019052
 	move.b	#0xF,0x26(a0)	| 019056
@@ -11455,7 +11487,7 @@ loc_0194A8:
 	jsr	(Player_FreeSprites).l	| 0194A8
 	clr.w	(0.w,a0)	| 0194AE
 	exg	a0,a3	| 0194B2
-	jsr	(sub_011B06).l	| 0194B4
+	jsr	(Player_CheckEnergy).l	| 0194B4
 	exg	a0,a3	| 0194BA
 	tst.w	d0	| 0194BC
 	bne.w	loc_019500	| 0194BE
@@ -11872,7 +11904,7 @@ loc_019B18:
 	move.l	(lCameraY-A5_BASE,a5),0x20(a1)	| 019B20
 	move.l	d1,0x24(a1)	| 019B26
 loc_019B2A:
-	jsr	(sub_0129B2).l	| 019B2A
+	jsr	(Player_LavaDamage).l	| 019B2A
 	tst.w	d0	| 019B30
 	bne.w	loc_019BDA	| 019B32
 	moveq	#0x0,d1	| 019B36
@@ -11968,7 +12000,7 @@ loc_019C64:
 	subq.w	#0x1,d0	| 019C92
 	cmp.w	0xE(a1),d0	| 019C94
 	bgt.w	loc_019CD0	| 019C98
-	jsr	(sub_011B06).l	| 019C9C
+	jsr	(Player_CheckEnergy).l	| 019C9C
 	tst.w	d0	| 019CA2
 	bne.w	loc_019CD0	| 019CA4
 	moveq	#0xF,d0	| 019CA8
@@ -12057,7 +12089,7 @@ loc_019DAC:
 	move.b	#0xF,0x26(a0)	| 019DD6
 	cmpi.w	#0x36,0x4(a0)	| 019DDC
 	bne.w	loc_019DEC	| 019DE2
-	jsr	(sub_011B06).l	| 019DE6
+	jsr	(Player_CheckEnergy).l	| 019DE6
 loc_019DEC:
 	rts	| 019DEC
 | Step_2D_Init [C] player action step $2D of table $0420DC
@@ -12248,7 +12280,7 @@ loc_01A080:
 	move.w	#0x1F,0x4(a3)	| 01A0BA
 	move.b	#0xFF,0x26(a3)	| 01A0C0
 loc_01A0C6:
-	jsr	(sub_0082B4).l	| 01A0C6
+	jsr	(Hit_TellTarget).l	| 01A0C6
 loc_01A0CC:
 	rts	| 01A0CC
 | Step_2E_Init [C] player action step $2E of table $0420DC
@@ -12343,7 +12375,7 @@ loc_01A232:
 	exg	a0,a3	| 01A232
 	jsr	(Boss_FlipSprites).l	| 01A234
 	exg	a0,a3	| 01A23A
-	jsr	(sub_0082B4).l	| 01A23C
+	jsr	(Hit_TellTarget).l	| 01A23C
 loc_01A242:
 	rts	| 01A242
 | Step_2F_Init [C] player action step $2F of table $0420DC
@@ -12439,7 +12471,7 @@ loc_01A348:
 	move.b	#0xFF,0x26(a3)	| 01A3A6
 	bra.w	loc_01A3B6	| 01A3AC
 loc_01A3B0:
-	jsr	(sub_0082B4).l	| 01A3B0
+	jsr	(Hit_TellTarget).l	| 01A3B0
 loc_01A3B6:
 	rts	| 01A3B6
 | Step_30_Init [C] player action step $30 of table $0420DC
@@ -12476,7 +12508,7 @@ loc_01A422:
 	exg	a0,a3	| 01A42E
 	tst.w	d0	| 01A430
 	bne.w	loc_01A478	| 01A432
-	jsr	(sub_0082B4).l	| 01A436
+	jsr	(Hit_TellTarget).l	| 01A436
 loc_01A43C:
 	move.l	0xA(a0),d0	| 01A43C
 	move.l	d0,0xA(a3)	| 01A440
@@ -12794,7 +12826,7 @@ loc_01A8DE:
 	move.b	#0xFF,0x26(a3)	| 01A8FE
 	bra.w	loc_01A942	| 01A904
 loc_01A908:
-	jsr	(sub_0082B4).l	| 01A908
+	jsr	(Hit_TellTarget).l	| 01A908
 	bra.w	loc_01A942	| 01A90E
 loc_01A912:
 	move.l	0x1E(a0),d0	| 01A912
@@ -12905,7 +12937,7 @@ loc_01AAB8:
 	exg	a0,a3	| 01AAB8
 	jsr	(Boss_FlipSprites).l	| 01AABA
 	exg	a0,a3	| 01AAC0
-	jsr	(sub_0082B4).l	| 01AAC2
+	jsr	(Hit_TellTarget).l	| 01AAC2
 loc_01AAC8:
 	rts	| 01AAC8
 | Step_33_Init [C] player action step $33 of table $0420DC
@@ -13055,7 +13087,7 @@ loc_01ACE2:
 	move.w	0x76(a0),d1	| 01ACE8
 	lsr.w	#0x6,d1	| 01ACEC
 	addi.w	#0x5,d1	| 01ACEE
-	jsr	(sub_0041DA).l	| 01ACF2
+	jsr	(Obj_TurnTo).l	| 01ACF2
 	moveq	#0x0,d0	| 01ACF8
 	move.b	0x24(a0),d0	| 01ACFA
 	move.w	d0,d1	| 01ACFE
@@ -13482,7 +13514,7 @@ loc_01B2E0:
 	move.l	d0,0x3C(a1)	| 01B2FE
 	move.w	0x1C(a1),d0	| 01B302
 	move.w	0x20(a1),d1	| 01B306
-	jsr	(Bg_HoleHeight).l	| 01B30A
+	jsr	(Bg_GroundHeight).l	| 01B30A
 	cmp.w	0x24(a1),d0	| 01B310
 	blt.w	loc_01B37A	| 01B314
 	move.w	d0,0x24(a1)	| 01B318
@@ -13853,7 +13885,7 @@ Step_3B_Init:
 	rts	| 01B83C
 | Step_3B_Run [C] player action step $3B of table $042258
 Step_3B_Run:
-	jsr	(sub_011B06).l	| 01B83E
+	jsr	(Player_CheckEnergy).l	| 01B83E
 	tst.w	d0	| 01B844
 	bne.w	loc_01B8AA	| 01B846
 	moveq	#0x0,d1	| 01B84A
@@ -13989,7 +14021,7 @@ Step_3D_Init:
 	rts	| 01BA52
 | Step_3D_Run [C] player action step $3D of table $042258
 Step_3D_Run:
-	jsr	(sub_011B06).l	| 01BA54
+	jsr	(Player_CheckEnergy).l	| 01BA54
 	tst.w	d0	| 01BA5A
 	bne.w	loc_01BAB2	| 01BA5C
 	moveq	#0x0,d1	| 01BA60

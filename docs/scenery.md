@@ -13,16 +13,29 @@ Tags: C read in the code and seen in MAME, I inferred or only read in the code. 
 Checked in four random runs with invincibility on (12,000 frames each): every item that came from scenery, on backgrounds 0 and 7, was the item
 and the position of the table. The other backgrounds are only read in the code.
 
-## Events (I)
+## How an element works (C)
 
-| Behaviour | What the code does |
-|---|---|
-| 1 | timed animation, 420 frames |
-| 2, 3 | shoots at the player during the boss, 1500 or 2100 frames |
-| 4 | three parts that drop items 7, 8 and 7, then the background map changes |
-| 5 | effect repeated every 480 to 607 frames |
-| 6 | appears with the boss |
-| 7 | countdown of 600 frames, sound `$DE`, then the screen shakes |
+An element that comes near the screen (`Scenery_PlaceNear`) becomes an object of pool 3. It runs its setup script, then its behaviour script. Once hit, it
+takes the steps of its picture in `BuildingSteps` instead. When it leaves the screen it goes back to the waiting list.
+
+| $ | Behaviour | What the code does |
+|---|---|---|
+| 00 | none | waits to be hit |
+| 01 | jet of fire | burns for 1 second every 7 seconds; gone once Famardy is in parts |
+| 02 | hatch | during a boss battle, every 25 seconds: opens, lets 3 enemies out one second apart, closes |
+| 03 | turret | during a boss battle, every 35 seconds: comes up and fires at a player, faster at the higher difficulties |
+| 04 | cliff | three parts that break one by one, with items 7, 8 and 7; the background and the [high ground](drawing.md) change |
+| 05 | bubbles | on the sea bed, at random every 8 to 10 seconds |
+| 06 | empty pedestal | the statue disappears when a boss is there; only the [unplaced statue](unreached/unused_animations.md) has it |
+| 07 | column of smoke | lava zone, every 10 seconds: shakes the screen and throws 5 balls of fire, which fall on marks on the ground |
+| 08 | explosions | three explosions, then the next step |
+| 09 | rubble | explosion, rubble, the item, four pieces of debris that bounce once |
+| 0A | fall | the building goes down, then rubble, item and debris |
+| 0B | part by part | bridges: up to four parts explode one after the other, then the item |
+| 0C | gripped building | started by a monster that grips the building (player step $4D): explosions, rubble when it lets go, the item |
+| 0D | nothing left | one explosion and no rubble; only the unplaced statue has it |
+
+All of them ran in MAME except $06 and $0D, the two of the statue.
 
 ## Items
 

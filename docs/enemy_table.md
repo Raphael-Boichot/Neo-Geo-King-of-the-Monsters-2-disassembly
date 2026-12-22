@@ -9,37 +9,37 @@ routine writes it. **never**: the retail game has no way to start it (I, code re
 
 | $ | Kind | Description | Tag | Seen | Started by |
 |---|---|---|---|---|---|
-| 01 | enemy | comes in from its side, stops, waits half a second and starts again, twice, then leaves | I | yes | type $0A, type $0D, type $0E, type $0F, ..., code |
-| 02 | enemy | flies across the screen and drops $11 above the player | I | yes | type $11, type $12, type $13, type $14, ... |
-| 03 | enemy | as $02, drops from farther away | I | yes | type $13, type $14, type $15, type $18 |
-| 04 | enemy | as $02, turns up while it leaves | I | yes | type $13, type $14, type $15, type $18 |
-| 05 | enemy | as $03, turns up while it leaves | I | yes | type $14, type $15, type $18 |
-| 06 | enemy | walks across the screen, slow; dies with $7F | I | yes | type $0A, type $14, type $15, code |
-| 07 | enemy | destroyed: three explosions, then $18 | I | yes | type $15, type $21, code |
-| 08 | enemy | jumps out and lands: becomes $09, or falls in a hole ($0D) | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ..., code |
-| 09 | enemy | on foot: stops to shoot $0E, then goes after the nearest player for up to 15 s and leaves with $19 | I | yes | Clawhead, code |
-| 0A | enemy | flies in and slows down, then goes to $0B | I | yes | Huge Frogger, type $21 |
-| 0B | enemy | opens and drops small enemies ($08), then flies away | I | yes | Aqua Slug, code |
-| 0C | enemy | destroyed in the air: burns and falls; $0D over a hole, $0F on the ground | I | yes | Eifflelyte, type $18, type $1F, code |
-| 0D | enemy | falls in a hole and disappears | I | yes | Beetle Master, type $18, type $1F, code |
-| 0E | shot | shot of $09 | I | yes | Lavicus, code |
-| 0F | enemy | explodes several times and disappears | I | yes | Famardy, code |
-| 10 | enemy | comes in and turns through the steps of a table | I | yes | Huge Frogger, type $1F |
+| 01 | enemy | comes in from its side, stops, waits half a second and starts again, twice, then leaves | I | yes | type $0F, code |
+| 02 | enemy | flies across the screen and drops $11 above the player | I | yes | type $18 |
+| 03 | enemy | as $02, drops from farther away | I | yes | type $18 |
+| 04 | enemy | as $02, turns up while it leaves | I | yes | type $18 |
+| 05 | enemy | as $03, turns up while it leaves | I | yes | type $18 |
+| 06 | enemy | walks across the screen, slow; dies with $7F | I | yes | type $0A, code |
+| 07 | enemy | destroyed: three explosions, then $18 | I | yes | type $21, code |
+| 08 | enemy | jumps out and lands: becomes $09, or falls in a hole ($0D) | C | yes | code |
+| 09 | enemy | on foot: stops to shoot $0E, then goes after the nearest player for up to 15 s and leaves with $19 | I | yes | code |
+| 0A | enemy | flies in and slows down, then goes to $0B | I | yes | type $21 |
+| 0B | enemy | opens and drops small enemies ($08), then flies away | I | yes | code |
+| 0C | enemy | destroyed in the air: burns and falls; $0D over a hole, $0F on the ground | I | yes | type $18, type $1F, code |
+| 0D | enemy | falls in a hole and disappears | I | yes | type $18, type $1F, code |
+| 0E | shot | shot of $09 | I | yes | code |
+| 0F | enemy | explodes several times and disappears | I | yes | code |
+| 10 | enemy | comes in and turns through the steps of a table | I | yes | type $1F |
 | 11 | shot | bomb: falls, explodes on the ground ($0F or $12) | I | yes | code |
-| 12 | enemy | chain of explosions on the ground | I | yes | type $22, type $24, code |
-| 13 | enemy | as $02 with its own path | I | yes | type $18, type $22, type $24 |
+| 12 | enemy | chain of explosions on the ground | I | yes | code |
+| 13 | enemy | as $02 with its own path | I | yes | type $18 |
 | 14 | enemy | falls in; the ones that are hit give their item, destroyed with $5E | I | yes | type $0E |
-| 15 | enemy | jumps in (power P, item 2) and starts to shoot with $20 | C | yes | type $22, type $24, code |
-| 16 | enemy | three parts that fly together: each turns to the player, opens and shoots $23 | I | yes | type $18, type $21 |
-| 17 | enemy | three pieces thrown up that fall and explode | I | yes | Famardy, code |
-| 18 | enemy | destroyed on the ground: burns 2 s, then a last explosion | I | yes | Famardy, type $21, code |
-| 19 | enemy | destroyed on foot: drops its item, burns 2 s | I | yes | type $0C, code |
-| 1A | shot | guided shell: goes up, then turns to the player for 30 to 40 frames | I | yes | type $0C, code |
-| 1B | enemy | three steps of a table, then leaves with $24 | I | yes | type $0C, type $1A |
-| 1C | shot | bomb of $2C and $68: falls and becomes $1D | I | yes | type $0C, code |
-| 1D | shot | rolls on the ground after the nearest player, blinks and disappears | I | yes | type $0C, code |
-| 1E | enemy | as $15, farther jump, longer wait | I | yes | type $0C, code |
-| 1F | enemy | as $15, jump more than twice as fast | I | yes | type $0C, code |
+| 15 | enemy | jumps in (power P, item 2) and starts to shoot with $20 | C | yes | code |
+| 16 | enemy | three parts that fly together: each turns to the player, opens and shoots $23 | I | yes | type $21 |
+| 17 | enemy | three pieces thrown up that fall and explode | I | yes | code |
+| 18 | enemy | destroyed on the ground: burns 2 s, then a last explosion | I | yes | type $21, code |
+| 19 | enemy | destroyed on foot: drops its item, burns 2 s | I | yes | code |
+| 1A | shot | guided shell: goes up, then turns to the player for 30 to 40 frames | I | yes | code |
+| 1B | enemy | three steps of a table, then leaves with $24 | I | yes | type $1A |
+| 1C | shot | bomb of $2C and $68: falls and becomes $1D | I | yes | code |
+| 1D | shot | rolls on the ground after the nearest player, blinks and disappears | I | yes | code |
+| 1E | enemy | as $15, farther jump, longer wait | I | yes | code |
+| 1F | enemy | as $15, jump more than twice as fast | I | yes | code |
 | 20 | enemy | drives on and fires $1A | I | yes | code |
 | 21 | enemy | destroyed on wheels: burns 3 s, explosions | I | yes | type $1B, code |
 | 22 | enemy | marks a player with two aims, then a huge column of light falls from the sky | C | yes | code |
@@ -124,7 +124,7 @@ routine writes it. **never**: the retail game has no way to start it (I, code re
 | 71 | boss | short stop, 4 frames | I | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
 | 72 | boss | takes the nearest player as target | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
 | 73 | boss | takes the player that $0041A8 chooses as target | I | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
-| 77 | enemy | type $25 is thrown up and falls | I |  | **never** |
+| 77 | enemy | type $25 is thrown up and falls | I |  | parts of Famardy |
 | 78 | boss | goes to the other side of the target, 120 frames at most | C | yes | Clawhead, Eifflelyte, Famardy, type $11, ... |
 | 79 | boss | as $78, faster | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
 | 7A | boss | high jump to another place on the screen | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
@@ -132,7 +132,7 @@ routine writes it. **never**: the retail game has no way to start it (I, code re
 | 7C | boss | as $79 for a boss whose body is hidden: up, across, down | C |  | **never** |
 | 7D | boss | flies up out of the screen and comes down on the other side | C | yes | Lavicus |
 | 7E | enemy | disappears in a small explosion | C | yes | type $0A, type $0D, type $0E, type $11, ..., code |
-| 7F | enemy | disappears in a big explosion of five parts | C | yes | code |
+| 7F | enemy | disappears in a big explosion of five parts | C | yes | parts of Famardy, code |
 | 80 | boss | walks to the target to grab it ($B0) | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
 | 81 | boss | as $80, faster | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
 | 82 | boss | walks to the target | C | yes | Aqua Slug, Beetle Master, Clawhead, Eifflelyte, ... |
@@ -217,8 +217,8 @@ routine writes it. **never**: the retail game has no way to start it (I, code re
 | D7 | boss | Lavicus holds the target with lightning and lifts it | C | yes | Lavicus |
 | D8 | boss | the small Eifflelyte at the start of battle 2, energy 0: shines white and grows one step (three steps), with new energy | C | yes | code |
 | D9 | boss | Famardy spits a green ball ($EA) | C |  | Famardy |
-| DA | boss | short low flight round the target | C |  | **never** |
-| DB | boss | flies off in a random direction for a second | C |  | **never** |
+| DA | boss | short low flight round the target | C |  | parts of Famardy |
+| DB | boss | flies off in a random direction for a second | C |  | parts of Famardy |
 | DF | boss | Eifflelyte breaks up: three parts fly off | I | yes | code |
 | E0 | shot | ball of $D6 | I |  | code |
 | E1 | shot | claw or rock of $C2, falls and lies one second | I | yes | code |

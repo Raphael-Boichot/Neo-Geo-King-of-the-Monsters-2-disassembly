@@ -109,7 +109,7 @@ loc_0018F4:
 	moveq	#0x7,d0	| 0018DE
 	move.w	#0x3C0,d1	| 0018E0
 	move.w	#0xA08,d2	| 0018E4
-	jsr	(sub_00583E).l	| 0018E8
+	jsr	(Bg_Restart).l	| 0018E8
 	move.w	#0x1A85,(wSoundCode-A5_BASE,a5)	| 0018EE
 	jsr	(Sound_Request).l	| 0018F4
 	move.w	#0x1E,(wStepVar0-A5_BASE,a5)	| 0018FA
@@ -184,7 +184,7 @@ loc_001974:
 loc_001A30:
 	clr.b	(bDemoIndex-A5_BASE,a5)	| 0019F2
 	move.b	0x2(a0),(bDemoNumber-A5_BASE,a5)	| 0019F6
-	jsr	(sub_01ED0E).l	| 0019FC
+	jsr	(Obj_SpawnEffect).l	| 0019FC
 	tst.w	d0	| 001A02
 	bne.w	loc_001A56	| 001A04
 	move.w	#0x14,0x4(a1)	| 001A08
@@ -263,7 +263,7 @@ loc_001B68:
 	move.w	#0xFFFF,(wStepVar0-A5_BASE,a5)	| 001B24
 	bra.w	loc_001BF8	| 001B2A
 loc_001B72:
-	jsr	(sub_00614E).l	| 001B2E
+	jsr	(Camera_QuakeStop).l	| 001B2E
 	moveq	#0x4,d0	| 001B34
 	jsr	(Sprite_Alloc).l	| 001B36
 	move.w	d0,(wStepVar0-A5_BASE,a5)	| 001B3C
@@ -412,7 +412,7 @@ loc_001DD6:
 	moveq	#0x7,d0	| 001D8C
 	move.w	#0x640,d1	| 001D8E
 	moveq	#0x0,d2	| 001D92
-	jsr	(sub_00583E).l	| 001D94
+	jsr	(Bg_Restart).l	| 001D94
 	move.w	#0x2,(wPalFxType-A5_BASE,a5)	| 001D9A
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 001DA0
 	jsr	(PalFx_Start).l	| 001DA6
@@ -457,7 +457,7 @@ loc_001EA0:
 	tst.b	(0.w,a0)	| 001E5E
 	beq.w	loc_001EC6	| 001E62
 	jsr	(Sprite_Animate).l	| 001E66
-	jsr	(sub_006238).l	| 001E6C
+	jsr	(SpriteList_BuildVisible).l	| 001E6C
 loc_001EC6:
 	rts	| 001E72
 | GameStep_ResultSetup [C] result and bonus points after battles 1 to 6
@@ -965,7 +965,7 @@ loc_002646:
 loc_002684:
 	subq.w	#0x1,(wStepVar0-A5_BASE,a5)	| 0025C4
 	bgt.w	loc_002778	| 0025C8
-	jsr	(sub_01ED0E).l	| 0025CC
+	jsr	(Obj_SpawnEffect).l	| 0025CC
 	tst.w	d0	| 0025D2
 	bne.w	loc_002778	| 0025D4
 	move.w	#0x10,0x4(a1)	| 0025D8
@@ -1023,10 +1023,10 @@ loc_002778:
 	bne.w	loc_00279A	| 0026BC
 	cmpi.w	#0x1,(wSubStep-A5_BASE,a5)	| 0026C0
 	bhi.w	loc_002794	| 0026C6
-	jsr	(sub_0060A8).l	| 0026CA
+	jsr	(Camera_QuakeStrong).l	| 0026CA
 	bra.w	loc_00279A	| 0026D0
 loc_002794:
-	jsr	(sub_00612A).l	| 0026D4
+	jsr	(Camera_QuakeLong).l	| 0026D4
 loc_00279A:
 	jsr	(Select_Player1).l	| 0026DA
 	jsr	(sub_002A98,pc)	| 0026E0
@@ -1215,11 +1215,11 @@ sub_002A98:
 	jsr	(sub_0111B6).l	| 0029CC
 	jsr	(Enemy_PoolUpdate).l	| 0029D2
 	jsr	(Camera_Update).l	| 0029D8
-	jsr	(sub_01CCE0).l	| 0029DE
-	jsr	(sub_01EBDE).l	| 0029E4
+	jsr	(Scenery_Update).l	| 0029DE
+	jsr	(Fx_UpdateAll).l	| 0029E4
 	jsr	(Sprite_UpdateAll).l	| 0029EA
-	jsr	(sub_006238).l	| 0029F0
-	jsr	(sub_006E58).l	| 0029F6
+	jsr	(SpriteList_BuildVisible).l	| 0029F0
+	jsr	(Hit_Update).l	| 0029F6
 	jsr	(Enemy_WaveUpdate).l	| 0029FC
 	btst.b	#0x3,(bDebugSwitches-A5_BASE,a5)	| 002A02
 	beq.w	loc_002B1A	| 002A08
@@ -1411,11 +1411,11 @@ loc_002DC4:
 loc_002DC8:
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 002CFC
 	jsr	(sub_011EF6).l	| 002D02
-	jsr	(sub_011F00).l	| 002D08
+	jsr	(StageScript_Update).l	| 002D08
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 002D0E
 loc_002DDE:
 	jsr	(Select_Player1).l	| 002D12
-	jsr	(sub_011F00).l	| 002D18
+	jsr	(StageScript_Update).l	| 002D18
 	jsr	(Stage_CountFrames).l	| 002D1E
 	rts	| 002D24
 sub_002DF2:
@@ -2275,7 +2275,7 @@ loc_003950:
 	bcs.w	loc_003958	| 003884
 	move.b	d1,0x2A(a0)	| 003888
 loc_003958:
-	jsr	(sub_003AA6).l	| 00388C
+	jsr	(ToolSprite_Animate).l	| 00388C
 	move.l	a0,-(a7)	| 003892
 	jsr	(SpriteList_Build).l	| 003894
 	movea.l	(a7)+,a0	| 00389A

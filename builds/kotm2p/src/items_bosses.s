@@ -870,7 +870,7 @@ loc_030CC6:
 	jsr	(Obj_SetVelocity).l	| 03096E
 loc_030CDA:
 	clr.w	0x64(a0)	| 030974
-	jsr	(sub_0044D2).l	| 030978
+	jsr	(Obj_MoveInBounds).l	| 030978
 	move.l	0xA(a0),0x1C(a1)	| 03097E
 	move.l	0xE(a0),0x20(a1)	| 030984
 	move.l	0x12(a0),0x24(a1)	| 03098A
@@ -1900,7 +1900,7 @@ loc_031C26:
 	jsr	(Obj_Delete).l	| 0318C0
 loc_031C2C:
 	rts	| 0318C6
-| Behaviour_28_Init [C] behaviour $28 of table $03CE6A, not seen in the logged runs
+| Behaviour_28_Init [C] behaviour $28 of table $03CE6A
 Behaviour_28_Init:
 	bclr.b	#0x0,0x22(a0)	| 0318C8
 	moveq	#0x2,d0	| 0318CE
@@ -1940,7 +1940,7 @@ loc_031CC8:
 loc_031CCE:
 	clr.b	0x51(a0)	| 031968
 	rts	| 03196C
-| Behaviour_28_Run [C] behaviour $28 of table $03D26A, not seen in the logged runs
+| Behaviour_28_Run [C] behaviour $28 of table $03D26A
 Behaviour_28_Run:
 	jsr	(Enemy_27_Run).l	| 03196E
 	rts	| 031974
@@ -3281,7 +3281,7 @@ loc_0331CE:
 	jsr	(Obj_Delete).l	| 032E68
 loc_0331D4:
 	rts	| 032E6E
-| Behaviour_2D_Init [C] behaviour $2D of table $03CE6A, not seen in the logged runs
+| Behaviour_2D_Init [C] behaviour $2D of table $03CE6A
 Behaviour_2D_Init:
 	bclr.b	#0x0,0x22(a0)	| 032E70
 	moveq	#0x2,d0	| 032E76
@@ -3341,7 +3341,7 @@ loc_0332BE:
 loc_0332C4:
 	clr.b	0x51(a0)	| 032F5E
 	rts	| 032F62
-| Behaviour_2D_Run [C] behaviour $2D of table $03D26A, not seen in the logged runs
+| Behaviour_2D_Run [C] behaviour $2D of table $03D26A
 Behaviour_2D_Run:
 	jsr	(Enemy_2C_Run).l	| 032F64
 	rts	| 032F6A
@@ -3373,18 +3373,18 @@ dat_03330A:
 	dc.l	dat_02A5D6
 	dc.l	dat_02A5F6
 	dc.l	dat_02A616
-| Behaviour_30_Init [C] behaviour $30 of table $03CE6A, not seen in the logged runs
+| Behaviour_30_Init [C] behaviour $30 of table $03CE6A
 Behaviour_30_Init:
 	jsr	(sub_02A86A).l	| 032FB8
 	move.b	#0x40,0x24(a0)	| 032FBE
 	move.b	#0x8,0x7D(a0)	| 032FC4
 	clr.b	0x51(a0)	| 032FCA
 	rts	| 032FCE
-| Behaviour_30_Run [C] behaviour $30 of table $03D26A, not seen in the logged runs
+| Behaviour_30_Run [C] behaviour $30 of table $03D26A
 Behaviour_30_Run:
 	jsr	(sub_02A918).l	| 032FD0
 	rts	| 032FD6
-| Behaviour_31_Init [C] behaviour $31 of table $03CE6A, not seen in the logged runs
+| Behaviour_31_Init [C] behaviour $31 of table $03CE6A
 Behaviour_31_Init:
 	jsr	(sub_02A86A).l	| 032FD8
 	move.b	#0xF,0x5A(a0)	| 032FDE
@@ -3392,18 +3392,18 @@ Behaviour_31_Init:
 	move.b	#0xC,0x7D(a0)	| 032FEA
 	clr.b	0x51(a0)	| 032FF0
 	rts	| 032FF4
-| Behaviour_31_Run [C] behaviour $31 of table $03D26A, not seen in the logged runs
+| Behaviour_31_Run [C] behaviour $31 of table $03D26A
 Behaviour_31_Run:
 	jsr	(sub_02A918).l	| 032FF6
 	rts	| 032FFC
-| Behaviour_32_Init [C] behaviour $32 of table $03CE6A, not seen in the logged runs
+| Behaviour_32_Init [C] behaviour $32 of table $03CE6A
 Behaviour_32_Init:
 	jsr	(sub_02A86A).l	| 032FFE
 	move.b	#0xC0,0x24(a0)	| 033004
 	move.b	#0xE,0x7D(a0)	| 03300A
 	clr.b	0x51(a0)	| 033010
 	rts	| 033014
-| Behaviour_32_Run [C] behaviour $32 of table $03D26A, not seen in the logged runs
+| Behaviour_32_Run [C] behaviour $32 of table $03D26A
 Behaviour_32_Run:
 	jsr	(sub_02A918).l	| 033016
 	rts	| 03301C
@@ -3524,7 +3524,7 @@ loc_0334C8:
 	tst.w	d0	| 033170
 	bne.w	loc_033522	| 033172
 loc_0334DC:
-	jsr	(sub_0044D2).l	| 033176
+	jsr	(Obj_MoveInBounds).l	| 033176
 	tst.w	d0	| 03317C
 	bne.w	loc_033512	| 03317E
 	move.l	0xA(a0),0x1C(a1)	| 033182
@@ -5049,7 +5049,7 @@ loc_034C90:
 	jsr	(Obj_Delete).l	| 03492A
 loc_034C96:
 	rts	| 034930
-| Behaviour_4C_Init [C] behaviour $4C of table $03CE6A, not seen in the logged runs
+| Behaviour_4C_Init [C] behaviour $4C of table $03CE6A
 Behaviour_4C_Init:
 	bclr.b	#0x0,0x22(a0)	| 034932
 	movea.l	0x6A(a0),a3	| 034938
@@ -5092,7 +5092,7 @@ loc_034D46:
 loc_034D4C:
 	clr.b	0x51(a0)	| 0349E6
 	rts	| 0349EA
-| Behaviour_4C_Run [C] behaviour $4C of table $03D26A, not seen in the logged runs
+| Behaviour_4C_Run [C] behaviour $4C of table $03D26A
 Behaviour_4C_Run:
 	jsr	(Enemy_48_Run).l	| 0349EC
 	rts	| 0349F2
@@ -6245,7 +6245,7 @@ Behaviour_57_Run:
 	move.b	#0x49,0x52(a0)	| 035B4A
 	move.b	#0xFF,0x51(a0)	| 035B50
 	rts	| 035B56
-| Behaviour_58_Init [C] behaviour $58 of table $03CE6A, not seen in the logged runs
+| Behaviour_58_Init [C] behaviour $58 of table $03CE6A
 Behaviour_58_Init:
 	dc.w	0x117C,0xFFFF,0x005F	| 035B58: move.b #$ff, $5f(a0)
 	bclr.b	#0x0,0x22(a0)	| 035B5E
@@ -6311,7 +6311,7 @@ loc_035FC8:
 loc_035FCE:
 	clr.b	0x51(a0)	| 035C56
 	rts	| 035C5A
-| Behaviour_58_Run [C] behaviour $58 of table $03D26A, not seen in the logged runs
+| Behaviour_58_Run [C] behaviour $58 of table $03D26A
 Behaviour_58_Run:
 	jsr	(Enemy_22_Run).l	| 035C5C
 	rts	| 035C62
@@ -8458,7 +8458,7 @@ loc_0380C0:
 	jsr	(Obj_Delete).l	| 037C60
 loc_0380C6:
 	rts	| 037C66
-| Behaviour_6F_Init [C] behaviour $6F of table $03CE6A, not seen in the logged runs
+| Behaviour_6F_Init [C] behaviour $6F of table $03CE6A
 Behaviour_6F_Init:
 	dc.w	0x117C,0xFFFF,0x005F	| 037C68: move.b #$ff, $5f(a0)
 	tst.b	0x37(a0)	| 037C6E
@@ -8469,7 +8469,7 @@ Behaviour_6F_Init:
 loc_0380E0:
 	clr.b	0x51(a0)	| 037C80
 	rts	| 037C84
-| Behaviour_6F_Run [C] behaviour $6F of table $03D26A, not seen in the logged runs
+| Behaviour_6F_Run [C] behaviour $6F of table $03D26A
 Behaviour_6F_Run:
 	move.b	#0x7E,0x52(a0)	| 037C86
 	move.b	#0xFF,0x51(a0)	| 037C8C
@@ -8537,7 +8537,7 @@ Boss_73_Init:
 	rts	| 037D4E
 | Boss_73_Run [C] behaviour $73 of table $03D26A
 Boss_73_Run:
-	jsr	(sub_0041A8).l	| 037D50
+	jsr	(Player_Other).l	| 037D50
 	move.l	a1,0x38(a0)	| 037D56
 	jsr	(Boss_FaceTarget,pc)	| 037D5A
 	dc.w	0x117C,0xFFFF,0x0050	| 037D5E: move.b #$ff, $50(a0)
@@ -8658,7 +8658,7 @@ Boss_78_Run:
 	jsr	(sub_03B1AE).l	| 037F4C
 	bra.w	loc_0383C4	| 037F52
 loc_0383BE:
-	jsr	(sub_0044D2).l	| 037F56
+	jsr	(Obj_MoveInBounds).l	| 037F56
 loc_0383C4:
 	tst.w	d0	| 037F5C
 	bne.w	loc_038400	| 037F5E
@@ -8906,7 +8906,7 @@ loc_03874C:
 	jsr	(Enemy_LandOrFall).l	| 0382FE
 loc_03876C:
 	rts	| 038304
-| Behaviour_77_Init [C] behaviour $77 of table $03CE6A, not seen in the logged runs
+| Behaviour_77_Init [C] behaviour $77 of table $03CE6A
 Behaviour_77_Init:
 	jsr	(Boss_MoveSprites).l	| 038306
 	moveq	#0x2,d0	| 03830C
@@ -8929,7 +8929,7 @@ Behaviour_77_Init:
 	clr.b	0x7A(a0)	| 03835E
 	clr.b	0x51(a0)	| 038362
 	rts	| 038366
-| Behaviour_77_Run [C] behaviour $77 of table $03D26A, not seen in the logged runs
+| Behaviour_77_Run [C] behaviour $77 of table $03D26A
 Behaviour_77_Run:
 	tst.b	0x7A(a0)	| 038368
 	bne.w	loc_038848	| 03836C
@@ -9403,7 +9403,7 @@ loc_038F18:
 	jsr	(sub_03B1AE).l	| 038AC2
 	bra.w	loc_038F3A	| 038AC8
 loc_038F34:
-	jsr	(sub_0044D2).l	| 038ACC
+	jsr	(Obj_MoveInBounds).l	| 038ACC
 loc_038F3A:
 	tst.w	d0	| 038AD2
 	bne.w	loc_038F6C	| 038AD4
@@ -10718,7 +10718,7 @@ Boss_BB_Run:
 	blt.w	loc_03A2A6	| 039DF8
 	cmpi.b	#0x8,0x2(a0)	| 039DFC
 	beq.w	loc_03A28A	| 039E02
-	jsr	(sub_0044D2).l	| 039E06
+	jsr	(Obj_MoveInBounds).l	| 039E06
 	tst.w	d0	| 039E0C
 	bne.w	loc_03A2A6	| 039E0E
 	jsr	(Obj_SetGround).l	| 039E12
@@ -10809,7 +10809,8 @@ loc_03A3AC:
 loc_03A3BE:
 	movea.l	(a7)+,a1	| 039F56
 	rts	| 039F58
-sub_03A3C2:
+| Boss_React [C] every +$70 frames: may answer to what the player does (BossReactions)
+Boss_React:
 	cmpi.b	#0x8,0x1(a0)	| 039F5A
 	bne.w	loc_03A48E	| 039F60
 	tst.b	0x59(a0)	| 039F64
@@ -10838,7 +10839,7 @@ sub_03A3C2:
 	jsr	(sub_03A564,pc)	| 039FB6
 	tst.b	d0	| 039FBA
 	bne.w	loc_03A48E	| 039FBC
-	jsr	(sub_028CFA).l	| 039FC0
+	jsr	(Boss_NormalPalette).l	| 039FC0
 	dc.w	0x117C,0xFFFF,0x004E	| 039FC6: move.b #$ff, $4e(a0)
 	moveq	#0x0,d0	| 039FCC
 	lea.l	(BossReactions).l,a3	| 039FCE
@@ -10870,7 +10871,7 @@ sub_03A3C2:
 loc_03A48E:
 	rts	| 03A026
 sub_03A490:
-	jsr	(sub_0041A8).l	| 03A028
+	jsr	(Player_Other).l	| 03A028
 	cmpa.l	0x38(a0),a1	| 03A02E
 	beq.w	loc_03A50E	| 03A032
 	move.w	0xA(a1),d0	| 03A036
@@ -11039,7 +11040,8 @@ Boss_FaceTargetNow:
 loc_03A6AE:
 	move.b	d1,0x23(a0)	| 03A246
 	rts	| 03A24A
-sub_03A6B4:
+| Boss_EndTurn [C] end of the turning picture
+Boss_EndTurn:
 	dc.w	0x0C28,0xFFFE,0x0079	| 03A24C: cmpi.b #$fe, $79(a0)
 	bne.w	loc_03A6DA	| 03A252
 	jsr	(Boss_AnimDone).l	| 03A256
@@ -11757,7 +11759,7 @@ loc_03AFC6:
 	movea.l	(a7)+,a1	| 03AB56
 	rts	| 03AB58
 	movem.l	d0-d7/a0-a1,-(a7)	| 03AB5A
-	jsr	(sub_004918).l	| 03AB5E
+	jsr	(Obj_LostGround).l	| 03AB5E
 	tst.w	d0	| 03AB64
 	beq.w	loc_03B026	| 03AB66
 	moveq	#0x2,d0	| 03AB6A
@@ -11768,7 +11770,7 @@ loc_03AFC6:
 	move.w	0xA(a0),d0	| 03AB7A
 	move.w	0xE(a0),d1	| 03AB7E
 	add.w	0x12(a0),d1	| 03AB82
-	jsr	(Bg_HoleHeight).l	| 03AB86
+	jsr	(Bg_GroundHeight).l	| 03AB86
 	moveq	#0x0,d7	| 03AB8C
 	tst.w	d0	| 03AB8E
 	bne.w	loc_03B00C	| 03AB90

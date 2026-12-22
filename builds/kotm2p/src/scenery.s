@@ -89,7 +89,7 @@ loc_01BD12:
 	clr.b	0x51(a1)	| 01BB04
 	clr.b	0x50(a1)	| 01BB08
 	move.b	#0xFF,(0.w,a1)	| 01BB0C
-	jsr	(sub_004252).l	| 01BB12
+	jsr	(Boss_Register).l	| 01BB12
 	jsr	(sub_028528).l	| 01BB18
 	bra.w	loc_01BC58	| 01BB1E
 loc_01BD5A:
@@ -198,7 +198,7 @@ loc_01BE9C:
 	clr.b	0x51(a1)	| 01BC8E
 	clr.b	0x50(a1)	| 01BC92
 	move.b	#0xFF,(0.w,a1)	| 01BC96
-	jsr	(sub_004252).l	| 01BC9C
+	jsr	(Boss_Register).l	| 01BC9C
 	jsr	(sub_028528).l	| 01BCA2
 	bra.w	loc_01BDE2	| 01BCA8
 loc_01BEE4:
@@ -246,7 +246,7 @@ loc_01BF46:
 	tst.b	(0.w,a0)	| 01BD0E
 	beq.w	loc_01BF76	| 01BD12
 	movem.l	d5-d7,-(a7)	| 01BD16
-	jsr	(sub_01BFBE,pc)	| 01BD1A
+	jsr	(Enemy_Update,pc)	| 01BD1A
 	jsr	(HiddenPortrait_Check,pc)	| 01BD1E
 	movem.l	(a7)+,d5-d7	| 01BD22
 	addq.w	#0x1,d5	| 01BD26
@@ -278,7 +278,8 @@ loc_01BFA6:
 loc_01BFB8:
 	jsr	(Enemy_ScrollTimeout,pc)	| 01BD80
 	rts	| 01BD84
-sub_01BFBE:
+| Enemy_Update [C] one frame of an enemy or boss: way in, then sequences of behaviours
+Enemy_Update:
 	cmpi.b	#0x8,0x1(a0)	| 01BD86
 	bne.w	loc_01BFCC	| 01BD8C
 	addq.w	#0x1,0x6A(a0)	| 01BD90
@@ -287,24 +288,24 @@ loc_01BFCC:
 	beq.w	loc_01C00A	| 01BD98
 	tst.b	0x4D(a0)	| 01BD9C
 	beq.w	loc_01BFEA	| 01BDA0
-	jsr	(sub_01C0F8,pc)	| 01BDA4
+	jsr	(Enemy_StartEntry,pc)	| 01BDA4
 	clr.b	0x4F(a0)	| 01BDA8
 	move.b	#0xFF,0x50(a0)	| 01BDAC
 loc_01BFEA:
 	tst.b	0x50(a0)	| 01BDB2
 	beq.w	loc_01C002	| 01BDB6
-	jsr	(sub_01C44C,pc)	| 01BDBA
+	jsr	(Enemy_NextBehaviour,pc)	| 01BDBA
 	clr.b	0x50(a0)	| 01BDBE
 	clr.b	0x4E(a0)	| 01BDC2
 	clr.w	0x74(a0)	| 01BDC6
 loc_01C002:
-	jsr	(sub_01C1FE,pc)	| 01BDCA
+	jsr	(Enemy_RunEntry,pc)	| 01BDCA
 	bra.w	loc_01C074	| 01BDCE
 loc_01C00A:
-	jsr	(sub_01C234,pc)	| 01BDD2
+	jsr	(Enemy_TakeHit,pc)	| 01BDD2
 	tst.b	0x4D(a0)	| 01BDD6
 	beq.w	loc_01C03C	| 01BDDA
-	jsr	(sub_01C1DC,pc)	| 01BDDE
+	jsr	(Enemy_NextSequence,pc)	| 01BDDE
 	cmpi.b	#0x8,0x1(a0)	| 01BDE2
 	bne.w	loc_01C02A	| 01BDE8
 	jsr	(Boss_FlipSprites).l	| 01BDEC
@@ -316,18 +317,18 @@ loc_01C02A:
 loc_01C03C:
 	tst.b	0x50(a0)	| 01BE04
 	beq.w	loc_01C050	| 01BE08
-	jsr	(sub_01C44C,pc)	| 01BE0C
+	jsr	(Enemy_NextBehaviour,pc)	| 01BE0C
 	clr.b	0x50(a0)	| 01BE10
 	clr.b	0x53(a0)	| 01BE14
 loc_01C050:
-	jsr	(sub_01C38C,pc)	| 01BE18
+	jsr	(Enemy_RunBehaviour,pc)	| 01BE18
 	cmpi.b	#0x8,0x1(a0)	| 01BE1C
 	bne.w	loc_01C064	| 01BE22
-	jsr	(sub_03A6B4).l	| 01BE26
+	jsr	(Boss_EndTurn).l	| 01BE26
 loc_01C064:
 	jsr	(Enemy_BlowUpAll).l	| 01BE2C
-	jsr	(sub_01C3E4,pc)	| 01BE32
-	jsr	(sub_03A3C2).l	| 01BE36
+	jsr	(Enemy_OffScreen,pc)	| 01BE32
+	jsr	(Boss_React).l	| 01BE36
 loc_01C074:
 	rts	| 01BE3C
 | Enemy_LandOrFall [I] end of a fall: over a hole the object falls further
@@ -366,7 +367,8 @@ loc_01C0E6:
 	dc.w	0x117C,0xFFFF,0x0050	| 01BEB8: move.b #$ff, $50(a0)
 loc_01C0F6:
 	rts	| 01BEBE
-sub_01C0F8:
+| Enemy_StartEntry [C] way-in script +$4A and first sprites
+Enemy_StartEntry:
 	lea.l	(EnemyEntryScripts).l,a3	| 01BEC0
 	moveq	#0x0,d0	| 01BEC6
 	move.b	0x4A(a0),d0	| 01BEC8
@@ -418,7 +420,8 @@ sub_01C0F8:
 	bset.b	#0x1,0x49(a1)	| 01BF9C
 loc_01C1DA:
 	rts	| 01BFA2
-sub_01C1DC:
+| Enemy_NextSequence [C] draws the next sequence of behaviours
+Enemy_NextSequence:
 	lea.l	(loc_01C47C).l,a3	| 01BFA4
 	btst.b	#0x3,0x1(a0)	| 01BFAA
 	bne.w	loc_01C1F2	| 01BFB0
@@ -428,7 +431,8 @@ loc_01C1F2:
 	clr.b	0x4D(a0)	| 01BFBC
 	clr.b	0x3F(a0)	| 01BFC0
 	rts	| 01BFC4
-sub_01C1FE:
+| Enemy_RunEntry [C] runs the way in +$52
+Enemy_RunEntry:
 	tst.w	0x74(a0)	| 01BFC6
 	beq.w	loc_01C20E	| 01BFCA
 	subq.w	#0x1,0x74(a0)	| 01BFCE
@@ -447,7 +451,8 @@ loc_01C222:
 	jsr	(a3)	| 01BFF8
 loc_01C232:
 	rts	| 01BFFA
-sub_01C234:
+| Enemy_TakeHit [C] sequence of behaviours after a hit, by attacker and kind
+Enemy_TakeHit:
 	tst.b	0x66(a0)	| 01BFFC
 	beq.w	loc_01C386	| 01C000
 	cmpi.b	#0x4,0x1(a0)	| 01C004
@@ -473,7 +478,7 @@ loc_01C258:
 loc_01C282:
 	cmpi.b	#0x8,0x1(a0)	| 01C04A
 	bne.w	loc_01C386	| 01C050
-	jsr	(sub_028CFA).l	| 01C054
+	jsr	(Boss_NormalPalette).l	| 01C054
 	jsr	(Boss_FlipSprites).l	| 01C05A
 	moveq	#0x2,d0	| 01C060
 	moveq	#0x0,d1	| 01C062
@@ -551,7 +556,8 @@ loc_01C37C:
 loc_01C386:
 	clr.b	0x66(a0)	| 01C14E
 	rts	| 01C152
-sub_01C38C:
+| Enemy_RunBehaviour [C] runs behaviour +$52
+Enemy_RunBehaviour:
 	cmpi.b	#0x8,0x1(a0)	| 01C154
 	bne.w	loc_01C3AE	| 01C15A
 	tst.w	0x74(a0)	| 01C15E
@@ -578,7 +584,8 @@ loc_01C3D2:
 	jsr	(a3)	| 01C1A8
 loc_01C3E2:
 	rts	| 01C1AA
-sub_01C3E4:
+| Enemy_OffScreen [C] an enemy that stays 5 s out of the screen is removed (behaviour $FF)
+Enemy_OffScreen:
 	cmpi.b	#0x8,0x1(a0)	| 01C1AC
 	beq.w	loc_01C44A	| 01C1B2
 	btst.b	#0x7,0x22(a0)	| 01C1B6
@@ -606,7 +613,8 @@ loc_01C446:
 	clr.w	0x64(a0)	| 01C20E
 loc_01C44A:
 	rts	| 01C212
-sub_01C44C:
+| Enemy_NextBehaviour [C] next number of the sequence in +$52
+Enemy_NextBehaviour:
 	moveq	#0x7,d0	| 01C214
 	and.b	0x4F(a0),d0	| 01C216
 	addq.b	#0x1,0x4F(a0)	| 01C21A
@@ -1099,7 +1107,8 @@ loc_01CCD8:
 	addq.w	#0x8,a0	| 01CAA0
 	dbra	d1,loc_01CBCA	| 01CAA2
 	rts	| 01CAA6
-sub_01CCE0:
+| Scenery_Update [C] creates and runs the scenery
+Scenery_Update:
 	tst.b	(bLateFrame-A5_BASE,a5)	| 01CAA8
 	bne.w	loc_01CD0A	| 01CAAC
 	jsr	(Scenery_PlaceNear,pc)	| 01CAB0
@@ -1109,50 +1118,52 @@ loc_01CCF2:
 	tst.b	(0.w,a0)	| 01CABA
 	beq.w	loc_01CD02	| 01CABE
 	move.l	d7,-(a7)	| 01CAC2
-	jsr	(sub_01CD0C,pc)	| 01CAC4
+	jsr	(Scenery_UpdateOne,pc)	| 01CAC4
 	move.l	(a7)+,d7	| 01CAC8
 loc_01CD02:
 	lea.l	0x80(a0),a0	| 01CACA
 	dbra	d7,loc_01CCF2	| 01CACE
 loc_01CD0A:
 	rts	| 01CAD2
-sub_01CD0C:
+| Scenery_UpdateOne [C] one frame of a scenery object: set-up, then behaviours, or its destruction
+Scenery_UpdateOne:
 	tst.b	0x4C(a0)	| 01CAD4
 	beq.w	loc_01CD46	| 01CAD8
 	tst.b	0x4D(a0)	| 01CADC
 	beq.w	loc_01CD2A	| 01CAE0
-	jsr	(sub_01CD82,pc)	| 01CAE4
+	jsr	(Scenery_StartSetup,pc)	| 01CAE4
 	clr.b	0x4F(a0)	| 01CAE8
 	move.b	#0xFF,0x50(a0)	| 01CAEC
 loc_01CD2A:
 	tst.b	0x50(a0)	| 01CAF2
 	beq.w	loc_01CD3E	| 01CAF6
-	jsr	(sub_01CF0A,pc)	| 01CAFA
+	jsr	(Scenery_NextStep,pc)	| 01CAFA
 	clr.b	0x50(a0)	| 01CAFE
 	bra.w	loc_01CD80	| 01CB02
 loc_01CD3E:
-	jsr	(sub_01CE3E,pc)	| 01CB06
+	jsr	(Scenery_RunSetup,pc)	| 01CB06
 	bra.w	loc_01CD80	| 01CB0A
 loc_01CD46:
 	tst.b	0x4D(a0)	| 01CB0E
 	beq.w	loc_01CD60	| 01CB12
-	jsr	(sub_01CDE2,pc)	| 01CB16
+	jsr	(Scenery_StartBehaviour,pc)	| 01CB16
 	clr.b	0x4F(a0)	| 01CB1A
 	move.b	#0xFF,0x50(a0)	| 01CB1E
 	bra.w	loc_01CD80	| 01CB24
 loc_01CD60:
 	tst.b	0x50(a0)	| 01CB28
 	beq.w	loc_01CD74	| 01CB2C
-	jsr	(sub_01CF0A,pc)	| 01CB30
+	jsr	(Scenery_NextStep,pc)	| 01CB30
 	clr.b	0x50(a0)	| 01CB34
 	bra.w	loc_01CD80	| 01CB38
 loc_01CD74:
-	jsr	(sub_01CE00,pc)	| 01CB3C
-	jsr	(sub_01CE60,pc)	| 01CB40
-	jsr	(sub_01CE82,pc)	| 01CB44
+	jsr	(Scenery_CheckHit,pc)	| 01CB3C
+	jsr	(Scenery_RunBehaviour,pc)	| 01CB40
+	jsr	(Scenery_PutAway,pc)	| 01CB44
 loc_01CD80:
 	rts	| 01CB48
-sub_01CD82:
+| Scenery_StartSetup [C] set-up script +$4A and first sprite
+Scenery_StartSetup:
 	lea.l	(ScenerySetupScripts).l,a3	| 01CB4A
 	moveq	#0x0,d0	| 01CB50
 	move.b	0x4A(a0),d0	| 01CB52
@@ -1179,7 +1190,8 @@ sub_01CD82:
 	clr.b	0x4D(a0)	| 01CBA4
 loc_01CDE0:
 	rts	| 01CBA8
-sub_01CDE2:
+| Scenery_StartBehaviour [C] behaviour script +$46
+Scenery_StartBehaviour:
 	lea.l	(SceneryBehaviourScripts).l,a3	| 01CBAA
 	moveq	#0x0,d0	| 01CBB0
 	move.b	0x46(a0),d0	| 01CBB2
@@ -1189,7 +1201,8 @@ sub_01CDE2:
 	move.l	(a3)+,0x2C(a0)	| 01CBBE
 	clr.b	0x4D(a0)	| 01CBC2
 	rts	| 01CBC6
-sub_01CE00:
+| Scenery_CheckHit [C] once hit: steps of BuildingSteps
+Scenery_CheckHit:
 	btst.b	#0x1,0x22(a0)	| 01CBC8
 	beq.w	loc_01CE36	| 01CBCE
 	lea.l	(BuildingSteps,pc),a3	| 01CBD2
@@ -1208,7 +1221,8 @@ sub_01CE00:
 loc_01CE36:
 	bclr.b	#0x1,0x22(a0)	| 01CBFE
 	rts	| 01CC04
-sub_01CE3E:
+| Scenery_RunSetup [C] runs set-up step +$52
+Scenery_RunSetup:
 	lea.l	(dat_01D0E2,pc),a3	| 01CC06
 	tst.b	0x51(a0)	| 01CC0A
 	bne.w	loc_01CE4E	| 01CC0E
@@ -1221,7 +1235,8 @@ loc_01CE4E:
 	movea.l	(a3,d0.w),a3	| 01CC20
 	jsr	(a3)	| 01CC24
 	rts	| 01CC26
-sub_01CE60:
+| Scenery_RunBehaviour [C] runs behaviour +$52
+Scenery_RunBehaviour:
 	lea.l	(dat_01D1D2,pc),a3	| 01CC28
 	tst.b	0x51(a0)	| 01CC2C
 	bne.w	loc_01CE70	| 01CC30
@@ -1234,7 +1249,8 @@ loc_01CE70:
 	movea.l	(a3,d0.w),a3	| 01CC42
 	jsr	(a3)	| 01CC46
 	rts	| 01CC48
-sub_01CE82:
+| Scenery_PutAway [C] far from the screen: back in tSceneryWaiting
+Scenery_PutAway:
 	cmpi.b	#0x8,0x52(a0)	| 01CC4A
 	bcc.w	loc_01CF08	| 01CC50
 	tst.w	0x78(a0)	| 01CC54
@@ -1272,7 +1288,8 @@ loc_01CEDA:
 	clr.b	(0.w,a0)	| 01CCCC
 loc_01CF08:
 	rts	| 01CCD0
-sub_01CF0A:
+| Scenery_NextStep [C] next number of the script in +$52
+Scenery_NextStep:
 	moveq	#0x7,d0	| 01CCD2
 	and.b	0x4F(a0),d0	| 01CCD4
 	addq.b	#0x1,0x4F(a0)	| 01CCD8
@@ -1789,19 +1806,19 @@ sub_01D622:
 	move.w	#0x2F,0x64(a1)	| 01D406
 	bclr.b	#0x7,0x4B(a1)	| 01D40C
 	rts	| 01D412
-| SceneryEvent_00_Init [C] behaviour script value $00 of table $01CF9A, shared by 3 numbers
+| SceneryEvent_00_Init [C] scenery behaviour $00: nothing
 SceneryEvent_00_Init:
 	clr.b	0x51(a0)	| 01D414
 	rts	| 01D418
-| SceneryEvent_00_Run [C] behaviour script value $00 of table $01CFDA, shared by 3 numbers
+| SceneryEvent_00_Run [C] scenery behaviour $00, each frame
 SceneryEvent_00_Run:
 	rts	| 01D41A
-| SceneryEvent_01_Init [C] behaviour script value $01 of table $01CF9A
+| SceneryEvent_01_Init [C] scenery behaviour $01: jet of fire for 1 s every 7 s
 SceneryEvent_01_Init:
 	move.w	#0x1A4,0x70(a0)	| 01D41C
 	clr.b	0x51(a0)	| 01D422
 	rts	| 01D426
-| SceneryEvent_01_Run [C] behaviour script value $01 of table $01CFDA
+| SceneryEvent_01_Run [C] scenery behaviour $01, each frame
 SceneryEvent_01_Run:
 	moveq	#0x3,d0	| 01D428
 	moveq	#0x0,d1	| 01D42A
@@ -1826,13 +1843,13 @@ loc_01D6EA:
 	move.w	#0x1A4,0x70(a0)	| 01D478
 loc_01D706:
 	rts	| 01D47E
-| SceneryEvent_02_Init [C] behaviour script value $02 of table $01CF9A
+| SceneryEvent_02_Init [C] scenery behaviour $02: hatch that lets 3 enemies out during a boss battle, every 25 s
 SceneryEvent_02_Init:
 	move.w	#0x5DC,0x70(a0)	| 01D480
 	clr.w	0x72(a0)	| 01D486
 	clr.b	0x51(a0)	| 01D48A
 	rts	| 01D48E
-| SceneryEvent_02_Run [C] behaviour script value $02 of table $01CFDA
+| SceneryEvent_02_Run [C] scenery behaviour $02, each frame
 SceneryEvent_02_Run:
 	tst.b	(bBossFight-A5_BASE,a5)	| 01D490
 	bpl.w	loc_01D87A	| 01D494
@@ -1929,12 +1946,12 @@ loc_01D864:
 	move.w	#0x5DC,0x70(a0)	| 01D5EC
 loc_01D87A:
 	rts	| 01D5F2
-| SceneryEvent_03_Init [C] behaviour script value $03 of table $01CF9A
+| SceneryEvent_03_Init [C] scenery behaviour $03: turret: fires at a player during a boss battle, every 35 s
 SceneryEvent_03_Init:
 	move.w	#0x834,0x72(a0)	| 01D5F4
 	clr.b	0x51(a0)	| 01D5FA
 	rts	| 01D5FE
-| SceneryEvent_03_Run [C] behaviour script value $03 of table $01CFDA
+| SceneryEvent_03_Run [C] scenery behaviour $03, each frame
 SceneryEvent_03_Run:
 	tst.b	(bBossFight-A5_BASE,a5)	| 01D600
 	bpl.w	loc_01DA78	| 01D604
@@ -2072,7 +2089,7 @@ loc_01DA60:
 	move.w	#0x834,0x72(a0)	| 01D7EA
 loc_01DA78:
 	rts	| 01D7F0
-| SceneryEvent_04_Init [C] behaviour script value $04 of table $01CF9A
+| SceneryEvent_04_Init [C] scenery behaviour $04: three parts of a cliff that break one by one, drop items 7, 8, 7 and change the ground
 SceneryEvent_04_Init:
 	move.w	#0xFFFF,0x70(a0)	| 01D7F2
 	moveq	#0x2,d7	| 01D7F8
@@ -2104,7 +2121,7 @@ loc_01DACE:
 loc_01DAD2:
 	clr.b	0x51(a0)	| 01D84A
 	rts	| 01D84E
-| SceneryEvent_04_Run [C] behaviour script value $04 of table $01CFDA
+| SceneryEvent_04_Run [C] scenery behaviour $04, each frame
 SceneryEvent_04_Run:
 	tst.w	0x70(a0)	| 01D850
 	bmi.w	loc_01DD16	| 01D854
@@ -2146,10 +2163,10 @@ loc_01DB4A:
 	moveq	#0x3,d2	| 01D8D8
 	move.w	0xA(a0),d0	| 01D8DA
 	move.w	0xE(a0),d1	| 01D8DE
-	jsr	(sub_0055AA).l	| 01D8E2
+	jsr	(Bg_QueuePatch).l	| 01D8E2
 	move.w	0xA(a0),d0	| 01D8E8
 	move.w	0xE(a0),d1	| 01D8EC
-	jsr	(Bg_AddHole).l	| 01D8F0
+	jsr	(Bg_PatchHighGround).l	| 01D8F0
 	move.w	0xA(a0),d7	| 01D8F6
 	move.w	0xE(a0),d6	| 01D8FA
 	addi.w	#0x28,d7	| 01D8FE
@@ -2178,11 +2195,11 @@ loc_01DBCC:
 	move.w	0xA(a0),d0	| 01D94C
 	move.w	0xE(a0),d1	| 01D950
 	addi.w	#0x50,d0	| 01D954
-	jsr	(sub_0055AA).l	| 01D958
+	jsr	(Bg_QueuePatch).l	| 01D958
 	move.w	0xA(a0),d0	| 01D95E
 	move.w	0xE(a0),d1	| 01D962
 	addi.w	#0x50,d0	| 01D966
-	jsr	(Bg_AddHole).l	| 01D96A
+	jsr	(Bg_PatchHighGround).l	| 01D96A
 	move.w	0xA(a0),d7	| 01D970
 	move.w	0xE(a0),d6	| 01D974
 	addi.w	#0x78,d7	| 01D978
@@ -2211,11 +2228,11 @@ loc_01DC42:
 	move.w	0xA(a0),d0	| 01D9C2
 	move.w	0xE(a0),d1	| 01D9C6
 	addi.w	#0xA0,d0	| 01D9CA
-	jsr	(sub_0055AA).l	| 01D9CE
+	jsr	(Bg_QueuePatch).l	| 01D9CE
 	move.w	0xA(a0),d0	| 01D9D4
 	move.w	0xE(a0),d1	| 01D9D8
 	addi.w	#0xA0,d0	| 01D9DC
-	jsr	(Bg_AddHole).l	| 01D9E0
+	jsr	(Bg_PatchHighGround).l	| 01D9E0
 	move.w	0xA(a0),d7	| 01D9E6
 	move.w	0xE(a0),d6	| 01D9EA
 	addi.w	#0xC8,d7	| 01D9EE
@@ -2239,10 +2256,10 @@ loc_01DC42:
 loc_01DCB8:
 	move.w	0x1C(a1),d0	| 01DA30
 	move.w	0x20(a1),d1	| 01DA34
-	jsr	(sub_0055AA).l	| 01DA38
+	jsr	(Bg_QueuePatch).l	| 01DA38
 	move.w	0x1C(a1),d0	| 01DA3E
 	move.w	0x20(a1),d1	| 01DA42
-	jsr	(Bg_AddHole).l	| 01DA46
+	jsr	(Bg_PatchHighGround).l	| 01DA46
 loc_01DCD4:
 	moveq	#0x2,d7	| 01DA4C
 loc_01DCD6:
@@ -2266,7 +2283,7 @@ loc_01DD0A:
 	clr.b	(0.w,a0)	| 01DA8A
 loc_01DD16:
 	rts	| 01DA8E
-| SceneryEvent_05_Init [C] behaviour script value $05 of table $01CF9A
+| SceneryEvent_05_Init [C] scenery behaviour $05: bubbles at random every 8 to 10 s
 SceneryEvent_05_Init:
 	jsr	(Random_Byte).l	| 01DA90
 	andi.w	#0x7F,d0	| 01DA96
@@ -2274,7 +2291,7 @@ SceneryEvent_05_Init:
 	move.w	d0,0x70(a0)	| 01DA9E
 	clr.b	0x51(a0)	| 01DAA2
 	rts	| 01DAA6
-| SceneryEvent_05_Run [C] behaviour script value $05 of table $01CFDA
+| SceneryEvent_05_Run [C] scenery behaviour $05, each frame
 SceneryEvent_05_Run:
 	subq.w	#0x1,0x70(a0)	| 01DAA8
 	bgt.w	loc_01DD88	| 01DAAC
@@ -2302,7 +2319,7 @@ loc_01DD76:
 	move.w	d0,0x70(a0)	| 01DAFC
 loc_01DD88:
 	rts	| 01DB00
-| SceneryEvent_06_Init [C] behaviour script value $06 of table $01CF9A
+| SceneryEvent_06_Init [C] scenery behaviour $06: empty pedestal once a boss is there; only the unplaced statue has it
 SceneryEvent_06_Init:
 	clr.b	0x51(a0)	| 01DB02
 	rts	| 01DB06
@@ -2338,13 +2355,13 @@ loc_01DDDE:
 	bset.b	#0x1,0x22(a0)	| 01DB78
 loc_01DE06:
 	rts	| 01DB7E
-| SceneryEvent_07_Init [C] behaviour script value $07 of table $01CF9A
+| SceneryEvent_07_Init [C] scenery behaviour $07: column of smoke: shakes the screen and throws 5 balls of fire every 10 s
 SceneryEvent_07_Init:
 	clr.w	0x70(a0)	| 01DB80
 	move.w	#0x258,0x72(a0)	| 01DB84
 	clr.b	0x51(a0)	| 01DB8A
 	rts	| 01DB8E
-| SceneryEvent_07_Run [C] behaviour script value $07 of table $01CFDA
+| SceneryEvent_07_Run [C] scenery behaviour $07, each frame
 SceneryEvent_07_Run:
 	move.w	0x70(a0),d0	| 01DB90
 	beq.w	loc_01DE5C	| 01DB94
@@ -2352,7 +2369,7 @@ SceneryEvent_07_Run:
 	bhi.w	loc_01DE40	| 01DB9C
 	subq.w	#0x1,0x72(a0)	| 01DBA0
 	bgt.w	loc_01DE40	| 01DBA4
-	jsr	(sub_0060A8).l	| 01DBA8
+	jsr	(Camera_QuakeStrong).l	| 01DBA8
 	move.w	#0x18,0x72(a0)	| 01DBAE
 	addq.w	#0x1,0x74(a0)	| 01DBB4
 loc_01DE40:
@@ -2508,7 +2525,7 @@ loc_01E014:
 	add.w	(lCameraX-A5_BASE,a5),d0	| 01DDDC
 	move.w	d0,0x1C(a1)	| 01DDE0
 	move.w	0x20(a1),d1	| 01DDE4
-	jsr	(Bg_HoleHeight).l	| 01DDE8
+	jsr	(Bg_GroundHeight).l	| 01DDE8
 	move.w	d0,0x24(a1)	| 01DDEE
 	clr.b	0x4A(a1)	| 01DDF2
 	clr.w	0x46(a1)	| 01DDF6
@@ -2610,7 +2627,7 @@ loc_01E1E8:
 	move.w	#0x258,0x72(a0)	| 01DF72
 loc_01E200:
 	rts	| 01DF78
-| SceneryEvent_08_Init [C] behaviour script value $08 of table $01CF9A
+| SceneryEvent_08_Init [C] scenery behaviour $08: destroyed: three explosions, then the next step
 SceneryEvent_08_Init:
 	moveq	#0x3,d0	| 01DF7A
 	moveq	#0x0,d1	| 01DF7C
@@ -2630,7 +2647,7 @@ loc_01E23E:
 	clr.w	0x72(a0)	| 01DFBA
 	clr.b	0x51(a0)	| 01DFBE
 	rts	| 01DFC2
-| SceneryEvent_08_Run [C] behaviour script value $08 of table $01CFDA
+| SceneryEvent_08_Run [C] scenery behaviour $08, each frame
 SceneryEvent_08_Run:
 	cmpi.w	#0x3,0x72(a0)	| 01DFC4
 	bge.w	loc_01E2D0	| 01DFCA
@@ -2695,7 +2712,7 @@ loc_01E30E:
 	move.b	#0xFF,0x50(a0)	| 01E0A8
 loc_01E336:
 	rts	| 01E0AE
-| SceneryEvent_09_Init [C] behaviour script value $09 of table $01CF9A
+| SceneryEvent_09_Init [C] scenery behaviour $09: rubble, item, four pieces of debris
 SceneryEvent_09_Init:
 	move.w	#0xFFFF,0x70(a0)	| 01E0B0
 	moveq	#0x3,d0	| 01E0B6
@@ -2796,7 +2813,7 @@ loc_01E476:
 loc_01E4A2:
 	clr.b	0x51(a0)	| 01E21A
 	rts	| 01E21E
-| SceneryEvent_09_Run [C] behaviour script value $09 of table $01CFDA
+| SceneryEvent_09_Run [C] scenery behaviour $09, each frame
 SceneryEvent_09_Run:
 	tst.w	0x70(a0)	| 01E220
 	bne.w	loc_01E558	| 01E224
@@ -2866,7 +2883,7 @@ loc_01E582:
 	move.l	d0,0x3C(a1)	| 01E318
 	move.w	0x1C(a1),d0	| 01E31C
 	move.w	0x20(a1),d1	| 01E320
-	jsr	(Bg_HoleHeight).l	| 01E324
+	jsr	(Bg_GroundHeight).l	| 01E324
 	cmp.w	0x24(a1),d0	| 01E32A
 	blt.w	loc_01E612	| 01E32E
 	move.w	d0,0x24(a1)	| 01E332
@@ -2915,7 +2932,7 @@ loc_01E64E:
 	clr.b	(0.w,a0)	| 01E3C6
 loc_01E652:
 	rts	| 01E3CA
-| SceneryEvent_0A_Init [C] behaviour script value $0A of table $01CF9A
+| SceneryEvent_0A_Init [C] scenery behaviour $0A: falls down, then rubble, item and debris
 SceneryEvent_0A_Init:
 	clr.w	0x70(a0)	| 01E3CC
 	clr.l	0x1E(a0)	| 01E3D0
@@ -2935,7 +2952,7 @@ loc_01E68A:
 	jsr	(Sound_Request).l	| 01E408
 	clr.b	0x51(a0)	| 01E40E
 	rts	| 01E412
-| SceneryEvent_0A_Run [C] behaviour script value $0A of table $01CFDA
+| SceneryEvent_0A_Run [C] scenery behaviour $0A, each frame
 SceneryEvent_0A_Run:
 	tst.w	0x70(a0)	| 01E414
 	bne.w	loc_01E7CE	| 01E418
@@ -3050,7 +3067,7 @@ loc_01E7F8:
 	move.l	d0,0x3C(a1)	| 01E58E
 	move.w	0x1C(a1),d0	| 01E592
 	move.w	0x20(a1),d1	| 01E596
-	jsr	(Bg_HoleHeight).l	| 01E59A
+	jsr	(Bg_GroundHeight).l	| 01E59A
 	cmp.w	0x24(a1),d0	| 01E5A0
 	blt.w	loc_01E888	| 01E5A4
 	move.w	d0,0x24(a1)	| 01E5A8
@@ -3099,7 +3116,7 @@ loc_01E8C4:
 	clr.b	(0.w,a0)	| 01E63C
 loc_01E8C8:
 	rts	| 01E640
-| SceneryEvent_0B_Init [C] behaviour script value $0B of table $01CF9A
+| SceneryEvent_0B_Init [C] scenery behaviour $0B: explodes in up to four parts, then the item
 SceneryEvent_0B_Init:
 	moveq	#0x3,d7	| 01E642
 loc_01E8CC:
@@ -3115,7 +3132,7 @@ loc_01E8E8:
 	move.l	#0xFFFFFFFF,0x70(a0)	| 01E664
 	clr.b	0x51(a0)	| 01E66C
 	rts	| 01E670
-| SceneryEvent_0B_Run [C] behaviour script value $0B of table $01CFDA
+| SceneryEvent_0B_Run [C] scenery behaviour $0B, each frame
 SceneryEvent_0B_Run:
 	tst.l	0x70(a0)	| 01E672
 	beq.w	loc_01E940	| 01E676
@@ -3163,7 +3180,7 @@ loc_01E98C:
 	clr.b	(0.w,a0)	| 01E70C
 loc_01E998:
 	rts	| 01E710
-| SceneryEvent_0C_Init [C] behaviour script value $0C of table $01CF9A
+| SceneryEvent_0C_Init [C] scenery behaviour $0C: building gripped by a monster: explosions, rubble when it lets go, item
 SceneryEvent_0C_Init:
 	moveq	#0x3,d0	| 01E712
 	moveq	#0x0,d1	| 01E714
@@ -3176,7 +3193,7 @@ SceneryEvent_0C_Init:
 	clr.w	0x72(a0)	| 01E732
 	clr.b	0x51(a0)	| 01E736
 	rts	| 01E73A
-| SceneryEvent_0C_Run [C] behaviour script value $0C of table $01CFDA
+| SceneryEvent_0C_Run [C] scenery behaviour $0C, each frame
 SceneryEvent_0C_Run:
 	cmpi.w	#0x3,0x72(a0)	| 01E73C
 	bge.w	loc_01EA48	| 01E742
@@ -3285,7 +3302,7 @@ loc_01EB46:
 	clr.b	(0.w,a0)	| 01E8BE
 loc_01EB4A:
 	rts	| 01E8C2
-| SceneryEvent_0D_Init [C] behaviour script value $0D of table $01CF9A
+| SceneryEvent_0D_Init [C] scenery behaviour $0D: one explosion, then removed; only the unplaced statue has it
 SceneryEvent_0D_Init:
 	moveq	#0x3,d0	| 01E8C4
 	moveq	#0x0,d1	| 01E8C6
@@ -3312,7 +3329,7 @@ SceneryEvent_0D_Init:
 loc_01EBA2:
 	clr.b	0x51(a0)	| 01E91A
 	rts	| 01E91E
-| SceneryEvent_0D_Run [C] behaviour script value $0D of table $01CFDA
+| SceneryEvent_0D_Run [C] scenery behaviour $0D, each frame
 SceneryEvent_0D_Run:
 	moveq	#0x3,d0	| 01E920
 	moveq	#0x0,d1	| 01E922
@@ -3331,7 +3348,8 @@ loc_01EBD0:
 	clr.b	(0.w,a0)	| 01E950
 loc_01EBDC:
 	rts	| 01E954
-sub_01EBDE:
+| Fx_UpdateAll [C] runs the 16 effects
+Fx_UpdateAll:
 	tst.b	(bLateFrame-A5_BASE,a5)	| 01E956
 	bne.w	loc_01EC04	| 01E95A
 	lea.l	(objPool4-A5_BASE,a5),a0	| 01E95E
@@ -3340,14 +3358,15 @@ loc_01EBEC:
 	tst.b	(0.w,a0)	| 01E964
 	beq.w	loc_01EBFC	| 01E968
 	move.l	d7,-(a7)	| 01E96C
-	jsr	(sub_01EC06,pc)	| 01E96E
+	jsr	(Fx_Update,pc)	| 01E96E
 	move.l	(a7)+,d7	| 01E972
 loc_01EBFC:
 	lea.l	0x80(a0),a0	| 01E974
 	dbra	d7,loc_01EBEC	| 01E978
 loc_01EC04:
 	rts	| 01E97C
-sub_01EC06:
+| Fx_Update [C] runs one effect
+Fx_Update:
 	tst.b	0x26(a0)	| 01E97E
 	beq.w	loc_01EC5C	| 01E982
 	bmi.w	loc_01EC3C	| 01E986
@@ -3422,7 +3441,8 @@ Obj_SpawnLinked:
 	moveq	#0x0,d0	| 01EA82
 loc_01ED0C:
 	rts	| 01EA84
-sub_01ED0E:
+| Obj_SpawnEffect [C] as Obj_SpawnLinked without a parent: at the corner of the screen
+Obj_SpawnEffect:
 	move.l	d1,-(a7)	| 01EA86
 	moveq	#0x4,d0	| 01EA88
 	jsr	(Obj_Alloc).l	| 01EA8A
@@ -3468,16 +3488,16 @@ Fx_InitSprite:
 	move.b	#0xFF,0x4D(a1)	| 01EB30
 	move.b	#0xFF,(0.w,a1)	| 01EB36
 	rts	| 01EB3C
-| Fx_00_Init [C] effect $00 of table $0428A4
+| Fx_00_Init [C] effect $00: nothing, removed at once
 Fx_00_Init:
 	rts	| 01EB3E
-| Fx_00_Run [C] effect $00 of table $042900
+| Fx_00_Run [C] effect $00, each frame
 Fx_00_Run:
 	moveq	#0x4,d0	| 01EB40
 	jsr	(Obj_FreeSprites).l	| 01EB42
 	clr.w	(0.w,a0)	| 01EB48
 	rts	| 01EB4C
-| Fx_01_Init [C] effect $01 of table $0428A4
+| Fx_01_Init [C] effect $01: star of a hit in front of a sprite
 Fx_01_Init:
 	movea.l	0x6C(a0),a3	| 01EB4E
 	move.b	0x1(a3),d0	| 01EB52
@@ -3522,7 +3542,7 @@ loc_01EE24:
 	jsr	(Sound_Request).l	| 01EBDC
 loc_01EE6A:
 	rts	| 01EBE2
-| Fx_01_Run [C] effect $01 of table $042900
+| Fx_01_Run [C] effect $01, each frame
 Fx_01_Run:
 	moveq	#0x4,d0	| 01EBE4
 	moveq	#0x0,d1	| 01EBE6
@@ -3539,7 +3559,7 @@ loc_01EE94:
 	move.b	#0xF,0x26(a0)	| 01EC0C
 loc_01EE9A:
 	rts	| 01EC12
-| Fx_02_Init [C] effect $02 of table $0428A4
+| Fx_02_Init [C] effect $02: four pieces thrown by a heavy landing
 Fx_02_Init:
 	move.w	0xA(a0),d0	| 01EC14
 	move.w	0xE(a0),d1	| 01EC18
@@ -3588,7 +3608,7 @@ loc_01EF1E:
 	dbra	d7,loc_01EEF6	| 01ECB6
 loc_01EF42:
 	rts	| 01ECBA
-| Fx_02_Run [C] effect $02 of table $042900
+| Fx_02_Run [C] effect $02, each frame
 Fx_02_Run:
 	moveq	#0x3,d7	| 01ECBC
 loc_01EF46:
@@ -3623,14 +3643,14 @@ loc_01EFA4:
 	move.b	#0xF,0x26(a0)	| 01ED2C
 loc_01EFBA:
 	rts	| 01ED32
-| Fx_03_Init [C] effect $03 of table $0428A4
+| Fx_03_Init [C] effect $03: ripples, foam or dust at the feet of a player or boss
 Fx_03_Init:
 	clr.w	0x70(a0)	| 01ED34
 	move.w	#0x8,0x72(a0)	| 01ED38
 	clr.w	0x74(a0)	| 01ED3E
 	clr.w	0x78(a0)	| 01ED42
 	rts	| 01ED46
-| Fx_03_Run [C] effect $03 of table $042900
+| Fx_03_Run [C] effect $03, each frame
 Fx_03_Run:
 	movea.l	0x6C(a0),a3	| 01ED48
 	tst.b	(0.w,a3)	| 01ED4C
@@ -3946,7 +3966,7 @@ loc_01F454:
 	move.b	#0xF,0x26(a0)	| 01F1CC
 loc_01F45A:
 	rts	| 01F1D2
-| Fx_04_Init [C] effect $04 of table $0428A4
+| Fx_04_Init [C] effect $04: dust of the crushed ground
 Fx_04_Init:
 	clr.w	0x70(a0)	| 01F1D4
 	moveq	#0x4,d0	| 01F1D8
@@ -3961,7 +3981,7 @@ Fx_04_Init:
 	andi.w	#0xFFF0,0x20(a1)	| 01F200
 loc_01F48E:
 	rts	| 01F206
-| Fx_04_Run [C] effect $04 of table $042900
+| Fx_04_Run [C] effect $04, each frame
 Fx_04_Run:
 	tst.w	0x70(a0)	| 01F208
 	bne.w	loc_01F4A0	| 01F20C
@@ -3990,7 +4010,7 @@ loc_01F4E4:
 	move.b	#0xF,0x26(a0)	| 01F25C
 loc_01F4EA:
 	rts	| 01F262
-| Fx_05_Init [C] effect $05 of table $0428A4
+| Fx_05_Init [C] effect $05: splash or dust of a piece that touches the ground
 Fx_05_Init:
 	clr.w	0x70(a0)	| 01F264
 	movea.l	0x6C(a0),a4	| 01F268
@@ -4030,7 +4050,7 @@ loc_01F55E:
 	addq.w	#0x1,0x70(a0)	| 01F2EE
 loc_01F57A:
 	rts	| 01F2F2
-| Fx_05_Run [C] effect $05 of table $042900
+| Fx_05_Run [C] effect $05, each frame
 Fx_05_Run:
 	tst.w	0x70(a0)	| 01F2F4
 	beq.w	loc_01F5CE	| 01F2F8
@@ -4057,7 +4077,7 @@ loc_01F5CE:
 	move.b	#0xF,0x26(a0)	| 01F346
 loc_01F5D4:
 	rts	| 01F34C
-| Fx_06_Init [C] effect $06 of table $0428A4
+| Fx_06_Init [C] effect $06: walls of rock that go up during the fall into the hide-out
 Fx_06_Init:
 	move.w	(lCameraX-A5_BASE,a5),0xA(a0)	| 01F34E
 	clr.w	0xC(a0)	| 01F354
@@ -4099,7 +4119,7 @@ loc_01F65A:
 	move.l	(lCameraY-A5_BASE,a5),0xE(a0)	| 01F3D2
 	clr.w	0x70(a0)	| 01F3D8
 	rts	| 01F3DC
-| Fx_06_Run [C] effect $06 of table $042900
+| Fx_06_Run [C] effect $06, each frame
 Fx_06_Run:
 	tst.w	0x70(a0)	| 01F3DE
 	bne.w	loc_01F6C2	| 01F3E2
@@ -4196,7 +4216,7 @@ loc_01F788:
 loc_01F7A0:
 	move.b	#0xF,0x26(a0)	| 01F518
 	rts	| 01F51E
-| Fx_08_Init [C] effect $08 of table $0428A4
+| Fx_08_Init [C] effect $08: two puffs of dust to the left and right
 Fx_08_Init:
 	moveq	#0x7,d0	| 01F520
 	and.w	(wBackground-A5_BASE,a5),d0	| 01F522
@@ -4232,7 +4252,7 @@ loc_01F7EC:
 	dbra	d7,loc_01F7C0	| 01F586
 loc_01F812:
 	rts	| 01F58A
-| Fx_08_Run [C] effect $08 of table $042900
+| Fx_08_Run [C] effect $08, each frame
 Fx_08_Run:
 	moveq	#0x1,d7	| 01F58C
 loc_01F816:
@@ -4267,7 +4287,7 @@ loc_01F86E:
 	move.b	#0xF,0x26(a0)	| 01F5F6
 loc_01F884:
 	rts	| 01F5FC
-| Fx_09_Init [C] effect $09 of table $0428A4
+| Fx_09_Init [C] effect $09: the whirlwind of battle 4 that takes the players away
 Fx_09_Init:
 	clr.w	0x70(a0)	| 01F5FE
 	moveq	#0x4,d0	| 01F602
@@ -4283,7 +4303,7 @@ Fx_09_Init:
 	jsr	(Sound_Request).l	| 01F62E
 loc_01F8BC:
 	rts	| 01F634
-| Fx_09_Run [C] effect $09 of table $042900
+| Fx_09_Run [C] effect $09, each frame
 Fx_09_Run:
 	move.b	#0x78,(bTimerTick-A5_BASE,a5)	| 01F636
 	cmpi.w	#0x2,0x70(a0)	| 01F63C
@@ -4432,7 +4452,7 @@ loc_01FB36:
 	move.w	(wBackground-A5_BASE,a5),d0	| 01F864
 	move.w	#0x3C0,d1	| 01F868
 	move.w	#0x200,d2	| 01F86C
-	jsr	(sub_00583E).l	| 01F870
+	jsr	(Bg_Restart).l	| 01F870
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01F876
 	beq.w	loc_01FB8E	| 01F87A
 	move.w	#0x2F,(wActionP1-A5_BASE,a5)	| 01F87E
@@ -4477,7 +4497,7 @@ loc_01FC14:
 	move.b	#0xF,0x26(a0)	| 01F916
 loc_01FC1A:
 	rts	| 01F91C
-| Fx_07_Init [C] effect $07 of table $0428A4
+| Fx_07_Init [C] effect $07: clouds of the fall after the whirlwind
 Fx_07_Init:
 	tst.w	0x6A(a0)	| 01F91E
 	bne.w	loc_01FC34	| 01F922
@@ -4513,7 +4533,7 @@ loc_01FC8A:
 	move.l	(lCameraY-A5_BASE,a5),0xE(a0)	| 01F98C
 	clr.w	0x70(a0)	| 01F992
 	rts	| 01F996
-| Fx_07_Run [C] effect $07 of table $042900
+| Fx_07_Run [C] effect $07, each frame
 Fx_07_Run:
 	tst.w	(lCameraY-A5_BASE,a5)	| 01F998
 	beq.w	loc_01FCF2	| 01F99C
@@ -4550,7 +4570,7 @@ loc_01FCF2:
 	move.b	#0xF,0x26(a0)	| 01F9F4
 loc_01FCF8:
 	rts	| 01F9FA
-| Fx_0A_Init [C] effect $0A of table $0428A4
+| Fx_0A_Init [C] effect $0A: a part of a building explodes
 Fx_0A_Init:
 	movea.l	0x6C(a0),a4	| 01F9FC
 	move.b	0x2(a4),0x2(a0)	| 01FA00
@@ -4565,7 +4585,7 @@ Fx_0A_Init:
 	clr.w	0x72(a0)	| 01FA24
 	clr.w	0x74(a0)	| 01FA28
 	rts	| 01FA2C
-| Fx_0A_Run [C] effect $0A of table $042900
+| Fx_0A_Run [C] effect $0A, each frame
 Fx_0A_Run:
 	tst.w	0x70(a0)	| 01FA2E
 	bne.w	loc_01FF56	| 01FA32
@@ -4767,7 +4787,7 @@ loc_01FFC8:
 	move.l	d0,0x3C(a1)	| 01FCE8
 	move.w	0x1C(a1),d0	| 01FCEC
 	move.w	0x20(a1),d1	| 01FCF0
-	jsr	(Bg_HoleHeight).l	| 01FCF4
+	jsr	(Bg_GroundHeight).l	| 01FCF4
 	cmp.w	0x24(a1),d0	| 01FCFA
 	blt.w	loc_020058	| 01FCFE
 	move.w	d0,0x24(a1)	| 01FD02
@@ -4804,7 +4824,7 @@ loc_020058:
 	move.b	#0xF,0x26(a0)	| 01FD74
 loc_020078:
 	rts	| 01FD7A
-| Fx_0B_Init [C] effect $0B of table $0428A4
+| Fx_0B_Init [C] effect $0B: bubbles that go up
 Fx_0B_Init:
 	moveq	#0x4,d0	| 01FD7C
 	jsr	(Sprite_Alloc).l	| 01FD7E
@@ -4834,7 +4854,7 @@ loc_0200D0:
 	jsr	(Sound_Request).l	| 01FDD8
 loc_0200DC:
 	rts	| 01FDDE
-| Fx_0B_Run [C] effect $0B of table $042900
+| Fx_0B_Run [C] effect $0B, each frame
 Fx_0B_Run:
 	moveq	#0x4,d0	| 01FDE0
 	moveq	#0x0,d1	| 01FDE2
@@ -4852,7 +4872,7 @@ loc_02010E:
 	move.b	#0xF,0x26(a0)	| 01FE10
 loc_020114:
 	rts	| 01FE16
-| Fx_0C_Init [C] effect $0C of table $0428A4
+| Fx_0C_Init [C] effect $0C: Clawhead bursts through the rock of battle 3
 Fx_0C_Init:
 	clr.w	0x70(a0)	| 01FE18
 	clr.w	0x72(a0)	| 01FE1C
@@ -4865,7 +4885,7 @@ Fx_0C_Init:
 	move.w	#0xFFFF,0x74(a3)	| 01FE3A
 loc_02013E:
 	rts	| 01FE40
-| Fx_0C_Run [C] effect $0C of table $042900
+| Fx_0C_Run [C] effect $0C, each frame
 Fx_0C_Run:
 	tst.w	0x70(a0)	| 01FE42
 	bne.w	loc_020386	| 01FE46
@@ -4985,19 +5005,19 @@ loc_02031C:
 	move.w	#0x700,d0	| 02001E
 	move.w	#0xB0,d1	| 020022
 	move.w	#0x6,d2	| 020026
-	jsr	(sub_0055AA).l	| 02002A
+	jsr	(Bg_QueuePatch).l	| 02002A
 	move.w	#0x700,d0	| 020030
 	move.w	#0xB0,d1	| 020034
 	move.w	#0x6,d2	| 020038
-	jsr	(Bg_AddHole).l	| 02003C
+	jsr	(Bg_PatchHighGround).l	| 02003C
 	move.w	#0x750,d0	| 020042
 	move.w	#0xB0,d1	| 020046
 	move.w	#0x7,d2	| 02004A
-	jsr	(sub_0055AA).l	| 02004E
+	jsr	(Bg_QueuePatch).l	| 02004E
 	move.w	#0x750,d0	| 020054
 	move.w	#0xB0,d1	| 020058
 	move.w	#0x7,d2	| 02005C
-	jsr	(Bg_AddHole).l	| 020060
+	jsr	(Bg_PatchHighGround).l	| 020060
 	addq.w	#0x1,0x70(a0)	| 020066
 	movea.l	0x6C(a0),a3	| 02006A
 	tst.b	(0.w,a3)	| 02006E
@@ -5046,7 +5066,7 @@ loc_0203E8:
 	move.l	d0,0x3C(a1)	| 020108
 	move.w	0x1C(a1),d0	| 02010C
 	move.w	0x20(a1),d1	| 020110
-	jsr	(Bg_HoleHeight).l	| 020114
+	jsr	(Bg_GroundHeight).l	| 020114
 	cmp.w	0x24(a1),d0	| 02011A
 	blt.w	loc_020468	| 02011E
 	move.w	d0,0x24(a1)	| 020122
@@ -5078,7 +5098,7 @@ loc_020468:
 	move.b	#0xF,0x26(a0)	| 020186
 loc_02048A:
 	rts	| 02018C
-| Fx_0D_Init [C] effect $0D of table $0428A4
+| Fx_0D_Init [C] effect $0D: the rock of Aqua Slug breaks up
 Fx_0D_Init:
 	clr.w	0x7E(a0)	| 02018E
 	move.w	#0x41,(wTextTask-A5_BASE,a5)	| 020192
@@ -5133,7 +5153,7 @@ loc_020504:
 	dbra	d7,loc_020504	| 020268
 loc_020576:
 	rts	| 02026C
-| Fx_0D_Run [C] effect $0D of table $042900
+| Fx_0D_Run [C] effect $0D, each frame
 Fx_0D_Run:
 	moveq	#0x4,d0	| 02026E
 	moveq	#0x7,d1	| 020270
@@ -5222,14 +5242,14 @@ loc_02068E:
 	move.b	#0xF,0x26(a0)	| 0203A0
 loc_0206B0:
 	rts	| 0203A6
-| Fx_0E_Init [C] effect $0E of table $0428A4
+| Fx_0E_Init [C] effect $0E: HURRY UP! sign and arrow
 Fx_0E_Init:
 	clr.l	0x72(a0)	| 0203A8
 	move.w	#0x4B0,0x76(a0)	| 0203AC
 	move.w	(wBgColumnX-A5_BASE,a5),0x7C(a0)	| 0203B2
 	move.w	#0xFFFF,0x7E(a0)	| 0203B8
 	rts	| 0203BE
-| Fx_0E_Run [C] effect $0E of table $042900
+| Fx_0E_Run [C] effect $0E, each frame
 Fx_0E_Run:
 	tst.b	(bBossFight-A5_BASE,a5)	| 0203C0
 	bmi.w	loc_020878	| 0203C4
@@ -5341,7 +5361,7 @@ loc_020878:
 	move.b	#0xF,0x26(a0)	| 02056E
 loc_02087E:
 	rts	| 020574
-| Fx_0F_Init [C] effect $0F of table $0428A4
+| Fx_0F_Init [C] effect $0F: eight small pieces thrown by a destroyed player
 Fx_0F_Init:
 	lea.l	(dat_0427A0).l,a4	| 020576
 	moveq	#0x7,d7	| 02057C
@@ -5379,7 +5399,7 @@ loc_0208E0:
 	dbra	d7,loc_020888	| 0205EA
 loc_0208F8:
 	rts	| 0205EE
-| Fx_0F_Run [C] effect $0F of table $042900
+| Fx_0F_Run [C] effect $0F, each frame
 Fx_0F_Run:
 	moveq	#0x7,d7	| 0205F0
 loc_0208FC:
@@ -5404,7 +5424,7 @@ loc_020922:
 	move.l	d0,0x3C(a1)	| 020636
 	move.w	0x1C(a1),d0	| 02063A
 	move.w	0x20(a1),d1	| 02063E
-	jsr	(Bg_HoleHeight).l	| 020642
+	jsr	(Bg_GroundHeight).l	| 020642
 	cmp.w	0x24(a1),d0	| 020648
 	blt.w	loc_0209A0	| 02064C
 	move.w	d0,0x24(a1)	| 020650
@@ -5436,7 +5456,7 @@ loc_0209A0:
 	move.b	#0xF,0x26(a0)	| 0206B2
 loc_0209C2:
 	rts	| 0206B8
-| Fx_10_Init [C] effect $10 of table $0428A4
+| Fx_10_Init [C] effect $10: explosions of the last picture, 3 times 16
 Fx_10_Init:
 	clr.w	0x70(a0)	| 0206BA
 	clr.w	0x72(a0)	| 0206BE
@@ -5447,7 +5467,7 @@ Fx_10_Init:
 	move.w	#0x11,0x4(a1)	| 0206D4
 loc_0209E4:
 	rts	| 0206DA
-| Fx_10_Run [C] effect $10 of table $042900
+| Fx_10_Run [C] effect $10, each frame
 Fx_10_Run:
 	subq.w	#0x1,0x72(a0)	| 0206DC
 	bgt.w	loc_020ADC	| 0206E0
@@ -5531,12 +5551,12 @@ loc_020ADE:
 loc_020B18:
 	dbra	d7,loc_020ADE	| 02080E
 	rts	| 020812
-| Fx_11_Init [C] effect $11 of table $0428A4
+| Fx_11_Init [C] effect $11: balls of fire of the last picture
 Fx_11_Init:
 	clr.w	0x70(a0)	| 020814
 	clr.w	0x72(a0)	| 020818
 	rts	| 02081C
-| Fx_11_Run [C] effect $11 of table $042900
+| Fx_11_Run [C] effect $11, each frame
 Fx_11_Run:
 	subq.w	#0x1,0x72(a0)	| 02081E
 	bgt.w	loc_020B9A	| 020822
@@ -5588,13 +5608,13 @@ loc_020B9C:
 loc_020BD6:
 	dbra	d7,loc_020B9C	| 0208CC
 	rts	| 0208D0
-| Fx_12_Init [C] effect $12 of table $0428A4
+| Fx_12_Init [C] effect $12: pieces that fall in the last picture
 Fx_12_Init:
 	clr.w	0x70(a0)	| 0208D2
 	clr.w	0x72(a0)	| 0208D6
 	move.w	#0x8,0x74(a0)	| 0208DA
 	rts	| 0208E0
-| Fx_12_Run [C] effect $12 of table $042900
+| Fx_12_Run [C] effect $12, each frame
 Fx_12_Run:
 	subq.w	#0x1,0x72(a0)	| 0208E2
 	bgt.w	loc_020C72	| 0208E6
@@ -5653,11 +5673,11 @@ loc_020C74:
 loc_020CBA:
 	dbra	d7,loc_020C74	| 0209B0
 	rts	| 0209B4
-| Fx_13_Init [C] effect $13 of table $0428A4
+| Fx_13_Init [C] effect $13: plays a list of sounds (+$6A)
 Fx_13_Init:
 	clr.l	0x70(a0)	| 0209B6
 	rts	| 0209BA
-| Fx_13_Run [C] effect $13 of table $042900
+| Fx_13_Run [C] effect $13, each frame
 Fx_13_Run:
 	subq.w	#0x1,0x72(a0)	| 0209BC
 	bgt.w	loc_020D06	| 0209C0
@@ -5677,7 +5697,7 @@ Fx_13_Run:
 	clr.w	(0.w,a0)	| 0209F8
 loc_020D06:
 	rts	| 0209FC
-| Fx_14_Init [C] effect $14 of table $0428A4
+| Fx_14_Init [C] effect $14: title, name and MONSTER'S DATA cards of the attract mode
 Fx_14_Init:
 	clr.w	0x70(a0)	| 0209FE
 	move.w	#0x3C,0x72(a0)	| 020A02
@@ -5700,7 +5720,7 @@ Fx_14_Init:
 	clr.b	0x44(a1)	| 020A52
 loc_020D60:
 	rts	| 020A56
-| Fx_14_Run [C] effect $14 of table $042900
+| Fx_14_Run [C] effect $14, each frame
 Fx_14_Run:
 	move.w	0x70(a0),d0	| 020A58
 	subq.w	#0x1,d0	| 020A5C
@@ -5790,7 +5810,7 @@ loc_020E82:
 loc_020EAA:
 	dbra	d7,loc_020E82	| 020BA0
 	rts	| 020BA4
-| Fx_15_Init [C] effect $15 of table $0428A4
+| Fx_15_Init [C] effect $15: bubbles during a vertical move of the camera
 Fx_15_Init:
 	clr.w	0x70(a0)	| 020BA6
 	tst.w	0x6A(a0)	| 020BAA
@@ -5803,7 +5823,7 @@ loc_020ECC:
 	move.w	#0x12,0x74(a0)	| 020BC8
 loc_020ED8:
 	rts	| 020BCE
-| Fx_15_Run [C] effect $15 of table $042900
+| Fx_15_Run [C] effect $15, each frame
 Fx_15_Run:
 	tst.w	(lCameraY-A5_BASE,a5)	| 020BD0
 	beq.w	loc_020F7A	| 020BD4
@@ -5878,7 +5898,7 @@ loc_020FCE:
 	move.b	#0xF,0x26(a0)	| 020CE8
 loc_020FF8:
 	rts	| 020CEE
-| Fx_16_Init [C] effect $16 of table $0428A4
+| Fx_16_Init [C] effect $16: one splash, fixed or following an object
 Fx_16_Init:
 	moveq	#0x4,d0	| 020CF0
 	jsr	(Sprite_Alloc).l	| 020CF2
@@ -5894,7 +5914,7 @@ loc_021026:
 	move.w	#0x2,0x46(a1)	| 020D1C
 loc_02102C:
 	rts	| 020D22
-| Fx_16_Run [C] effect $16 of table $042900
+| Fx_16_Run [C] effect $16, each frame
 Fx_16_Run:
 	moveq	#0x4,d0	| 020D24
 	moveq	#0x0,d1	| 020D26
@@ -5921,19 +5941,19 @@ loc_02107A:
 	move.b	#0xF,0x26(a0)	| 020D70
 loc_021080:
 	rts	| 020D76
-| HitReaction_00_Init [C] behaviour of an enemy or boss that was hit $00 of table $03D66A
-HitReaction_00_Init:
+| Entry_00_Init [C] way in $00 (set-up): ready at once, aims at a player
+Entry_00_Init:
 	clr.b	0x51(a0)	| 020D78
 	rts	| 020D7C
-| HitReaction_00_Run [C] behaviour of an enemy or boss that was hit $00 of table $03D70E
-HitReaction_00_Run:
-	jsr	(sub_0041A8).l	| 020D7E
+| Entry_00_Run [C] way in $00 (each frame): ready at once, aims at a player
+Entry_00_Run:
+	jsr	(Player_Other).l	| 020D7E
 	move.l	a1,0x38(a0)	| 020D84
 	clr.b	0x4C(a0)	| 020D88
 	move.b	#0xFF,0x4D(a0)	| 020D8C
 	rts	| 020D92
-| HitReaction_01_Init [C] behaviour of an enemy or boss that was hit $01 of table $03D66A
-HitReaction_01_Init:
+| Entry_01_Init [C] way in $01 (set-up): ready at once, variables cleared
+Entry_01_Init:
 	jsr	(sub_021668,pc)	| 020D94
 	clr.l	0x70(a0)	| 020D98
 	clr.l	0x74(a0)	| 020D9C
@@ -5941,13 +5961,13 @@ HitReaction_01_Init:
 	clr.l	0x7C(a0)	| 020DA4
 	clr.b	0x51(a0)	| 020DA8
 	rts	| 020DAC
-| HitReaction_01_Run [C] behaviour of an enemy or boss that was hit $01 of table $03D70E
-HitReaction_01_Run:
+| Entry_01_Run [C] way in $01 (each frame): ready at once, variables cleared
+Entry_01_Run:
 	clr.b	0x4C(a0)	| 020DAE
 	move.b	#0xFF,0x4D(a0)	| 020DB2
 	rts	| 020DB8
-| HitReaction_02_Init [C] behaviour of an enemy or boss that was hit $02 of table $03D66A
-HitReaction_02_Init:
+| Entry_02_Init [C] way in $02 (set-up): grows from nothing on the ground, half a second
+Entry_02_Init:
 	tst.b	0x30(a0)	| 020DBA
 	bpl.w	loc_0210E4	| 020DBE
 	moveq	#0x2,d0	| 020DC2
@@ -5972,8 +5992,8 @@ loc_0210E4:
 loc_021124:
 	clr.b	0x51(a0)	| 020E1A
 	rts	| 020E1E
-| HitReaction_02_Run [C] behaviour of an enemy or boss that was hit $02 of table $03D70E
-HitReaction_02_Run:
+| Entry_02_Run [C] way in $02 (each frame): grows from nothing on the ground, half a second
+Entry_02_Run:
 	tst.b	0x30(a0)	| 020E20
 	bmi.w	loc_021150	| 020E24
 	jsr	(Obj_GetSpriteOrDie).l	| 020E28
@@ -5989,8 +6009,8 @@ loc_021150:
 	move.b	#0xFF,0x4D(a0)	| 020E58
 loc_021166:
 	rts	| 020E5E
-| HitReaction_03_Init [C] behaviour of an enemy or boss that was hit $03 of table $03D66A
-HitReaction_03_Init:
+| Entry_03_Init [C] way in $03 (set-up): ready, not shown yet, variant 0
+Entry_03_Init:
 	jsr	(Obj_GetSpriteOrDie).l	| 020E60
 	move.w	#0x1,0x4(a1)	| 020E66
 	move.b	#0xFF,0x4D(a1)	| 020E6C
@@ -6004,94 +6024,94 @@ HitReaction_03_Init:
 	move.l	0x12(a0),0x1E(a0)	| 020E98
 	clr.b	0x51(a0)	| 020E9E
 	rts	| 020EA2
-| HitReaction_03_Run [C] behaviour of an enemy or boss that was hit $03 of table $03D70E
-HitReaction_03_Run:
+| Entry_03_Run [C] way in $03 (each frame): ready, not shown yet, variant 0
+Entry_03_Run:
 	jsr	(Obj_GetSpriteOrDie).l	| 020EA4
 	bset.b	#0x1,0x49(a1)	| 020EAA
 	clr.w	0x7A(a0)	| 020EB0
 	clr.b	0x4C(a0)	| 020EB4
 	move.b	#0xFF,0x4D(a0)	| 020EB8
 	rts	| 020EBE
-| HitReaction_04_Init [C] behaviour of an enemy or boss that was hit $04 of table $03D66A
-HitReaction_04_Init:
-	jsr	(HitReaction_03_Init).l	| 020EC0
+| Entry_04_Init [C] way in $04 (set-up): ready, not shown yet, variant 1
+Entry_04_Init:
+	jsr	(Entry_03_Init).l	| 020EC0
 	rts	| 020EC6
-| HitReaction_04_Run [C] behaviour of an enemy or boss that was hit $04 of table $03D70E
-HitReaction_04_Run:
+| Entry_04_Run [C] way in $04 (each frame): ready, not shown yet, variant 1
+Entry_04_Run:
 	jsr	(Obj_GetSpriteOrDie).l	| 020EC8
 	bset.b	#0x1,0x49(a1)	| 020ECE
 	move.w	#0x1,0x7A(a0)	| 020ED4
 	clr.b	0x4C(a0)	| 020EDA
 	move.b	#0xFF,0x4D(a0)	| 020EDE
 	rts	| 020EE4
-| HitReaction_05_Init [C] behaviour of an enemy or boss that was hit $05 of table $03D66A
-HitReaction_05_Init:
-	jsr	(HitReaction_03_Init).l	| 020EE6
+| Entry_05_Init [C] way in $05 (set-up): ready, not shown yet, variant 2
+Entry_05_Init:
+	jsr	(Entry_03_Init).l	| 020EE6
 	rts	| 020EEC
-| HitReaction_05_Run [C] behaviour of an enemy or boss that was hit $05 of table $03D70E
-HitReaction_05_Run:
+| Entry_05_Run [C] way in $05 (each frame): ready, not shown yet, variant 2
+Entry_05_Run:
 	jsr	(Obj_GetSpriteOrDie).l	| 020EEE
 	bset.b	#0x1,0x49(a1)	| 020EF4
 	move.w	#0x2,0x7A(a0)	| 020EFA
 	clr.b	0x4C(a0)	| 020F00
 	move.b	#0xFF,0x4D(a0)	| 020F04
 	rts	| 020F0A
-| HitReaction_06_Init [C] behaviour of an enemy or boss that was hit $06 of table $03D66A
-HitReaction_06_Init:
-	jsr	(HitReaction_03_Init).l	| 020F0C
+| Entry_06_Init [C] way in $06 (set-up): ready, not shown yet, variant 3
+Entry_06_Init:
+	jsr	(Entry_03_Init).l	| 020F0C
 	rts	| 020F12
-| HitReaction_06_Run [C] behaviour of an enemy or boss that was hit $06 of table $03D70E
-HitReaction_06_Run:
+| Entry_06_Run [C] way in $06 (each frame): ready, not shown yet, variant 3
+Entry_06_Run:
 	jsr	(Obj_GetSpriteOrDie).l	| 020F14
 	bset.b	#0x1,0x49(a1)	| 020F1A
 	move.w	#0x3,0x7A(a0)	| 020F20
 	clr.b	0x4C(a0)	| 020F26
 	move.b	#0xFF,0x4D(a0)	| 020F2A
 	rts	| 020F30
-| HitReaction_07_Init [C] behaviour of an enemy or boss that was hit $07 of table $03D66A
-HitReaction_07_Init:
-	jsr	(HitReaction_03_Init).l	| 020F32
+| Entry_07_Init [C] way in $07 (set-up): ready, not shown yet, variant 4
+Entry_07_Init:
+	jsr	(Entry_03_Init).l	| 020F32
 	rts	| 020F38
-| HitReaction_07_Run [C] behaviour of an enemy or boss that was hit $07 of table $03D70E
-HitReaction_07_Run:
+| Entry_07_Run [C] way in $07 (each frame): ready, not shown yet, variant 4
+Entry_07_Run:
 	jsr	(Obj_GetSpriteOrDie).l	| 020F3A
 	bset.b	#0x1,0x49(a1)	| 020F40
 	move.w	#0x4,0x7A(a0)	| 020F46
 	clr.b	0x4C(a0)	| 020F4C
 	move.b	#0xFF,0x4D(a0)	| 020F50
 	rts	| 020F56
-| HitReaction_11_Init [C] behaviour of an enemy or boss that was hit $11 of table $03D66A
-HitReaction_11_Init:
+| Entry_11_Init [C] way in $11 (set-up): ready, timer +$7E = $FFFF; its enemy number is placed nowhere
+Entry_11_Init:
 	clr.b	0x51(a0)	| 020F58
 	rts	| 020F5C
-| HitReaction_11_Run [C] behaviour of an enemy or boss that was hit $11 of table $03D70E
-HitReaction_11_Run:
+| Entry_11_Run [C] way in $11 (each frame): ready, timer +$7E = $FFFF; its enemy number is placed nowhere
+Entry_11_Run:
 	clr.b	0x4C(a0)	| 020F5E
 	move.b	#0xFF,0x4D(a0)	| 020F62
 	move.w	#0xFFFF,0x7E(a0)	| 020F68
 	rts	| 020F6E
-| HitReaction_12_Init [C] behaviour of an enemy or boss that was hit $12 of table $03D66A
-HitReaction_12_Init:
+| Entry_12_Init [C] way in $12 (set-up): ready at y 188
+Entry_12_Init:
 	move.w	#0xBC,0xE(a0)	| 020F70
 	clr.b	0x51(a0)	| 020F76
 	rts	| 020F7A
-| HitReaction_12_Run [C] behaviour of an enemy or boss that was hit $12 of table $03D70E
-HitReaction_12_Run:
+| Entry_12_Run [C] way in $12 (each frame): ready at y 188
+Entry_12_Run:
 	clr.b	0x4C(a0)	| 020F7C
 	move.b	#0xFF,0x4D(a0)	| 020F80
 	rts	| 020F86
-| HitReaction_13_Init [C] behaviour of an enemy or boss that was hit $13 of table $03D66A
-HitReaction_13_Init:
+| Entry_13_Init [C] way in $13 (set-up): ready at y 192
+Entry_13_Init:
 	move.w	#0xC0,0xE(a0)	| 020F88
 	clr.b	0x51(a0)	| 020F8E
 	rts	| 020F92
-| HitReaction_13_Run [C] behaviour of an enemy or boss that was hit $13 of table $03D70E
-HitReaction_13_Run:
+| Entry_13_Run [C] way in $13 (each frame): ready at y 192
+Entry_13_Run:
 	clr.b	0x4C(a0)	| 020F94
 	move.b	#0xFF,0x4D(a0)	| 020F98
 	rts	| 020F9E
-| HitReaction_14_Init [C] behaviour of an enemy or boss that was hit $14 of table $03D66A
-HitReaction_14_Init:
+| Entry_14_Init [C] way in $14 (set-up): ready at y 107 with picture $79; no enemy number uses it
+Entry_14_Init:
 	jsr	(Obj_GetSpriteOrDie).l	| 020FA0
 	tst.w	d0	| 020FA6
 	bne.w	loc_0212EE	| 020FA8
@@ -6102,23 +6122,23 @@ HitReaction_14_Init:
 loc_0212EE:
 	clr.b	0x51(a0)	| 020FC2
 	rts	| 020FC6
-| HitReaction_14_Run [C] behaviour of an enemy or boss that was hit $14 of table $03D70E
-HitReaction_14_Run:
+| Entry_14_Run [C] way in $14 (each frame): ready at y 107 with picture $79; no enemy number uses it
+Entry_14_Run:
 	clr.b	0x4C(a0)	| 020FC8
 	move.b	#0xFF,0x4D(a0)	| 020FCC
 	rts	| 020FD2
-| HitReaction_15_Init [C] behaviour of an enemy or boss that was hit $15 of table $03D66A
-HitReaction_15_Init:
+| Entry_15_Init [C] way in $15 (set-up): ready at y 108
+Entry_15_Init:
 	move.w	#0x6C,0xE(a0)	| 020FD4
 	clr.b	0x51(a0)	| 020FDA
 	rts	| 020FDE
-| HitReaction_15_Run [C] behaviour of an enemy or boss that was hit $15 of table $03D70E
-HitReaction_15_Run:
+| Entry_15_Run [C] way in $15 (each frame): ready at y 108
+Entry_15_Run:
 	clr.b	0x4C(a0)	| 020FE0
 	move.b	#0xFF,0x4D(a0)	| 020FE4
 	rts	| 020FEA
-| HitReaction_16_Init [C] behaviour of an enemy or boss that was hit $16 of table $03D66A
-HitReaction_16_Init:
+| Entry_16_Init [C] way in $16 (set-up): ready, variables cleared, +$76 = $FFFF
+Entry_16_Init:
 	jsr	(sub_021668).l	| 020FEC
 	clr.l	0x70(a0)	| 020FF2
 	clr.w	0x74(a0)	| 020FF6
@@ -6127,97 +6147,97 @@ HitReaction_16_Init:
 	clr.l	0x7C(a0)	| 021004
 	clr.b	0x51(a0)	| 021008
 	rts	| 02100C
-| HitReaction_16_Run [C] behaviour of an enemy or boss that was hit $16 of table $03D70E
-HitReaction_16_Run:
+| Entry_16_Run [C] way in $16 (each frame): ready, variables cleared, +$76 = $FFFF
+Entry_16_Run:
 	clr.b	0x4C(a0)	| 02100E
 	move.b	#0xFF,0x4D(a0)	| 021012
 	rts	| 021018
-| HitReaction_19_Init [C] behaviour of an enemy or boss that was hit $19 of table $03D66A
-HitReaction_19_Init:
+| Entry_19_Init [C] way in $19 (set-up): ready at 691,46
+Entry_19_Init:
 	jsr	(sub_021668).l	| 02101A
 	move.w	#0x2B3,0xA(a0)	| 021020
 	move.w	#0x2E,0xE(a0)	| 021026
 	clr.b	0x51(a0)	| 02102C
 	rts	| 021030
-| HitReaction_19_Run [C] behaviour of an enemy or boss that was hit $19 of table $03D70E
-HitReaction_19_Run:
+| Entry_19_Run [C] way in $19 (each frame): ready at 691,46
+Entry_19_Run:
 	clr.b	0x4C(a0)	| 021032
 	move.b	#0xFF,0x4D(a0)	| 021036
 	rts	| 02103C
-| HitReaction_1A_Init [C] behaviour of an enemy or boss that was hit $1A of table $03D66A
-HitReaction_1A_Init:
+| Entry_1A_Init [C] way in $1A (set-up): ready at 723,94
+Entry_1A_Init:
 	jsr	(sub_021668).l	| 02103E
 	move.w	#0x2D3,0xA(a0)	| 021044
 	move.w	#0x5E,0xE(a0)	| 02104A
 	clr.b	0x51(a0)	| 021050
 	rts	| 021054
-| HitReaction_1A_Run [C] behaviour of an enemy or boss that was hit $1A of table $03D70E
-HitReaction_1A_Run:
+| Entry_1A_Run [C] way in $1A (each frame): ready at 723,94
+Entry_1A_Run:
 	clr.b	0x4C(a0)	| 021056
 	move.b	#0xFF,0x4D(a0)	| 02105A
 	rts	| 021060
-| HitReaction_1B_Init [C] behaviour of an enemy or boss that was hit $1B of table $03D66A
-HitReaction_1B_Init:
+| Entry_1B_Init [C] way in $1B (set-up): ready at 756,31
+Entry_1B_Init:
 	jsr	(sub_021668).l	| 021062
 	move.w	#0x2F4,0xA(a0)	| 021068
 	move.w	#0x1F,0xE(a0)	| 02106E
 	clr.b	0x51(a0)	| 021074
 	rts	| 021078
-| HitReaction_1B_Run [C] behaviour of an enemy or boss that was hit $1B of table $03D70E
-HitReaction_1B_Run:
+| Entry_1B_Run [C] way in $1B (each frame): ready at 756,31
+Entry_1B_Run:
 	clr.b	0x4C(a0)	| 02107A
 	move.b	#0xFF,0x4D(a0)	| 02107E
 	rts	| 021084
-| HitReaction_1C_Init [C] behaviour of an enemy or boss that was hit $1C of table $03D66A
-HitReaction_1C_Init:
+| Entry_1C_Init [C] way in $1C (set-up): ready at 787,78
+Entry_1C_Init:
 	jsr	(sub_021668).l	| 021086
 	move.w	#0x313,0xA(a0)	| 02108C
 	move.w	#0x4F,0xE(a0)	| 021092
 	clr.b	0x51(a0)	| 021098
 	rts	| 02109C
-| HitReaction_1C_Run [C] behaviour of an enemy or boss that was hit $1C of table $03D70E
-HitReaction_1C_Run:
+| Entry_1C_Run [C] way in $1C (each frame): ready at 787,78
+Entry_1C_Run:
 	clr.b	0x4C(a0)	| 02109E
 	move.b	#0xFF,0x4D(a0)	| 0210A2
 	rts	| 0210A8
-| HitReaction_1D_Init [C] behaviour of an enemy or boss that was hit $1D of table $03D66A
-HitReaction_1D_Init:
+| Entry_1D_Init [C] way in $1D (set-up): ready at 851,63
+Entry_1D_Init:
 	jsr	(sub_021668).l	| 0210AA
 	move.w	#0x353,0xA(a0)	| 0210B0
 	move.w	#0x3F,0xE(a0)	| 0210B6
 	clr.b	0x51(a0)	| 0210BC
 	rts	| 0210C0
-| HitReaction_1D_Run [C] behaviour of an enemy or boss that was hit $1D of table $03D70E
-HitReaction_1D_Run:
+| Entry_1D_Run [C] way in $1D (each frame): ready at 851,63
+Entry_1D_Run:
 	clr.b	0x4C(a0)	| 0210C2
 	move.b	#0xFF,0x4D(a0)	| 0210C6
 	rts	| 0210CC
-| HitReaction_1E_Init [C] behaviour of an enemy or boss that was hit $1E of table $03D66A
-HitReaction_1E_Init:
+| Entry_1E_Init [C] way in $1E (set-up): ready at 883,95
+Entry_1E_Init:
 	jsr	(sub_021668).l	| 0210CE
 	move.w	#0x373,0xA(a0)	| 0210D4
 	move.w	#0x5F,0xE(a0)	| 0210DA
 	clr.b	0x51(a0)	| 0210E0
 	rts	| 0210E4
-| HitReaction_1E_Run [C] behaviour of an enemy or boss that was hit $1E of table $03D70E
-HitReaction_1E_Run:
+| Entry_1E_Run [C] way in $1E (each frame): ready at 883,95
+Entry_1E_Run:
 	clr.b	0x4C(a0)	| 0210E6
 	move.b	#0xFF,0x4D(a0)	| 0210EA
 	rts	| 0210F0
-| HitReaction_1F_Init [C] behaviour of an enemy or boss that was hit $1F of table $03D66A
-HitReaction_1F_Init:
+| Entry_1F_Init [C] way in $1F (set-up): ready at 900,15
+Entry_1F_Init:
 	jsr	(sub_021668).l	| 0210F2
 	move.w	#0x384,0xA(a0)	| 0210F8
 	move.w	#0xF,0xE(a0)	| 0210FE
 	clr.b	0x51(a0)	| 021104
 	rts	| 021108
-| HitReaction_1F_Run [C] behaviour of an enemy or boss that was hit $1F of table $03D70E
-HitReaction_1F_Run:
+| Entry_1F_Run [C] way in $1F (each frame): ready at 900,15
+Entry_1F_Run:
 	clr.b	0x4C(a0)	| 02110A
 	move.b	#0xFF,0x4D(a0)	| 02110E
 	rts	| 021114
-| HitReaction_21_Init [C] behaviour of an enemy or boss that was hit $21 of table $03D66A
-HitReaction_21_Init:
+| Entry_21_Init [C] way in $21 (set-up): ready on each player; its enemy number is placed nowhere
+Entry_21_Init:
 	jsr	(sub_021668,pc)	| 021116
 	clr.l	0x70(a0)	| 02111A
 	clr.l	0x74(a0)	| 02111E
@@ -6246,13 +6266,13 @@ loc_021472:
 loc_0214AC:
 	clr.b	0x51(a0)	| 021180
 	rts	| 021184
-| HitReaction_21_Run [C] behaviour of an enemy or boss that was hit $21 of table $03D70E
-HitReaction_21_Run:
+| Entry_21_Run [C] way in $21 (each frame): ready on each player; its enemy number is placed nowhere
+Entry_21_Run:
 	clr.b	0x4C(a0)	| 021186
 	move.b	#0xFF,0x4D(a0)	| 02118A
 	rts	| 021190
-| HitReaction_23_Init [C] behaviour of an enemy or boss that was hit $23 of table $03D66A
-HitReaction_23_Init:
+| Entry_23_Init [C] way in $23 (set-up): as $03 without sprite, variant 0; no enemy number uses it
+Entry_23_Init:
 	moveq	#0x2,d0	| 021192
 	moveq	#0x0,d1	| 021194
 	jsr	(Obj_FreeSprite).l	| 021196
@@ -6261,8 +6281,8 @@ HitReaction_23_Init:
 loc_0214D2:
 	clr.b	0x51(a0)	| 0211A6
 	rts	| 0211AA
-| HitReaction_23_Run [C] behaviour of an enemy or boss that was hit $23 of table $03D70E
-HitReaction_23_Run:
+| Entry_23_Run [C] way in $23 (each frame): as $03 without sprite, variant 0; no enemy number uses it
+Entry_23_Run:
 	clr.w	0x70(a0)	| 0211AC
 	dc.w	0x117C,0xFFFF,0x0071	| 0211B0: move.b #$ff, $71(a0)
 	move.w	#0x1,0x72(a0)	| 0211B6
@@ -6272,8 +6292,8 @@ HitReaction_23_Run:
 	clr.b	0x4C(a0)	| 0211C8
 	move.b	#0xFF,0x4D(a0)	| 0211CC
 	rts	| 0211D2
-| HitReaction_24_Init [C] behaviour of an enemy or boss that was hit $24 of table $03D66A
-HitReaction_24_Init:
+| Entry_24_Init [C] way in $24 (set-up): as $23, variant 1; no enemy number uses it
+Entry_24_Init:
 	moveq	#0x2,d0	| 0211D4
 	moveq	#0x0,d1	| 0211D6
 	jsr	(Obj_FreeSprite).l	| 0211D8
@@ -6282,8 +6302,8 @@ HitReaction_24_Init:
 loc_021514:
 	clr.b	0x51(a0)	| 0211E8
 	rts	| 0211EC
-| HitReaction_24_Run [C] behaviour of an enemy or boss that was hit $24 of table $03D70E
-HitReaction_24_Run:
+| Entry_24_Run [C] way in $24 (each frame): as $23, variant 1; no enemy number uses it
+Entry_24_Run:
 	clr.w	0x70(a0)	| 0211EE
 	dc.w	0x117C,0xFFFF,0x0071	| 0211F2: move.b #$ff, $71(a0)
 	move.w	#0x1,0x72(a0)	| 0211F8
@@ -6294,8 +6314,8 @@ HitReaction_24_Run:
 	clr.b	0x4C(a0)	| 021210
 	move.b	#0xFF,0x4D(a0)	| 021214
 	rts	| 02121A
-| HitReaction_25_Init [C] behaviour of an enemy or boss that was hit $25 of table $03D66A
-HitReaction_25_Init:
+| Entry_25_Init [C] way in $25 (set-up): as $23, variant 2; no enemy number uses it
+Entry_25_Init:
 	moveq	#0x2,d0	| 02121C
 	moveq	#0x0,d1	| 02121E
 	jsr	(Obj_FreeSprite).l	| 021220
@@ -6304,8 +6324,8 @@ HitReaction_25_Init:
 loc_02155C:
 	clr.b	0x51(a0)	| 021230
 	rts	| 021234
-| HitReaction_25_Run [C] behaviour of an enemy or boss that was hit $25 of table $03D70E
-HitReaction_25_Run:
+| Entry_25_Run [C] way in $25 (each frame): as $23, variant 2; no enemy number uses it
+Entry_25_Run:
 	clr.w	0x70(a0)	| 021236
 	dc.w	0x117C,0xFFFF,0x0071	| 02123A: move.b #$ff, $71(a0)
 	move.w	#0x1,0x72(a0)	| 021240
@@ -6316,8 +6336,8 @@ HitReaction_25_Run:
 	clr.b	0x4C(a0)	| 021258
 	move.b	#0xFF,0x4D(a0)	| 02125C
 	rts	| 021262
-| HitReaction_26_Init [C] behaviour of an enemy or boss that was hit $26 of table $03D66A
-HitReaction_26_Init:
+| Entry_26_Init [C] way in $26 (set-up): as $23, variant 3; no enemy number uses it
+Entry_26_Init:
 	moveq	#0x2,d0	| 021264
 	moveq	#0x0,d1	| 021266
 	jsr	(Obj_FreeSprite).l	| 021268
@@ -6326,8 +6346,8 @@ HitReaction_26_Init:
 loc_0215A4:
 	clr.b	0x51(a0)	| 021278
 	rts	| 02127C
-| HitReaction_26_Run [C] behaviour of an enemy or boss that was hit $26 of table $03D70E
-HitReaction_26_Run:
+| Entry_26_Run [C] way in $26 (each frame): as $23, variant 3; no enemy number uses it
+Entry_26_Run:
 	clr.w	0x70(a0)	| 02127E
 	dc.w	0x117C,0xFFFF,0x0071	| 021282: move.b #$ff, $71(a0)
 	move.w	#0x1,0x72(a0)	| 021288
@@ -6338,8 +6358,8 @@ HitReaction_26_Run:
 	clr.b	0x4C(a0)	| 0212A0
 	move.b	#0xFF,0x4D(a0)	| 0212A4
 	rts	| 0212AA
-| HitReaction_27_Init [C] behaviour of an enemy or boss that was hit $27 of table $03D66A
-HitReaction_27_Init:
+| Entry_27_Init [C] way in $27 (set-up): as $23, variant 4; no enemy number uses it
+Entry_27_Init:
 	moveq	#0x2,d0	| 0212AC
 	moveq	#0x0,d1	| 0212AE
 	jsr	(Obj_FreeSprite).l	| 0212B0
@@ -6348,8 +6368,8 @@ HitReaction_27_Init:
 loc_0215EC:
 	clr.b	0x51(a0)	| 0212C0
 	rts	| 0212C4
-| HitReaction_27_Run [C] behaviour of an enemy or boss that was hit $27 of table $03D70E
-HitReaction_27_Run:
+| Entry_27_Run [C] way in $27 (each frame): as $23, variant 4; no enemy number uses it
+Entry_27_Run:
 	clr.w	0x70(a0)	| 0212C6
 	dc.w	0x117C,0xFFFF,0x0071	| 0212CA: move.b #$ff, $71(a0)
 	move.w	#0x1,0x72(a0)	| 0212D0
@@ -6360,8 +6380,8 @@ HitReaction_27_Run:
 	clr.b	0x4C(a0)	| 0212E8
 	move.b	#0xFF,0x4D(a0)	| 0212EC
 	rts	| 0212F2
-| HitReaction_28_Init [C] behaviour of an enemy or boss that was hit $28 of table $03D66A
-HitReaction_28_Init:
+| Entry_28_Init [C] way in $28 (set-up): as $23, variant 5; no enemy number uses it
+Entry_28_Init:
 	moveq	#0x2,d0	| 0212F4
 	moveq	#0x0,d1	| 0212F6
 	jsr	(Obj_FreeSprite).l	| 0212F8
@@ -6370,8 +6390,8 @@ HitReaction_28_Init:
 loc_021634:
 	clr.b	0x51(a0)	| 021308
 	rts	| 02130C
-| HitReaction_28_Run [C] behaviour of an enemy or boss that was hit $28 of table $03D70E
-HitReaction_28_Run:
+| Entry_28_Run [C] way in $28 (each frame): as $23, variant 5; no enemy number uses it
+Entry_28_Run:
 	clr.w	0x70(a0)	| 02130E
 	dc.w	0x117C,0xFFFF,0x0071	| 021312: move.b #$ff, $71(a0)
 	move.w	#0x1,0x72(a0)	| 021318
@@ -6396,8 +6416,8 @@ sub_021668:
 	ori.b	#0x2,0x49(a1)	| 021366
 loc_021698:
 	rts	| 02136C
-| HitReaction_08_Init [C] behaviour of an enemy or boss that was hit $08 of table $03D66A
-HitReaction_08_Init:
+| Entry_08_Init [C] way in $08 (set-up): boss falls from the top in the middle of the screen
+Entry_08_Init:
 	move.w	(lCameraX-A5_BASE,a5),d0	| 02136E
 	addi.w	#0xA0,d0	| 021372
 	move.w	d0,0xA(a0)	| 021376
@@ -6444,8 +6464,8 @@ loc_021730:
 	jsr	(TextTask_Start).l	| 021428
 	clr.b	0x51(a0)	| 02142E
 	rts	| 021432
-| HitReaction_08_Run [C] behaviour of an enemy or boss that was hit $08 of table $03D70E
-HitReaction_08_Run:
+| Entry_08_Run [C] way in $08 (each frame): boss falls from the top in the middle of the screen
+Entry_08_Run:
 	jsr	(sub_03A972).l	| 021434
 	moveq	#0x2,d0	| 02143A
 	moveq	#0x0,d1	| 02143C
@@ -6469,17 +6489,17 @@ loc_02179A:
 	jsr	(Obj_FreeSprite).l	| 021482
 	cmpi.b	#0x8,0x2(a0)	| 021488
 	beq.w	loc_0217CE	| 02148E
-	jsr	(sub_02250A).l	| 021492
+	jsr	(Boss_Cry).l	| 021492
 	moveq	#0x2,d0	| 021498
 	moveq	#0x7,d1	| 02149A
 	jsr	(Obj_FreeSprite).l	| 02149C
 loc_0217CE:
-	jsr	(sub_02250A).l	| 0214A2
+	jsr	(Boss_Cry).l	| 0214A2
 	dc.w	0x117C,0xFFFF,0x0050	| 0214A8: move.b #$ff, $50(a0)
 loc_0217DA:
 	rts	| 0214AE
-| HitReaction_09_Init [C] behaviour of an enemy or boss that was hit $09 of table $03D66A
-HitReaction_09_Init:
+| Entry_09_Init [C] way in $09 (set-up): Clawhead comes from the right through the rock (effect $0C)
+Entry_09_Init:
 	jsr	(Player_Nearest).l	| 0214B0
 	move.l	a1,0x38(a0)	| 0214B6
 	move.b	#0x80,0x24(a0)	| 0214BA
@@ -6504,8 +6524,8 @@ HitReaction_09_Init:
 	clr.b	0x51(a0)	| 021514
 loc_021844:
 	rts	| 021518
-| HitReaction_09_Run [C] behaviour of an enemy or boss that was hit $09 of table $03D70E
-HitReaction_09_Run:
+| Entry_09_Run [C] way in $09 (each frame): Clawhead comes from the right through the rock (effect $0C)
+Entry_09_Run:
 	tst.w	0x74(a0)	| 02151A
 	bne.w	loc_0218B6	| 02151E
 	tst.b	0x7A(a0)	| 021522
@@ -6528,14 +6548,14 @@ loc_021868:
 	jsr	(Boss_PlaceSprites).l	| 02156A
 	bra.w	loc_0218B6	| 021570
 loc_0218A0:
-	jsr	(sub_02250A).l	| 021574
+	jsr	(Boss_Cry).l	| 021574
 	move.w	#0x0,d7	| 02157A
 	jsr	(Boss_SetPicture).l	| 02157E
 	dc.w	0x117C,0xFFFF,0x0050	| 021584: move.b #$ff, $50(a0)
 loc_0218B6:
 	rts	| 02158A
-| HitReaction_0A_Init [C] behaviour of an enemy or boss that was hit $0A of table $03D66A
-HitReaction_0A_Init:
+| Entry_0A_Init [C] way in $0A (set-up): Huge Frogger digs in and out at three places
+Entry_0A_Init:
 	jsr	(Player_Nearest).l	| 02158C
 	move.l	a1,0x38(a0)	| 021592
 	jsr	(Boss_JumpSpeeds).l	| 021596
@@ -6549,8 +6569,8 @@ HitReaction_0A_Init:
 	clr.b	0x7A(a0)	| 0215C0
 	clr.b	0x51(a0)	| 0215C4
 	rts	| 0215C8
-| HitReaction_0A_Run [C] behaviour of an enemy or boss that was hit $0A of table $03D70E
-HitReaction_0A_Run:
+| Entry_0A_Run [C] way in $0A (each frame): Huge Frogger digs in and out at three places
+Entry_0A_Run:
 	tst.b	0x7A(a0)	| 0215CA
 	bne.w	loc_02192C	| 0215CE
 	cmpi.w	#0x640,(lCameraX-A5_BASE,a5)	| 0215D2
@@ -6623,7 +6643,7 @@ loc_0219EE:
 	move.b	#0x1,0x7A(a0)	| 0216E6
 	bra.w	loc_021A3C	| 0216EC
 loc_021A1C:
-	jsr	(sub_02250A).l	| 0216F0
+	jsr	(Boss_Cry).l	| 0216F0
 	move.w	#0x0,d7	| 0216F6
 	jsr	(Boss_SetPicture).l	| 0216FA
 	clr.w	(wScrollMinX0-A5_BASE,a5)	| 021700
@@ -6631,8 +6651,8 @@ loc_021A1C:
 	dc.w	0x117C,0xFFFF,0x0050	| 02170A: move.b #$ff, $50(a0)
 loc_021A3C:
 	rts	| 021710
-| HitReaction_0B_Init [C] behaviour of an enemy or boss that was hit $0B of table $03D66A
-HitReaction_0B_Init:
+| Entry_0B_Init [C] way in $0B (set-up): Aqua Slug: a rock breaks up (effect $0D), then the boss grows
+Entry_0B_Init:
 	tst.b	0x34(a0)	| 021712
 	bmi.w	loc_021A54	| 021716
 	moveq	#0x2,d0	| 02171A
@@ -6668,8 +6688,8 @@ loc_021A6C:
 	clr.b	0x51(a0)	| 021798
 loc_021AC8:
 	rts	| 02179C
-| HitReaction_0B_Run [C] behaviour of an enemy or boss that was hit $0B of table $03D70E
-HitReaction_0B_Run:
+| Entry_0B_Run [C] way in $0B (each frame): Aqua Slug: a rock breaks up (effect $0D), then the boss grows
+Entry_0B_Run:
 	tst.b	0x7A(a0)	| 02179E
 	bne.w	loc_021B0A	| 0217A2
 	cmpi.w	#0x640,(lCameraX-A5_BASE,a5)	| 0217A6
@@ -6728,12 +6748,12 @@ loc_021B98:
 	addq.b	#0x1,0x7A(a0)	| 021872
 	bra.w	loc_021BBC	| 021876
 loc_021BB0:
-	jsr	(sub_02250A).l	| 02187A
+	jsr	(Boss_Cry).l	| 02187A
 	dc.w	0x117C,0xFFFF,0x0050	| 021880: move.b #$ff, $50(a0)
 loc_021BBC:
 	rts	| 021886
-| HitReaction_0C_Init [C] behaviour of an enemy or boss that was hit $0C of table $03D66A
-HitReaction_0C_Init:
+| Entry_0C_Init [C] way in $0C (set-up): small Eifflelyte appears after 150 frames and grows
+Entry_0C_Init:
 	moveq	#0x2,d0	| 021888
 	moveq	#0x0,d1	| 02188A
 	jsr	(Obj_GetSprite).l	| 02188C
@@ -6747,8 +6767,8 @@ HitReaction_0C_Init:
 	clr.b	0x7A(a0)	| 0218BC
 	clr.b	0x51(a0)	| 0218C0
 	rts	| 0218C4
-| HitReaction_0C_Run [C] behaviour of an enemy or boss that was hit $0C of table $03D70E
-HitReaction_0C_Run:
+| Entry_0C_Run [C] way in $0C (each frame): small Eifflelyte appears after 150 frames and grows
+Entry_0C_Run:
 	moveq	#0x2,d0	| 0218C6
 	moveq	#0x0,d1	| 0218C8
 	jsr	(Obj_GetSprite).l	| 0218CA
@@ -6797,7 +6817,7 @@ loc_021CB4:
 	move.w	d0,0x2A(a1)	| 02197E
 	bra.w	loc_021CEC	| 021982
 loc_021CBC:
-	jsr	(sub_02250A).l	| 021986
+	jsr	(Boss_Cry).l	| 021986
 	move.w	0x7A(a1),0x24(a1)	| 02198C
 	move.w	#0x6F00,0x28(a1)	| 021992
 	move.w	#0x6F00,0x2A(a1)	| 021998
@@ -6807,8 +6827,8 @@ loc_021CBC:
 	move.b	#0xFF,0x50(a0)	| 0219B0
 loc_021CEC:
 	rts	| 0219B6
-| HitReaction_0D_Init [C] behaviour of an enemy or boss that was hit $0D of table $03D66A
-HitReaction_0D_Init:
+| Entry_0D_Init [C] way in $0D (set-up): Beetle Master: scene with a text before the fight, 13 steps
+Entry_0D_Init:
 	tst.b	0x34(a0)	| 0219B8
 	bmi.w	loc_021D04	| 0219BC
 	moveq	#0x2,d0	| 0219C0
@@ -6896,8 +6916,8 @@ loc_021E44:
 	clr.b	0x7A(a0)	| 021B0E
 	clr.b	0x51(a0)	| 021B12
 	rts	| 021B16
-| HitReaction_0D_Run [C] behaviour of an enemy or boss that was hit $0D of table $03D70E
-HitReaction_0D_Run:
+| Entry_0D_Run [C] way in $0D (each frame): Beetle Master: scene with a text before the fight, 13 steps
+Entry_0D_Run:
 	tst.b	0x7A(a0)	| 021B18
 	bne.w	loc_021E9E	| 021B1C
 	move.w	(lCameraY-A5_BASE,a5),d0	| 021B20
@@ -7084,7 +7104,7 @@ loc_0220DA:
 loc_02214C:
 	cmpi.b	#0xA,0x7A(a0)	| 021E0C
 	bne.w	loc_02218A	| 021E12
-	jsr	(sub_0044D2).l	| 021E16
+	jsr	(Obj_MoveInBounds).l	| 021E16
 	jsr	(Boss_PlaceSprites).l	| 021E1C
 	cmpi.w	#0x6E0,0xA(a0)	| 021E22
 	bgt.w	loc_0221E0	| 021E28
@@ -7113,16 +7133,16 @@ loc_02218A:
 loc_0221C8:
 	jsr	(sub_01CB34).l	| 021E88
 	jsr	(Boss_FreeExtraSprites).l	| 021E8E
-	jsr	(sub_02250A).l	| 021E94
+	jsr	(Boss_Cry).l	| 021E94
 	dc.w	0x117C,0xFFFF,0x0050	| 021E9A: move.b #$ff, $50(a0)
 loc_0221E0:
 	rts	| 021EA0
-| HitReaction_0E_Init [C] behaviour of an enemy or boss that was hit $0E of table $03D66A
-HitReaction_0E_Init:
+| Entry_0E_Init [C] way in $0E (set-up): puts the three sprites of Lavicus in order, then $08
+Entry_0E_Init:
 	clr.b	0x51(a0)	| 021EA2
 	rts	| 021EA6
-| HitReaction_0E_Run [C] behaviour of an enemy or boss that was hit $0E of table $03D70E
-HitReaction_0E_Run:
+| Entry_0E_Run [C] way in $0E (each frame): puts the three sprites of Lavicus in order, then $08
+Entry_0E_Run:
 	moveq	#0x2,d0	| 021EA8
 	moveq	#0x0,d1	| 021EAA
 	jsr	(Obj_GetSprite).l	| 021EAC
@@ -7140,8 +7160,8 @@ HitReaction_0E_Run:
 	move.w	#0xFFFE,0x46(a1)	| 021EE4
 	move.b	#0xFF,0x50(a0)	| 021EEA
 	rts	| 021EF0
-| HitReaction_0F_Init [C] behaviour of an enemy or boss that was hit $0F of table $03D66A
-HitReaction_0F_Init:
+| Entry_0F_Init [C] way in $0F (set-up): Famardy starts at a quarter of its size
+Entry_0F_Init:
 	move.w	#0x0,d7	| 021EF2
 	jsr	(Boss_SetPicture).l	| 021EF6
 	moveq	#0x2,d0	| 021EFC
@@ -7151,12 +7171,12 @@ HitReaction_0F_Init:
 	move.w	#0x3F00,0x2A(a1)	| 021F0C
 	clr.b	0x51(a0)	| 021F12
 	rts	| 021F16
-| HitReaction_0F_Run [C] behaviour of an enemy or boss that was hit $0F of table $03D70E
-HitReaction_0F_Run:
+| Entry_0F_Run [C] way in $0F (each frame): Famardy starts at a quarter of its size
+Entry_0F_Run:
 	dc.w	0x117C,0xFFFF,0x0050	| 021F18: move.b #$ff, $50(a0)
 	rts	| 021F1E
-| HitReaction_10_Init [C] behaviour of an enemy or boss that was hit $10 of table $03D66A
-HitReaction_10_Init:
+| Entry_10_Init [C] way in $10 (set-up): Huge Frogger of battle 1 comes out of the ground
+Entry_10_Init:
 	move.w	#0xA0,(wScrollMaxX-A5_BASE,a5)	| 021F20
 	jsr	(Boss_JumpSpeeds).l	| 021F26
 	move.w	#0x29,d7	| 021F2C
@@ -7165,8 +7185,8 @@ HitReaction_10_Init:
 	clr.b	0x7A(a0)	| 021F3A
 	clr.b	0x51(a0)	| 021F3E
 	rts	| 021F42
-| HitReaction_10_Run [C] behaviour of an enemy or boss that was hit $10 of table $03D70E
-HitReaction_10_Run:
+| Entry_10_Run [C] way in $10 (each frame): Huge Frogger of battle 1 comes out of the ground
+Entry_10_Run:
 	tst.b	0x7A(a0)	| 021F44
 	bne.w	loc_0222C8	| 021F48
 	jsr	(Boss_AnimDone).l	| 021F4C
@@ -7185,14 +7205,14 @@ loc_0222C8:
 	jsr	(Boss_AnimDone).l	| 021F88
 	tst.b	d0	| 021F8E
 	beq.w	loc_0222EA	| 021F90
-	jsr	(sub_02250A).l	| 021F94
+	jsr	(Boss_Cry).l	| 021F94
 	move.w	#0x0,d7	| 021F9A
 	jsr	(Boss_SetPicture).l	| 021F9E
 	move.b	#0xFF,0x50(a0)	| 021FA4
 loc_0222EA:
 	rts	| 021FAA
-| HitReaction_17_Init [C] behaviour of an enemy or boss that was hit $17 of table $03D66A
-HitReaction_17_Init:
+| Entry_17_Init [C] way in $17 (set-up): Famardy grows to full size with a cry
+Entry_17_Init:
 	move.w	#0x1A57,(wSoundCode-A5_BASE,a5)	| 021FAC
 	jsr	(Sound_Request).l	| 021FB2
 	move.w	#0x0,(wSoundCode-A5_BASE,a5)	| 021FB8
@@ -7203,8 +7223,8 @@ HitReaction_17_Init:
 	jsr	(Sound_Request).l	| 021FD6
 	clr.b	0x51(a0)	| 021FDC
 	rts	| 021FE0
-| HitReaction_17_Run [C] behaviour of an enemy or boss that was hit $17 of table $03D70E
-HitReaction_17_Run:
+| Entry_17_Run [C] way in $17 (each frame): Famardy grows to full size with a cry
+Entry_17_Run:
 	moveq	#0x2,d0	| 021FE2
 	moveq	#0x0,d1	| 021FE4
 	jsr	(Obj_GetSprite).l	| 021FE6
@@ -7215,16 +7235,16 @@ HitReaction_17_Run:
 	dc.w	0x117C,0xFFFF,0x0050	| 021FFE: move.b #$ff, $50(a0)
 loc_022344:
 	rts	| 022004
-| HitReaction_18_Init [C] behaviour of an enemy or boss that was hit $18 of table $03D66A
-HitReaction_18_Init:
+| Entry_18_Init [C] way in $18 (set-up): Famardy: music $2B, text $75, then music $35
+Entry_18_Init:
 	move.w	#0x2B,(wSoundCode-A5_BASE,a5)	| 022006
 	jsr	(Sound_Request).l	| 02200C
 	move.w	#0x75,(wTextTask-A5_BASE,a5)	| 022012
 	jsr	(TextTask_Start).l	| 022018
 	clr.b	0x51(a0)	| 02201E
 	rts	| 022022
-| HitReaction_18_Run [C] behaviour of an enemy or boss that was hit $18 of table $03D70E
-HitReaction_18_Run:
+| Entry_18_Run [C] way in $18 (each frame): Famardy: music $2B, text $75, then music $35
+Entry_18_Run:
 	tst.b	(bTextDone-A5_BASE,a5)	| 022024
 	beq.w	loc_02237E	| 022028
 	move.w	#0x35,(wSoundCode-A5_BASE,a5)	| 02202C
@@ -7232,8 +7252,8 @@ HitReaction_18_Run:
 	dc.w	0x117C,0xFFFF,0x0050	| 022038: move.b #$ff, $50(a0)
 loc_02237E:
 	rts	| 02203E
-| HitReaction_20_Init [C] behaviour of an enemy or boss that was hit $20 of table $03D66A
-HitReaction_20_Init:
+| Entry_20_Init [C] way in $20 (set-up): part of Famardy flies up out of the screen
+Entry_20_Init:
 	move.w	#0x3C,0x7E(a0)	| 022040
 	lea.l	(dat_022572,pc),a3	| 022046
 	moveq	#0xF,d0	| 02204A
@@ -7246,8 +7266,8 @@ HitReaction_20_Init:
 	clr.b	0x7A(a0)	| 022064
 	clr.b	0x51(a0)	| 022068
 	rts	| 02206C
-| HitReaction_20_Run [C] behaviour of an enemy or boss that was hit $20 of table $03D70E
-HitReaction_20_Run:
+| Entry_20_Run [C] way in $20 (each frame): part of Famardy flies up out of the screen
+Entry_20_Run:
 	moveq	#0x2,d0	| 02206E
 	moveq	#0x0,d1	| 022070
 	jsr	(Obj_GetSprite).l	| 022072
@@ -7300,8 +7320,8 @@ loc_022470:
 	dc.w	0x117C,0xFFFF,0x0050	| 022130: move.b #$ff, $50(a0)
 loc_022476:
 	rts	| 022136
-| HitReaction_22_Init [C] behaviour of an enemy or boss that was hit $22 of table $03D66A
-HitReaction_22_Init:
+| Entry_22_Init [C] way in $22 (set-up): part of Famardy comes down at one of 16 places
+Entry_22_Init:
 	moveq	#0x2,d0	| 022138
 	moveq	#0x0,d1	| 02213A
 	jsr	(Obj_GetSprite).l	| 02213C
@@ -7320,8 +7340,8 @@ HitReaction_22_Init:
 	jsr	(Boss_ShowShadow).l	| 02216E
 	clr.b	0x51(a0)	| 022174
 	rts	| 022178
-| HitReaction_22_Run [C] behaviour of an enemy or boss that was hit $22 of table $03D70E
-HitReaction_22_Run:
+| Entry_22_Run [C] way in $22 (each frame): part of Famardy comes down at one of 16 places
+Entry_22_Run:
 	moveq	#0x2,d0	| 02217A
 	moveq	#0x0,d1	| 02217C
 	jsr	(Obj_GetSprite).l	| 02217E
@@ -7343,7 +7363,8 @@ HitReaction_22_Run:
 	dc.w	0x117C,0xFFFF,0x0050	| 0221C2: move.b #$ff, $50(a0)
 loc_022508:
 	rts	| 0221C8
-sub_02250A:
+| Boss_Cry [C] cry of the boss type
+Boss_Cry:
 	moveq	#0x0,d0	| 0221CA
 	move.b	0x2(a0),d0	| 0221CC
 	subq.w	#0x3,d0	| 0221D0
@@ -7791,7 +7812,7 @@ Boss_A8_Run:
 	jsr	(Boss_AnimDone).l	| 0228B2
 	tst.b	d0	| 0228B8
 	beq.w	loc_022C16	| 0228BA
-	jsr	(sub_028160).l	| 0228BE
+	jsr	(Boss_CheckEnergy).l	| 0228BE
 	addq.b	#0x1,0x7A(a0)	| 0228C4
 	bra.w	loc_022C16	| 0228C8
 loc_022C0C:
@@ -7819,7 +7840,7 @@ Boss_A9_Run:
 	tst.b	d0	| 022914
 	beq.w	loc_022C72	| 022916
 	addq.b	#0x1,0x7A(a0)	| 02291A
-	jsr	(sub_028160).l	| 02291E
+	jsr	(Boss_CheckEnergy).l	| 02291E
 	bra.w	loc_022C72	| 022924
 loc_022C68:
 	dc.w	0x117C,0xFFFF,0x0050	| 022928: move.b #$ff, $50(a0)
@@ -7890,7 +7911,7 @@ Boss_AA_Run:
 loc_022D82:
 	cmpi.b	#0x1,0x7A(a0)	| 022A42
 	bne.w	loc_022DAA	| 022A48
-	jsr	(sub_028160).l	| 022A4C
+	jsr	(Boss_CheckEnergy).l	| 022A4C
 	moveq	#0x2,d0	| 022A52
 	moveq	#0x7,d1	| 022A54
 	jsr	(Obj_FreeSprite).l	| 022A56
@@ -7909,10 +7930,10 @@ loc_022DCC:
 	jsr	(Boss_AnimDone).l	| 022A8C
 	tst.b	d0	| 022A92
 	beq.w	loc_022DDE	| 022A94
-	jsr	(sub_028084).l	| 022A98
+	jsr	(Boss_AfterMove).l	| 022A98
 loc_022DDE:
 	rts	| 022A9E
-| Behaviour_AB_Init [C] behaviour $AB of table $03CE6A, not seen in the logged runs
+| Behaviour_AB_Init [C] behaviour $AB of table $03CE6A
 Behaviour_AB_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 022AA0: move.b #$ff, $53(a0)
 	jsr	(Boss_FreeExtraSprites,pc)	| 022AA6
@@ -7936,7 +7957,7 @@ Behaviour_AB_Init:
 	clr.b	0x7A(a0)	| 022B00
 	clr.b	0x51(a0)	| 022B04
 	rts	| 022B08
-| Behaviour_AB_Run [C] behaviour $AB of table $03D26A, not seen in the logged runs
+| Behaviour_AB_Run [C] behaviour $AB of table $03D26A
 Behaviour_AB_Run:
 	cmpi.b	#0x2,0x7A(a0)	| 022B0A
 	bgt.w	loc_022F38	| 022B10
@@ -7976,7 +7997,7 @@ Behaviour_AB_Run:
 loc_022EEE:
 	cmpi.b	#0x1,0x7A(a0)	| 022BAE
 	bne.w	loc_022F16	| 022BB4
-	jsr	(sub_028160).l	| 022BB8
+	jsr	(Boss_CheckEnergy).l	| 022BB8
 	moveq	#0x2,d0	| 022BBE
 	moveq	#0x7,d1	| 022BC0
 	jsr	(Obj_FreeSprite).l	| 022BC2
@@ -7995,7 +8016,7 @@ loc_022F38:
 	jsr	(Boss_AnimDone).l	| 022BF8
 	tst.b	d0	| 022BFE
 	beq.w	loc_022F4A	| 022C00
-	jsr	(sub_028084).l	| 022C04
+	jsr	(Boss_AfterMove).l	| 022C04
 loc_022F4A:
 	rts	| 022C0A
 | Boss_AC_Init [C] behaviour $AC of table $03CE6A
@@ -8055,7 +8076,7 @@ Boss_AC_Run:
 loc_023036:
 	cmpi.b	#0x1,0x7A(a0)	| 022CF6
 	bne.w	loc_02305E	| 022CFC
-	jsr	(sub_028160).l	| 022D00
+	jsr	(Boss_CheckEnergy).l	| 022D00
 	moveq	#0x2,d0	| 022D06
 	moveq	#0x7,d1	| 022D08
 	jsr	(Obj_FreeSprite).l	| 022D0A
@@ -8074,7 +8095,7 @@ loc_023080:
 	jsr	(Boss_AnimDone).l	| 022D40
 	tst.b	d0	| 022D46
 	beq.w	loc_023092	| 022D48
-	jsr	(sub_028084).l	| 022D4C
+	jsr	(Boss_AfterMove).l	| 022D4C
 loc_023092:
 	rts	| 022D52
 | Boss_AD_Init [C] behaviour $AD of table $03CE6A
@@ -8100,10 +8121,10 @@ Boss_AD_Run:
 	move.w	#0x2D,d7	| 022D9A
 	jsr	(Boss_SetPicture).l	| 022D9E
 	dc.w	0x117C,0xFFFF,0x007A	| 022DA4: move.b #$ff, $7a(a0)
-	jsr	(sub_028160).l	| 022DAA
+	jsr	(Boss_CheckEnergy).l	| 022DAA
 	bra.w	loc_0230FA	| 022DB0
 loc_0230F4:
-	jsr	(sub_028084).l	| 022DB4
+	jsr	(Boss_AfterMove).l	| 022DB4
 loc_0230FA:
 	rts	| 022DBA
 | Boss_AE_Init [C] behaviour $AE of table $03CE6A
@@ -8126,10 +8147,10 @@ Boss_AE_Run:
 	tst.b	d0	| 022DF8
 	beq.w	loc_023154	| 022DFA
 	dc.w	0x117C,0xFFFF,0x007A	| 022DFE: move.b #$ff, $7a(a0)
-	jsr	(sub_028160).l	| 022E04
+	jsr	(Boss_CheckEnergy).l	| 022E04
 	bra.w	loc_023154	| 022E0A
 loc_02314E:
-	jsr	(sub_028084).l	| 022E0E
+	jsr	(Boss_AfterMove).l	| 022E0E
 loc_023154:
 	rts	| 022E14
 | Behaviour_AF_Init [C] behaviour $AF of table $03CE6A, not seen in the logged runs
@@ -8196,7 +8217,7 @@ Behaviour_AF_Run:
 loc_023264:
 	cmpi.b	#0x1,0x7A(a0)	| 022F24
 	bne.w	loc_02328C	| 022F2A
-	jsr	(sub_028160).l	| 022F2E
+	jsr	(Boss_CheckEnergy).l	| 022F2E
 	moveq	#0x2,d0	| 022F34
 	moveq	#0x7,d1	| 022F36
 	jsr	(Obj_FreeSprite).l	| 022F38
@@ -8215,7 +8236,7 @@ loc_0232AE:
 	jsr	(Boss_AnimDone).l	| 022F6E
 	tst.b	d0	| 022F74
 	beq.w	loc_0232C0	| 022F76
-	jsr	(sub_028084).l	| 022F7A
+	jsr	(Boss_AfterMove).l	| 022F7A
 loc_0232C0:
 	rts	| 022F80
 | Boss_B0_Init [C] behaviour $B0 of table $03CE6A
@@ -8550,7 +8571,7 @@ Frogger_C0_Init:
 	jsr	(Boss_MoveSprites).l	| 0233EE
 	jsr	(Boss_FaceTargetNow).l	| 0233F4
 	jsr	(Boss_FlipSprites).l	| 0233FA
-	jsr	(sub_027FE0).l	| 023400
+	jsr	(Boss_Stand).l	| 023400
 	tst.b	0x55(a0)	| 023406
 	bne.w	loc_023762	| 02340A
 	dc.w	0x117C,0xFFFF,0x0053	| 02340E: move.b #$ff, $53(a0)
@@ -8818,7 +8839,7 @@ loc_023B24:
 | Clawhead_C3_Init [C] behaviour $C3 of table $03CE6A
 Clawhead_C3_Init:
 	jsr	(Boss_MoveSprites).l	| 0237E6
-	jsr	(sub_027FE0).l	| 0237EC
+	jsr	(Boss_Stand).l	| 0237EC
 	tst.b	0x55(a0)	| 0237F2
 	bne.w	loc_023B70	| 0237F6
 	dc.w	0x117C,0xFFFF,0x0053	| 0237FA: move.b #$ff, $53(a0)
@@ -9029,7 +9050,7 @@ loc_023E42:
 	beq.w	loc_023E7C	| 023B18
 	btst.b	#0x0,0x22(a0)	| 023B1C
 	bne.w	loc_023E7C	| 023B22
-	jsr	(sub_0044D2).l	| 023B26
+	jsr	(Obj_MoveInBounds).l	| 023B26
 	jsr	(Obj_SetGround).l	| 023B2C
 	jsr	(Boss_PlaceSprites).l	| 023B32
 	bra.w	loc_023EA0	| 023B38
@@ -9131,7 +9152,7 @@ loc_023FD8:
 	jsr	(sub_03A854).l	| 023CB6
 	bra.w	loc_024062	| 023CBC
 loc_024000:
-	jsr	(sub_028CFA,pc)	| 023CC0
+	jsr	(Boss_NormalPalette,pc)	| 023CC0
 	move.w	#0x7,0x7E(a0)	| 023CC4
 	addq.b	#0x1,0x7A(a0)	| 023CCA
 	bra.w	loc_024062	| 023CCE
@@ -9162,7 +9183,7 @@ Lavicus_C7_Init:
 	jsr	(Boss_MoveSprites).l	| 023D24
 	cmpi.b	#0x9,0x2(a0)	| 023D2A
 	beq.w	loc_024082	| 023D30
-	jsr	(sub_027FE0).l	| 023D34
+	jsr	(Boss_Stand).l	| 023D34
 	tst.b	0x55(a0)	| 023D3A
 	bne.w	loc_0240AA	| 023D3E
 loc_024082:
@@ -9219,7 +9240,7 @@ loc_024138:
 | Beetle_C8_Init [C] behaviour $C8 of table $03CE6A
 Beetle_C8_Init:
 	jsr	(Boss_MoveSprites).l	| 023DFA
-	jsr	(sub_027FE0).l	| 023E00
+	jsr	(Boss_Stand).l	| 023E00
 	tst.b	0x55(a0)	| 023E06
 	bne.w	loc_0241BC	| 023E0A
 	dc.w	0x117C,0xFFFF,0x0053	| 023E0E: move.b #$ff, $53(a0)
@@ -9850,7 +9871,7 @@ loc_024A70:
 	addq.b	#0x1,0x7A(a0)	| 024740
 	bra.w	loc_024B28	| 024744
 loc_024A88:
-	jsr	(sub_0041A8).l	| 024748
+	jsr	(Player_Other).l	| 024748
 	movea.l	a1,a3	| 02474E
 	moveq	#0x2,d0	| 024750
 	moveq	#0x0,d1	| 024752
@@ -9887,10 +9908,10 @@ loc_024A88:
 	dc.w	0x157C,0xFFFF,0x004D	| 0247E2: move.b #$ff, $4d(a2)
 loc_024B28:
 	rts	| 0247E8
-| Behaviour_CB_Init [C] behaviour $CB of table $03CE6A, not seen in the logged runs
+| Behaviour_CB_Init [C] behaviour $CB of table $03CE6A
 Behaviour_CB_Init:
 	jsr	(Boss_MoveSprites).l	| 0247EA
-	jsr	(sub_027FE0).l	| 0247F0
+	jsr	(Boss_Stand).l	| 0247F0
 	tst.b	0x55(a0)	| 0247F6
 	bne.w	loc_024B62	| 0247FA
 	dc.w	0x117C,0xFFFF,0x0053	| 0247FE: move.b #$ff, $53(a0)
@@ -9931,7 +9952,7 @@ AquaSlug_CC_Init:
 	jsr	(Boss_MoveSprites).l	| 02487E
 	cmpi.b	#0x9,0x2(a0)	| 024884
 	beq.w	loc_024BDC	| 02488A
-	jsr	(sub_027FE0).l	| 02488E
+	jsr	(Boss_Stand).l	| 02488E
 	tst.b	0x55(a0)	| 024894
 	bne.w	loc_024C02	| 024898
 loc_024BDC:
@@ -9978,7 +9999,7 @@ Eifflelyte_CD_Init:
 	jsr	(Boss_MoveSprites).l	| 024926
 	cmpi.b	#0x9,0x2(a0)	| 02492C
 	beq.w	loc_024C84	| 024932
-	jsr	(sub_027FE0).l	| 024936
+	jsr	(Boss_Stand).l	| 024936
 	tst.b	0x55(a0)	| 02493C
 	bne.w	loc_024CA8	| 024940
 loc_024C84:
@@ -10013,7 +10034,7 @@ loc_024CEA:
 	jsr	(Enemy_LandOrFall).l	| 0249AA
 loc_024CF0:
 	rts	| 0249B0
-| Behaviour_CE_Init [C] behaviour $CE of table $03CE6A, not seen in the logged runs
+| Behaviour_CE_Init [C] behaviour $CE of table $03CE6A
 Behaviour_CE_Init:
 	jsr	(sub_029BD2).l	| 0249B2
 	tst.b	d0	| 0249B8
@@ -10022,7 +10043,7 @@ Behaviour_CE_Init:
 	bra.w	loc_024D48	| 0249C4
 loc_024D08:
 	jsr	(Boss_MoveSprites).l	| 0249C8
-	jsr	(sub_027FE0).l	| 0249CE
+	jsr	(Boss_Stand).l	| 0249CE
 	tst.b	0x55(a0)	| 0249D4
 	bne.w	loc_024D48	| 0249D8
 	dc.w	0x117C,0xFFFF,0x0053	| 0249DC: move.b #$ff, $53(a0)
@@ -10036,7 +10057,7 @@ loc_024D08:
 	clr.b	0x51(a0)	| 024A04
 loc_024D48:
 	rts	| 024A08
-| Behaviour_CF_Init [C] behaviour $CF of table $03CE6A, not seen in the logged runs
+| Behaviour_CF_Init [C] behaviour $CF of table $03CE6A
 Behaviour_CF_Init:
 	jsr	(sub_029BD2).l	| 024A0A
 	tst.b	d0	| 024A10
@@ -10045,7 +10066,7 @@ Behaviour_CF_Init:
 	bra.w	loc_024DA0	| 024A1C
 loc_024D60:
 	jsr	(Boss_MoveSprites).l	| 024A20
-	jsr	(sub_027FE0).l	| 024A26
+	jsr	(Boss_Stand).l	| 024A26
 	tst.b	0x55(a0)	| 024A2C
 	bne.w	loc_024DA0	| 024A30
 	dc.w	0x117C,0xFFFF,0x0053	| 024A34: move.b #$ff, $53(a0)
@@ -10059,7 +10080,7 @@ loc_024D60:
 	clr.b	0x51(a0)	| 024A5C
 loc_024DA0:
 	rts	| 024A60
-| Behaviour_CE_Run [C] behaviour $CE of table $03D26A, shared by 2 numbers, not seen in the logged runs
+| Behaviour_CE_Run [C] behaviour $CE of table $03D26A, shared by 2 numbers
 Behaviour_CE_Run:
 	tst.b	0x7A(a0)	| 024A62
 	bne.w	loc_024DC8	| 024A66
@@ -10203,7 +10224,7 @@ loc_024FAE:
 	jsr	(Enemy_LandOrFall).l	| 024C7A
 loc_024FC0:
 	rts	| 024C80
-| Behaviour_D3_Init [C] behaviour $D3 of table $03CE6A, not seen in the logged runs
+| Behaviour_D3_Init [C] behaviour $D3 of table $03CE6A
 Behaviour_D3_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 024C82: move.b #$ff, $53(a0)
 	move.b	#0xFF,0x3F(a0)	| 024C88
@@ -10213,7 +10234,7 @@ Behaviour_D3_Init:
 	clr.b	0x7B(a0)	| 024C9C
 	clr.b	0x51(a0)	| 024CA0
 	rts	| 024CA4
-| Behaviour_D3_Run [C] behaviour $D3 of table $03D26A, not seen in the logged runs
+| Behaviour_D3_Run [C] behaviour $D3 of table $03D26A
 Behaviour_D3_Run:
 	tst.b	0x7A(a0)	| 024CA6
 	bne.w	loc_025026	| 024CAA
@@ -10611,7 +10632,7 @@ Lavicus_D7_Init:
 	bra.w	loc_025692	| 0252A4
 loc_0255E8:
 	jsr	(Boss_MoveSprites).l	| 0252A8
-	jsr	(sub_027FE0).l	| 0252AE
+	jsr	(Boss_Stand).l	| 0252AE
 	tst.b	0x55(a0)	| 0252B4
 	bne.w	loc_025692	| 0252B8
 	dc.w	0x117C,0xFFFF,0x0053	| 0252BC: move.b #$ff, $53(a0)
@@ -10816,7 +10837,7 @@ loc_0258FE:
 	dc.w	0x117C,0xFFFF,0x004D	| 0255DA: move.b #$ff, $4d(a0)
 loc_025920:
 	rts	| 0255E0
-| Behaviour_D9_Run [C] behaviour $D9 of table $03D26A, not seen in the logged runs
+| Behaviour_D9_Run [C] behaviour $D9 of table $03D26A
 Behaviour_D9_Run:
 	jsr	(Boss_AnimDone).l	| 0255E2
 	tst.b	d0	| 0255E8
@@ -10829,7 +10850,7 @@ Behaviour_D9_Run:
 	jsr	(Enemy_LandOrFall).l	| 025608
 loc_02594E:
 	rts	| 02560E
-| Behaviour_DA_Init [C] behaviour $DA of table $03CE6A, not seen in the logged runs
+| Behaviour_DA_Init [C] behaviour $DA of table $03CE6A
 Behaviour_DA_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 025610: move.b #$ff, $53(a0)
 	moveq	#0x2,d0	| 025616
@@ -10845,7 +10866,7 @@ Behaviour_DA_Init:
 	clr.b	0x7A(a0)	| 02564A
 	clr.b	0x51(a0)	| 02564E
 	rts	| 025652
-| Behaviour_DA_Run [C] behaviour $DA of table $03D26A, not seen in the logged runs
+| Behaviour_DA_Run [C] behaviour $DA of table $03D26A
 Behaviour_DA_Run:
 	tst.b	0x7A(a0)	| 025654
 	bne.w	loc_025A16	| 025658
@@ -10862,7 +10883,7 @@ Behaviour_DA_Run:
 	cmpi.w	#0x8,d7	| 025686
 	blt.w	loc_0259E4	| 02568A
 loc_0259CE:
-	jsr	(sub_0044D2).l	| 02568E
+	jsr	(Obj_MoveInBounds).l	| 02568E
 	jsr	(Obj_SetGround).l	| 025694
 	jsr	(Boss_PlaceSprites).l	| 02569A
 	bra.w	loc_025ABC	| 0256A0
@@ -10919,7 +10940,7 @@ loc_025AA0:
 	dc.w	0x117C,0xFFFF,0x0050	| 025776: move.b #$ff, $50(a0)
 loc_025ABC:
 	rts	| 02577C
-| Behaviour_DB_Init [C] behaviour $DB of table $03CE6A, not seen in the logged runs
+| Behaviour_DB_Init [C] behaviour $DB of table $03CE6A
 Behaviour_DB_Init:
 	movea.l	0x38(a0),a1	| 02577E
 	move.w	0xA(a1),d0	| 025782
@@ -10949,13 +10970,13 @@ loc_025B04:
 	move.w	#0x3C,0x7E(a0)	| 0257DC
 	clr.b	0x51(a0)	| 0257E2
 	rts	| 0257E6
-| Behaviour_DB_Run [C] behaviour $DB of table $03D26A, not seen in the logged runs
+| Behaviour_DB_Run [C] behaviour $DB of table $03D26A
 Behaviour_DB_Run:
 	tst.w	0x7E(a0)	| 0257E8
 	beq.w	loc_025B4E	| 0257EC
 	subq.w	#0x1,0x7E(a0)	| 0257F0
 	beq.w	loc_025B4E	| 0257F4
-	jsr	(sub_0044D2).l	| 0257F8
+	jsr	(Obj_MoveInBounds).l	| 0257F8
 	jsr	(Obj_SetGround).l	| 0257FE
 	jsr	(Boss_PlaceSprites).l	| 025804
 	bra.w	loc_025B54	| 02580A
@@ -12067,7 +12088,7 @@ loc_026B70:
 	move.b	#0xFF,0x51(a0)	| 026842
 loc_026B88:
 	rts	| 026848
-| Behaviour_EA_Init [C] behaviour $EA of table $03CE6A, not seen in the logged runs
+| Behaviour_EA_Init [C] behaviour $EA of table $03CE6A
 Behaviour_EA_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 02684A: move.b #$ff, $53(a0)
 	moveq	#0x8,d7	| 026850
@@ -12097,7 +12118,7 @@ loc_026BEA:
 	clr.b	0x7A(a0)	| 0268B8
 	clr.b	0x51(a0)	| 0268BC
 	rts	| 0268C0
-| Behaviour_EA_Run [C] behaviour $EA of table $03D26A, not seen in the logged runs
+| Behaviour_EA_Run [C] behaviour $EA of table $03D26A
 Behaviour_EA_Run:
 	moveq	#0x2,d0	| 0268C2
 	moveq	#0x0,d1	| 0268C4
@@ -12166,7 +12187,7 @@ loc_026CEE:
 	move.b	#0xFF,0x51(a0)	| 0269B4
 loc_026CFA:
 	rts	| 0269BA
-| Behaviour_EC_Init [C] behaviour $EC of table $03CE6A, not seen in the logged runs
+| Behaviour_EC_Init [C] behaviour $EC of table $03CE6A
 Behaviour_EC_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 0269BC: move.b #$ff, $53(a0)
 	moveq	#0x2,d0	| 0269C2
@@ -12188,7 +12209,7 @@ loc_026D36:
 	clr.b	0x51(a0)	| 026A0C
 loc_026D50:
 	rts	| 026A10
-| Behaviour_EC_Run [C] behaviour $EC of table $03D26A, not seen in the logged runs
+| Behaviour_EC_Run [C] behaviour $EC of table $03D26A
 Behaviour_EC_Run:
 	moveq	#0x2,d0	| 026A12
 	moveq	#0x0,d1	| 026A14
@@ -12238,7 +12259,7 @@ loc_026DEA:
 loc_026E1C:
 	cmpi.b	#0x1,0x7A(a0)	| 026ADC
 	bne.w	loc_026E76	| 026AE2
-	jsr	(sub_0044D2).l	| 026AE6
+	jsr	(Obj_MoveInBounds).l	| 026AE6
 	jsr	(Obj_SetGround).l	| 026AEC
 	move.l	0x24(a1),d0	| 026AF2
 	add.l	0x3C(a1),d0	| 026AF6
@@ -12306,7 +12327,7 @@ loc_026F26:
 	move.b	#0xFF,0x51(a0)	| 026BEC
 loc_026F32:
 	rts	| 026BF2
-| Behaviour_F0_Init [C] behaviour $F0 of table $03CE6A, not seen in the logged runs
+| Behaviour_F0_Init [C] behaviour $F0 of table $03CE6A
 Behaviour_F0_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 026BF4: move.b #$ff, $53(a0)
 	jsr	(Boss_MoveSprites).l	| 026BFA
@@ -12333,7 +12354,7 @@ loc_026F9C:
 	exg	a0,a2	| 026C5C
 	clr.b	0x51(a0)	| 026C5E
 	rts	| 026C62
-| Behaviour_F0_Run [C] behaviour $F0 of table $03D26A, not seen in the logged runs
+| Behaviour_F0_Run [C] behaviour $F0 of table $03D26A
 Behaviour_F0_Run:
 	jsr	(Boss_AnimDone).l	| 026C64
 	tst.b	d0	| 026C6A
@@ -12534,7 +12555,7 @@ loc_0272A0:
 	beq.w	loc_0272C6	| 026F64
 	subq.w	#0x1,0x7E(a0)	| 026F68
 	beq.w	loc_0272C6	| 026F6C
-	jsr	(sub_0044D2).l	| 026F70
+	jsr	(Obj_MoveInBounds).l	| 026F70
 	jsr	(Obj_SetGround).l	| 026F76
 	jsr	(Boss_PlaceSprites).l	| 026F7C
 	bra.w	loc_0272D6	| 026F82
@@ -12646,7 +12667,7 @@ loc_027446:
 	jsr	(Enemy_LandOrFall).l	| 027112
 loc_027458:
 	rts	| 027118
-| Behaviour_F5_Init [C] behaviour $F5 of table $03CE6A, not seen in the logged runs
+| Behaviour_F5_Init [C] behaviour $F5 of table $03CE6A
 Behaviour_F5_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 02711A: move.b #$ff, $53(a0)
 	jsr	(Boss_MoveSprites).l	| 027120
@@ -12668,7 +12689,7 @@ Behaviour_F5_Init:
 	clr.b	0x7B(a0)	| 02716E
 	clr.b	0x51(a0)	| 027172
 	rts	| 027176
-| Behaviour_F5_Run [C] behaviour $F5 of table $03D26A, not seen in the logged runs
+| Behaviour_F5_Run [C] behaviour $F5 of table $03D26A
 Behaviour_F5_Run:
 	movea.l	0x38(a0),a2	| 027178
 	exg	a0,a2	| 02717C
@@ -12856,11 +12877,11 @@ loc_027784:
 	move.b	#0xFF,0x50(a0)	| 02746C
 loc_0277B2:
 	rts	| 027472
-| Behaviour_F7_Init [C] behaviour $F7 of table $03CE6A, not seen in the logged runs
+| Behaviour_F7_Init [C] behaviour $F7 of table $03CE6A
 Behaviour_F7_Init:
 	jsr	(Boss_MoveSprites).l	| 027474
 	jsr	(sub_028BEE,pc)	| 02747A
-	jsr	(sub_027FE0).l	| 02747E
+	jsr	(Boss_Stand).l	| 02747E
 	tst.b	0x55(a0)	| 027484
 	bne.w	loc_0277F4	| 027488
 	dc.w	0x117C,0xFFFF,0x0053	| 02748C: move.b #$ff, $53(a0)
@@ -12876,7 +12897,7 @@ loc_0277F4:
 | Behaviour_F8_Init [C] behaviour $F8 of table $03CE6A, not seen in the logged runs
 Behaviour_F8_Init:
 	jsr	(Boss_MoveSprites).l	| 0274B6
-	jsr	(sub_027FE0).l	| 0274BC
+	jsr	(Boss_Stand).l	| 0274BC
 	tst.b	0x55(a0)	| 0274C2
 	bne.w	loc_027832	| 0274C6
 	dc.w	0x117C,0xFFFF,0x0053	| 0274CA: move.b #$ff, $53(a0)
@@ -12889,7 +12910,7 @@ Behaviour_F8_Init:
 	clr.b	0x7C(a0)	| 0274EE
 loc_027832:
 	rts	| 0274F2
-| Behaviour_F7_Run [C] behaviour $F7 of table $03D26A, not seen in the logged runs
+| Behaviour_F7_Run [C] behaviour $F7 of table $03D26A
 Behaviour_F7_Run:
 	tst.b	0x7A(a0)	| 0274F4
 	bne.w	loc_027866	| 0274F8
@@ -12934,7 +12955,7 @@ loc_0278CA:
 loc_0278DC:
 	cmpi.b	#0x2,0x7A(a0)	| 02759C
 	bne.w	loc_027932	| 0275A2
-	jsr	(sub_028CFA,pc)	| 0275A6
+	jsr	(Boss_NormalPalette,pc)	| 0275A6
 	jsr	(sub_028856,pc)	| 0275AA
 	move.l	d0,-(a7)	| 0275AE
 	jsr	(sub_028B3A,pc)	| 0275B0
@@ -13130,7 +13151,7 @@ Frogger_FC_Run:
 	jsr	(Math_AngleToVector).l	| 02787E
 	move.l	d0,0x16(a0)	| 027884
 	move.l	d1,0x1A(a0)	| 027888
-	jsr	(sub_0044D2).l	| 02788C
+	jsr	(Obj_MoveInBounds).l	| 02788C
 	jsr	(Obj_SetGround).l	| 027892
 	jsr	(Boss_PlaceSprites).l	| 027898
 	bra.w	loc_027CAC	| 02789E
@@ -13181,7 +13202,7 @@ loc_027C9A:
 	moveq	#0x2,d0	| 02795A
 	jsr	(Obj_FreeSprites).l	| 02795C
 	clr.b	(0.w,a0)	| 027962
-	jsr	(sub_004318).l	| 027966
+	jsr	(Boss_Unregister).l	| 027966
 loc_027CAC:
 	rts	| 02796C
 | Behaviour_FD_Init [C] behaviour $FD of table $03CE6A, not seen in the logged runs
@@ -13398,7 +13419,7 @@ loc_027F80:
 	moveq	#0x2,d0	| 027C5E
 	jsr	(Obj_FreeSprites).l	| 027C60
 	clr.b	(0.w,a0)	| 027C66
-	jsr	(sub_004318).l	| 027C6A
+	jsr	(Boss_Unregister).l	| 027C6A
 	tst.b	(bBossCount-A5_BASE,a5)	| 027C70
 	beq.w	loc_027FBE	| 027C74
 	dc.w	0x1B7C,0xFFFF,0x905E	| 027C78: move.b #$ff, -$6fa2(a5)
@@ -13416,7 +13437,8 @@ Common_FF_Run:
 	jsr	(Obj_FreeSprites).l	| 027C94
 	clr.b	(0.w,a0)	| 027C9A
 	rts	| 027C9E
-sub_027FE0:
+| Boss_Stand [C] stands still for half a second
+Boss_Stand:
 	tst.b	0x55(a0)	| 027CA0
 	bne.w	loc_02800E	| 027CA4
 	move.w	#0x0,d7	| 027CA8
@@ -13461,7 +13483,8 @@ loc_02807C:
 loc_028080:
 	rts	| 027D40
 	rts	| 027D42
-sub_028084:
+| Boss_AfterMove [C] end of a move: back to the choice of behaviours
+Boss_AfterMove:
 	move.w	0xA(a0),d0	| 027D44
 	move.w	0xE(a0),d1	| 027D48
 	jsr	(Bg_GetTerrain).l	| 027D4C
@@ -13520,7 +13543,8 @@ sub_02813C:
 	dc.w	0x117C,0xFFFF,0x0051	| 027E18: move.b #$ff, $51(a0)
 loc_02815E:
 	rts	| 027E1E
-sub_028160:
+| Boss_CheckEnergy [C] energy 0: $FE, or $FB for the head of Eifflelyte; else BossLowEnergy
+Boss_CheckEnergy:
 	cmpi.w	#0x0,0x3C(a0)	| 027E20
 	bgt.w	loc_0281B8	| 027E26
 	cmpi.w	#0x0,0x5C(a0)	| 027E2A
@@ -13676,7 +13700,7 @@ loc_02830C:
 	clr.b	0x51(a1)	| 02804C
 	clr.b	0x50(a1)	| 028050
 	move.b	#0xFF,(0.w,a1)	| 028054
-	jsr	(sub_004252).l	| 02805A
+	jsr	(Boss_Register).l	| 02805A
 	movea.l	a1,a2	| 028060
 	exg	a2,a0	| 028062
 	moveq	#0x2,d0	| 028064

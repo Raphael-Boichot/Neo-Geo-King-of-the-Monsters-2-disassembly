@@ -16,8 +16,8 @@ BOSSES = {3: 'Clawhead', 4: 'Frogger', 5: 'AquaSlug', 6: 'Eifflelyte', 7: 'Beetl
 TABLES = [
     (0x0420DC, 95, 'Step_{n}_Init', 'player action step'), (0x042258, 95, 'Step_{n}_Run', 'player action step'),
     (0x03D2DA, 256, '{who}_{n}_Init', 'behaviour'), (0x03D6DA, 256, '{who}_{n}_Run', 'behaviour'),
-    (0x03DADA, 41, 'HitReaction_{n}_Init', 'behaviour of an enemy or boss that was hit'),
-    (0x03DB7E, 41, 'HitReaction_{n}_Run', 'behaviour of an enemy or boss that was hit'),
+    (0x03DADA, 41, 'Entry_{n}_Init', 'way in of an enemy or boss'),
+    (0x03DB7E, 41, 'Entry_{n}_Run', 'way in of an enemy or boss'),
     (0x01D0E2, 30, 'ScenerySetup_{n}_Init', 'setup script value'), (0x01D15A, 30, 'ScenerySetup_{n}_Run', 'setup script value'),
     (0x01D1D2, 16, 'SceneryEvent_{n}_Init', 'behaviour script value'), (0x01D212, 16, 'SceneryEvent_{n}_Run', 'behaviour script value'),
     (0x0428A8, 23, 'Fx_{n}_Init', 'effect'), (0x042904, 23, 'Fx_{n}_Run', 'effect'),

@@ -313,7 +313,7 @@ addr,name,tag,note
 10B1DF,bBossFight,C,"0 stage, $0F the boss comes, $FF boss fight"
 10B1E0,bScrollLock,C,"bit 0 down, 1 up, 2 left, 3 right: the camera may not move that way"
 10B1E1,bBgFullRedraw,C,$FF: draw the whole background
-10B1E2,aHoleMap,C,"128 longs, one per 16-pixel column: a bit for each hole in the ground (battles 4 and 6)"
+10B1E2,aHighGround,C,"128 longs, one per 16-pixel column: a bit set where the ground is 48 pixels higher (backgrounds 3 and 5)"
 10FD88,bSetTime,C,setting BATTLE TIME
 10FD8A,bSetHero,C,setting HERO (lives)
 10FD8B,bSetContinue,C,setting CONTINUE

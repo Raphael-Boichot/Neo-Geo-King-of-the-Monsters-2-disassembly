@@ -374,7 +374,7 @@ start,end,row,index,tag,fields
 04BA28,04C4B4,lists 04BA28 13,,C,"scenery lists: type, x, y"
 04C4C4,04C686,8w,,C,first step of each player action (row of ActionSteps)
 04C686,04C946,8b,1,C,steps of a player action
-04C966,04CE06,2w l,,I,"x to reach, time, value"
+04C966,04CE06,4w,,C,"x to reach, command (bit 15: no monster choice), two arguments (docs/stage_scripts.md)"
 04CE06,04CE0E,8w,,C,words (read at $000D3C)
 04CE0E,04DA56,8b,1,C,"object type, entry script, move set, hit reactions ... byte 6 = item (docs/enemies.md)"
 04DA56,04DBA6,8b,1,C,behaviours

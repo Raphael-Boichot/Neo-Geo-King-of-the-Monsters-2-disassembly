@@ -44,6 +44,7 @@ started with 64 energy in the prototype and 32 in the older revision and retail.
 
 - The title screen clears the hidden tool selector and the debug switches (`$0011B6`) in all but the prototype. No use was seen: in MAME they were already 0 when the title appeared, in both builds (C).
 - Pause, and with it the hidden tools, now needs a player in the game (`$00057A`, `$0005C4`, `$000630`) (C for the code).
+- The [scenes between the fights](stage_scripts.md) have 24 commands instead of 25: command `$18` (`StageCmd_18_WaitTimer`) and its only line (battle 1, line 3) are not there. Eighteen more lines lock the monster choice of a second player in the later builds, plus one line that starts an effect (C for the data).
 - Two scenery events wait for step `$16` of the scene script (`$021ADC`, `$021FC8`) (C for the code).
 - The end of a boss, a floating enemy (`$037690` to `$0377B8`) and an enemy that reacts to grabs (`$036696`) were reworked (I).
 - Several animations of the three monsters moved to other action numbers, for example `$6E` to `$3C` (C).

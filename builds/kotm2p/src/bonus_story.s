@@ -243,7 +243,7 @@ GameStep_BonusSeaPlaySetup:
 	and.w	(wBackground-A5_BASE,a5),d0	| 00B47C
 	moveq	#0x0,d1	| 00B480
 	moveq	#0x0,d2	| 00B482
-	jsr	(sub_00583E).l	| 00B484
+	jsr	(Bg_Restart).l	| 00B484
 	move.w	#0x47,(wSoundCode-A5_BASE,a5)	| 00B48A
 	jsr	(Sound_Request).l	| 00B490
 	cmpi.b	#0xFF,(bStateP1-A5_BASE,a5)	| 00B496
@@ -399,7 +399,7 @@ GameStep_BonusRockPlaySetup:
 	and.w	(wBackground-A5_BASE,a5),d0	| 00B71E
 	moveq	#0x0,d1	| 00B722
 	move.w	#0xD00,d2	| 00B724
-	jsr	(sub_00583E).l	| 00B728
+	jsr	(Bg_Restart).l	| 00B728
 	move.w	#0x47,(wSoundCode-A5_BASE,a5)	| 00B72E
 	jsr	(Sound_Request).l	| 00B734
 	jsr	(Random_Byte).l	| 00B73A
@@ -1051,7 +1051,7 @@ loc_00C244:
 	move.w	#0x7,d0	| 00C0B8
 	move.w	#0x0,d1	| 00C0BC
 	move.w	#0xA00,d2	| 00C0C0
-	jsr	(sub_00583E).l	| 00C0C4
+	jsr	(Bg_Restart).l	| 00C0C4
 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 00C0CA
 	jsr	(LSP_1ST).l	| 00C0D0
 	jsr	(Fix_ClearScreen).l	| 00C0D6
@@ -1798,7 +1798,7 @@ Story_0E_Setup:
 | Story_0E_Update [C] story step $0E of table $041468
 Story_0E_Update:
 	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 00CA76
-	jsr	(sub_004440).l	| 00CA7A
+	jsr	(Sprite_AnimRunning).l	| 00CA7A
 	tst.w	d0	| 00CA80
 	bne.w	loc_00CC22	| 00CA82
 	jsr	(sub_00D2A2).l	| 00CA86
@@ -2117,7 +2117,7 @@ sub_00D046:
 loc_00D052:
 	moveq	#0x7,d0	| 00CEC6
 	move.w	#0xA08,d2	| 00CEC8
-	jsr	(sub_00583E).l	| 00CECC
+	jsr	(Bg_Restart).l	| 00CECC
 	rts	| 00CED2
 sub_00D060:
 	move.w	#0x280,d0	| 00CED4
@@ -2620,7 +2620,7 @@ Select_00_Setup:
 	moveq	#0x7,d0	| 00D586
 	move.w	#0x140,d1	| 00D588
 	move.w	#0xA08,d2	| 00D58C
-	jsr	(sub_00583E).l	| 00D590
+	jsr	(Bg_Restart).l	| 00D590
 	jsr	(sub_00DC36).l	| 00D596
 	tst.b	(bSelectAgain-A5_BASE,a5)	| 00D59C
 	beq.w	loc_00D758	| 00D5A0
@@ -3801,7 +3801,7 @@ sub_00E7D4:
 	lea.l	(sprPool1_5-A5_BASE,a5),a1	| 00E650
 	moveq	#0x2,d7	| 00E654
 loc_00E7E2:
-	jsr	(sub_004440).l	| 00E656
+	jsr	(Sprite_AnimRunning).l	| 00E656
 	tst.w	d0	| 00E65C
 	beq.w	loc_00E7FA	| 00E65E
 	lea.l	-0x80(a1),a1	| 00E662
@@ -3935,7 +3935,7 @@ GameStep_EndingSetup:
 	move.w	#0x7,d0	| 00E83C
 	move.w	#0x0,d1	| 00E840
 	move.w	#0xA00,d2	| 00E844
-	jsr	(sub_00583E).l	| 00E848
+	jsr	(Bg_Restart).l	| 00E848
 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 00E84E
 	jsr	(LSP_1ST).l	| 00E854
 	jsr	(PalFx_Clear).l	| 00E85A
@@ -3962,7 +3962,7 @@ sub_00EA3A:
 	beq.w	loc_00EA50	| 00E8B2
 	tst.b	(bQuake-A5_BASE,a5)	| 00E8B6
 	bne.w	loc_00EA50	| 00E8BA
-	jsr	(sub_0060A8).l	| 00E8BE
+	jsr	(Camera_QuakeStrong).l	| 00E8BE
 loc_00EA50:
 	rts	| 00E8C4
 sub_00EA52:
@@ -4298,7 +4298,7 @@ loc_00EEC8:
 	move.w	#0x7,d0	| 00ED3C
 	move.w	#0x640,d1	| 00ED40
 	move.w	#0x0,d2	| 00ED44
-	jsr	(sub_00583E).l	| 00ED48
+	jsr	(Bg_Restart).l	| 00ED48
 	move.w	#0x3,(wPalFxType-A5_BASE,a5)	| 00ED4E
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00ED54
 	move.w	#0xAF,(wPalFxPalette-A5_BASE,a5)	| 00ED5A
@@ -4433,7 +4433,7 @@ loc_00F078:
 	move.w	#0x7,d0	| 00EEEC
 	move.w	#0x500,d1	| 00EEF0
 	move.w	#0xA00,d2	| 00EEF4
-	jsr	(sub_00583E).l	| 00EEF8
+	jsr	(Bg_Restart).l	| 00EEF8
 	jsr	(sub_00F09A,pc)	| 00EEFE
 	jsr	(sub_00F148,pc)	| 00EF02
 	move.w	#0x41,(bScene1A-A5_BASE,a5)	| 00EF06

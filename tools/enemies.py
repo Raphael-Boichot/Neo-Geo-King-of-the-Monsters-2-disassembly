@@ -86,9 +86,9 @@ class Rom:
     def moves(self, n):
         """sequence numbers a type can choose: (normal, while held or gripping)"""
         t = self.type(n)
-        if t[0] == 8:                       # byte 6 is the set of the second shape of Eifflelyte
+        if t[0] == 8:                       # byte 6 is the set of the second shape of Eifflelyte and Famardy (+$59 set)
             return [[self.word(base + 64 * self.data[SETS + 2 * k + j] + 2 * i) for i in range(32)]
-                    for k in ((t[4], t[6]) if t[1] == 6 else (t[4],)) for j, base in ((0, BOSS_A), (1, BOSS_B))]
+                    for k in ((t[4], t[6]) if t[1] in (6, 9) else (t[4],)) for j, base in ((0, BOSS_A), (1, BOSS_B))]
         a, b = self.data[SETS + 2 * t[4]], self.data[SETS + 2 * t[4] + 1]
         return [[self.word(base + 32 * s + 2 * i) for i in range(16)] for base, s in ((ENEMY_A, a), (ENEMY_B, b))]
 
@@ -152,8 +152,6 @@ def closure(rom):
     for n in set(placed(rom)[0]) | egg:
         t = rom.type(n)
         who = BOSSES.get(t[1], f'type ${t[1]:02X}') if t[0] == 8 else f'type ${t[1]:02X}'
-        for b in rom.entry(t[3]):
-            used[b].add(who)
         for seqs in rom.moves(n):
             for s in seqs:                  # 0 and 1 fill the unused places
                 for b in rom.sequence(s) if 1 < s < (REACTIONS - SEQUENCES) // 8 else []:
@@ -170,6 +168,11 @@ def closure(rom):
             for b in rom.data[HIT_ENEMY + 8 * (t[1] - 10):][:8]:
                 if b:
                     used[b].add(who)
+    # the 15 parts of Famardy: created at $0297C6 with type $25 and set $0E, not from an enemy number
+    parts = [rom.word(ENEMY_A + 32 * rom.data[SETS + 2 * 0x0E] + 2 * i) for i in range(16)]
+    for b in [b for s in parts if 1 < s < (REACTIONS - SEQUENCES) // 8 for b in rom.sequence(s)] + \
+            [b for b in rom.data[HIT_ENEMY + 8 * (0x25 - 10):][:8] if b]:
+        used[b].add('parts of Famardy')
     return used, live_code(rom, used)
 
 

@@ -62,24 +62,38 @@ addr,name,tag,note
 00347E,Tool8_SpriteViewer,C,hidden viewer: steps through the frames of a sprite block (forced in MAME)
 0037C0,Tool7_SpriteViewer,C,hidden viewer of any sprite picture number (forced in MAME)
 003A72,Fix_PrintHex,C,prints word d1 as 4 hex digits at fix address d0
+003AA6,ToolSprite_Animate,C,as Sprite_Animate for the sprite viewers
 003B3E,Sprite_SetFrame,C,"tile list, size and offset of the current frame of picture +$04"
+003BB6,ToolSprite_SetSpeed,C,duration of the frames of picture +$04
+003BDA,ToolSprite_SetOrigin,C,origin of picture +$04 and its first frame
+003C02,ToolSprite_SetTiles,C,address and length of the tile list from the size of the frame
 003D14,Obj_Alloc,C,"finds a free object block in pool d0: a1 = block, d0 = index or -1"
 003D4A,Sprite_Alloc,C,"finds a free $80-byte sprite block in pool d0: a1 = block, d0 = index or -1"
 003D88,ObjPoolTable,C,address and count - 1 of each object pool
 003DB8,SpritePoolTable,C,address and count - 1 of each sprite pool
 003DE8,Math_AngleTo,I,"angle from point (d2,d3) to point (d0,d1)"
 003F44,Math_AngleToVector,C,"angle d0 and speed d1 to d0 = x speed, d1 = y speed (system ROM sine table)"
-003FD4,Bg_GetTerrain,I,reads the fix or background tile under a point and returns its terrain type
+003FD4,Bg_GetTerrain,C,"reads in the video memory the front background tile under d0,d1 and returns its flags (docs/drawing.md)"
 004074,Obj_GetSprite,C,a1 = sprite block number d1 of object a0 in pool d0; d0 = -1 when it has none
 0040C2,Obj_FreeSprites,C,"frees the 8 sprites of object a0, d0 = sprite pool"
 0040FA,Obj_FreeSprite,C,frees sprite block d1 of object a0
 004158,Player_Nearest,C,a1 = the player alone or the closest in x to object a0
+0041A8,Player_Other,C,"a1 = the player that object a0 does not aim at, or the only one there"
+0041DA,Obj_TurnTo,C,turns the angle +$24 towards d0 by d1 at most
+004252,Boss_Register,C,"puts boss a1 in lBossObjects: ripples, timer, text and music of the battle"
+004318,Boss_Unregister,C,takes boss a0 out of lBossObjects; the last one ends the battle
 0043AA,Grapple_Chance,C,d0 = -1 when the frame counter picks a set bit of the mask for this enemy and difficulty
 0043F0,GrappleMaskByDifficulty,C,6 enemy types x 8 difficulties: mask number
 004420,GrappleMasks,C,"8 masks of 32 bits, 30 to 12 bits set"
-00483E,Bg_AddHole,I,"copies hole shape d2 to the hole map $10B1E2 at d0,d1 (backgrounds 3 and 5)"
-00487C,Obj_SetGround,I,"height of object a0: $30 above a hole of the map $10B1E2, else not below 0"
-0048D6,Bg_HoleHeight,I,"d0 = $30 if the point d0,d1 is on a hole, else 0"
+004440,Sprite_AnimRunning,C,"d0 = 0 when sprite a1 shows the end of its last frame, else -1"
+004464,Obj_MoveInTerrain,C,moves object a0 by its speeds where the terrain lets it
+0044D2,Obj_MoveInBounds,C,"as Obj_MoveInTerrain, also stopped by scenery and the edges of the screen; three quarters of the speed in deep water"
+0047E8,Bg_LoadHighGround,C,fills aHighGround for backgrounds 3 and 5
+00483E,Bg_PatchHighGround,C,"replaces columns of aHighGround by patch d2 at d0,d1 (backgrounds 3 and 5)"
+00487C,Obj_SetGround,C,"height of object a0: 48 on high ground (aHighGround), else not below 0"
+0048D6,Bg_GroundHeight,C,"d0 = 48 if the point d0,d1 is on high ground, else 0"
+004918,Obj_LostGround,C,d0 = -1 when the height of a0 no longer fits the high ground under it
+004968,Point_LostGround,C,"as Obj_LostGround for x d0, y d1, height d2; called by nobody"
 0049B4,Random_Byte,C,d0 = next byte of RandomTable
 004A48,Video_SetAutoAnim,C,writes the auto-animation speed to REG_LSPCMODE
 004A68,Score_Add,C,"adds the BCD points at $1013CE to player d0, updates the high score"
@@ -89,29 +103,56 @@ addr,name,tag,note
 004C26,Bg_DrawAll,C,redraws both backgrounds around the camera
 004C8E,Bg_QueueTiles,I,queues a row or column of background tiles for direction wBgDirection
 004CFC,Bg_UploadTiles,I,VBlank: writes the queued tiles to video memory
+004DE6,Bg_UploadQueue,C,VBlank: up to 32 columns or rows of new background tiles
+004EF4,Bg_ShowColumns,C,shows the 21 columns of each plane that are on the screen
 0051F2,Bg_ScreenNumber,C,"d3 = number of the 320 x 256 screen at d1,d2 in the map of the background, 0 none"
+005236,Bg_BlockAddress,C,"a4 = tiles of screen d3 at d1,d2"
 005388,Bg_CrushGround,C,changes the ground tiles under object a0 and the parts joined to them
 0054B2,Bg_QueueCrush,I,queues one ground tile for Bg_CrushTiles
 00553E,Bg_CrushTiles,C,VBlank: ground tile + 1 and darker palette where a monster steps
+0055AA,Bg_QueuePatch,C,"asks for background part d2 at d0,d1"
 0055E4,Bg_DrawPatches,C,VBlank: writes the replaced background parts
 005640,Bg_Setup,I,"selects background d0 and sets the camera to d1, d2"
+00583E,Bg_Restart,C,as Bg_Setup without the players and the music
 005906,Camera_Update,C,moves both cameras and queues the tiles that come on screen
 005B44,Camera_GetDirections,C,"d0 = scroll directions allowed on the screen at d1,d2, d0 = background 0 or 1"
 005B8C,Camera_Follow,C,"front camera: middle of the players and bosses, speed and limits"
 005EF8,Camera_FollowBack,C,back camera: follows the front one or moves by itself
 006008,Obj_HeavyLanding,I,"a monster lands: sound, quake, crushed ground and dust"
+0060A8,Camera_QuakeStrong,C,starts the 24-frame quake
+0060CC,Obj_QuakeLanding,C,"starts the 51-frame quake, crushes the ground and throws four pieces"
+00612A,Camera_QuakeLong,C,starts the 51-frame quake
+00614E,Camera_QuakeStop,C,stops the quake and puts the camera back
 00616C,Camera_Quake,C,moves the camera along the quake table
 00621A,SpriteList_Clear,I,empties the draw order list at $1065EA
+006238,SpriteList_BuildVisible,C,"as SpriteList_Build, blocks out of the screen left out, order by y then depth +$46"
 006380,SpriteList_Build,I,sorts the active sprite blocks into the draw order list
 00644E,SpriteList_Prepare,I,animates the 112 sprite blocks and marks the list ready
 0064B4,SpriteList_Draw,I,VBlank part of the sprite drawing
+0064CA,Sprite_WriteTiles,C,"tiles of one sprite block, mirrored or not, blank under the shrunk part"
+00662E,Sprite_WriteShape,C,"zoom, y, chain and x of one sprite block"
 006B50,Sprite_UpdateAll,C,animates the 112 sprite blocks
 006B70,Sprite_Animate,C,"next frame of a block, or new action when +$4D is set"
 006C1C,Sprite_LoadFrame,C,frame of the current picture
 006C9E,Sprite_SetAction,C,"picture, speed, offset and boxes from type +$02 and action +$04"
+006E1E,Sprite_SetTiles,C,address and length of the tile list from the size of the frame
+006E58,Hit_Update,C,"hits of the frame: player 1 and first boss on even frames, player 2 and second boss on odd ones"
+006EB6,Hit_PlayerSprites,C,tests the sprites of a player and of its shots
+006F1C,Hit_BossSprites,C,tests the sprites of a boss against the scenery
 00738E,Hit_TestSprites,I,does the attack box of sprite a0 touch the body box of sprite a1
+00755E,Hit_TouchBoss,C,"contact of a player with an enemy or boss: grapple, or pushed back"
+0076BC,Hit_TouchScenery,C,contact with one scenery sprite
+0079B6,Hit_AllScenery,C,Hit_TouchScenery for the 32 scenery sprites
+0079F6,Hit_AreaP1,C,attack box of an area move of player 1 against enemies and scenery
+007A7A,Hit_AreaP2,C,attack box of an area move of player 2 against enemies and scenery
+007BA8,Scenery_BlockedWays,C,"d1 = directions left open by the scenery: 1 up, 2 down, 4 left, 8 right"
+007D54,Hit_ChooseReaction,C,what a player does after a hit
+007F90,Grapple_Start,C,"puts both monsters face to face: player actions 5 or 6, boss behaviours $B0 or $B1, sound $1571"
 008136,Grapple_Reverse,I,the held side becomes the holder
+0082B4,Hit_TellTarget,C,"writes the attacker and the kind of hit in the target: +$66, +$67, +$68"
+00830E,Hit_Damage,C,energy taken by a hit
 008478,Hit_TakeEnergy,C,removes the energy of a hit of a0 from a3 (table $05C752 for players)
+008584,Hit_Score,C,points of a hit
 008660,PalFx_Upload,C,VBlank: copies the palettes changed by the effects to palette RAM
 0086AE,PalFx_Clear,C,stops the 32 palette effects
 0086D0,PalFx_Update,C,"runs the 32 palette effects (fades, flashes)"
@@ -290,15 +331,47 @@ addr,name,tag,note
 00F11E,Sprite_Init,C,makes sprite block a0 active with default flags
 0100F6,GameStep_28_Setup,I,"step 28, after the ending"
 010144,GameStep_28_Update,I,"step 28, after the ending"
+0111E0,Player1_Update,C,player 1 and its double: one step of the action
+01122E,Player2_Update,C,player 2 and its double: one step of the action
+01127C,Player_ChooseAction,C,"new action from the buttons, the scroll and the counters of the player"
 011558,ChargeButtonMask,C,"buttons that can be held for a special move at power level 0, 1, 2, 3"
 01155C,Player_RunAction,C,runs the current step of the player action
 01161A,Player_ClampToScreen,I,keeps the player inside the screen
+0117E6,Player_SandPull,C,"battle 4: the three sand pits pull the player, action $18 in the middle"
 011984,Player_AllocSprite,C,Sprite_Alloc in the pool of player a0
 01199A,Player_AllocSpriteForced,C,"as Player_AllocSprite, frees the sprites of the player if the pool is full"
 011A24,Player_GetSprite,C,a1 = sprite d1 of player a0
 011A3A,Player_FreeSprites,C,frees the sprites of player a0
 011A54,Player_InitObject,I,links a new object to its owner and copies position and palette
 011AAE,Player_InitSprite,C,"sprite a1 takes type, side and position of player a0"
+011B06,Player_CheckEnergy,C,action $32 (beaten) when the energy is 0
+011F00,StageScript_Update,C,"next line of the stage script when a player is far enough, else runs the current command"
+011FDA,StageCmd_00_End,C,stage command $00: nothing
+011FDC,StageCmd_01_MovePlayers,C,"stage command $01: players walk to the point, no joystick; the 2 x is 32 less, y 32 more for player 2"
+0122EE,StageCmd_02_Pads,C,stage command $02: joystick values given to the players for one frame
+012324,StageCmd_03_NoWayBack,C,stage command $03: left limit of the scroll = the camera
+012338,StageCmd_04_MoveCamera,C,"stage command $04: camera goes to x, y ($FFFF: unchanged)"
+01243A,StageCmd_05_MoveUpWater,C,"stage command $05: as 1, players come out of the water"
+01246A,StageCmd_06_MoveDownWater,C,"stage command $06: as 1, players sink in the water"
+01249A,StageCmd_07_Wait,C,stage command $07: waits; second argument: scroll and invincibility left on or off
+0124EC,StageCmd_08_RockWalls,C,stage command $08: starts the two walls of effect $06 and a scroll downwards
+01252A,StageCmd_09_Whirlwind,C,"stage command $09: waits for the camera, then effect $09 in the middle"
+01258E,StageCmd_0A_Actions,C,stage command $0A: sets the actions of players 1 and 2
+0126B0,StageCmd_0B_PaletteFx,C,stage command $0B: starts a palette effect
+0126CE,StageCmd_0C_PaletteBlink,C,stage command $0C: starts palette effect 8 with values of a table
+012708,StageCmd_0D_PaletteFxStop,C,stage command $0D: stops a palette effect
+012720,StageCmd_0E_Background,C,"stage command $0E: the same background again at x, y"
+012738,StageCmd_0F_WaitBossCount,C,stage command $0F: waits until the number of bosses is the argument
+01275E,StageCmd_10_WaitBossBehaviour,C,stage command $10: waits until a boss runs a behaviour ($FC: and is at the right)
+01280C,StageCmd_11_Texts,C,stage command $11: starts and stops a text
+012836,StageCmd_12_Sound,C,stage command $12: plays one or two sounds
+012872,StageCmd_13_WaitText,C,stage command $13: waits for a time and for the end of a text
+0128A8,StageCmd_14_PlayerPalettes,C,stage command $14: palette effect on the players
+0128BE,StageCmd_15_Effect,C,stage command $15: creates effect n with argument
+0128DC,StageCmd_16_WaitBossReady,C,stage command $16: waits until a boss has finished its way in
+01291E,StageCmd_17_LoadColumn,C,stage command $17: creates the enemies and scenery of the column
+012930,StageCmd_18_WaitTimer,C,stage command $18: waits until the battle timer stops
+0129B2,Player_LavaDamage,C,1 energy every 4 s on ground with bit 11 (lava)
 012C38,Player_SoundByMonster,C,requests the sound of table a4 for the monster of player a0
 012D56,Step_40_Init,C,player action step $40 of table $0420DC
 012E10,Step_40_Run,C,player action step $40 of table $042258
@@ -490,7 +563,15 @@ addr,name,tag,note
 01BC38,Enemy_SpawnColumn,C,creates the enemies listed for the current stage column
 01BDC2,Enemy_SpawnWave,C,creates the enemies of the next step of the wave list
 01BF3C,Enemy_PoolUpdate,C,runs the 16 objects of pool 2 and lifts the waits when they are gone
+01BFBE,Enemy_Update,C,"one frame of an enemy or boss: way in, then sequences of behaviours"
 01C076,Enemy_LandOrFall,I,end of a fall: over a hole the object falls further
+01C0F8,Enemy_StartEntry,C,way-in script +$4A and first sprites
+01C1DC,Enemy_NextSequence,C,draws the next sequence of behaviours
+01C1FE,Enemy_RunEntry,C,runs the way in +$52
+01C234,Enemy_TakeHit,C,"sequence of behaviours after a hit, by attacker and kind"
+01C38C,Enemy_RunBehaviour,C,runs behaviour +$52
+01C3E4,Enemy_OffScreen,C,an enemy that stays 5 s out of the screen is removed (behaviour $FF)
+01C44C,Enemy_NextBehaviour,C,next number of the sequence in +$52
 01C5AC,Random_FromVBlank,C,d0 = RandomTable[(d0 + VBlank count) & $FF]
 01C5C4,Obj_Clear,C,clears the $80 bytes of object a1
 01C5D4,Enemy_BlowUpAll,C,"when bBlowUpEnemies is set, marks the enemies on screen as destroyed"
@@ -504,6 +585,15 @@ addr,name,tag,note
 01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
 01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
 01CBA6,Scenery_PlaceNear,I,creates the waiting scenery that comes near the screen
+01CCE0,Scenery_Update,C,creates and runs the scenery
+01CD0C,Scenery_UpdateOne,C,"one frame of a scenery object: set-up, then behaviours, or its destruction"
+01CD82,Scenery_StartSetup,C,set-up script +$4A and first sprite
+01CDE2,Scenery_StartBehaviour,C,behaviour script +$46
+01CE00,Scenery_CheckHit,C,once hit: steps of BuildingSteps
+01CE3E,Scenery_RunSetup,C,runs set-up step +$52
+01CE60,Scenery_RunBehaviour,C,runs behaviour +$52
+01CE82,Scenery_PutAway,C,far from the screen: back in tSceneryWaiting
+01CF0A,Scenery_NextStep,C,next number of the script in +$52
 01CF3A,BuildingSteps,I,"8 bytes per building type, copied to object +$28"
 01D252,ScenerySetup_00_Init,C,setup script value $00 of table $01D0E2
 01D25C,ScenerySetup_03_Init,C,setup script value $03 of table $01D0E2
@@ -538,164 +628,168 @@ addr,name,tag,note
 01D514,ScenerySetup_01_Run,C,setup script value $01 of table $01D15A
 01D520,ScenerySetup_02_Init,C,setup script value $02 of table $01D0E2
 01D5DC,ScenerySetup_02_Run,C,setup script value $02 of table $01D15A
-01D64C,SceneryEvent_00_Init,C,"behaviour script value $00 of table $01D1D2, shared by 3 numbers"
-01D652,SceneryEvent_00_Run,C,"behaviour script value $00 of table $01D212, shared by 3 numbers"
-01D654,SceneryEvent_01_Init,C,behaviour script value $01 of table $01D1D2
-01D660,SceneryEvent_01_Run,C,behaviour script value $01 of table $01D212
-01D708,SceneryEvent_02_Init,C,behaviour script value $02 of table $01D1D2
-01D718,SceneryEvent_02_Run,C,behaviour script value $02 of table $01D212
-01D87C,SceneryEvent_03_Init,C,behaviour script value $03 of table $01D1D2
-01D888,SceneryEvent_03_Run,C,behaviour script value $03 of table $01D212
-01DA7A,SceneryEvent_04_Init,C,behaviour script value $04 of table $01D1D2
-01DAD8,SceneryEvent_04_Run,C,behaviour script value $04 of table $01D212
-01DD18,SceneryEvent_05_Init,C,behaviour script value $05 of table $01D1D2
-01DD30,SceneryEvent_05_Run,C,behaviour script value $05 of table $01D212
-01DD8A,SceneryEvent_06_Init,C,behaviour script value $06 of table $01D1D2
+01D64C,SceneryEvent_00_Init,C,scenery behaviour $00: nothing
+01D652,SceneryEvent_00_Run,C,"scenery behaviour $00, each frame"
+01D654,SceneryEvent_01_Init,C,scenery behaviour $01: jet of fire for 1 s every 7 s
+01D660,SceneryEvent_01_Run,C,"scenery behaviour $01, each frame"
+01D708,SceneryEvent_02_Init,C,"scenery behaviour $02: hatch that lets 3 enemies out during a boss battle, every 25 s"
+01D718,SceneryEvent_02_Run,C,"scenery behaviour $02, each frame"
+01D87C,SceneryEvent_03_Init,C,"scenery behaviour $03: turret: fires at a player during a boss battle, every 35 s"
+01D888,SceneryEvent_03_Run,C,"scenery behaviour $03, each frame"
+01DA7A,SceneryEvent_04_Init,C,"scenery behaviour $04: three parts of a cliff that break one by one, drop items 7, 8, 7 and change the ground"
+01DAD8,SceneryEvent_04_Run,C,"scenery behaviour $04, each frame"
+01DD18,SceneryEvent_05_Init,C,scenery behaviour $05: bubbles at random every 8 to 10 s
+01DD30,SceneryEvent_05_Run,C,"scenery behaviour $05, each frame"
+01DD8A,SceneryEvent_06_Init,C,scenery behaviour $06: empty pedestal once a boss is there; only the unplaced statue has it
 01DD90,Scenery_StatueUpdate,C,"behaviour 6: empty pedestal once a boss is there, used by the unplaced statue only"
-01DE08,SceneryEvent_07_Init,C,behaviour script value $07 of table $01D1D2
-01DE18,SceneryEvent_07_Run,C,behaviour script value $07 of table $01D212
-01E202,SceneryEvent_08_Init,C,behaviour script value $08 of table $01D1D2
-01E24C,SceneryEvent_08_Run,C,behaviour script value $08 of table $01D212
-01E338,SceneryEvent_09_Init,C,behaviour script value $09 of table $01D1D2
-01E4A8,SceneryEvent_09_Run,C,behaviour script value $09 of table $01D212
-01E654,SceneryEvent_0A_Init,C,behaviour script value $0A of table $01D1D2
-01E69C,SceneryEvent_0A_Run,C,behaviour script value $0A of table $01D212
-01E8CA,SceneryEvent_0B_Init,C,behaviour script value $0B of table $01D1D2
-01E8FA,SceneryEvent_0B_Run,C,behaviour script value $0B of table $01D212
-01E99A,SceneryEvent_0C_Init,C,behaviour script value $0C of table $01D1D2
-01E9C4,SceneryEvent_0C_Run,C,behaviour script value $0C of table $01D212
-01EB4C,SceneryEvent_0D_Init,C,behaviour script value $0D of table $01D1D2
-01EBA8,SceneryEvent_0D_Run,C,behaviour script value $0D of table $01D212
+01DE08,SceneryEvent_07_Init,C,scenery behaviour $07: column of smoke: shakes the screen and throws 5 balls of fire every 10 s
+01DE18,SceneryEvent_07_Run,C,"scenery behaviour $07, each frame"
+01E202,SceneryEvent_08_Init,C,"scenery behaviour $08: destroyed: three explosions, then the next step"
+01E24C,SceneryEvent_08_Run,C,"scenery behaviour $08, each frame"
+01E338,SceneryEvent_09_Init,C,"scenery behaviour $09: rubble, item, four pieces of debris"
+01E4A8,SceneryEvent_09_Run,C,"scenery behaviour $09, each frame"
+01E654,SceneryEvent_0A_Init,C,"scenery behaviour $0A: falls down, then rubble, item and debris"
+01E69C,SceneryEvent_0A_Run,C,"scenery behaviour $0A, each frame"
+01E8CA,SceneryEvent_0B_Init,C,"scenery behaviour $0B: explodes in up to four parts, then the item"
+01E8FA,SceneryEvent_0B_Run,C,"scenery behaviour $0B, each frame"
+01E99A,SceneryEvent_0C_Init,C,"scenery behaviour $0C: building gripped by a monster: explosions, rubble when it lets go, item"
+01E9C4,SceneryEvent_0C_Run,C,"scenery behaviour $0C, each frame"
+01EB4C,SceneryEvent_0D_Init,C,"scenery behaviour $0D: one explosion, then removed; only the unplaced statue has it"
+01EBA8,SceneryEvent_0D_Run,C,"scenery behaviour $0D, each frame"
+01EBDE,Fx_UpdateAll,C,runs the 16 effects
+01EC06,Fx_Update,C,runs one effect
 01ECA6,Obj_SpawnLinked,I,spawns an object of type $2E tied to object a0
+01ED0E,Obj_SpawnEffect,C,as Obj_SpawnLinked without a parent: at the corner of the screen
 01ED6E,Fx_InitSprite,C,same code as Player_InitSprite
-01EDC6,Fx_00_Init,C,effect $00 of table $0428A8
-01EDC8,Fx_00_Run,C,effect $00 of table $042904
-01EDD6,Fx_01_Init,C,effect $01 of table $0428A8
-01EE6C,Fx_01_Run,C,effect $01 of table $042904
-01EE9C,Fx_02_Init,C,effect $02 of table $0428A8
-01EF44,Fx_02_Run,C,effect $02 of table $042904
-01EFBC,Fx_03_Init,C,effect $03 of table $0428A8
-01EFD0,Fx_03_Run,C,effect $03 of table $042904
-01F45C,Fx_04_Init,C,effect $04 of table $0428A8
-01F490,Fx_04_Run,C,effect $04 of table $042904
-01F4EC,Fx_05_Init,C,effect $05 of table $0428A8
-01F57C,Fx_05_Run,C,effect $05 of table $042904
-01F5D6,Fx_06_Init,C,effect $06 of table $0428A8
-01F666,Fx_06_Run,C,effect $06 of table $042904
-01F7A8,Fx_08_Init,C,effect $08 of table $0428A8
-01F814,Fx_08_Run,C,effect $08 of table $042904
-01F886,Fx_09_Init,C,effect $09 of table $0428A8
-01F8BE,Fx_09_Run,C,effect $09 of table $042904
-01FC1C,Fx_07_Init,C,effect $07 of table $0428A8
-01FC96,Fx_07_Run,C,effect $07 of table $042904
-01FCFA,Fx_0A_Init,C,effect $0A of table $0428A8
-01FD2C,Fx_0A_Run,C,effect $0A of table $042904
-02007A,Fx_0B_Init,C,effect $0B of table $0428A8
-0200DE,Fx_0B_Run,C,effect $0B of table $042904
-020116,Fx_0C_Init,C,effect $0C of table $0428A8
-020140,Fx_0C_Run,C,effect $0C of table $042904
-02048C,Fx_0D_Init,C,effect $0D of table $0428A8
-020578,Fx_0D_Run,C,effect $0D of table $042904
-0206B2,Fx_0E_Init,C,effect $0E of table $0428A8
-0206CA,Fx_0E_Run,C,effect $0E of table $042904
-020880,Fx_0F_Init,C,effect $0F of table $0428A8
-0208FA,Fx_0F_Run,C,effect $0F of table $042904
-0209C4,Fx_10_Init,C,effect $10 of table $0428A8
-0209E6,Fx_10_Run,C,effect $10 of table $042904
-020B1E,Fx_11_Init,C,effect $11 of table $0428A8
-020B28,Fx_11_Run,C,effect $11 of table $042904
-020BDC,Fx_12_Init,C,effect $12 of table $0428A8
-020BEC,Fx_12_Run,C,effect $12 of table $042904
-020CC0,Fx_13_Init,C,effect $13 of table $0428A8
-020CC6,Fx_13_Run,C,effect $13 of table $042904
-020D08,Fx_14_Init,C,effect $14 of table $0428A8
-020D62,Fx_14_Run,C,effect $14 of table $042904
-020EB0,Fx_15_Init,C,effect $15 of table $0428A8
-020EDA,Fx_15_Run,C,effect $15 of table $042904
-020FFA,Fx_16_Init,C,effect $16 of table $0428A8
-02102E,Fx_16_Run,C,effect $16 of table $042904
-021082,HitReaction_00_Init,C,behaviour of an enemy or boss that was hit $00 of table $03DADA
-021088,HitReaction_00_Run,C,behaviour of an enemy or boss that was hit $00 of table $03DB7E
-02109E,HitReaction_01_Init,C,behaviour of an enemy or boss that was hit $01 of table $03DADA
-0210B8,HitReaction_01_Run,C,behaviour of an enemy or boss that was hit $01 of table $03DB7E
-0210C4,HitReaction_02_Init,C,behaviour of an enemy or boss that was hit $02 of table $03DADA
-02112A,HitReaction_02_Run,C,behaviour of an enemy or boss that was hit $02 of table $03DB7E
-021168,HitReaction_03_Init,C,behaviour of an enemy or boss that was hit $03 of table $03DADA
-0211B2,HitReaction_03_Run,C,behaviour of an enemy or boss that was hit $03 of table $03DB7E
-0211D4,HitReaction_04_Init,C,behaviour of an enemy or boss that was hit $04 of table $03DADA
-0211DC,HitReaction_04_Run,C,behaviour of an enemy or boss that was hit $04 of table $03DB7E
-021200,HitReaction_05_Init,C,behaviour of an enemy or boss that was hit $05 of table $03DADA
-021208,HitReaction_05_Run,C,behaviour of an enemy or boss that was hit $05 of table $03DB7E
-02122C,HitReaction_06_Init,C,behaviour of an enemy or boss that was hit $06 of table $03DADA
-021234,HitReaction_06_Run,C,behaviour of an enemy or boss that was hit $06 of table $03DB7E
-021258,HitReaction_07_Init,C,behaviour of an enemy or boss that was hit $07 of table $03DADA
-021260,HitReaction_07_Run,C,behaviour of an enemy or boss that was hit $07 of table $03DB7E
-021284,HitReaction_11_Init,C,behaviour of an enemy or boss that was hit $11 of table $03DADA
-02128A,HitReaction_11_Run,C,behaviour of an enemy or boss that was hit $11 of table $03DB7E
-02129C,HitReaction_12_Init,C,behaviour of an enemy or boss that was hit $12 of table $03DADA
-0212A8,HitReaction_12_Run,C,behaviour of an enemy or boss that was hit $12 of table $03DB7E
-0212B4,HitReaction_13_Init,C,behaviour of an enemy or boss that was hit $13 of table $03DADA
-0212C0,HitReaction_13_Run,C,behaviour of an enemy or boss that was hit $13 of table $03DB7E
-0212CC,HitReaction_14_Init,C,behaviour of an enemy or boss that was hit $14 of table $03DADA
-0212F4,HitReaction_14_Run,C,behaviour of an enemy or boss that was hit $14 of table $03DB7E
-021300,HitReaction_15_Init,C,behaviour of an enemy or boss that was hit $15 of table $03DADA
-02130C,HitReaction_15_Run,C,behaviour of an enemy or boss that was hit $15 of table $03DB7E
-021318,HitReaction_16_Init,C,behaviour of an enemy or boss that was hit $16 of table $03DADA
-02133A,HitReaction_16_Run,C,behaviour of an enemy or boss that was hit $16 of table $03DB7E
-021346,HitReaction_19_Init,C,behaviour of an enemy or boss that was hit $19 of table $03DADA
-02135E,HitReaction_19_Run,C,behaviour of an enemy or boss that was hit $19 of table $03DB7E
-02136A,HitReaction_1A_Init,C,behaviour of an enemy or boss that was hit $1A of table $03DADA
-021382,HitReaction_1A_Run,C,behaviour of an enemy or boss that was hit $1A of table $03DB7E
-02138E,HitReaction_1B_Init,C,behaviour of an enemy or boss that was hit $1B of table $03DADA
-0213A6,HitReaction_1B_Run,C,behaviour of an enemy or boss that was hit $1B of table $03DB7E
-0213B2,HitReaction_1C_Init,C,behaviour of an enemy or boss that was hit $1C of table $03DADA
-0213CA,HitReaction_1C_Run,C,behaviour of an enemy or boss that was hit $1C of table $03DB7E
-0213D6,HitReaction_1D_Init,C,behaviour of an enemy or boss that was hit $1D of table $03DADA
-0213EE,HitReaction_1D_Run,C,behaviour of an enemy or boss that was hit $1D of table $03DB7E
-0213FA,HitReaction_1E_Init,C,behaviour of an enemy or boss that was hit $1E of table $03DADA
-021412,HitReaction_1E_Run,C,behaviour of an enemy or boss that was hit $1E of table $03DB7E
-02141E,HitReaction_1F_Init,C,behaviour of an enemy or boss that was hit $1F of table $03DADA
-021436,HitReaction_1F_Run,C,behaviour of an enemy or boss that was hit $1F of table $03DB7E
-021442,HitReaction_21_Init,C,behaviour of an enemy or boss that was hit $21 of table $03DADA
-0214B2,HitReaction_21_Run,C,behaviour of an enemy or boss that was hit $21 of table $03DB7E
-0214BE,HitReaction_23_Init,C,behaviour of an enemy or boss that was hit $23 of table $03DADA
-0214D8,HitReaction_23_Run,C,behaviour of an enemy or boss that was hit $23 of table $03DB7E
-021500,HitReaction_24_Init,C,behaviour of an enemy or boss that was hit $24 of table $03DADA
-02151A,HitReaction_24_Run,C,behaviour of an enemy or boss that was hit $24 of table $03DB7E
-021548,HitReaction_25_Init,C,behaviour of an enemy or boss that was hit $25 of table $03DADA
-021562,HitReaction_25_Run,C,behaviour of an enemy or boss that was hit $25 of table $03DB7E
-021590,HitReaction_26_Init,C,behaviour of an enemy or boss that was hit $26 of table $03DADA
-0215AA,HitReaction_26_Run,C,behaviour of an enemy or boss that was hit $26 of table $03DB7E
-0215D8,HitReaction_27_Init,C,behaviour of an enemy or boss that was hit $27 of table $03DADA
-0215F2,HitReaction_27_Run,C,behaviour of an enemy or boss that was hit $27 of table $03DB7E
-021620,HitReaction_28_Init,C,behaviour of an enemy or boss that was hit $28 of table $03DADA
-02163A,HitReaction_28_Run,C,behaviour of an enemy or boss that was hit $28 of table $03DB7E
-02169A,HitReaction_08_Init,C,behaviour of an enemy or boss that was hit $08 of table $03DADA
-021760,HitReaction_08_Run,C,behaviour of an enemy or boss that was hit $08 of table $03DB7E
-0217DC,HitReaction_09_Init,C,behaviour of an enemy or boss that was hit $09 of table $03DADA
-021846,HitReaction_09_Run,C,behaviour of an enemy or boss that was hit $09 of table $03DB7E
-0218B8,HitReaction_0A_Init,C,behaviour of an enemy or boss that was hit $0A of table $03DADA
-0218F6,HitReaction_0A_Run,C,behaviour of an enemy or boss that was hit $0A of table $03DB7E
-021A3E,HitReaction_0B_Init,C,behaviour of an enemy or boss that was hit $0B of table $03DADA
-021ACA,HitReaction_0B_Run,C,behaviour of an enemy or boss that was hit $0B of table $03DB7E
-021BBE,HitReaction_0C_Init,C,behaviour of an enemy or boss that was hit $0C of table $03DADA
-021BFC,HitReaction_0C_Run,C,behaviour of an enemy or boss that was hit $0C of table $03DB7E
-021CEE,HitReaction_0D_Init,C,behaviour of an enemy or boss that was hit $0D of table $03DADA
-021E4E,HitReaction_0D_Run,C,behaviour of an enemy or boss that was hit $0D of table $03DB7E
-0221E2,HitReaction_0E_Init,C,behaviour of an enemy or boss that was hit $0E of table $03DADA
-0221E8,HitReaction_0E_Run,C,behaviour of an enemy or boss that was hit $0E of table $03DB7E
-022232,HitReaction_0F_Init,C,behaviour of an enemy or boss that was hit $0F of table $03DADA
-022258,HitReaction_0F_Run,C,behaviour of an enemy or boss that was hit $0F of table $03DB7E
-022260,HitReaction_10_Init,C,behaviour of an enemy or boss that was hit $10 of table $03DADA
-022284,HitReaction_10_Run,C,behaviour of an enemy or boss that was hit $10 of table $03DB7E
-0222EC,HitReaction_17_Init,C,behaviour of an enemy or boss that was hit $17 of table $03DADA
-022322,HitReaction_17_Run,C,behaviour of an enemy or boss that was hit $17 of table $03DB7E
-022346,HitReaction_18_Init,C,behaviour of an enemy or boss that was hit $18 of table $03DADA
-022364,HitReaction_18_Run,C,behaviour of an enemy or boss that was hit $18 of table $03DB7E
-022380,HitReaction_20_Init,C,behaviour of an enemy or boss that was hit $20 of table $03DADA
-0223AE,HitReaction_20_Run,C,behaviour of an enemy or boss that was hit $20 of table $03DB7E
-022478,HitReaction_22_Init,C,behaviour of an enemy or boss that was hit $22 of table $03DADA
-0224BA,HitReaction_22_Run,C,behaviour of an enemy or boss that was hit $22 of table $03DB7E
+01EDC6,Fx_00_Init,C,"effect $00: nothing, removed at once"
+01EDC8,Fx_00_Run,C,"effect $00, each frame"
+01EDD6,Fx_01_Init,C,effect $01: star of a hit in front of a sprite
+01EE6C,Fx_01_Run,C,"effect $01, each frame"
+01EE9C,Fx_02_Init,C,effect $02: four pieces thrown by a heavy landing
+01EF44,Fx_02_Run,C,"effect $02, each frame"
+01EFBC,Fx_03_Init,C,"effect $03: ripples, foam or dust at the feet of a player or boss"
+01EFD0,Fx_03_Run,C,"effect $03, each frame"
+01F45C,Fx_04_Init,C,effect $04: dust of the crushed ground
+01F490,Fx_04_Run,C,"effect $04, each frame"
+01F4EC,Fx_05_Init,C,effect $05: splash or dust of a piece that touches the ground
+01F57C,Fx_05_Run,C,"effect $05, each frame"
+01F5D6,Fx_06_Init,C,effect $06: walls of rock that go up during the fall into the hide-out
+01F666,Fx_06_Run,C,"effect $06, each frame"
+01F7A8,Fx_08_Init,C,effect $08: two puffs of dust to the left and right
+01F814,Fx_08_Run,C,"effect $08, each frame"
+01F886,Fx_09_Init,C,effect $09: the whirlwind of battle 4 that takes the players away
+01F8BE,Fx_09_Run,C,"effect $09, each frame"
+01FC1C,Fx_07_Init,C,effect $07: clouds of the fall after the whirlwind
+01FC96,Fx_07_Run,C,"effect $07, each frame"
+01FCFA,Fx_0A_Init,C,effect $0A: a part of a building explodes
+01FD2C,Fx_0A_Run,C,"effect $0A, each frame"
+02007A,Fx_0B_Init,C,effect $0B: bubbles that go up
+0200DE,Fx_0B_Run,C,"effect $0B, each frame"
+020116,Fx_0C_Init,C,effect $0C: Clawhead bursts through the rock of battle 3
+020140,Fx_0C_Run,C,"effect $0C, each frame"
+02048C,Fx_0D_Init,C,effect $0D: the rock of Aqua Slug breaks up
+020578,Fx_0D_Run,C,"effect $0D, each frame"
+0206B2,Fx_0E_Init,C,effect $0E: HURRY UP! sign and arrow
+0206CA,Fx_0E_Run,C,"effect $0E, each frame"
+020880,Fx_0F_Init,C,effect $0F: eight small pieces thrown by a destroyed player
+0208FA,Fx_0F_Run,C,"effect $0F, each frame"
+0209C4,Fx_10_Init,C,"effect $10: explosions of the last picture, 3 times 16"
+0209E6,Fx_10_Run,C,"effect $10, each frame"
+020B1E,Fx_11_Init,C,effect $11: balls of fire of the last picture
+020B28,Fx_11_Run,C,"effect $11, each frame"
+020BDC,Fx_12_Init,C,effect $12: pieces that fall in the last picture
+020BEC,Fx_12_Run,C,"effect $12, each frame"
+020CC0,Fx_13_Init,C,effect $13: plays a list of sounds (+$6A)
+020CC6,Fx_13_Run,C,"effect $13, each frame"
+020D08,Fx_14_Init,C,"effect $14: title, name and MONSTER'S DATA cards of the attract mode"
+020D62,Fx_14_Run,C,"effect $14, each frame"
+020EB0,Fx_15_Init,C,effect $15: bubbles during a vertical move of the camera
+020EDA,Fx_15_Run,C,"effect $15, each frame"
+020FFA,Fx_16_Init,C,"effect $16: one splash, fixed or following an object"
+02102E,Fx_16_Run,C,"effect $16, each frame"
+021082,Entry_00_Init,C,"way in $00 (set-up): ready at once, aims at a player"
+021088,Entry_00_Run,C,"way in $00 (each frame): ready at once, aims at a player"
+02109E,Entry_01_Init,C,"way in $01 (set-up): ready at once, variables cleared"
+0210B8,Entry_01_Run,C,"way in $01 (each frame): ready at once, variables cleared"
+0210C4,Entry_02_Init,C,"way in $02 (set-up): grows from nothing on the ground, half a second"
+02112A,Entry_02_Run,C,"way in $02 (each frame): grows from nothing on the ground, half a second"
+021168,Entry_03_Init,C,"way in $03 (set-up): ready, not shown yet, variant 0"
+0211B2,Entry_03_Run,C,"way in $03 (each frame): ready, not shown yet, variant 0"
+0211D4,Entry_04_Init,C,"way in $04 (set-up): ready, not shown yet, variant 1"
+0211DC,Entry_04_Run,C,"way in $04 (each frame): ready, not shown yet, variant 1"
+021200,Entry_05_Init,C,"way in $05 (set-up): ready, not shown yet, variant 2"
+021208,Entry_05_Run,C,"way in $05 (each frame): ready, not shown yet, variant 2"
+02122C,Entry_06_Init,C,"way in $06 (set-up): ready, not shown yet, variant 3"
+021234,Entry_06_Run,C,"way in $06 (each frame): ready, not shown yet, variant 3"
+021258,Entry_07_Init,C,"way in $07 (set-up): ready, not shown yet, variant 4"
+021260,Entry_07_Run,C,"way in $07 (each frame): ready, not shown yet, variant 4"
+021284,Entry_11_Init,C,"way in $11 (set-up): ready, timer +$7E = $FFFF; its enemy number is placed nowhere"
+02128A,Entry_11_Run,C,"way in $11 (each frame): ready, timer +$7E = $FFFF; its enemy number is placed nowhere"
+02129C,Entry_12_Init,C,way in $12 (set-up): ready at y 188
+0212A8,Entry_12_Run,C,way in $12 (each frame): ready at y 188
+0212B4,Entry_13_Init,C,way in $13 (set-up): ready at y 192
+0212C0,Entry_13_Run,C,way in $13 (each frame): ready at y 192
+0212CC,Entry_14_Init,C,way in $14 (set-up): ready at y 107 with picture $79; no enemy number uses it
+0212F4,Entry_14_Run,C,way in $14 (each frame): ready at y 107 with picture $79; no enemy number uses it
+021300,Entry_15_Init,C,way in $15 (set-up): ready at y 108
+02130C,Entry_15_Run,C,way in $15 (each frame): ready at y 108
+021318,Entry_16_Init,C,"way in $16 (set-up): ready, variables cleared, +$76 = $FFFF"
+02133A,Entry_16_Run,C,"way in $16 (each frame): ready, variables cleared, +$76 = $FFFF"
+021346,Entry_19_Init,C,"way in $19 (set-up): ready at 691,46"
+02135E,Entry_19_Run,C,"way in $19 (each frame): ready at 691,46"
+02136A,Entry_1A_Init,C,"way in $1A (set-up): ready at 723,94"
+021382,Entry_1A_Run,C,"way in $1A (each frame): ready at 723,94"
+02138E,Entry_1B_Init,C,"way in $1B (set-up): ready at 756,31"
+0213A6,Entry_1B_Run,C,"way in $1B (each frame): ready at 756,31"
+0213B2,Entry_1C_Init,C,"way in $1C (set-up): ready at 787,78"
+0213CA,Entry_1C_Run,C,"way in $1C (each frame): ready at 787,78"
+0213D6,Entry_1D_Init,C,"way in $1D (set-up): ready at 851,63"
+0213EE,Entry_1D_Run,C,"way in $1D (each frame): ready at 851,63"
+0213FA,Entry_1E_Init,C,"way in $1E (set-up): ready at 883,95"
+021412,Entry_1E_Run,C,"way in $1E (each frame): ready at 883,95"
+02141E,Entry_1F_Init,C,"way in $1F (set-up): ready at 900,15"
+021436,Entry_1F_Run,C,"way in $1F (each frame): ready at 900,15"
+021442,Entry_21_Init,C,way in $21 (set-up): ready on each player; its enemy number is placed nowhere
+0214B2,Entry_21_Run,C,way in $21 (each frame): ready on each player; its enemy number is placed nowhere
+0214BE,Entry_23_Init,C,"way in $23 (set-up): as $03 without sprite, variant 0; no enemy number uses it"
+0214D8,Entry_23_Run,C,"way in $23 (each frame): as $03 without sprite, variant 0; no enemy number uses it"
+021500,Entry_24_Init,C,"way in $24 (set-up): as $23, variant 1; no enemy number uses it"
+02151A,Entry_24_Run,C,"way in $24 (each frame): as $23, variant 1; no enemy number uses it"
+021548,Entry_25_Init,C,"way in $25 (set-up): as $23, variant 2; no enemy number uses it"
+021562,Entry_25_Run,C,"way in $25 (each frame): as $23, variant 2; no enemy number uses it"
+021590,Entry_26_Init,C,"way in $26 (set-up): as $23, variant 3; no enemy number uses it"
+0215AA,Entry_26_Run,C,"way in $26 (each frame): as $23, variant 3; no enemy number uses it"
+0215D8,Entry_27_Init,C,"way in $27 (set-up): as $23, variant 4; no enemy number uses it"
+0215F2,Entry_27_Run,C,"way in $27 (each frame): as $23, variant 4; no enemy number uses it"
+021620,Entry_28_Init,C,"way in $28 (set-up): as $23, variant 5; no enemy number uses it"
+02163A,Entry_28_Run,C,"way in $28 (each frame): as $23, variant 5; no enemy number uses it"
+02169A,Entry_08_Init,C,way in $08 (set-up): boss falls from the top in the middle of the screen
+021760,Entry_08_Run,C,way in $08 (each frame): boss falls from the top in the middle of the screen
+0217DC,Entry_09_Init,C,way in $09 (set-up): Clawhead comes from the right through the rock (effect $0C)
+021846,Entry_09_Run,C,way in $09 (each frame): Clawhead comes from the right through the rock (effect $0C)
+0218B8,Entry_0A_Init,C,way in $0A (set-up): Huge Frogger digs in and out at three places
+0218F6,Entry_0A_Run,C,way in $0A (each frame): Huge Frogger digs in and out at three places
+021A3E,Entry_0B_Init,C,"way in $0B (set-up): Aqua Slug: a rock breaks up (effect $0D), then the boss grows"
+021ACA,Entry_0B_Run,C,"way in $0B (each frame): Aqua Slug: a rock breaks up (effect $0D), then the boss grows"
+021BBE,Entry_0C_Init,C,way in $0C (set-up): small Eifflelyte appears after 150 frames and grows
+021BFC,Entry_0C_Run,C,way in $0C (each frame): small Eifflelyte appears after 150 frames and grows
+021CEE,Entry_0D_Init,C,"way in $0D (set-up): Beetle Master: scene with a text before the fight, 13 steps"
+021E4E,Entry_0D_Run,C,"way in $0D (each frame): Beetle Master: scene with a text before the fight, 13 steps"
+0221E2,Entry_0E_Init,C,"way in $0E (set-up): puts the three sprites of Lavicus in order, then $08"
+0221E8,Entry_0E_Run,C,"way in $0E (each frame): puts the three sprites of Lavicus in order, then $08"
+022232,Entry_0F_Init,C,way in $0F (set-up): Famardy starts at a quarter of its size
+022258,Entry_0F_Run,C,way in $0F (each frame): Famardy starts at a quarter of its size
+022260,Entry_10_Init,C,way in $10 (set-up): Huge Frogger of battle 1 comes out of the ground
+022284,Entry_10_Run,C,way in $10 (each frame): Huge Frogger of battle 1 comes out of the ground
+0222EC,Entry_17_Init,C,way in $17 (set-up): Famardy grows to full size with a cry
+022322,Entry_17_Run,C,way in $17 (each frame): Famardy grows to full size with a cry
+022346,Entry_18_Init,C,"way in $18 (set-up): Famardy: music $2B, text $75, then music $35"
+022364,Entry_18_Run,C,"way in $18 (each frame): Famardy: music $2B, text $75, then music $35"
+022380,Entry_20_Init,C,way in $20 (set-up): part of Famardy flies up out of the screen
+0223AE,Entry_20_Run,C,way in $20 (each frame): part of Famardy flies up out of the screen
+022478,Entry_22_Init,C,way in $22 (set-up): part of Famardy comes down at one of 16 places
+0224BA,Entry_22_Run,C,way in $22 (each frame): part of Famardy comes down at one of 16 places
+02250A,Boss_Cry,C,cry of the boss type
 0225FE,Behaviour_A0_Init,C,"behaviour $A0 of table $03D2DA, not seen in the logged runs"
 022634,Behaviour_A0_Run,C,"behaviour $A0 of table $03D6DA, not seen in the logged runs"
 022736,Behaviour_A1_Init,C,"behaviour $A1 of table $03D2DA, not seen in the logged runs"
@@ -719,8 +813,8 @@ addr,name,tag,note
 022C46,Boss_A9_Run,C,behaviour $A9 of table $03D6DA
 022C74,Boss_AA_Init,C,behaviour $AA of table $03D2DA
 022CDE,Boss_AA_Run,C,behaviour $AA of table $03D6DA
-022DE0,Behaviour_AB_Init,C,"behaviour $AB of table $03D2DA, not seen in the logged runs"
-022E4A,Behaviour_AB_Run,C,"behaviour $AB of table $03D6DA, not seen in the logged runs"
+022DE0,Behaviour_AB_Init,C,"behaviour $AB of table $03D2DA"
+022E4A,Behaviour_AB_Run,C,"behaviour $AB of table $03D6DA"
 022F4C,Boss_AC_Init,C,behaviour $AC of table $03D2DA
 022FA4,Boss_AC_Run,C,behaviour $AC of table $03D6DA
 023094,Boss_AD_Init,C,behaviour $AD of table $03D2DA
@@ -763,21 +857,21 @@ addr,name,tag,note
 024388,Behaviour_C9_Run,C,"behaviour $C9 of table $03D6DA, not seen in the logged runs"
 024712,Behaviour_CA_Init,C,"behaviour $CA of table $03D2DA, not seen in the logged runs"
 024758,Behaviour_CA_Run,C,"behaviour $CA of table $03D6DA, not seen in the logged runs"
-024B2A,Behaviour_CB_Init,C,"behaviour $CB of table $03D2DA, not seen in the logged runs"
+024B2A,Behaviour_CB_Init,C,"behaviour $CB of table $03D2DA"
 024B64,Behaviour_CB_Run,C,"behaviour $CB of table $03D6DA, not seen in the logged runs"
 024BB8,AquaSlug_CC_Init,C,behaviour $CC of table $03D2DA
 024C04,AquaSlug_CC_Run,C,behaviour $CC of table $03D6DA
 024C66,Eifflelyte_CD_Init,C,"behaviour $CD of table $03D2DA, shared by 3 numbers"
 024CAA,Eifflelyte_CD_Run,C,behaviour $CD of table $03D6DA
-024CF2,Behaviour_CE_Init,C,"behaviour $CE of table $03D2DA, not seen in the logged runs"
-024D4A,Behaviour_CF_Init,C,"behaviour $CF of table $03D2DA, not seen in the logged runs"
-024DA2,Behaviour_CE_Run,C,"behaviour $CE of table $03D6DA, shared by 2 numbers, not seen in the logged runs"
+024CF2,Behaviour_CE_Init,C,"behaviour $CE of table $03D2DA"
+024D4A,Behaviour_CF_Init,C,"behaviour $CF of table $03D2DA"
+024DA2,Behaviour_CE_Run,C,"behaviour $CE of table $03D6DA, shared by 2 numbers"
 024DD4,Frogger_D0_Init,C,behaviour $D0 of table $03D2DA
 024E2E,Frogger_D1_Init,C,behaviour $D1 of table $03D2DA
 024E88,Frogger_D2_Init,C,behaviour $D2 of table $03D2DA
 024EE2,Frogger_D0_Run,C,"behaviour $D0 of table $03D6DA, shared by 3 numbers"
-024FC2,Behaviour_D3_Init,C,"behaviour $D3 of table $03D2DA, not seen in the logged runs"
-024FE6,Behaviour_D3_Run,C,"behaviour $D3 of table $03D6DA, not seen in the logged runs"
+024FC2,Behaviour_D3_Init,C,"behaviour $D3 of table $03D2DA"
+024FE6,Behaviour_D3_Run,C,"behaviour $D3 of table $03D6DA"
 025366,Eifflelyte_D4_Init,C,behaviour $D4 of table $03D2DA
 02539C,Eifflelyte_D4_Run,C,behaviour $D4 of table $03D6DA
 025498,Frogger_D5_Init,C,behaviour $D5 of table $03D2DA
@@ -787,11 +881,11 @@ addr,name,tag,note
 025694,Lavicus_D7_Run,C,behaviour $D7 of table $03D6DA
 0257FE,Eifflelyte_D8_Init,C,behaviour $D8 of table $03D2DA
 02587E,Eifflelyte_D8_Run,C,behaviour $D8 of table $03D6DA
-025922,Behaviour_D9_Run,C,"behaviour $D9 of table $03D6DA, not seen in the logged runs"
-025950,Behaviour_DA_Init,C,"behaviour $DA of table $03D2DA, not seen in the logged runs"
-025994,Behaviour_DA_Run,C,"behaviour $DA of table $03D6DA, not seen in the logged runs"
-025ABE,Behaviour_DB_Init,C,"behaviour $DB of table $03D2DA, not seen in the logged runs"
-025B28,Behaviour_DB_Run,C,"behaviour $DB of table $03D6DA, not seen in the logged runs"
+025922,Behaviour_D9_Run,C,"behaviour $D9 of table $03D6DA"
+025950,Behaviour_DA_Init,C,"behaviour $DA of table $03D2DA"
+025994,Behaviour_DA_Run,C,"behaviour $DA of table $03D6DA"
+025ABE,Behaviour_DB_Init,C,"behaviour $DB of table $03D2DA"
+025B28,Behaviour_DB_Run,C,"behaviour $DB of table $03D6DA"
 025B56,Eifflelyte_DF_Init,C,behaviour $DF of table $03D2DA
 025D9C,Eifflelyte_DF_Run,C,behaviour $DF of table $03D6DA
 025F68,Behaviour_E0_Init,C,"behaviour $E0 of table $03D2DA, not seen in the logged runs"
@@ -814,14 +908,14 @@ addr,name,tag,note
 0269BC,Behaviour_E8_Run,C,"behaviour $E8 of table $03D6DA, not seen in the logged runs"
 026A28,AquaSlug_E9_Init,C,behaviour $E9 of table $03D2DA
 026AD8,AquaSlug_E9_Run,C,behaviour $E9 of table $03D6DA
-026B8A,Behaviour_EA_Init,C,"behaviour $EA of table $03D2DA, not seen in the logged runs"
-026C02,Behaviour_EA_Run,C,"behaviour $EA of table $03D6DA, not seen in the logged runs"
+026B8A,Behaviour_EA_Init,C,"behaviour $EA of table $03D2DA"
+026C02,Behaviour_EA_Run,C,"behaviour $EA of table $03D6DA"
 026C74,Behaviour_EB_Init,C,"behaviour $EB of table $03D2DA, not seen in the logged runs"
 026CDE,Behaviour_EB_Run,C,"behaviour $EB of table $03D6DA, not seen in the logged runs"
-026CFC,Behaviour_EC_Init,C,"behaviour $EC of table $03D2DA, not seen in the logged runs"
-026D52,Behaviour_EC_Run,C,"behaviour $EC of table $03D6DA, not seen in the logged runs"
-026F34,Behaviour_F0_Init,C,"behaviour $F0 of table $03D2DA, not seen in the logged runs"
-026FA4,Behaviour_F0_Run,C,"behaviour $F0 of table $03D6DA, not seen in the logged runs"
+026CFC,Behaviour_EC_Init,C,"behaviour $EC of table $03D2DA"
+026D52,Behaviour_EC_Run,C,"behaviour $EC of table $03D6DA"
+026F34,Behaviour_F0_Init,C,"behaviour $F0 of table $03D2DA"
+026FA4,Behaviour_F0_Run,C,"behaviour $F0 of table $03D6DA"
 026FE6,Frogger_F1_Init,C,behaviour $F1 of table $03D2DA
 02704C,Frogger_F1_Run,C,behaviour $F1 of table $03D6DA
 0271A6,AquaSlug_F2_Init,C,behaviour $F2 of table $03D2DA
@@ -830,13 +924,13 @@ addr,name,tag,note
 027330,Eifflelyte_F3_Run,C,behaviour $F3 of table $03D6DA
 027376,Beetle_F4_Init,C,behaviour $F4 of table $03D2DA
 0273DC,Beetle_F4_Run,C,behaviour $F4 of table $03D6DA
-02745A,Behaviour_F5_Init,C,"behaviour $F5 of table $03D2DA, not seen in the logged runs"
-0274B8,Behaviour_F5_Run,C,"behaviour $F5 of table $03D6DA, not seen in the logged runs"
+02745A,Behaviour_F5_Init,C,"behaviour $F5 of table $03D2DA"
+0274B8,Behaviour_F5_Run,C,"behaviour $F5 of table $03D6DA"
 0276B8,Eifflelyte_F6_Init,C,behaviour $F6 of table $03D2DA
 027734,Eifflelyte_F6_Run,C,behaviour $F6 of table $03D6DA
-0277B4,Behaviour_F7_Init,C,"behaviour $F7 of table $03D2DA, not seen in the logged runs"
+0277B4,Behaviour_F7_Init,C,"behaviour $F7 of table $03D2DA"
 0277F6,Behaviour_F8_Init,C,"behaviour $F8 of table $03D2DA, not seen in the logged runs"
-027834,Behaviour_F7_Run,C,"behaviour $F7 of table $03D6DA, not seen in the logged runs"
+027834,Behaviour_F7_Run,C,"behaviour $F7 of table $03D6DA"
 027984,Behaviour_F8_Run,C,"behaviour $F8 of table $03D6DA, not seen in the logged runs"
 027AE8,Eifflelyte_FB_Init,C,behaviour $FB of table $03D2DA
 027B0A,Eifflelyte_FB_Run,C,behaviour $FB of table $03D6DA
@@ -848,9 +942,13 @@ addr,name,tag,note
 027D62,Boss_FE_Run,C,behaviour $FE of table $03D6DA
 027FC0,Common_FF_Init,C,behaviour $FF of table $03D2DA
 027FD2,Common_FF_Run,C,behaviour $FF of table $03D6DA
+027FE0,Boss_Stand,C,stands still for half a second
+028084,Boss_AfterMove,C,end of a move: back to the choice of behaviours
+028160,Boss_CheckEnergy,C,"energy 0: $FE, or $FB for the head of Eifflelyte; else BossLowEnergy"
 0281D0,BossLowEnergy,C,"7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master"
 0283F2,Boss_FreeExtraSprites,C,frees the sprites that boss a0 only uses in some actions
 0284D8,Boss_JumpSpeeds,I,takes speed and jump of boss a0 from the table $029F0A
+028CFA,Boss_NormalPalette,C,own palette back on the sprites of a boss
 029D4A,BossGripOffsets,I,"32 bytes per boss: x, height added to its position (code at $027DEA)"
 029F0A,BossStats,C,"128 bytes per boss, 16 per difficulty"
 02A28A,EifflelyteGrowthEnergy,C,"energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)"
@@ -953,8 +1051,8 @@ addr,name,tag,note
 031660,Enemy_26_Run,C,behaviour $26 of table $03D6DA
 03196E,Enemy_27_Init,C,behaviour $27 of table $03D2DA
 031A7C,Enemy_27_Run,C,behaviour $27 of table $03D6DA
-031C2E,Behaviour_28_Init,C,"behaviour $28 of table $03D2DA, not seen in the logged runs"
-031CD4,Behaviour_28_Run,C,"behaviour $28 of table $03D6DA, not seen in the logged runs"
+031C2E,Behaviour_28_Init,C,"behaviour $28 of table $03D2DA"
+031CD4,Behaviour_28_Run,C,"behaviour $28 of table $03D6DA"
 031CDC,Enemy_29_Init,C,behaviour $29 of table $03D2DA
 031E46,Enemy_29_Run,C,behaviour $29 of table $03D6DA
 031FDC,Enemy_2A_Init,C,behaviour $2A of table $03D2DA
@@ -963,18 +1061,18 @@ addr,name,tag,note
 032EE8,Enemy_2B_Run,C,behaviour $2B of table $03D6DA
 032F2A,Enemy_2C_Init,C,behaviour $2C of table $03D2DA
 033086,Enemy_2C_Run,C,behaviour $2C of table $03D6DA
-0331D6,Behaviour_2D_Init,C,"behaviour $2D of table $03D2DA, not seen in the logged runs"
-0332CA,Behaviour_2D_Run,C,"behaviour $2D of table $03D6DA, not seen in the logged runs"
+0331D6,Behaviour_2D_Init,C,"behaviour $2D of table $03D2DA"
+0332CA,Behaviour_2D_Run,C,"behaviour $2D of table $03D6DA"
 0332D2,Enemy_2E_Init,C,behaviour $2E of table $03D2DA
 0332DA,Enemy_2E_Run,C,behaviour $2E of table $03D6DA
 0332E8,Enemy_2F_Init,C,behaviour $2F of table $03D2DA
 0332F0,Enemy_2F_Run,C,behaviour $2F of table $03D6DA
-03331E,Behaviour_30_Init,C,"behaviour $30 of table $03D2DA, not seen in the logged runs"
-033336,Behaviour_30_Run,C,"behaviour $30 of table $03D6DA, not seen in the logged runs"
-03333E,Behaviour_31_Init,C,"behaviour $31 of table $03D2DA, not seen in the logged runs"
-03335C,Behaviour_31_Run,C,"behaviour $31 of table $03D6DA, not seen in the logged runs"
-033364,Behaviour_32_Init,C,"behaviour $32 of table $03D2DA, not seen in the logged runs"
-03337C,Behaviour_32_Run,C,"behaviour $32 of table $03D6DA, not seen in the logged runs"
+03331E,Behaviour_30_Init,C,"behaviour $30 of table $03D2DA"
+033336,Behaviour_30_Run,C,"behaviour $30 of table $03D6DA"
+03333E,Behaviour_31_Init,C,"behaviour $31 of table $03D2DA"
+03335C,Behaviour_31_Run,C,"behaviour $31 of table $03D6DA"
+033364,Behaviour_32_Init,C,"behaviour $32 of table $03D2DA"
+03337C,Behaviour_32_Run,C,"behaviour $32 of table $03D6DA"
 033384,Enemy_33_Init,C,behaviour $33 of table $03D2DA
 03338C,Enemy_33_Run,C,behaviour $33 of table $03D6DA
 0333BA,Enemy_34_Init,C,behaviour $34 of table $03D2DA
@@ -1025,8 +1123,8 @@ addr,name,tag,note
 034A38,Enemy_4A_Run,C,behaviour $4A of table $03D6DA
 034BA8,Enemy_4B_Init,C,behaviour $4B of table $03D2DA
 034C3C,Enemy_4B_Run,C,behaviour $4B of table $03D6DA
-034C98,Behaviour_4C_Init,C,"behaviour $4C of table $03D2DA, not seen in the logged runs"
-034D52,Behaviour_4C_Run,C,"behaviour $4C of table $03D6DA, not seen in the logged runs"
+034C98,Behaviour_4C_Init,C,"behaviour $4C of table $03D2DA"
+034D52,Behaviour_4C_Run,C,"behaviour $4C of table $03D6DA"
 034D5A,Enemy_4D_Init,C,behaviour $4D of table $03D2DA
 034E16,Enemy_4D_Run,C,behaviour $4D of table $03D6DA
 034FE8,Enemy_4E_Init,C,behaviour $4E of table $03D2DA
@@ -1049,8 +1147,8 @@ addr,name,tag,note
 035E5E,Enemy_56_Run,C,behaviour $56 of table $03D6DA
 035E66,Behaviour_57_Init,C,"behaviour $57 of table $03D2DA, not seen in the logged runs"
 035EC2,Behaviour_57_Run,C,"behaviour $57 of table $03D6DA, not seen in the logged runs"
-035ED0,Behaviour_58_Init,C,"behaviour $58 of table $03D2DA, not seen in the logged runs"
-035FD4,Behaviour_58_Run,C,"behaviour $58 of table $03D6DA, not seen in the logged runs"
+035ED0,Behaviour_58_Init,C,"behaviour $58 of table $03D2DA"
+035FD4,Behaviour_58_Run,C,"behaviour $58 of table $03D6DA"
 035FDC,Behaviour_59_Init,C,"behaviour $59 of table $03D2DA, not seen in the logged runs"
 036000,Behaviour_59_Run,C,"behaviour $59 of table $03D6DA, not seen in the logged runs"
 036008,Behaviour_5A_Init,C,"behaviour $5A of table $03D2DA, not seen in the logged runs"
@@ -1108,8 +1206,8 @@ addr,name,tag,note
 037E54,Enemy_6D_Run,C,behaviour $6D of table $03D6DA
 037EE8,Enemy_6E_Init,C,behaviour $6E of table $03D2DA
 037F8E,Enemy_6E_Run,C,behaviour $6E of table $03D6DA
-0380C8,Behaviour_6F_Init,C,"behaviour $6F of table $03D2DA, not seen in the logged runs"
-0380E6,Behaviour_6F_Run,C,"behaviour $6F of table $03D6DA, not seen in the logged runs"
+0380C8,Behaviour_6F_Init,C,"behaviour $6F of table $03D2DA"
+0380E6,Behaviour_6F_Run,C,"behaviour $6F of table $03D6DA"
 0380FC,Boss_70_Init,C,behaviour $70 of table $03D2DA
 038118,Boss_70_Run,C,behaviour $70 of table $03D6DA
 038136,Frogger_71_Init,C,behaviour $71 of table $03D2DA
@@ -1130,8 +1228,8 @@ addr,name,tag,note
 0384B8,AquaSlug_7B_Run,C,"behaviour $7B of table $03D6DA, shared by 2 numbers"
 0385FE,Behaviour_7C_Run,C,"behaviour $7C of table $03D6DA, shared by 2 numbers, not seen in the logged runs"
 0386BC,Lavicus_7D_Run,C,behaviour $7D of table $03D6DA
-03876E,Behaviour_77_Init,C,"behaviour $77 of table $03D2DA, not seen in the logged runs"
-0387D0,Behaviour_77_Run,C,"behaviour $77 of table $03D6DA, not seen in the logged runs"
+03876E,Behaviour_77_Init,C,"behaviour $77 of table $03D2DA"
+0387D0,Behaviour_77_Run,C,"behaviour $77 of table $03D6DA"
 038884,Enemy_7E_Init,C,behaviour $7E of table $03D2DA
 0388E4,Enemy_7E_Run,C,behaviour $7E of table $03D6DA
 038978,Enemy_7F_Init,C,behaviour $7F of table $03D2DA
@@ -1180,8 +1278,10 @@ addr,name,tag,note
 03A2D6,Behaviour_BC_Init,C,"behaviour $BC of table $03D2DA, not seen in the logged runs"
 03A31A,Sprite_InitFromObj,C,clears sprite block a1 and copies the position of object a0
 03A382,Boss_AnimDone,C,d0 = -1 when sprite 0 shows the last picture of its animation
+03A3C2,Boss_React,C,every +$70 frames: may answer to what the player does (BossReactions)
 03A5B2,Boss_FaceTarget,I,"turns towards the target +$38, with the turning animation"
 03A67E,Boss_FaceTargetNow,C,turns towards the target +$38 at once
+03A6B4,Boss_EndTurn,C,end of the turning picture
 03A6DC,Boss_FlipSprites,C,side of sprites 0 to 2 = side of the object
 03A72E,Boss_PlaceSprites,C,"sprites 0 to 2 and 7 at x, y and height of the object"
 03A7BE,Boss_PlaceSpritesXY,C,"as Boss_PlaceSprites, keeps the height of sprite 0"
@@ -1318,6 +1418,7 @@ addr,name,tag,note
 0410C2,CardTitles,C,"title of the save, one per country"
 0410D2,DemoInputTable,C,recorded inputs of the demo
 0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
+041EC0,StageCommands,C,commands of the stage scripts (docs/stage_scripts.md)
 0420DC,StepInitTable,C,init routine of each action step
 042258,StepRunTable,C,run routine of each action step
 0423D4,BossEnergyPhase,C,"64 bytes per boss type - 3, index energy / 8: phase 0 to 7, first of the 8 sequences to draw from"
@@ -1331,6 +1432,7 @@ addr,name,tag,note
 04BA28,SceneryLists,C,"9 backgrounds: index address, data address"
 04C4B4,PlayerActionLists,C,address of the action list of each monster (3 lists)
 04C686,ActionSteps,C,"steps of each action: 8 bytes, $FF = end"
+04C946,StageScripts,C,script of each background 0 to 7 (docs/stage_scripts.md)
 04CE06,EnergyMaxByLevel,I,maximum energy per power level
 04CE0E,EnemyTypes,I,8 bytes each; byte 6 = item dropped
 04DA56,EnemyEntryScripts,C,8 behaviours each: how an enemy comes in
@@ -1352,8 +1454,8 @@ addr,name,tag,note
 0536DC,BgCameraLine1,I,read by $005B4C to follow the player
 053ADC,BgMap2,C,same as BgMap1 for the second plane
 0542DC,BgCameraLine2,I,same as BgCameraLine1 for the second plane
-0546DC,HoleMapCanyon,I,copied to aHoleMap when background 3 is loaded
-0548BC,HoleMapLava,I,copied to aHoleMap when background 5 is loaded
+0546DC,HighGroundCanyon,C,copied to aHighGround when background 3 is loaded
+0548BC,HighGroundLava,C,copied to aHighGround when background 5 is loaded
 0549AC,FrameSizeIndex,C,width and height to size number
 054AAC,FrameSizeBytes,C,bytes of one tile list per size number
 054B80,FrameSizeData,C,tile lists of each size number
@@ -1368,7 +1470,7 @@ addr,name,tag,note
 05C752,PlayerDamage,C,one list per monster: damage by action
 05C792,DamageByDifficulty,C,damage at each of the 8 difficulties
 05C912,BgPatches,C,16 background parts replaced after an event
-05C932,HolePatches,C,same parts as BgPatches: holes opened in aHoleMap
+05C932,HighGroundPatches,C,same parts as BgPatches: high ground once the part is broken
 080000,Palettes,C,512 palettes of 16 colours
 084000,PictureOrigins,C,x and y offset of each picture
 086000,PictureTable,C,2048 picture numbers: start of the frame list (x 16 from PictureFrames)

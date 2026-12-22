@@ -143,7 +143,7 @@ def references(t, g, rom):
 
 def add_targets(m, t, held, other):
     """Labels follow the addresses that point to them: this finds the routines whose first words changed."""
-    u, votes = G.T.Tracer(other), {}
+    u, votes, targets = G.T.Tracer(other), {}, set(held.values())
     for a, v in held.items():
         b = m(a)
         if b is None or v >= 2 * P1_WORDS:
@@ -159,6 +159,9 @@ def add_targets(m, t, held, other):
             votes.setdefault(v, []).append(new)
     for v, found in votes.items():
         best = max(set(found), key=found.count)
+        old = m.back(best)
+        if old != v and old in targets and m(old) == best:    # taken by another label: a row less in a table (StageCommands of kotm2p)
+            continue
         if 2 * found.count(best) > len(found) and m(v) != best:
             m.extra[v] = best
 

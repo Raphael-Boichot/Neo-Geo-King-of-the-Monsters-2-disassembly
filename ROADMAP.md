@@ -28,9 +28,10 @@ I inferred, ? doubt) are defined in that repository's
 - [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
 - [x] Soft DIPs and languages ([docs/languages.md](docs/languages.md)); behaviours of players, enemies, bosses and scenery by table number
 - [x] What each numbered behaviour of enemies and bosses does, enemy records and waves ([docs/enemies.md](docs/enemies.md), `make enemies`)
-- [ ] Sprite drawing and backgrounds in detail; behaviours of the scenery
+- [x] Sprite drawing, backgrounds, camera, kinds of ground ([docs/drawing.md](docs/drawing.md)); behaviours of the scenery ([docs/scenery.md](docs/scenery.md))
+- [x] Scripts of the scenes between the fights ([docs/stage_scripts.md](docs/stage_scripts.md), `make stage-scripts`)
 - [x] Work RAM map (`make ram-access`), every address used by the code named
-- [ ] Rest of the [object fields](docs/objects.md)
+- [x] Fields of the [objects and sprites](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
 - [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
 - [x] Animation, picture, background, scenery and enemy data written as tables (`symbols/data_layout.csv`), then the texts with their commands and the small tables: 100 % of the data bytes

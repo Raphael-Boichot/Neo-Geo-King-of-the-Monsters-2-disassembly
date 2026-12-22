@@ -315,7 +315,7 @@
 	.equ	bBossFight,0x10B1DF
 	.equ	bScrollLock,0x10B1E0
 	.equ	bBgFullRedraw,0x10B1E1
-	.equ	aHoleMap,0x10B1E2
+	.equ	aHighGround,0x10B1E2
 	.equ	BIOS_SYSTEM_MODE,0x10FD80
 	.equ	BIOS_SYSRET_STATUS,0x10FD81
 	.equ	BIOS_MVS_FLAG,0x10FD82

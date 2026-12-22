@@ -13,20 +13,20 @@ dumps are in [docs/intake.md](docs/intake.md).
 | L0 identical rebuild | done: `make check` gives both SHA-1s | done: `make builds-check`, [builds/](builds/README.md) | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
 | L1 every byte typed | done: code, data, free split; [pointer tables](symbols/pointers.csv) typed; all the data written as [tables and texts](symbols/data_layout.csv) | done, from the retail tables | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 47,735<!--f:covered--> addresses run in 7<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (85.1<!--f:coverage_pct--> % of the traced instructions) | traced (0 unresolved jumps); played in MAME but not logged | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | partial: 1,383<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 94 names | not started |
+| L3 names | partial: 1,485<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 94 names | not started |
 | L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | done: same RAM names and addresses | not started | not started |
 | L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | partial: split source, not moved | not started | not started |
-| L6 understanding | partial: hidden content, enemies and bosses | not started | partial: sound codes, music, unused samples and instruments | not started |
+| L6 understanding | partial: hidden content, enemies and bosses, [drawing](docs/drawing.md), scenery, scenes between the fights | not started | partial: sound codes, music, unused samples and instruments | not started |
 
 Every address that ran in MAME was already in the static trace made without the MAME logs (2026-12-22).
 
-The retail program is 56,065<!--f:instructions--> instructions with 9,338<!--f:labels--> labels.
+The retail program is 56,065<!--f:instructions--> instructions with 9,339<!--f:labels--> labels.
 Each byte is code (237,308<!--f:bytes_code-->), data (657,310<!--f:bytes_data-->) or free `$FF` fill
 (153,958<!--f:bytes_free-->).
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
-- [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, and 30 behaviours never used (Eifflelyte taking its head off and growing a new body)
+- [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
 - [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Unreached tiles](docs/unreached/README.md): 1,459 sprite tiles that nothing in the program shows, [in context](docs/unreached/unreached_in_context_1.png) and the [full list](docs/Unreached_tiles.png)
 - [Memory card](docs/memory_card.md): what is saved, and how an edited save starts any battle or the ending
@@ -37,6 +37,8 @@ Findings so far:
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers
+- [How the picture is made](docs/drawing.md): sprites, backgrounds, camera, and the ground: lava, sand pits, high ground
+- [Stage scripts](docs/stage_scripts.md): the scenes between the fights, line by line
 - [Grapples](docs/grapples.md): how the winner is chosen
 - [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
 - [Engrish](docs/engrish.md): mistakes in the texts, and the staff names

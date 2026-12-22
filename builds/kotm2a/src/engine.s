@@ -18,13 +18,14 @@ loc_003A7A:
 | row [C]: bytes (read at $003A80)
 tbl_003A96:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
-sub_003AA6:
+| ToolSprite_Animate [C] as Sprite_Animate for the sprite viewers
+ToolSprite_Animate:
 	tst.b	0x4D(a0)	| 003AA4
 	beq.w	loc_003ABE	| 003AA8
 	bpl.w	loc_003AB6	| 003AAC
-	jsr	(sub_003BB6,pc)	| 003AB0
+	jsr	(ToolSprite_SetSpeed,pc)	| 003AB0
 loc_003AB6:
-	jsr	(sub_003BDA,pc)	| 003AB4
+	jsr	(ToolSprite_SetOrigin,pc)	| 003AB4
 	clr.b	0x4D(a0)	| 003AB8
 loc_003ABE:
 	addq.w	#0x1,0xE(a0)	| 003ABC
@@ -92,13 +93,14 @@ Sprite_SetFrame:
 	move.w	0x2E(a0),d1	| 003B8A
 	add.w	0x2(a4,d0.w),d1	| 003B8E
 	move.w	d1,0x32(a0)	| 003B92
-	jsr	(sub_003C02,pc)	| 003B96
+	jsr	(ToolSprite_SetTiles,pc)	| 003B96
 	move.b	0x28(a0),0x66(a0)	| 003B9A
 	move.b	0x2A(a0),0x67(a0)	| 003BA0
 	move.b	0x4A(a0),0x68(a0)	| 003BA6
 	move.b	#0xFF,0x3(a0)	| 003BAC
 	rts	| 003BB2
-sub_003BB6:
+| ToolSprite_SetSpeed [C] duration of the frames of picture +$04
+ToolSprite_SetSpeed:
 	move.w	0x4(a0),d0	| 003BB4
 	moveq	#0x0,d1	| 003BB8
 	lea.l	(PictureSpeeds).l,a3	| 003BBA
@@ -109,7 +111,8 @@ sub_003BB6:
 	andi.w	#0x80,d2	| 003BCE
 	move.b	d2,0x49(a0)	| 003BD2
 	rts	| 003BD6
-sub_003BDA:
+| ToolSprite_SetOrigin [C] origin of picture +$04 and its first frame
+ToolSprite_SetOrigin:
 	move.w	0x4(a0),d0	| 003BD8
 	add.w	d0,d0	| 003BDC
 	add.w	d0,d0	| 003BDE
@@ -120,7 +123,8 @@ sub_003BDA:
 	clr.w	0xC(a0)	| 003BF6
 	jsr	(Sprite_SetFrame,pc)	| 003BFA
 	rts	| 003BFE
-sub_003C02:
+| ToolSprite_SetTiles [C] address and length of the tile list from the size of the frame
+ToolSprite_SetTiles:
 	lea.l	(FrameSizeIndex).l,a3	| 003C00
 	move.w	0x6(a0),d0	| 003C06
 	move.w	d0,d1	| 003C0A
@@ -456,7 +460,7 @@ loc_003FC6:
 loc_003FCE:
 	movem.l	(a7)+,d1/a0	| 003FCC
 	rts	| 003FD0
-| Bg_GetTerrain [I] reads the fix or background tile under a point and returns its terrain type
+| Bg_GetTerrain [C] reads in the video memory the front background tile under d0,d1 and returns its flags (docs/drawing.md)
 Bg_GetTerrain:
 	movem.l	d2-d3/a3,-(a7)	| 003FD2
 	move.w	#0xFFFF,d3	| 003FD6
@@ -615,7 +619,8 @@ loc_004198:
 	lea.l	(objPlayer2-A5_BASE,a5),a1	| 0041A0
 loc_0041A6:
 	rts	| 0041A4
-sub_0041A8:
+| Player_Other [C] a1 = the player that object a0 does not aim at, or the only one there
+Player_Other:
 	lea.l	(objPlayer1-A5_BASE,a5),a1	| 0041A6
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 0041AA
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 0041AE
@@ -630,7 +635,8 @@ sub_0041A8:
 	lea.l	(objPlayer1-A5_BASE,a5),a1	| 0041D2
 loc_0041D8:
 	rts	| 0041D6
-sub_0041DA:
+| Obj_TurnTo [C] turns the angle +$24 towards d0 by d1 at most
+Obj_TurnTo:
 	move.l	d0,-(a7)	| 0041D8
 	sub.b	0x24(a0),d0	| 0041DA
 	beq.w	loc_004212	| 0041DE
@@ -677,7 +683,8 @@ loc_00424C:
 loc_00424E:
 	move.l	(a7)+,d2	| 00424C
 	rts	| 00424E
-sub_004252:
+| Boss_Register [C] puts boss a1 in lBossObjects: ripples, timer, text and music of the battle
+Boss_Register:
 	movem.l	d0/d7/a0-a2,-(a7)	| 004250
 	cmpi.b	#0x8,0x1(a1)	| 004254
 	bne.w	loc_004312	| 00425A
@@ -732,7 +739,8 @@ loc_00430A:
 loc_004312:
 	movem.l	(a7)+,d0/d7/a0-a2	| 004314
 	rts	| 004318
-sub_004318:
+| Boss_Unregister [C] takes boss a0 out of lBossObjects; the last one ends the battle
+Boss_Unregister:
 	movem.l	d7/a2,-(a7)	| 00431A
 	cmpi.b	#0x8,0x1(a0)	| 00431E
 	bne.w	loc_0043A4	| 004324
@@ -815,7 +823,8 @@ GrappleMaskByDifficulty:
 GrappleMasks:
 	dc.l	0xFFEFF7FF,0xBFEFF7FB,0xF7EF5EFB,0xD6DEBEFB
 	dc.l	0xD6DEBEDB,0xD6DEB6DB,0xAD2275D5,0x8A8A5511
-sub_004440:
+| Sprite_AnimRunning [C] d0 = 0 when sprite a1 shows the end of its last frame, else -1
+Sprite_AnimRunning:
 	move.w	0x16(a1),d0	| 004442
 	andi.w	#0x5000,d0	| 004446
 	beq.w	loc_004460	| 00444A
@@ -829,7 +838,8 @@ loc_004460:
 	moveq	#-0x1,d0	| 004462
 loc_004462:
 	rts	| 004464
-sub_004464:
+| Obj_MoveInTerrain [C] moves object a0 by its speeds where the terrain lets it
+Obj_MoveInTerrain:
 	move.l	d2,-(a7)	| 004466
 	jsr	(Bg_GetTerrain,pc)	| 004468
 	move.l	0x16(a0),d1	| 00446C
@@ -862,7 +872,8 @@ loc_0044C6:
 	add.l	d2,0xE(a0)	| 0044CC
 	move.l	(a7)+,d2	| 0044D0
 	rts	| 0044D2
-sub_0044D2:
+| Obj_MoveInBounds [C] as Obj_MoveInTerrain, also stopped by scenery and the edges of the screen; three quarters of the speed in deep water
+Obj_MoveInBounds:
 	movem.l	d1-d4,-(a7)	| 0044D4
 	move.l	0xA(a0),d0	| 0044D8
 	add.l	0x16(a0),d0	| 0044DC
@@ -913,7 +924,7 @@ loc_00455E:
 	andi.w	#0xFFF7,d2	| 00456A
 loc_00456C:
 	jsr	(Bg_GetTerrain,pc)	| 00456E
-	jsr	(sub_007BA8).l	| 004572
+	jsr	(Scenery_BlockedWays).l	| 004572
 	and.w	d1,d0	| 004578
 	and.w	d2,d0	| 00457A
 	bra.w	loc_004582	| 00457C
@@ -961,7 +972,7 @@ loc_0045E6:
 loc_0045FE:
 	add.l	d1,0xA(a0)	| 004600
 	add.l	d2,0xE(a0)	| 004604
-	jsr	(sub_004918,pc)	| 004608
+	jsr	(Obj_LostGround,pc)	| 004608
 	tst.w	d0	| 00460C
 	beq.w	loc_00461C	| 00460E
 	sub.l	d1,0xA(a0)	| 004612
@@ -1112,25 +1123,26 @@ loc_0047D0:
 loc_0047E2:
 	movem.l	(a7)+,d1-d4	| 0047E4
 	rts	| 0047E8
-sub_0047E8:
+| Bg_LoadHighGround [C] fills aHighGround for backgrounds 3 and 5
+Bg_LoadHighGround:
 	movem.l	d0-d1/d6-d7/a3-a4,-(a7)	| 0047EA
 	moveq	#0x7,d0	| 0047EE
 	and.w	(wBackground-A5_BASE,a5),d0	| 0047F0
 	cmpi.w	#0x3,d0	| 0047F4
 	bne.w	loc_004808	| 0047F8
-	lea.l	(HoleMapCanyon).l,a3	| 0047FC
+	lea.l	(HighGroundCanyon).l,a3	| 0047FC
 	moveq	#0x3,d6	| 004802
 	moveq	#0x77,d7	| 004804
 	bra.w	loc_00481A	| 004806
 loc_004808:
 	cmpi.w	#0x5,d0	| 00480A
 	bne.w	loc_004838	| 00480E
-	lea.l	(HoleMapLava).l,a3	| 004812
+	lea.l	(HighGroundLava).l,a3	| 004812
 	moveq	#0x21,d6	| 004818
 	moveq	#0x3B,d7	| 00481A
 loc_00481A:
 	move.l	(a3),d0	| 00481C
-	lea.l	(aHoleMap).l,a4	| 00481E
+	lea.l	(aHighGround).l,a4	| 00481E
 loc_004822:
 	move.l	(a3)+,(a4)+	| 004824
 	dbra	d7,loc_004822	| 004826
@@ -1145,17 +1157,17 @@ loc_004832:
 loc_004838:
 	movem.l	(a7)+,d0-d1/d6-d7/a3-a4	| 00483A
 	rts	| 00483E
-| Bg_AddHole [I] copies hole shape d2 to the hole map $10B1E2 at d0,d1 (backgrounds 3 and 5)
-Bg_AddHole:
+| Bg_PatchHighGround [C] replaces columns of aHighGround by patch d2 at d0,d1 (backgrounds 3 and 5)
+Bg_PatchHighGround:
 	movem.l	d7/a3,-(a7)	| 004840
 	andi.w	#0x7F0,d0	| 004844
 	lsr.w	#0x2,d0	| 004848
 	lsr.w	#0x4,d1	| 00484A
-	lea.l	(aHoleMap-A5_BASE,a5),a3	| 00484C
+	lea.l	(aHighGround-A5_BASE,a5),a3	| 00484C
 	adda.w	d0,a3	| 004850
 	add.w	d2,d2	| 004852
 	add.w	d2,d2	| 004854
-	lea.l	(HolePatches).l,a4	| 004856
+	lea.l	(HighGroundPatches).l,a4	| 004856
 	movea.l	(a4,d2.w),a4	| 00485C
 	move.w	(a4)+,d7	| 004860
 	sub.w	(a4)+,d1	| 004862
@@ -1168,7 +1180,7 @@ loc_004866:
 	dbra	d7,loc_004866	| 004874
 	movem.l	(a7)+,d7/a3	| 004878
 	rts	| 00487C
-| Obj_SetGround [I] height of object a0: $30 above a hole of the map $10B1E2, else not below 0
+| Obj_SetGround [C] height of object a0: 48 on high ground (aHighGround), else not below 0
 Obj_SetGround:
 	movem.l	d0-d1/a3,-(a7)	| 00487E
 	moveq	#0x7,d0	| 004882
@@ -1178,7 +1190,7 @@ Obj_SetGround:
 	cmpi.w	#0x5,d0	| 004890
 	bne.w	loc_0048C2	| 004894
 loc_004896:
-	lea.l	(aHoleMap).l,a3	| 004898
+	lea.l	(aHighGround).l,a3	| 004898
 	move.w	0xA(a0),d0	| 00489E
 	move.w	0xE(a0),d1	| 0048A2
 	andi.w	#0x7F0,d0	| 0048A6
@@ -1196,8 +1208,8 @@ loc_0048C2:
 loc_0048D0:
 	movem.l	(a7)+,d0-d1/a3	| 0048D2
 	rts	| 0048D6
-| Bg_HoleHeight [I] d0 = $30 if the point d0,d1 is on a hole, else 0
-Bg_HoleHeight:
+| Bg_GroundHeight [C] d0 = 48 if the point d0,d1 is on high ground, else 0
+Bg_GroundHeight:
 	movem.l	d2/a3,-(a7)	| 0048D8
 	moveq	#0x7,d2	| 0048DC
 	and.w	(wBackground-A5_BASE,a5),d2	| 0048DE
@@ -1206,7 +1218,7 @@ Bg_HoleHeight:
 	cmpi.w	#0x5,d2	| 0048EA
 	bne.w	loc_004910	| 0048EE
 loc_0048F0:
-	lea.l	(aHoleMap).l,a3	| 0048F2
+	lea.l	(aHighGround).l,a3	| 0048F2
 	andi.w	#0x7F0,d0	| 0048F8
 	lsr.w	#0x2,d0	| 0048FC
 	lsr.w	#0x4,d1	| 0048FE
@@ -1220,7 +1232,8 @@ loc_004910:
 loc_004912:
 	movem.l	(a7)+,d2/a3	| 004914
 	rts	| 004918
-sub_004918:
+| Obj_LostGround [C] d0 = -1 when the height of a0 no longer fits the high ground under it
+Obj_LostGround:
 	movem.l	d1-d2/a3,-(a7)	| 00491A
 	moveq	#0x0,d0	| 00491E
 	moveq	#0x7,d1	| 004920
@@ -1230,7 +1243,7 @@ sub_004918:
 	cmpi.w	#0x5,d1	| 00492E
 	bne.w	loc_004962	| 004932
 loc_004934:
-	lea.l	(aHoleMap).l,a3	| 004936
+	lea.l	(aHighGround).l,a3	| 004936
 	move.w	0xA(a0),d1	| 00493C
 	move.w	0xE(a0),d2	| 004940
 	andi.w	#0x7F0,d1	| 004944
@@ -1247,6 +1260,8 @@ loc_004956:
 loc_004962:
 	movem.l	(a7)+,d1-d2/a3	| 004964
 	rts	| 004968
+| Point_LostGround [C] as Obj_LostGround for x d0, y d1, height d2; called by nobody
+Point_LostGround:
 	movem.l	d3/a3,-(a7)	| 00496A
 	moveq	#0x7,d3	| 00496E
 	and.w	(wBackground-A5_BASE,a5),d3	| 004970
@@ -1257,7 +1272,7 @@ loc_004962:
 	moveq	#0x0,d0	| 004984
 	bra.w	loc_0049AE	| 004986
 loc_004988:
-	lea.l	(aHoleMap).l,a3	| 00498A
+	lea.l	(aHighGround).l,a3	| 00498A
 	andi.w	#0x7F0,d0	| 004990
 	lsr.w	#0x2,d0	| 004994
 	lsr.w	#0x4,d1	| 004996
@@ -1512,7 +1527,7 @@ loc_004C74:
 	movem.l	(a7)+,d0-d7	| 004C7E
 	addi.w	#0x10,d2	| 004C82
 	dbra	d7,loc_004C74	| 004C86
-	jsr	(sub_004EF4,pc)	| 004C8A
+	jsr	(Bg_ShowColumns,pc)	| 004C8A
 	rts	| 004C8E
 | Bg_QueueTiles [I] queues a row or column of background tiles for direction wBgDirection
 Bg_QueueTiles:
@@ -1623,7 +1638,8 @@ loc_004DD2:
 	dc.w	0x022D,0xFF0F,0xFCE2	| 004DE0: andi.b #$f, -$31e(a5)
 loc_004DE4:
 	rts	| 004DE6
-sub_004DE6:
+| Bg_UploadQueue [C] VBlank: up to 32 columns or rows of new background tiles
+Bg_UploadQueue:
 	moveq	#0xF,d0	| 004DE8
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004DEA
 	beq.w	loc_004EF2	| 004DEE
@@ -1708,7 +1724,8 @@ loc_004EEC:
 	dc.w	0x022D,0xFFF0,0xFCE2	| 004EEE: andi.b #$f0, -$31e(a5)
 loc_004EF2:
 	rts	| 004EF4
-sub_004EF4:
+| Bg_ShowColumns [C] shows the 21 columns of each plane that are on the screen
+Bg_ShowColumns:
 	move.w	#0xF0,d0	| 004EF6
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004EFA
 	bne.w	loc_004F78	| 004EFE
@@ -1758,14 +1775,14 @@ loc_004F78:
 loc_004F7A:
 	addi.w	#0x100,d2	| 004F7C
 	jsr	(Bg_ScreenNumber,pc)	| 004F80
-	jsr	(sub_005236,pc)	| 004F84
+	jsr	(Bg_BlockAddress,pc)	| 004F84
 	jsr	(sub_005270,pc)	| 004F88
 	moveq	#0x1,d7	| 004F8C
 	jsr	(sub_005134,pc)	| 004F8E
 	jsr	(sub_0051A8,pc)	| 004F92
 	addi.w	#0x140,d1	| 004F96
 	jsr	(Bg_ScreenNumber,pc)	| 004F9A
-	jsr	(sub_005236,pc)	| 004F9E
+	jsr	(Bg_BlockAddress,pc)	| 004F9E
 	jsr	(sub_005270,pc)	| 004FA2
 	jsr	(sub_0051A8,pc)	| 004FA6
 	rts	| 004FAA
@@ -1774,14 +1791,14 @@ loc_004FAA:
 	blt.w	loc_004FE0	| 004FB0
 	subi.w	#0x10,d2	| 004FB4
 	jsr	(Bg_ScreenNumber,pc)	| 004FB8
-	jsr	(sub_005236,pc)	| 004FBC
+	jsr	(Bg_BlockAddress,pc)	| 004FBC
 	jsr	(sub_005270,pc)	| 004FC0
 	moveq	#0x1,d7	| 004FC4
 	jsr	(sub_005134,pc)	| 004FC6
 	jsr	(sub_0051A8,pc)	| 004FCA
 	addi.w	#0x140,d1	| 004FCE
 	jsr	(Bg_ScreenNumber,pc)	| 004FD2
-	jsr	(sub_005236,pc)	| 004FD6
+	jsr	(Bg_BlockAddress,pc)	| 004FD6
 	jsr	(sub_005270,pc)	| 004FDA
 	jsr	(sub_0051A8,pc)	| 004FDE
 loc_004FE0:
@@ -1792,14 +1809,14 @@ loc_004FE2:
 	andi.w	#0xFF00,d2	| 004FEC
 	subi.w	#0xA0,d1	| 004FF0
 	jsr	(Bg_ScreenNumber,pc)	| 004FF4
-	jsr	(sub_005236,pc)	| 004FF8
+	jsr	(Bg_BlockAddress,pc)	| 004FF8
 	jsr	(sub_005270,pc)	| 004FFC
 	moveq	#0x0,d7	| 005000
 	jsr	(sub_005134,pc)	| 005002
 	jsr	(sub_0051DE,pc)	| 005006
 	addi.w	#0x100,d2	| 00500A
 	jsr	(Bg_ScreenNumber,pc)	| 00500E
-	jsr	(sub_005236,pc)	| 005012
+	jsr	(Bg_BlockAddress,pc)	| 005012
 	jsr	(sub_005270,pc)	| 005016
 	jsr	(sub_0051DE,pc)	| 00501A
 loc_00501C:
@@ -1808,28 +1825,28 @@ loc_00501E:
 	andi.w	#0xFF00,d2	| 005020
 	addi.w	#0x1E0,d1	| 005024
 	jsr	(Bg_ScreenNumber,pc)	| 005028
-	jsr	(sub_005236,pc)	| 00502C
+	jsr	(Bg_BlockAddress,pc)	| 00502C
 	jsr	(sub_005270,pc)	| 005030
 	moveq	#0x0,d7	| 005034
 	jsr	(sub_005134,pc)	| 005036
 	jsr	(sub_0051DE,pc)	| 00503A
 	addi.w	#0x100,d2	| 00503E
 	jsr	(Bg_ScreenNumber,pc)	| 005042
-	jsr	(sub_005236,pc)	| 005046
+	jsr	(Bg_BlockAddress,pc)	| 005046
 	jsr	(sub_005270,pc)	| 00504A
 	jsr	(sub_0051DE,pc)	| 00504E
 	rts	| 005052
 loc_005052:
 	addi.w	#0x100,d2	| 005054
 	jsr	(Bg_ScreenNumber,pc)	| 005058
-	jsr	(sub_005236,pc)	| 00505C
+	jsr	(Bg_BlockAddress,pc)	| 00505C
 	jsr	(sub_005270,pc)	| 005060
 	move.w	#0x81,d7	| 005064
 	jsr	(sub_005134,pc)	| 005068
 	jsr	(sub_0051A8,pc)	| 00506C
 	addi.w	#0x140,d1	| 005070
 	jsr	(Bg_ScreenNumber,pc)	| 005074
-	jsr	(sub_005236,pc)	| 005078
+	jsr	(Bg_BlockAddress,pc)	| 005078
 	jsr	(sub_005270,pc)	| 00507C
 	jsr	(sub_005188,pc)	| 005080
 	rts	| 005084
@@ -1838,14 +1855,14 @@ loc_005084:
 	blt.w	loc_0050BC	| 00508A
 	subi.w	#0x10,d2	| 00508E
 	jsr	(Bg_ScreenNumber,pc)	| 005092
-	jsr	(sub_005236,pc)	| 005096
+	jsr	(Bg_BlockAddress,pc)	| 005096
 	jsr	(sub_005270,pc)	| 00509A
 	move.w	#0x81,d7	| 00509E
 	jsr	(sub_005134,pc)	| 0050A2
 	jsr	(sub_0051A8,pc)	| 0050A6
 	addi.w	#0x140,d1	| 0050AA
 	jsr	(Bg_ScreenNumber,pc)	| 0050AE
-	jsr	(sub_005236,pc)	| 0050B2
+	jsr	(Bg_BlockAddress,pc)	| 0050B2
 	jsr	(sub_005270,pc)	| 0050B6
 	jsr	(sub_005188,pc)	| 0050BA
 loc_0050BC:
@@ -1856,14 +1873,14 @@ loc_0050BE:
 	andi.w	#0xFF00,d2	| 0050C8
 	subi.w	#0x10,d1	| 0050CC
 	jsr	(Bg_ScreenNumber,pc)	| 0050D0
-	jsr	(sub_005236,pc)	| 0050D4
+	jsr	(Bg_BlockAddress,pc)	| 0050D4
 	jsr	(sub_005270,pc)	| 0050D8
 	move.w	#0x80,d7	| 0050DC
 	jsr	(sub_005134,pc)	| 0050E0
 	jsr	(sub_0051DE,pc)	| 0050E4
 	addi.w	#0x100,d2	| 0050E8
 	jsr	(Bg_ScreenNumber,pc)	| 0050EC
-	jsr	(sub_005236,pc)	| 0050F0
+	jsr	(Bg_BlockAddress,pc)	| 0050F0
 	jsr	(sub_005270,pc)	| 0050F4
 	jsr	(sub_0051DE,pc)	| 0050F8
 loc_0050FA:
@@ -1872,14 +1889,14 @@ loc_0050FC:
 	andi.w	#0xFF00,d2	| 0050FE
 	addi.w	#0x140,d1	| 005102
 	jsr	(Bg_ScreenNumber,pc)	| 005106
-	jsr	(sub_005236,pc)	| 00510A
+	jsr	(Bg_BlockAddress,pc)	| 00510A
 	jsr	(sub_005270,pc)	| 00510E
 	move.w	#0x80,d7	| 005112
 	jsr	(sub_005134,pc)	| 005116
 	jsr	(sub_0051DE,pc)	| 00511A
 	addi.w	#0x100,d2	| 00511E
 	jsr	(Bg_ScreenNumber,pc)	| 005122
-	jsr	(sub_005236,pc)	| 005126
+	jsr	(Bg_BlockAddress,pc)	| 005126
 	jsr	(sub_005270,pc)	| 00512A
 	jsr	(sub_0051DE,pc)	| 00512E
 	rts	| 005132
@@ -1978,7 +1995,8 @@ Bg_ScreenNumber:
 	move.w	(a3,d2.w),d3	| 00522E
 	movem.l	(a7)+,d0-d2	| 005232
 	rts	| 005236
-sub_005236:
+| Bg_BlockAddress [C] a4 = tiles of screen d3 at d1,d2
+Bg_BlockAddress:
 	movem.l	d0-d2,-(a7)	| 005238
 	lea.l	(BgBlocks).l,a4	| 00523C
 	lsl.l	#0x8,d3	| 005242
@@ -2242,7 +2260,8 @@ loc_00559C:
 	bra.b	loc_005544	| 0055A8
 loc_0055A8:
 	rts	| 0055AA
-sub_0055AA:
+| Bg_QueuePatch [C] asks for background part d2 at d0,d1
+Bg_QueuePatch:
 	move.l	a3,-(a7)	| 0055AC
 	andi.w	#0x3F0,d0	| 0055AE
 	andi.w	#0x1F0,d1	| 0055B2
@@ -2405,7 +2424,7 @@ loc_00578C:
 	clr.b	(bBgRedraw-A5_BASE,a5)	| 0057B2
 	jsr	(Bg_DrawAll).l	| 0057B6
 	move.b	#0xFF,(bBgRedraw-A5_BASE,a5)	| 0057BC
-	jsr	(sub_0047E8).l	| 0057C2
+	jsr	(Bg_LoadHighGround).l	| 0057C2
 	jsr	(Video_SetAutoAnim).l	| 0057C8
 	jsr	(sub_01CB34).l	| 0057CE
 	jsr	(sub_01BBF4).l	| 0057D4
@@ -2421,7 +2440,8 @@ dat_0057DE:
 	dc.w	0x0060,0x0038 ; dc.b	0x30,0xFF ; dc.w	0x0040,0x0058 ; dc.b	0x30,0xFF
 	dc.w	0x0050,0x0080 ; dc.b	0x00,0xFF ; dc.w	0x00E0,0x0080 ; dc.b	0x00,0x00
 	dc.w	0x01A0,0x0044 ; dc.b	0x00,0xFF ; dc.w	0x0220,0x0044 ; dc.b	0x00,0x00
-sub_00583E:
+| Bg_Restart [C] as Bg_Setup without the players and the music
+Bg_Restart:
 	move.w	(wBackground-A5_BASE,a5),d3	| 005840
 	move.w	d0,(wBackground-A5_BASE,a5)	| 005844
 	move.w	d1,(wCameraStartX-A5_BASE,a5)	| 005848
@@ -2645,7 +2665,7 @@ loc_005B1C:
 	moveq	#0x1,d0	| 005B36
 	jsr	(Bg_QueueTiles).l	| 005B38
 loc_005B3C:
-	jsr	(sub_004EF4).l	| 005B3E
+	jsr	(Bg_ShowColumns).l	| 005B3E
 	rts	| 005B44
 | Camera_GetDirections [C] d0 = scroll directions allowed on the screen at d1,d2, d0 = background 0 or 1
 Camera_GetDirections:
@@ -3046,7 +3066,8 @@ loc_006068:
 loc_0060A2:
 	movem.l	(a7)+,d0-d1/a1	| 0060A4
 	rts	| 0060A8
-sub_0060A8:
+| Camera_QuakeStrong [C] starts the 24-frame quake
+Camera_QuakeStrong:
 	move.l	d0,-(a7)	| 0060AA
 	tst.b	(bQuake-A5_BASE,a5)	| 0060AC
 	beq.w	loc_0060BE	| 0060B0
@@ -3058,7 +3079,8 @@ loc_0060BE:
 	clr.w	(wQuakeStep-A5_BASE,a5)	| 0060C6
 	move.l	(a7)+,d0	| 0060CA
 	rts	| 0060CC
-sub_0060CC:
+| Obj_QuakeLanding [C] starts the 51-frame quake, crushes the ground and throws four pieces
+Obj_QuakeLanding:
 	movem.l	d0-d1/a1,-(a7)	| 0060CE
 	tst.b	(bQuake-A5_BASE,a5)	| 0060D2
 	beq.w	loc_0060E4	| 0060D6
@@ -3081,7 +3103,8 @@ loc_0060E4:
 loc_006124:
 	movem.l	(a7)+,d0-d1/a1	| 006126
 	rts	| 00612A
-sub_00612A:
+| Camera_QuakeLong [C] starts the 51-frame quake
+Camera_QuakeLong:
 	move.l	d0,-(a7)	| 00612C
 	tst.b	(bQuake-A5_BASE,a5)	| 00612E
 	beq.w	loc_006140	| 006132
@@ -3093,7 +3116,8 @@ loc_006140:
 	clr.w	(wQuakeStep-A5_BASE,a5)	| 006148
 	move.l	(a7)+,d0	| 00614C
 	rts	| 00614E
-sub_00614E:
+| Camera_QuakeStop [C] stops the quake and puts the camera back
+Camera_QuakeStop:
 	tst.b	(bQuake-A5_BASE,a5)	| 006150
 	beq.w	loc_00616A	| 006154
 	move.l	d0,-(a7)	| 006158
@@ -3156,7 +3180,8 @@ loc_00622E:
 	addq.w	#0x8,a1	| 006232
 	dbra	d7,loc_00622E	| 006234
 	rts	| 006238
-sub_006238:
+| SpriteList_BuildVisible [C] as SpriteList_Build, blocks out of the screen left out, order by y then depth +$46
+SpriteList_BuildVisible:
 	moveq	#-0x1,d4	| 00623A
 	move.b	d4,(bDrawOrderEnd-A5_BASE,a5)	| 00623C
 	move.w	(lCameraY-A5_BASE,a5),d3	| 006240
@@ -3358,8 +3383,8 @@ loc_006478:
 	cmpi.w	#0xFFFF,0x12(a0)	| 00647A
 	beq.w	loc_00649A	| 006480
 	move.l	d7,-(a7)	| 006484
-	jsr	(sub_0064CA,pc)	| 006486
-	jsr	(sub_00662E,pc)	| 00648A
+	jsr	(Sprite_WriteTiles,pc)	| 006486
+	jsr	(Sprite_WriteShape,pc)	| 00648A
 	move.l	(a7)+,d7	| 00648E
 	tst.b	0x3(a0)	| 006490
 	beq.w	loc_00649A	| 006494
@@ -3381,7 +3406,8 @@ SpriteList_Draw:
 	clr.b	(bSpritesReady-A5_BASE,a5)	| 0064C6
 loc_0064C8:
 	rts	| 0064CA
-sub_0064CA:
+| Sprite_WriteTiles [C] tiles of one sprite block, mirrored or not, blank under the shrunk part
+Sprite_WriteTiles:
 	tst.b	0x3(a0)	| 0064CC
 	beq.w	loc_00662C	| 0064D0
 	movea.l	0x18(a0),a3	| 0064D4
@@ -3502,7 +3528,8 @@ loc_0065EE:
 	move.l	(a7)+,d4	| 00662C
 loc_00662C:
 	rts	| 00662E
-sub_00662E:
+| Sprite_WriteShape [C] zoom, y, chain and x of one sprite block
+Sprite_WriteShape:
 	move.w	#0x1,0x2(a6)	| 006630
 	tst.b	0x3(a0)	| 006636
 	beq.w	loc_00669C	| 00663A
@@ -4041,7 +4068,7 @@ Sprite_LoadFrame:
 	move.w	0x2E(a0),d1	| 006C76
 	add.w	0x2(a4,d0.w),d1	| 006C7A
 	move.w	d1,0x32(a0)	| 006C7E
-	jsr	(sub_006E1E,pc)	| 006C82
+	jsr	(Sprite_SetTiles,pc)	| 006C82
 	move.b	0x28(a0),0x66(a0)	| 006C86
 	move.b	0x2A(a0),0x67(a0)	| 006C8C
 	move.b	0x4A(a0),0x68(a0)	| 006C92
@@ -4153,7 +4180,8 @@ loc_006E10:
 	clr.w	0xC(a0)	| 006E16
 	jsr	(Sprite_LoadFrame,pc)	| 006E1A
 	rts	| 006E1E
-sub_006E1E:
+| Sprite_SetTiles [C] address and length of the tile list from the size of the frame
+Sprite_SetTiles:
 	lea.l	(FrameSizeIndex).l,a3	| 006E20
 	move.w	0x6(a0),d0	| 006E26
 	move.w	d0,d1	| 006E2A
@@ -4169,7 +4197,8 @@ sub_006E1E:
 	add.w	d0,d0	| 006E50
 	move.l	(a3,d0.w),0x18(a0)	| 006E52
 	rts	| 006E58
-sub_006E58:
+| Hit_Update [C] hits of the frame: player 1 and first boss on even frames, player 2 and second boss on odd ones
+Hit_Update:
 	tst.b	(bFreeze-A5_BASE,a5)	| 006E5A
 	bpl.w	loc_006EB4	| 006E5E
 	cmpi.w	#0x6,(wBackground-A5_BASE,a5)	| 006E62
@@ -4182,19 +4211,20 @@ loc_006E76:
 	bne.w	loc_006E9C	| 006E7E
 	lea.l	(objPlayer1).l,a3	| 006E82
 	lea.l	(sprPool0).l,a2	| 006E88
-	jsr	(sub_006EB6,pc)	| 006E8E
+	jsr	(Hit_PlayerSprites,pc)	| 006E8E
 	movea.l	(lBossObjects-A5_BASE,a5),a3	| 006E92
-	jsr	(sub_006F1C,pc)	| 006E96
+	jsr	(Hit_BossSprites,pc)	| 006E96
 	bra.w	loc_006EB4	| 006E9A
 loc_006E9C:
 	lea.l	(objPlayer2).l,a3	| 006E9E
 	lea.l	(sprPool1).l,a2	| 006EA4
-	jsr	(sub_006EB6,pc)	| 006EAA
+	jsr	(Hit_PlayerSprites,pc)	| 006EAA
 	movea.l	(lBossObject2-A5_BASE,a5),a3	| 006EAE
-	jsr	(sub_006F1C,pc)	| 006EB2
+	jsr	(Hit_BossSprites,pc)	| 006EB2
 loc_006EB4:
 	rts	| 006EB6
-sub_006EB6:
+| Hit_PlayerSprites [C] tests the sprites of a player and of its shots
+Hit_PlayerSprites:
 	moveq	#0x1,d7	| 006EB8
 loc_006EB8:
 	tst.b	(0.w,a3)	| 006EBA
@@ -4220,18 +4250,19 @@ loc_006EF4:
 	move.b	0x4C(a0),d0	| 006EF6
 	andi.b	#0xC,d0	| 006EFA
 	bne.w	loc_006F0E	| 006EFE
-	jsr	(sub_00755E,pc)	| 006F02
+	jsr	(Hit_TouchBoss,pc)	| 006F02
 loc_006F04:
 	tst.w	d7	| 006F06
 	beq.w	loc_006F0E	| 006F08
-	jsr	(sub_0079B6,pc)	| 006F0C
+	jsr	(Hit_AllScenery,pc)	| 006F0C
 loc_006F0E:
 	dbra	d6,loc_006EC6	| 006F10
 loc_006F12:
 	lea.l	0x80(a3),a3	| 006F14
 	dbra	d7,loc_006EB8	| 006F18
 	rts	| 006F1C
-sub_006F1C:
+| Hit_BossSprites [C] tests the sprites of a boss against the scenery
+Hit_BossSprites:
 	cmpa.l	#0xFFFFFFFF,a3	| 006F1E
 	beq.w	loc_006F66	| 006F24
 	tst.b	(0.w,a3)	| 006F28
@@ -4250,7 +4281,7 @@ loc_006F3E:
 	adda.w	d0,a0	| 006F54
 	cmpi.b	#0x8,0x1(a0)	| 006F56
 	bne.w	loc_006F62	| 006F5C
-	jsr	(sub_0079B6,pc)	| 006F60
+	jsr	(Hit_AllScenery,pc)	| 006F60
 loc_006F62:
 	dbra	d7,loc_006F3E	| 006F64
 loc_006F66:

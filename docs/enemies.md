@@ -6,7 +6,7 @@ Tags: C read in the code and seen in MAME, I only read in the code, ? doubt.
 
 ## Never used
 
-Thirty behaviours are complete in the program, but nothing in the retail game starts them (I: a search of all the tables and of every
+Twenty-seven behaviours are complete in the program, but nothing in the retail game starts them (I: a search of all the tables and of every
 routine that writes a behaviour number; the same search finds a start for each of the behaviours logged in MAME).
 
 ![Eifflelyte's head leaves its body, then grows a new one](screens/unused_regrow.png)
@@ -16,9 +16,9 @@ routine that writes a behaviour number; the same search finds a start for each o
   appears, grows and the head lands on it. The two swap the energy of the body and the energy of the head, so the boss would have fought in turns
   in its two forms. $7C and $8E are two jumps of the same family.
 - $96 and $97: a third and a fourth series of blows of Huge Frogger.
-- $89, $8A, $8C, $94, $BC, $BD, $DA, $DB: other speeds or places for moves that the bosses have.
+- $89, $8A, $8C, $94, $BC, $BD: other speeds or places for moves that the bosses have.
 - $35 and $36: two more paths for the floating enemies of battle 3. $3D and $59 to $5D: six enemies that wait about 5 seconds, then move.
-- $40, $52, $62, $69: other small enemies' moves. $77: the end of enemy type $25, which no enemy number has.
+- $40, $52, $62, $69: other small enemies' moves.
 - $57: a one-eyed creature appears in the air above each player.
 - $EB: a mark that stays 5 seconds. $FD: a boss that loses its extra sprites.
 
@@ -38,13 +38,21 @@ After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, f
 | Eifflelyte's head | 4 or less, once | $D3: bursts and comes back as **two heads** |
 | Beetle Master | 48 or less, once | $CA: disappears and comes back as **two bosses**, each with an energy bar |
 
-Clawhead, Aqua Slug, Lavicus and Famardy do nothing of the kind.
+| Famardy | energy 0 | $FE: turns white and breaks into **15 parts**, each with 1 point, that hop, fly about and must all be destroyed |
+
+![Famardy breaks into 15 parts](screens/famardy_parts.png)
+
+The parts of Famardy (above, played by the bot; the energy of the bosses was lowered) are enemies of type $25 that the code makes itself, so no enemy
+number has this type. They use $DA, $DB and $77, which the first version of this page counted among the behaviours never used. The battle timer
+starts again, and the stage ends with the last part.
+
+Clawhead, Aqua Slug and Lavicus do nothing of the kind.
 
 ## How a boss chooses
 
 1. An enemy number (`EnemyTypes`, 8 bytes) gives the side (8 boss, 4 enemy), the type, a palette, the entry, the set of moves, the set of
    reactions (bosses) and the item left behind.
-2. The entry is a sequence of up to 8 behaviours (`EnemyEntryScripts`).
+2. The entry is a sequence of up to 8 ways in (`EnemyEntryScripts`), which have a table of their own: see below.
 3. Then the program draws a sequence of behaviours (`BehaviourSequences`, 393 of them) from the set of moves. A boss has 32, and 8 are open at a
    time: `BossEnergyPhase` slides that window with the energy, so the moves change as the boss gets weaker. An enemy takes its 16 in turn.
 4. While a boss holds a monster (wrestling, $B0), another set is used (`BossGripMoves`): the throws $F0 to $F6.
@@ -55,6 +63,26 @@ The energy of a boss is the same at every difficulty; only its speed and the pac
 
 Most enemies leave or are destroyed in their first sequence. The unused places of their sets hold 0 or 1, which are sequences of bosses; no
 enemy was seen going that far.
+
+## Ways in
+
+Labels `Entry_00_Init`, `Entry_00_Run` and so on up to `$28` (C, read in the code; tables at `$03DADA` and `$03DB7E`). Until it is over, the enemy cannot be hit and the camera ignores it.
+
+| $ | Who | What |
+|---|---|---|
+| 08 | bosses met again in the hide-out, Lavicus, Famardy | falls from the top in the middle of the screen |
+| 09 | Clawhead | comes from the right and bursts through the rock, which opens the ground |
+| 0A | Huge Frogger | digs in and out at three places around the players |
+| 0B | Aqua Slug | a rock breaks up, then the boss grows from half its size |
+| 0C | small Eifflelyte | appears after 150 frames and grows |
+| 0D | Beetle Master | a scene in 13 steps with a text, before the fight |
+| 0F, 18, 08, 17 | Famardy | quarter size; its music and a text; falls in; grows to full size |
+| 10 | Huge Frogger, first meeting | comes out of the ground |
+| 20, 22 | parts of Famardy | fly up out of the screen one after the other, then come down at 16 places |
+| 00 to 07, 12 to 1F | other enemies | ready at once, some at a fixed place or not shown yet; $02 grows in half a second |
+
+Nine are never used: $11 and $21 belong to enemy numbers $05E and $07B, which are placed nowhere, and $14 and $23 to $28 to no enemy number at all. None of
+the nine ran in the logged battles. $21 would have put an enemy on each player at once; $23 to $28 are six variants of an enemy without a picture.
 
 ## Placed enemies and waves
 

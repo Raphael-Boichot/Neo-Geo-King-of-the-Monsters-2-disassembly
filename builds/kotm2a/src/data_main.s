@@ -1308,32 +1308,33 @@ dat_041E80:
 	dc.w	0xFFA8,0x0018,0xFF88,0x001F,0xFFB8,0x0014,0xFFA8,0x0018
 	dc.w	0xFFDA,0x0018,0xFFC8,0x0022,0xFFA8,0x0018,0xFF88,0x0023
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000
-dat_041EC0:
-	dc.l	loc_011FDA
-	dc.l	loc_011FDC
-	dc.l	loc_0122EE
-	dc.l	loc_012324
-	dc.l	loc_012338
-	dc.l	loc_01243A
-	dc.l	loc_01246A
-	dc.l	loc_01249A
-	dc.l	loc_0124EC
-	dc.l	loc_01252A
-	dc.l	loc_01258E
-	dc.l	loc_0126B0
-	dc.l	loc_0126CE
-	dc.l	loc_012708
-	dc.l	loc_012720
-	dc.l	loc_012738
-	dc.l	loc_01275E
-	dc.l	loc_01280C
-	dc.l	loc_012836
-	dc.l	loc_012872
-	dc.l	loc_0128A8
-	dc.l	loc_0128BE
-	dc.l	loc_0128DC
-	dc.l	loc_01291E
-	dc.l	loc_012930
+| StageCommands [C] commands of the stage scripts (docs/stage_scripts.md)
+StageCommands:
+	dc.l	StageCmd_00_End
+	dc.l	StageCmd_01_MovePlayers
+	dc.l	StageCmd_02_Pads
+	dc.l	StageCmd_03_NoWayBack
+	dc.l	StageCmd_04_MoveCamera
+	dc.l	StageCmd_05_MoveUpWater
+	dc.l	StageCmd_06_MoveDownWater
+	dc.l	StageCmd_07_Wait
+	dc.l	StageCmd_08_RockWalls
+	dc.l	StageCmd_09_Whirlwind
+	dc.l	StageCmd_0A_Actions
+	dc.l	StageCmd_0B_PaletteFx
+	dc.l	StageCmd_0C_PaletteBlink
+	dc.l	StageCmd_0D_PaletteFxStop
+	dc.l	StageCmd_0E_Background
+	dc.l	StageCmd_0F_WaitBossCount
+	dc.l	StageCmd_10_WaitBossBehaviour
+	dc.l	StageCmd_11_Texts
+	dc.l	StageCmd_12_Sound
+	dc.l	StageCmd_13_WaitText
+	dc.l	StageCmd_14_PlayerPalettes
+	dc.l	StageCmd_15_Effect
+	dc.l	StageCmd_16_WaitBossReady
+	dc.l	StageCmd_17_LoadColumn
+	dc.l	StageCmd_18_WaitTimer
 | row [C]: bytes (read at $012664)
 dat_041F24:
 	dc.b	0x08,0x09,0x01,0x05,0x04,0x06,0x02,0x0A

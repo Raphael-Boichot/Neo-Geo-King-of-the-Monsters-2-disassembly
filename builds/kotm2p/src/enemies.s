@@ -664,7 +664,8 @@ loc_028CD2:
 	move.b	#0x2,0x3(a1)	| 0289D4
 loc_028CF8:
 	rts	| 0289DA
-sub_028CFA:
+| Boss_NormalPalette [C] own palette back on the sprites of a boss
+Boss_NormalPalette:
 	movem.l	d0-d1,-(a7)	| 0289DC
 	tst.b	0x30(a0)	| 0289E0
 	bmi.w	loc_028D1C	| 0289E4
@@ -1574,7 +1575,7 @@ loc_029A48:
 	jsr	(Boss_AnimDone).l	| 02972A
 	tst.b	d0	| 029730
 	bne.w	loc_029A9E	| 029732
-	jsr	(sub_0044D2).l	| 029736
+	jsr	(Obj_MoveInBounds).l	| 029736
 	jsr	(Boss_PlaceSprites).l	| 02973C
 	bra.w	loc_029AB8	| 029742
 loc_029A64:
@@ -3907,7 +3908,7 @@ loc_02C1EC:
 	move.l	a1,0x6A(a0)	| 02BF40
 	jsr	(sub_02B46C).l	| 02BF44
 	move.b	d7,d1	| 02BF4A
-	jsr	(sub_0041DA).l	| 02BF4C
+	jsr	(Obj_TurnTo).l	| 02BF4C
 	move.b	0x24(a0),0x24(a2)	| 02BF52
 	lsr.w	#0x8,d7	| 02BF58
 	move.b	d7,0x25(a2)	| 02BF5A
@@ -3983,7 +3984,7 @@ loc_02C334:
 	move.l	d1,0x1A(a0)	| 02C064
 	move.w	0xA(a0),d4	| 02C068
 	andi.w	#0xFFF0,d4	| 02C06C
-	jsr	(sub_0044D2).l	| 02C070
+	jsr	(Obj_MoveInBounds).l	| 02C070
 	move.l	0xA(a0),0x1C(a1)	| 02C076
 	move.l	0xE(a0),0x20(a1)	| 02C07C
 	move.w	0xA(a0),d5	| 02C082
@@ -4006,7 +4007,7 @@ loc_02C3CC:
 	move.l	0x38(a1),0x1A(a0)	| 02C0BE
 	move.w	0xA(a0),d4	| 02C0C4
 	andi.w	#0xFFF0,d4	| 02C0C8
-	jsr	(sub_0044D2).l	| 02C0CC
+	jsr	(Obj_MoveInBounds).l	| 02C0CC
 	move.l	0xA(a0),0x1C(a1)	| 02C0D2
 	move.l	0xE(a0),0x20(a1)	| 02C0D8
 	move.w	0xA(a0),d5	| 02C0DE
@@ -6897,7 +6898,7 @@ loc_02EFD0:
 	jsr	(Math_AngleTo).l	| 02ECD2
 	move.b	d0,0x7B(a0)	| 02ECD8
 	moveq	#0x1,d1	| 02ECDC
-	jsr	(sub_0041DA).l	| 02ECDE
+	jsr	(Obj_TurnTo).l	| 02ECDE
 	jsr	(Obj_SetVelocity).l	| 02ECE4
 	subq.w	#0x1,0x74(a0)	| 02ECEA
 	move.b	0x7B(a0),d0	| 02ECEE
@@ -6948,7 +6949,7 @@ loc_02F094:
 	jsr	(Math_AngleTo).l	| 02ED96
 	move.b	d0,0x7B(a0)	| 02ED9C
 	moveq	#0x2,d1	| 02EDA0
-	jsr	(sub_0041DA).l	| 02EDA2
+	jsr	(Obj_TurnTo).l	| 02EDA2
 	jsr	(Obj_SetVelocity).l	| 02EDA8
 	subq.w	#0x1,0x76(a0)	| 02EDAE
 	move.b	0x7B(a0),d0	| 02EDB2

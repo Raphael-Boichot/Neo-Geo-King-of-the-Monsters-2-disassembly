@@ -291,7 +291,7 @@ VBlank_Handler:
 	jsr	(Bg_CrushTiles).l	| 0007DA
 	jsr	(Bg_DrawPatches).l	| 0007E0
 	jsr	(Bg_UploadTiles).l	| 0007E6
-	jsr	(sub_004DE6).l	| 0007EC
+	jsr	(Bg_UploadQueue).l	| 0007EC
 	jsr	(SpriteList_Draw).l	| 0007F2
 	jsr	(TextTask_Draw).l	| 0007F8
 	jsr	(Credits_DrawAES).l	| 0007FE
@@ -1075,7 +1075,7 @@ Mode09_Select:
 	tst.b	(bPaletteLoad-A5_BASE,a5)	| 00134A
 	bne.w	loc_00135E	| 00134E
 	jsr	(sub_00D6AC).l	| 001352
-	jsr	(sub_006238).l	| 001358
+	jsr	(SpriteList_BuildVisible).l	| 001358
 loc_00135E:
 	rts	| 00135E
 | Select_Player1 [I] player 1 cursor of the monster select

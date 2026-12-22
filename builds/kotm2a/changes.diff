@@ -162,7 +162,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	jsr	(TextTask_Start).l
 @@ -5887,7 +5862,7 @@
  	rts
- HitReaction_02_Run:
+ Entry_02_Run:
 +	tst.b	0x30(a0)
 +	bmi.w	loc_021150
  	jsr	(Obj_GetSpriteOrDie).l
@@ -177,7 +177,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	clr.b	0x4C(a0)
  	move.b	#0xFF,0x4D(a0)
 @@ -5905,6 +5879,4 @@
- HitReaction_03_Init:
+ Entry_03_Init:
  	jsr	(Obj_GetSpriteOrDie).l
 -	tst.w	d0
 -	bne.w	loc_0211AC
@@ -189,7 +189,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
 -loc_0211AC:
  	clr.b	0x51(a0)
  	rts
- HitReaction_03_Run:
+ Entry_03_Run:
  	jsr	(Obj_GetSpriteOrDie).l
 -	tst.w	d0
 -	bne.w	loc_0211C8
@@ -199,7 +199,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	clr.b	0x4C(a0)
  	move.b	#0xFF,0x4D(a0)
 @@ -5935,9 +5903,6 @@
- HitReaction_04_Run:
+ Entry_04_Run:
  	jsr	(Obj_GetSpriteOrDie).l
 -	tst.w	d0
 -	bne.w	loc_0211F4
@@ -209,7 +209,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	clr.b	0x4C(a0)
  	move.b	#0xFF,0x4D(a0)
 @@ -5948,9 +5913,6 @@
- HitReaction_05_Run:
+ Entry_05_Run:
  	jsr	(Obj_GetSpriteOrDie).l
 -	tst.w	d0
 -	bne.w	loc_021220
@@ -219,7 +219,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	clr.b	0x4C(a0)
  	move.b	#0xFF,0x4D(a0)
 @@ -5961,9 +5923,6 @@
- HitReaction_06_Run:
+ Entry_06_Run:
  	jsr	(Obj_GetSpriteOrDie).l
 -	tst.w	d0
 -	bne.w	loc_02124C
@@ -229,7 +229,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	clr.b	0x4C(a0)
  	move.b	#0xFF,0x4D(a0)
 @@ -5974,9 +5933,6 @@
- HitReaction_07_Run:
+ Entry_07_Run:
  	jsr	(Obj_GetSpriteOrDie).l
 -	tst.w	d0
 -	bne.w	loc_021278

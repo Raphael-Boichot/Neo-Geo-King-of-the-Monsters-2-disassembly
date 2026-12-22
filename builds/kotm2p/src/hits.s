@@ -135,10 +135,11 @@ loc_007544:
 loc_007554:
 	move.l	a3,0x38(a4)	| 00748C
 loc_007558:
-	jsr	(sub_007D54,pc)	| 007490
+	jsr	(Hit_ChooseReaction,pc)	| 007490
 loc_00755C:
 	rts	| 007494
-sub_00755E:
+| Hit_TouchBoss [C] contact of a player with an enemy or boss: grapple, or pushed back
+Hit_TouchBoss:
 	movem.l	d0-d2/d7/a1-a4,-(a7)	| 007496
 	btst.b	#0x6,(bDebugSwitches-A5_BASE,a5)	| 00749A
 	bne.w	loc_0076B6	| 0074A0
@@ -160,7 +161,7 @@ loc_0075A0:
 loc_0075AA:
 	btst.b	#0x6,0x4B(a1)	| 0074E2
 	beq.w	loc_0075B8	| 0074E8
-	jsr	(sub_0076BC,pc)	| 0074EC
+	jsr	(Hit_TouchScenery,pc)	| 0074EC
 loc_0075B8:
 	lea.l	0x80(a1),a1	| 0074F0
 	dbra	d7,loc_0075AA	| 0074F4
@@ -177,7 +178,7 @@ loc_0075DC:
 loc_0075E6:
 	btst.b	#0x6,0x4B(a1)	| 00751E
 	beq.w	loc_0075F4	| 007524
-	jsr	(sub_0076BC,pc)	| 007528
+	jsr	(Hit_TouchScenery,pc)	| 007528
 loc_0075F4:
 	lea.l	0x80(a1),a1	| 00752C
 	dbra	d7,loc_0075E6	| 007530
@@ -205,7 +206,7 @@ loc_00762C:
 	beq.w	loc_00765A	| 007580
 	cmpi.b	#0x8,0x1(a1)	| 007584
 	bne.w	loc_00765A	| 00758A
-	jsr	(sub_0076BC,pc)	| 00758E
+	jsr	(Hit_TouchScenery,pc)	| 00758E
 loc_00765A:
 	dbra	d7,loc_00762C	| 007592
 loc_00765E:
@@ -230,13 +231,14 @@ loc_007684:
 	beq.w	loc_0076B2	| 0075D8
 	cmpi.b	#0x8,0x1(a1)	| 0075DC
 	bne.w	loc_0076B2	| 0075E2
-	jsr	(sub_0076BC,pc)	| 0075E6
+	jsr	(Hit_TouchScenery,pc)	| 0075E6
 loc_0076B2:
 	dbra	d7,loc_007684	| 0075EA
 loc_0076B6:
 	movem.l	(a7)+,d0-d2/d7/a1-a4	| 0075EE
 	rts	| 0075F2
-sub_0076BC:
+| Hit_TouchScenery [C] contact with one scenery sprite
+Hit_TouchScenery:
 	tst.b	(0.w,a1)	| 0075F4
 	beq.w	loc_0079B4	| 0075F8
 	tst.b	0x4B(a1)	| 0075FC
@@ -421,7 +423,7 @@ loc_007908:
 	beq.w	loc_007944	| 00786C
 	move.l	a4,0x38(a3)	| 007870
 	move.l	a3,0x38(a4)	| 007874
-	jsr	(sub_007F90,pc)	| 007878
+	jsr	(Grapple_Start,pc)	| 007878
 loc_007944:
 	movem.l	(a7)+,a0-a1	| 00787C
 	bra.w	loc_0079B4	| 007880
@@ -454,7 +456,8 @@ loc_007996:
 	clr.b	0x77(a1)	| 0078E8
 loc_0079B4:
 	rts	| 0078EC
-sub_0079B6:
+| Hit_AllScenery [C] Hit_TouchScenery for the 32 scenery sprites
+Hit_AllScenery:
 	tst.b	(bLateFrame-A5_BASE,a5)	| 0078EE
 	bne.w	loc_0079F4	| 0078F2
 	movem.l	d0-d2/d7/a1/a3-a4,-(a7)	| 0078F6
@@ -467,7 +470,7 @@ sub_0079B6:
 loc_0079DA:
 	cmpi.w	#0x7F,0x4(a0)	| 007912
 	beq.w	loc_0079E8	| 007918
-	jsr	(sub_0076BC,pc)	| 00791C
+	jsr	(Hit_TouchScenery,pc)	| 00791C
 loc_0079E8:
 	lea.l	0x80(a1),a1	| 007920
 	dbra	d7,loc_0079DA	| 007924
@@ -475,7 +478,8 @@ loc_0079F0:
 	movem.l	(a7)+,d0-d2/d7/a1/a3-a4	| 007928
 loc_0079F4:
 	rts	| 00792C
-sub_0079F6:
+| Hit_AreaP1 [C] attack box of an area move of player 1 against enemies and scenery
+Hit_AreaP1:
 	movem.l	d0-d2/d7/a2-a4,-(a7)	| 00792E
 	moveq	#0x3,d0	| 007932
 	and.b	0x2(a1),d0	| 007934
@@ -490,7 +494,7 @@ sub_0079F6:
 	lea.l	(sprPool2).l,a2	| 007962
 	move.w	#0x1F,d7	| 007968
 loc_007A34:
-	jsr	(sub_007A7A,pc)	| 00796C
+	jsr	(Hit_AreaP2,pc)	| 00796C
 	lea.l	0x80(a2),a2	| 007970
 	dbra	d7,loc_007A34	| 007974
 	lea.l	(sprPool3).l,a2	| 007978
@@ -504,13 +508,14 @@ loc_007A4A:
 	lea.l	(dat_041044).l,a3	| 007992
 	tst.b	(a3,d0.w)	| 007998
 	bmi.w	loc_007A6C	| 00799C
-	jsr	(sub_007A7A,pc)	| 0079A0
+	jsr	(Hit_AreaP2,pc)	| 0079A0
 loc_007A6C:
 	lea.l	0x80(a2),a2	| 0079A4
 	dbra	d7,loc_007A4A	| 0079A8
 	movem.l	(a7)+,d0-d2/d7/a2-a4	| 0079AC
 	rts	| 0079B0
-sub_007A7A:
+| Hit_AreaP2 [C] attack box of an area move of player 2 against enemies and scenery
+Hit_AreaP2:
 	tst.b	(0.w,a2)	| 0079B2
 	beq.w	loc_007BA6	| 0079B6
 	tst.b	0x4B(a2)	| 0079BA
@@ -607,7 +612,8 @@ loc_007B92:
 	bset.b	#0x0,0x22(a3)	| 007AD8
 loc_007BA6:
 	rts	| 007ADE
-sub_007BA8:
+| Scenery_BlockedWays [C] d1 = directions left open by the scenery: 1 up, 2 down, 4 left, 8 right
+Scenery_BlockedWays:
 	movem.l	d0/d2-d7/a1-a3,-(a7)	| 007AE0
 	moveq	#0x0,d0	| 007AE4
 	cmpi.b	#0x1,0x1(a0)	| 007AE6
@@ -755,11 +761,12 @@ loc_007D40:
 	move.w	#0x1,d5	| 007C86
 loc_007D52:
 	rts	| 007C8A
-sub_007D54:
+| Hit_ChooseReaction [C] what a player does after a hit
+Hit_ChooseReaction:
 	move.l	a2,-(a7)	| 007C8C
 	movea.l	0x7C(a0),a3	| 007C8E
 	movea.l	0x7C(a1),a4	| 007C92
-	jsr	(sub_00830E,pc)	| 007C96
+	jsr	(Hit_Damage,pc)	| 007C96
 	move.b	0x1(a1),d0	| 007C9A
 	andi.b	#0x3,d0	| 007C9E
 	beq.w	loc_007EEE	| 007CA2
@@ -915,7 +922,8 @@ loc_007F44:
 loc_007F8C:
 	movea.l	(a7)+,a2	| 007EC4
 	rts	| 007EC6
-sub_007F90:
+| Grapple_Start [C] puts both monsters face to face: player actions 5 or 6, boss behaviours $B0 or $B1, sound $1571
+Grapple_Start:
 	move.l	a2,-(a7)	| 007EC8
 	movea.l	0x7C(a0),a3	| 007ECA
 	movea.l	0x7C(a1),a4	| 007ECE
@@ -1137,7 +1145,8 @@ loc_00828E:
 loc_0082B0:
 	movea.l	(a7)+,a2	| 0081E8
 	rts	| 0081EA
-sub_0082B4:
+| Hit_TellTarget [C] writes the attacker and the kind of hit in the target: +$66, +$67, +$68
+Hit_TellTarget:
 	movem.l	d0/a1-a2,-(a7)	| 0081EC
 	movea.l	0x38(a0),a1	| 0081F0
 	move.b	0x2(a0),0x67(a1)	| 0081F4
@@ -1163,7 +1172,8 @@ loc_008302:
 	move.b	#0xFF,0x66(a1)	| 00823A
 	movem.l	(a7)+,d0/a1-a2	| 008240
 	rts	| 008244
-sub_00830E:
+| Hit_Damage [C] energy taken by a hit
+Hit_Damage:
 	move.l	a2,-(a7)	| 008246
 	moveq	#0xF,d0	| 008248
 	and.b	(bBonusRound-A5_BASE,a5),d0	| 00824A
@@ -1207,7 +1217,7 @@ loc_008370:
 loc_0083A2:
 	exg	a0,a3	| 0082DA
 	exg	a1,a4	| 0082DC
-	jsr	(sub_008584,pc)	| 0082DE
+	jsr	(Hit_Score,pc)	| 0082DE
 	exg	a0,a3	| 0082E2
 	exg	a1,a4	| 0082E4
 	bra.w	loc_0083FA	| 0082E6
@@ -1313,7 +1323,7 @@ loc_0084D2:
 	clr.w	0x3C(a3)	| 008438
 loc_008504:
 	exg	a1,a3	| 00843C
-	jsr	(sub_008584,pc)	| 00843E
+	jsr	(Hit_Score,pc)	| 00843E
 	exg	a1,a3	| 008442
 	bra.w	loc_008568	| 008444
 loc_008510:
@@ -1353,7 +1363,8 @@ loc_008568:
 loc_00857E:
 	movem.l	(a7)+,d0-d1/a1	| 0084B6
 	rts	| 0084BA
-sub_008584:
+| Hit_Score [C] points of a hit
+Hit_Score:
 	movem.l	d0-d1/a1-a2,-(a7)	| 0084BC
 	tst.b	(bVersusMode-A5_BASE,a5)	| 0084C0
 	bne.w	loc_0085A0	| 0084C4
