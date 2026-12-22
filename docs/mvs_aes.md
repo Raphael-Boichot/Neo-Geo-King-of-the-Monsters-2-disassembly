@@ -2,7 +2,8 @@
 
 The same program runs on the MVS and on the AES. It reads the system ROM's flag `BIOS_MVS_FLAG` (`$10FD82`, 0 = AES) where it needs it
 (also copied to `$101270`). Tags: C read in the code and seen in MAME, I only read in the code. The AES paths were run on the MVS driver
-with the flag written to 0: "forced".
+with the flag written to 0: "forced". The pause, the hidden tools, the 99-credit code and the level select were then
+seen on MAME's AES driver with nothing forced but the tool byte ([guide](unibios_guide.md)).
 
 | Address | What changes | Tag |
 |---|---|---|

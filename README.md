@@ -54,6 +54,7 @@ data and tables do not run, so that area has none. How they were checked: [SKILL
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Universe BIOS 4.0 guide](docs/unibios_guide.md): hidden tools, debug switches, level select, languages and 99 credits, with a picture of each step
 - [Characters](docs/characters.md): a sheet of frames for each monster, boss and enemy, taken in the hidden viewer of the game
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
 - [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)

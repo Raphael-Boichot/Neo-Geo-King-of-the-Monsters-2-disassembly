@@ -10,7 +10,7 @@ The game then starts with 99 credits for each player instead of 3 and 4. A sound
 
 - `Intro_CheatCode` compares the buttons just pressed with `CheatCodeInputs`; a wrong button starts the code again.
 - It is on the AES only: `bCheatState` is cleared on the MVS.
-- Not tried on a real AES.
+- Seen too on MAME's AES driver with nothing forced ([guide](unibios_guide.md#99-credits)). Not tried on a real AES.
 
 ![Level select, then 99 credits](screens/credits_99.png)
 
@@ -30,7 +30,8 @@ On the AES, Select pauses the game. If `$100000` (`bToolSelect`) is not zero, it
 | 6 | sprite viewer: any picture number | A next, B previous, C +16 |
 | 7 | sprite viewer by object type and action (two numbers, 0 to $7F) | A / B next and previous action, C / D animation speed; player 2: A / B type, C next of the 8 sprite blocks |
 
-The tools were opened by writing `bPauseState` directly; Select itself could not be reached on the MVS driver.
+The pictures below were made on the MVS driver by writing `bPauseState`. On MAME's AES driver, Select opens the tools once `$100000` is set, which the
+Universe BIOS does from its menu: [guide with a picture of each step](unibios_guide.md#hidden-tools).
 They draw over the paused game:
 
 ![Sound test, palette editor, sprite viewer](screens/hidden_tools.png)
@@ -39,7 +40,9 @@ The palette editor after some presses, and the viewer by type and action with th
 
 ![Palette editor, viewer by type](screens/hidden_tools_2.png)
 
-## Level select with a memory card
+## Level select
+
+Writing one byte on the world map starts any battle ([guide](unibios_guide.md#level-select), C, forced).
 
 An edited save starts any battle, or the ending: see [memory card](memory_card.md).
 

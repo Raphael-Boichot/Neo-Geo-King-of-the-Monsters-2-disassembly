@@ -34,7 +34,10 @@ points to it at `$00018E`, after the three usual ones at `$000116`. Together the
 ## The bosses have other names in Japan (C)
 
 The staff roll shows each boss with its name, height and weight. `loc_0105D2` takes one list of names (`$041C38`) when the country is 0 (Japan) and another (`$041C70`)
-for every other country. The height and the weight are the same in both. The choice follows the country, not the language.
+for every other country. The height and the weight are the same in both. There the choice follows the country.
+
+The name under the shadow of the boss, on the map before each battle, follows the language of the texts (`$03C4EC`): with `bLanguage` = 0 battle 1 announces
+HUGE KEAL (seen, [guide](unibios_guide.md#spanish-or-japanese-texts)).
 
 | Boss | Name in Japan |
 |---|---|
