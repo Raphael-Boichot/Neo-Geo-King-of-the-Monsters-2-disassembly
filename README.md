@@ -3,7 +3,7 @@ Disassembly of King of the Monsters 2 Neo Geo game, AES/MVS and NGCD versions, w
 
 Everything below is machine generated. The layout, tools and method are those of the
 [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly); the plan is in
-[ROADMAP.md](ROADMAP.md), the practical guide in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md), what the
+[ROADMAP.md](ROADMAP.md), the working notes in [SKILL.md](SKILL.md), the practical guide in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md), what the
 dumps are in [docs/intake.md](docs/intake.md).
 
 ## Status
@@ -30,6 +30,8 @@ Findings so far:
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers
 - [Grapples](docs/grapples.md): how the winner is chosen
+- [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
+- [Engrish](docs/engrish.md): mistakes in the texts, and the staff names
 - [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
 
 No ROM, CD file or extracted asset is in this repository: they are SNK's. Use your own dumps.
