@@ -29,6 +29,8 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `names_from_tables.py` | adds a name for each routine of the numbered tables (behaviours, steps, items...) to `symbols/rom_names.csv` |
 | `mame_behaviours.lua` | logs which enemy or boss uses which behaviour number (`docs/behaviours_seen.csv`) |
 | `mame_blockcov.lua` | fast coverage: one breakpoint per instruction, same result as the full trace, about 40 times faster |
+| `relocate.py` | test build with every module moved by 16 bytes, to find addresses left as numbers (`make relocate`) |
+| `mame_romreads.lua` | logs every program word read as data, with the instruction that reads it |
 | `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |
 | `rom_map.py` | `make rom-map`: the byte map of the program |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

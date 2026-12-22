@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles unused-actions rom-map compare-builds m1-source m1-check gfx-source gfx-check samples-source samples-check
+.PHONY: relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles unused-actions rom-map compare-builds m1-source m1-check gfx-source gfx-check samples-source samples-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -58,6 +58,13 @@ build/prom.mame: roms/mvs/039-p1.p1 roms/mvs/039-p2.p2
 # regenerate src/ from the dumps (OVERWRITES src/): trace, labels, assemble-compare loop
 source: build/prom.mame
 	$(PY) tools/gen_source.py $< src tools/hints.txt
+
+# test build with every module moved (build/reloc/roms/kotm2): see "Can the program be moved?" in HOW_TO_DISASSEMBLE.md
+relocate: build/p1.bin
+	$(PY) tools/relocate.py src build/reloc
+	@mkdir -p build/reloc/roms/kotm2
+	cp mame/roms/kotm2/039-* build/reloc/roms/kotm2/
+	cp build/reloc/039-p1.p1 build/reloc/039-p2.p2 build/reloc/roms/kotm2/
 
 unused-tiles: build/p1.bin
 	$(PY) tools/unused_tiles.py $< docs/unreached
@@ -110,4 +117,4 @@ missed: build/prom.mame
 	$(PY) tools/missed.py $< coverage
 
 ram-access:
-	$(PY) tools/ram_access.py src/p1.s build/ram_access.csv build/ram_map.csv
+	$(PY) tools/ram_access.py src build/ram_access.csv build/ram_map.csv

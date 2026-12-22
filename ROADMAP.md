@@ -17,9 +17,9 @@ I inferred, ? doubt) are defined in that repository's
 - [x] L0: `make source` + `make check` rebuild `039-p1.p1` and `039-p2.p2` byte for byte
 - [x] Static trace: 0<!--f:unresolved--> unresolved computed jumps out of 68<!--f:computed_jumps-->;
       91<!--f:speculative--> speculative entries (code that follows a routine end but that nothing found so far
-      refers to) and 399<!--f:raw_words--> instructions kept as raw words (GNU as encodes them differently)
+      refers to) and 398<!--f:raw_words--> instructions kept as raw words (GNU as encodes them differently)
 - [x] First MAME coverage: attract mode and two bot games
-- [ ] Coverage of the later stages, bosses and ending (search bot, as for Sengoku 2)
+- [x] Coverage of the 7 battles with each monster, the ending, two players, versus, game over, AES ([coverage](coverage/README.md))
 - [ ] Decide which speculative entries are really dead code
 
 ## Stage 2. Retail names, RAM map, editable tree (L3-L5)
@@ -30,7 +30,8 @@ I inferred, ? doubt) are defined in that repository's
 - [ ] What each numbered behaviour does; sprite drawing and backgrounds in detail
 - [ ] Rest of the work RAM map (`make ram-access`) and of the [object fields](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
-- [ ] Data typed by its reader
+- [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
+- [ ] The other data typed by its reader (records of enemies, scenery, frames)
 
 ## Stage 3. Other builds
 

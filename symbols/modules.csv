@@ -1,0 +1,17 @@
+start,file,description
+000000,header.s,vectors and cartridge header
+000400,main.s,"entry point, main loop, pause, VBlank, inputs, screen modes and coins"
+001784,game.s,"game screen: battle steps, results, stage set-up and hidden tools"
+003A72,engine.s,"sprites, objects, angles, background, camera, sprite list and pictures"
+00738E,hits.s,"hit tests, grapples and energy"
+008660,palette_text.s,"palette effects, text tasks, sound requests and memory card"
+00B2A4,bonus_story.s,"demo inputs, bonus rounds, battle introductions and ending"
+00F11E,player.s,players and their moves
+01BBFA,scenery.s,"enemy waves, hidden portraits, scenery and effects"
+0283F2,enemies.s,enemies
+02FF04,items_bosses.s,"items, bosses and debug drawing"
+03C45C,text_scripts.s,start and update routines of the text tasks
+03D2DA,behaviour_tables.s,routine tables of the enemy and hit behaviours
+040000,data_main.s,"settings, step tables, sound lists, palettes and texts"
+049CF8,data_objects.s,"enemy lists, scenery, player actions, sprite actions and hit boxes"
+080000,data_p2.s,"P2 ROM: picture lists, backgrounds and terrain"

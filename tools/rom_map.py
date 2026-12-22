@@ -2,9 +2,10 @@
 """Byte map of the program: one pixel per byte, 1024 bytes per row (1 MB = 1024 rows).
 
 Usage: rom_map.py PROGRAM_IN_68000_ORDER OUT.png   (run from the repository root)
-Colour = what the byte is, brightness = its value, as in the Sengoku 2 map. Code comes from src/p1.s, code that ran from
+Colour = what the byte is, brightness = its value, as in the Sengoku 2 map. Code comes from src/*.s, code that ran from
 coverage/*.txt, data from the named tables below (the end of a block is the start of the next one).
 """
+import glob
 import glob
 import re
 import sys
@@ -26,7 +27,7 @@ def main(src, out):
     kind = np.full(len(rom), names.index('data'))
     for (a, k), (b, _) in zip(BLOCKS, BLOCKS[1:] + [(len(rom), '')]):
         kind[a:b] = names.index(k)
-    code = [int(m.group(1), 16) for m in re.finditer(r'\| ([0-9A-F]{6})(?::|$)', open('src/p1.s').read(), re.M)]
+    code = [int(m.group(1), 16) for m in re.finditer(r'\| ([0-9A-F]{6})(?::|$)', ''.join(open(f).read() for f in sorted(glob.glob('src/*.s'))), re.M)]
     ran = {int(line.split()[0], 16) for f in glob.glob('coverage/*.txt') for line in open(f) if line[:1] not in '#\n'}
     code = sorted(set(code))
     for a, b in zip(code, code[1:] + [code[-1] + 2]):

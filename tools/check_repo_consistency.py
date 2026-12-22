@@ -81,9 +81,34 @@ HAVE_ROM = os.path.exists(A.rom)
 
 # ------------------------------------------------------------------ symbols
 SYMS = {}          # file -> {name: addr}
+LAYOUTS = {        # files with other columns: first address column, columns
+    'symbols/modules.csv': ('start', ['start', 'file', 'description']),
+    'symbols/pointers.csv': ('start', ['start', 'count', 'step', 'reader', 'tag'])}
 for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
+    if path in LAYOUTS:
+        key, cols = LAYOUTS[path]
+        last = -1
+        for i, r in enumerate(rows, 2):
+            if None in r or list(r) != cols or not re.fullmatch(r'[0-9A-F]{6}', r[key] or ''):
+                errs.append(f'line {i}: columns or address'); continue
+            if int(r[key], 16) <= last:
+                errs.append(f'line {i}: not in address order or overlaps the line before')
+            last = int(r[key], 16)
+            if 'count' in r:
+                if not (r['count'].isdigit() and r['step'].isdigit() and int(r['count']) > 0 and int(r['step']) >= 4):
+                    errs.append(f'line {i}: count or step'); continue
+                last += int(r['step']) * (int(r['count']) - 1) + 3
+                if r['tag'] not in ('C', 'I'):
+                    errs.append(f'line {i}: tag')
+            elif not os.path.exists('src/' + r['file']):
+                errs.append(f'line {i}: no src/{r["file"]}')
+        if errs:
+            fail('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
+        else:
+            ok('symbols', f'{path}: {len(rows)} rows')
+        continue
     for i, r in enumerate(rows, 2):
         if None in r or not {'addr', 'name', 'tag'} <= set(r):
             errs.append(f'line {i}: columns'); continue

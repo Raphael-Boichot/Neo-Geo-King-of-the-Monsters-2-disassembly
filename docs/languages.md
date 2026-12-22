@@ -28,8 +28,8 @@ This was done with the real menu and no write to RAM. The Japanese and USA setti
 | 3 | Spanish | the same with LANGUAGE on SPANISH (`$10FD91` not 0) | C |
 
 The routine also takes the country straight from the system ROM (`$C00401`) when that byte is 3, a value outside the three known regions
-(Japan 0, USA 1, Europe 2). A fourth settings table follows the European one, at `$040540`, with SPANISH as the default. The header has no pointer
-to it. Together they look like support for a system ROM made for Spain (I); no such ROM was tested or is known to this project.
+(Japan 0, USA 1, Europe 2). A fourth settings table follows the European one, at `$040540`, with SPANISH as the default. The cartridge header
+points to it at `$00018E`, after the three usual ones at `$000116`. Together they look like support for a system ROM made for Spain (I); no such ROM was tested or is known to this project.
 
 ## Operator settings (C)
 

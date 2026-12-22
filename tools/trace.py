@@ -359,7 +359,9 @@ class Tracer:
             self.add_ref(tbl, src, 'table')
 
 
-def free_mask(rom, minrun=32):
+def free_mask(rom, minrun=72):
+    """Runs of $FF long enough to be free space. The shorter ones of this game (52 to 64 bytes, $03C244 to $03C317 and
+    $0548BC) are entries of animation and size tables."""
     free = [False] * len(rom)
     i = 0
     while i < len(rom):
@@ -374,7 +376,7 @@ def free_mask(rom, minrun=32):
 
 
 def load_hints(path):
-    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'longtable2': [], 'resolved': set(), 'number': set(), 'a4': set(), 'spawner': set()}
+    hints = {'entry': [], 'noreturn': set(), 'longtable': [], 'longtable24': [], 'longtable2': [], 'resolved': set(), 'number': set(), 'address': set(), 'a4': set(), 'spawner': set()}
     if not path:
         return hints
     for line in open(path):
@@ -397,6 +399,8 @@ def load_hints(path):
             hints['longtable24'].append(val)
         elif key == 'number':
             hints['number'].add(val)
+        elif key == 'address':          # instruction whose immediate long is a data address
+            hints['address'].add(val)
         elif key == 'a4':
             hints['a4'].add(val)
         elif key == 'spawner':

@@ -18,3 +18,109 @@ resolved $00922C ; same unrolled run
 resolved $0092F2 ; same unrolled run
 longtable2 $002B80 ; jsr (a3) at $002B78: table[-$31A(a5) & 7][-$6FEA(a5)] (code read)
 resolved $002B78 ; two-level table $002B80
+; dead code: nothing jumps here (decoded by hand after the relocation test)
+entry $002D54 ; nothing references it (code read)
+entry $01C784 ; nothing references it (code read)
+entry $01C78A ; nothing references it (code read)
+entry $028082 ; nothing references it (code read)
+entry $032B78 ; nothing references it (code read)
+entry $032B82 ; nothing references it (code read)
+entry $032B88 ; nothing references it (code read)
+entry $032B98 ; nothing references it (code read)
+entry $036D3A ; nothing references it (code read)
+; data that only looks like the address of a routine (relocation test)
+number $01C7F2 ; not a pointer: neighbours are numbers
+number $01C85A ; not a pointer: neighbours are numbers
+number $01C8C2 ; not a pointer: neighbours are numbers
+number $01C902 ; not a pointer: neighbours are numbers
+number $01C92A ; not a pointer: neighbours are numbers
+number $01C94A ; not a pointer: neighbours are numbers
+number $01D018 ; not a pointer: neighbours are numbers
+number $02A234 ; not a pointer: neighbours are numbers
+number $04073E ; not a pointer: neighbours are numbers
+number $04101E ; not a pointer: neighbours are numbers
+number $041B9E ; not a pointer: neighbours are numbers
+number $04C9E8 ; not a pointer: neighbours are numbers
+number $04CAD8 ; not a pointer: neighbours are numbers
+number $04CB80 ; not a pointer: neighbours are numbers
+number $04CBD8 ; not a pointer: neighbours are numbers
+number $04CC78 ; not a pointer: neighbours are numbers
+number $04D6C4 ; not a pointer: neighbours are numbers
+number $04D834 ; not a pointer: neighbours are numbers
+number $04D83C ; not a pointer: neighbours are numbers
+number $04DB1C ; not a pointer: neighbours are numbers
+number $04F7B0 ; not a pointer: neighbours are numbers
+number $04FBD0 ; not a pointer: neighbours are numbers
+number $050138 ; not a pointer: neighbours are numbers
+number $0501B8 ; not a pointer: neighbours are numbers
+number $0501D0 ; not a pointer: neighbours are numbers
+number $052B94 ; not a pointer: neighbours are numbers
+number $052C84 ; not a pointer: neighbours are numbers
+number $052DCC ; not a pointer: neighbours are numbers
+number $054AA2 ; not a pointer: neighbours are numbers
+number $05577C ; not a pointer: neighbours are numbers
+number $058E9C ; not a pointer: neighbours are numbers
+number $058EA6 ; not a pointer: neighbours are numbers
+number $058EAA ; not a pointer: neighbours are numbers
+number $058EB2 ; not a pointer: neighbours are numbers
+number $05922E ; not a pointer: neighbours are numbers
+; immediate longs that are data addresses, stored in a text task (relocation test)
+address $0090F8 ; $480b4, $4(a0)
+address $03C54C ; $43814, $c(a0)
+address $03C568 ; $4381c, $c(a0)
+address $03C598 ; $4901c, $8(a0)
+address $03C5D6 ; $492b2, $c(a0)
+address $03C61C ; $492be, $c(a0)
+address $03C674 ; $492c6, $8(a0)
+address $03C69C ; $4935a, $8(a0)
+address $03C6A8 ; $492f8, $8(a0)
+address $03C6B4 ; $49329, $8(a0)
+address $03C6D8 ; $493a0, $c(a0)
+address $03C6EA ; $49388, $c(a0)
+address $03C704 ; $49398, $c(a0)
+address $03C714 ; $493b0, $8(a0)
+address $03C72C ; $495f6, $8(a0)
+address $03C73C ; $4961d, $8(a0)
+address $03C756 ; $4966c, $8(a0)
+address $03C764 ; $49698, $8(a0)
+address $03C772 ; $496c4, $8(a0)
+address $03C780 ; $496f0, $8(a0)
+address $03C78E ; $4971c, $8(a0)
+address $03C7AA ; $4945c, $4(a0)
+address $03C7DC ; $4940e, $c(a0)
+address $03C81C ; $49428, $c(a0)
+address $03C858 ; $49428, $c(a0)
+address $03C892 ; $49416, $c(a0)
+address $03C8E6 ; $49430, $c(a0)
+address $03C92C ; $49420, $c(a0)
+address $03C93C ; $49430, $c(a0)
+address $03C96E ; $4943a, $c(a0)
+address $03C97E ; $493d6, $8(a0)
+address $03C996 ; $49442, $c(a0)
+address $03C9DC ; $49454, $c(a0)
+address $03C9F0 ; $4945c, $4(a0)
+address $03CA28 ; $495b7, $8(a0)
+address $03CA44 ; $49538, $8(a0)
+address $03CA5A ; $49562, $8(a0)
+address $03CA66 ; $4958c, $8(a0)
+address $03CAAA ; $495d4, $c(a0)
+address $03CAB6 ; $495e8, $c(a0)
+address $03CDB8 ; $45258, a1
+address $03CDC2 ; $45260, a1
+address $03CFC0 ; $49748, $4(a0)
+address $03CFEE ; $4974c, $4(a0)
+address $03D060 ; $49aac, $8(a0)
+address $03D07C ; $49ae6, $4(a0)
+address $03D0B0 ; $49aea, $4(a0)
+address $03D0E0 ; $49b4e, $8(a0)
+address $03D0F8 ; $49b6e, $8(a0)
+address $03D124 ; $49b78, $8(a0)
+address $03D14A ; $49bf4, $8(a0)
+address $03D15C ; $49b9e, $8(a0)
+address $03D168 ; $49bc9, $8(a0)
+address $03D184 ; $49898, $4(a0)
+address $03D1B6 ; $49898, $4(a0)
+address $03D208 ; $49c1e, $4(a0)
+address $03D23A ; $49cae, $4(a0)
+address $03D26E ; $49cb2, $4(a0)
+address $03D2A6 ; $49cba, $4(a0)

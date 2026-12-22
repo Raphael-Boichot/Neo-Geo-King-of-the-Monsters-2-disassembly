@@ -24,13 +24,26 @@ pip install capstone
 | `make m1-source`, `make m1-check` | the same for the Z80 sound program, `m1/m1.asm` |
 | `make stats` / `make missed` | counts behind the status table / code that ran in MAME but was not traced |
 | `tools/mame_coverage.sh NAME kotm2 BOT=1 SEED=1 LAST=4800` | traced run into `coverage/NAME.txt` (`MAME=/usr/games/mame`) |
+| `make relocate` | test build with every file moved by 16 bytes, in `build/reloc/roms/kotm2` |
 | `make consistency` | figures quoted in the docs, links, no SNK file tracked, fresh source |
 
 Never edit `src/` by hand: names go in `symbols/*.csv`, tracer corrections in `tools/hints.txt`, one reason per line.
 
+## Can the program be moved?
+
+`make relocate` puts 16 bytes in front of every source file, so code and data all change place. Run it in MAME with
+`-rompath "build/reloc/roms;mame/roms"` and the same inputs as the original: any address still written as a number shows up as a
+broken picture or a different fight. Checked 2026-12-22 (`tools/mame_battle.lua`, same seeds): the pictures (one every 100 to 900 frames) and
+the fight logs were identical in the 7 battles, the run to the ending, the attract mode, a two-player game, and the Japanese and Spanish versions.
+Code that did not run (15 % of the instructions) is not covered by this test.
+
+What it found: data tables of addresses (`symbols/pointers.csv`), addresses in immediates (`address` hints), and numbers that only
+looked like addresses (`number` hints), such as part of the cartridge security code.
+
 ## Specific to this game
 
 - Dispatch is by tables of routine addresses whose base register is chosen by one or two `lea`; four tables hold pointers to other tables (`longtable2` hints).
-- Long immediates such as `#$2000` are speeds, not addresses: only `movea.l #` counts as a code pointer.
+- Long immediates such as `#$2000` are speeds, not addresses: only `movea.l #` counts as a code pointer in the trace. The text tasks store data addresses with `move.l #`: each one has an `address` hint.
+- Runs of 52 to 64 `$FF` bytes are entries of tables, not free space.
 - The code keeps zero displacements (`0(a0)` as a 16-bit offset). GNU as drops them unless the size is written: `(0.w,a0)`.
 - Some byte immediates carry `$FF` in the unused high byte. GNU as writes `$00`, so these instructions stay `dc.w` with the instruction in a comment.

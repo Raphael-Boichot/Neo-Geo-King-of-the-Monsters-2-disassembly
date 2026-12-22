@@ -65,6 +65,9 @@ LAST_USED = 0x0FEDB0    # first byte of the final fill of P2 (docs/intake.md)
 PTR_END = 0x05CDA6      # end of the used part of P1: longs of the P2 data are not taken as code pointers
 MIN_PTR = 0x200         # ROM pointers below the header end are not taken as labels (small numbers)
 
+# instructions whose immediate long can be the address of a routine; in and, add, sub it is a mask or a number
+ADDRESS_MOVES = ('move.l', 'movea.l', 'cmpi.l', 'cmpa.l')
+
 
 def ram_kind(v):
     if 0x100000 <= v < 0x110000:
@@ -172,13 +175,19 @@ class Gen:
                           ('table' if '(pc, d' in ins.op_str else 'data'))
             for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                 v = int(mm.group(1), 16)
-                if mn.endswith('.l') and routine_ptr(t, v):
+                if mn in ADDRESS_MOVES and routine_ptr(t, v):
                     self.want(v, 'code')
+                elif a in t.hints.get('address', ()):
+                    self.want(v, 'data')
         for tbl, (_, n, _) in t.tables.items():
             self.want(tbl, 'table')
             for i in range(n):
                 self.ptr_longs.add(tbl - BASE + 4 * i)
                 self.want(struct.unpack('>I', self.rom[tbl - BASE + 4 * i:tbl - BASE + 4 * i + 4])[0], 'code')
+        for start, n, step in S.POINTERS:             # tables of data addresses (symbols/pointers.csv)
+            for off in range(start - BASE, start - BASE + step * n, step):
+                self.ptr_longs.add(off)
+                self.want(struct.unpack('>I', self.rom[off:off + 4])[0], 'data')
         # longs inside data that hold the address of a traced routine (code pointers, I); $0000FFxx are pairs of
         # words (0, small negative number), not the few routines of that page
         for off in range(0x200, PTR_END - 3, 2):
@@ -263,7 +272,7 @@ class Gen:
 
         def imm(mm):
             neg, v = mm.group(1), int(mm.group(2), 16)
-            if not neg and mn.endswith('.l') and routine_ptr(t, v):
+            if not neg and (mn in ADDRESS_MOVES and routine_ptr(t, v) or ins.address in t.hints.get('address', ())):
                 return '#' + self.ref(v)
             if not neg and mn.endswith('.l') and v in S.BIOS_CALLS:
                 return '#' + S.BIOS_CALLS[v]
