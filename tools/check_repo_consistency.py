@@ -87,6 +87,20 @@ LAYOUTS = {        # files with other columns: first address column, columns
 for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
+    if path == 'symbols/behaviours.csv':        # number of the behaviour instead of an address
+        numbers = [r.get('number') or '' for r in rows]
+        for i, r in enumerate(rows, 2):
+            if None in r or list(r) != ['number', 'kind', 'description', 'tag'] or not re.fullmatch(r'[0-9A-F]{2}', r['number'] or ''):
+                errs.append(f'line {i}: columns or number')
+            elif r['tag'] not in ('C', 'I', '?') or not r['description']:
+                errs.append(f'line {i}: tag or description')
+        if numbers != sorted(set(numbers)):
+            errs.append('numbers not in order or twice')
+        if errs:
+            fail('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
+        else:
+            ok('symbols', f'{path}: {len(rows)} rows')
+        continue
     if path in LAYOUTS:
         key, cols = LAYOUTS[path]
         last = -1

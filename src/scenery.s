@@ -132,7 +132,7 @@ loc_01BDBC:
 	rts	| 01BDC0
 | Enemy_SpawnWave [C] creates the enemies of the next step of the wave list
 Enemy_SpawnWave:
-	lea.l	(dat_04ABAE).l,a3	| 01BDC2
+	lea.l	(EnemyWaves).l,a3	| 01BDC2
 	move.w	(wWaveList-A5_BASE,a5),d0	| 01BDC8
 	lsl.w	#0x3,d0	| 01BDCC
 	movea.l	0x4(a3,d0.w),a4	| 01BDCE
@@ -367,7 +367,7 @@ loc_01C0E6:
 loc_01C0F6:
 	rts	| 01C0F6
 sub_01C0F8:
-	lea.l	(dat_04DA56).l,a3	| 01C0F8
+	lea.l	(EnemyEntryScripts).l,a3	| 01C0F8
 	moveq	#0x0,d0	| 01C0FE
 	move.b	0x4A(a0),d0	| 01C100
 	lsl.w	#0x3,d0	| 01C104
@@ -457,7 +457,7 @@ sub_01C234:
 	tst.b	0x5F(a0)	| 01C250
 	bne.w	loc_01C386	| 01C254
 loc_01C258:
-	lea.l	(dat_01C99C,pc),a3	| 01C258
+	lea.l	(EnemyHitReactions,pc),a3	| 01C258
 	moveq	#0x0,d0	| 01C25C
 	move.b	0x2(a0),d0	| 01C25E
 	subi.w	#0xA,d0	| 01C262
@@ -520,7 +520,7 @@ loc_01C31E:
 	moveq	#0x2,d0	| 01C32C
 loc_01C32E:
 	move.w	d0,d1	| 01C32E
-	lea.l	(dat_01C7C0,pc),a3	| 01C330
+	lea.l	(BossHitReactions2,pc),a3	| 01C330
 	add.w	d1,d1	| 01C334
 	add.w	d1,d1	| 01C336
 	movea.l	(a3,d1.w),a3	| 01C338
@@ -529,7 +529,7 @@ loc_01C32E:
 	add.w	d1,d1	| 01C342
 	move.w	(a3,d1.w),0x56(a0)	| 01C344
 loc_01C34A:
-	lea.l	(dat_01C7A4,pc),a3	| 01C34A
+	lea.l	(BossHitReactions,pc),a3	| 01C34A
 	add.w	d0,d0	| 01C34E
 	add.w	d0,d0	| 01C350
 	movea.l	(a3,d0.w),a3	| 01C352
@@ -628,7 +628,7 @@ loc_01C47C:
 	andi.w	#0x7,d0	| 01C48C
 	add.w	d0,d0	| 01C490
 	addq.b	#0x1,0x27(a0)	| 01C492
-	lea.l	(dat_04DBA6).l,a3	| 01C496
+	lea.l	(EnemyMoveSets).l,a3	| 01C496
 	moveq	#0x0,d1	| 01C49C
 	move.b	0x46(a0),d1	| 01C49E
 	tst.b	0x6F(a0)	| 01C4A2
@@ -640,7 +640,7 @@ loc_01C4B2:
 loc_01C4B6:
 	add.w	d1,d1	| 01C4B6
 	adda.w	d1,a3	| 01C4B8
-	lea.l	(dat_04DC5A).l,a4	| 01C4BA
+	lea.l	(BossMoves).l,a4	| 01C4BA
 	cmpi.b	#0x6,0x2(a0)	| 01C4C0
 	bne.w	loc_01C4D2	| 01C4C6
 	tst.b	0x6F(a0)	| 01C4CA
@@ -650,7 +650,7 @@ loc_01C4D2:
 	beq.w	loc_01C4E4	| 01C4D8
 loc_01C4DC:
 	addq.w	#0x1,a3	| 01C4DC
-	lea.l	(dat_04E05A).l,a4	| 01C4DE
+	lea.l	(BossGripMoves).l,a4	| 01C4DE
 loc_01C4E4:
 	moveq	#0x0,d1	| 01C4E4
 	move.b	(0.w,a3),d1	| 01C4E6
@@ -664,7 +664,7 @@ loc_01C4E4:
 	add.w	d1,d1	| 01C504
 loc_01C506:
 	lsr.w	#0x3,d1	| 01C506
-	lea.l	(dat_0423D4).l,a3	| 01C508
+	lea.l	(BossEnergyPhase).l,a3	| 01C508
 	moveq	#0x0,d2	| 01C50E
 	move.b	0x2(a0),d2	| 01C510
 	subq.w	#0x3,d2	| 01C514
@@ -678,7 +678,7 @@ loc_01C506:
 	move.w	(a4,d0.w),d0	| 01C528
 	move.w	d0,0x44(a0)	| 01C52C
 	lsl.w	#0x3,d0	| 01C530
-	lea.l	(dat_04F6DA).l,a4	| 01C532
+	lea.l	(BehaviourSequences).l,a4	| 01C532
 	adda.w	d0,a4	| 01C538
 	lea.l	0x28(a0),a3	| 01C53A
 	move.l	(a4)+,(a3)+	| 01C53E
@@ -689,16 +689,16 @@ loc_01C546:
 loc_01C548:
 	tst.b	0x4D(a0)	| 01C548
 	beq.w	loc_01C5AA	| 01C54C
-	lea.l	(dat_04DBA6).l,a3	| 01C550
+	lea.l	(EnemyMoveSets).l,a3	| 01C550
 	moveq	#0x0,d1	| 01C556
 	move.b	0x46(a0),d1	| 01C558
 	add.w	d1,d1	| 01C55C
 	adda.w	d1,a3	| 01C55E
-	lea.l	(dat_04E45A).l,a4	| 01C560
+	lea.l	(EnemyMoves).l,a4	| 01C560
 	btst.b	#0x2,0x22(a0)	| 01C566
 	beq.w	loc_01C578	| 01C56C
 	addq.w	#0x1,a3	| 01C570
-	lea.l	(dat_04ED9A).l,a4	| 01C572
+	lea.l	(EnemyGripMoves).l,a4	| 01C572
 loc_01C578:
 	moveq	#0x0,d1	| 01C578
 	move.b	(0.w,a3),d1	| 01C57A
@@ -709,7 +709,7 @@ loc_01C578:
 	add.w	d0,d0	| 01C58A
 	move.w	(a4,d0.w),d0	| 01C58C
 	lsl.w	#0x3,d0	| 01C590
-	lea.l	(dat_04F6DA).l,a4	| 01C592
+	lea.l	(BehaviourSequences).l,a4	| 01C592
 	adda.w	d0,a4	| 01C598
 	lea.l	0x28(a0),a3	| 01C59A
 	move.l	(a4)+,(a3)+	| 01C59E
@@ -878,7 +878,8 @@ Behaviour_74_Init:
 Behaviour_74_Run:
 	move.b	#0xFF,0x50(a0)	| 01C79C
 	rts	| 01C7A2
-dat_01C7A4:
+| BossHitReactions [I] bytes: behaviour of a boss after each kind of hit
+BossHitReactions:
 	dc.l	dat_01C7DC
 	dc.l	dat_01C844
 	dc.l	dat_01C8AC
@@ -886,7 +887,8 @@ dat_01C7A4:
 	dc.l	dat_01C91C
 	dc.l	dat_01C924
 	dc.l	dat_01C934
-dat_01C7C0:
+| BossHitReactions2 [I] as BossHitReactions, second set
+BossHitReactions2:
 	dc.l	dat_01CACC
 	dc.l	dat_01CAE6
 	dc.l	dat_01CB00
@@ -932,7 +934,8 @@ dat_01C934:
 	dc.b	0xAA,0xA5,0x00,0x00,0x00,0x00,0x00,0x00,0xAB,0xA5,0xA6,0x00,0x00,0x00,0x00,0x00
 	dc.b	0xAC,0xA5,0xA6,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-dat_01C99C:
+| EnemyHitReactions [C] 8 bytes per enemy type - $0A: behaviours once destroyed
+EnemyHitReactions:
 	dc.b	0x7E,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7E,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x60,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7E,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x7E,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x6F,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -1887,7 +1890,7 @@ loc_01D7FE:
 	cmpi.w	#0x0,0x74(a0)	| 01D806
 	ble.w	loc_01D864	| 01D80C
 	moveq	#0x0,d0	| 01D810
-	lea.l	(dat_0425B4).l,a3	| 01D812
+	lea.l	(DoorEnemies).l,a3	| 01D812
 	tst.w	0x72(a0)	| 01D818
 	bne.w	loc_01D824	| 01D81C
 	move.w	0x74(a0),d0	| 01D820
@@ -10841,7 +10844,7 @@ loc_0258B2:
 	jsr	(TextTask_Start).l	| 0258F8
 loc_0258FE:
 	moveq	#0x0,d0	| 0258FE
-	lea.l	(dat_02A28A).l,a3	| 025900
+	lea.l	(EifflelyteGrowthEnergy).l,a3	| 025900
 	move.b	0x6F(a0),d0	| 025906
 	add.w	d0,d0	| 02590A
 	move.w	(a3,d0.w),0x3C(a0)	| 02590C
@@ -13575,7 +13578,7 @@ loc_02819E:
 	dc.w	0x117C,0xFFFF,0x0051	| 0281AE: move.b #$ff, $51(a0)
 	bra.w	loc_0281CE	| 0281B4
 loc_0281B8:
-	lea.l	(dat_0281D0,pc),a3	| 0281B8
+	lea.l	(BossLowEnergy,pc),a3	| 0281B8
 	moveq	#0x0,d0	| 0281BC
 	move.b	0x2(a0),d0	| 0281BE
 	subq.w	#0x3,d0	| 0281C2
@@ -13585,7 +13588,8 @@ loc_0281B8:
 	jsr	(a3)	| 0281CC
 loc_0281CE:
 	rts	| 0281CE
-dat_0281D0:
+| BossLowEnergy [C] 7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master
+BossLowEnergy:
 	dc.l	loc_0281EC
 	dc.l	loc_0281EE
 	dc.l	loc_02821C

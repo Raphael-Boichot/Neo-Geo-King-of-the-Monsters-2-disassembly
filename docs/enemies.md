@@ -1,0 +1,81 @@
+# Enemies and bosses
+
+Everything that an enemy does comes from tables. The full tables, generated from the ROM, are in [enemy_table.md](enemy_table.md)
+(`make enemies`): 238 behaviours, 393 enemy numbers, the enemies placed in each battle and the 45 lists of waves.
+Tags: C read in the code and seen in MAME, I only read in the code, ? doubt.
+
+## Never used
+
+Thirty behaviours are complete in the program, but nothing in the retail game starts them (I: a search of all the tables and of every
+routine that writes a behaviour number; the same search finds a start for each of the behaviours logged in MAME).
+
+![Eifflelyte's head leaves its body, then grows a new one](screens/unused_regrow.png)
+
+- **$A0 and $A1: Eifflelyte takes its head off, and grows a new body** (pictures above, forced in MAME). In the retail game its head goes on alone only once
+  the body is destroyed, and never comes back. With $A0 the head leaves during the fight and the body shrinks away; with $A1 a small body
+  appears, grows and the head lands on it. The two swap the energy of the body and the energy of the head, so the boss would have fought in turns
+  in its two forms. $7C and $8E are two jumps of the same family.
+- $96 and $97: a third and a fourth series of blows of Huge Frogger.
+- $89, $8A, $8C, $94, $BC, $BD, $DA, $DB: other speeds or places for moves that the bosses have.
+- $35 and $36: two more paths for the floating enemies of battle 3. $3D and $59 to $5D: six enemies that wait about 5 seconds, then move.
+- $40, $52, $62, $69: other small enemies' moves. $77: the end of enemy type $25, which no enemy number has.
+- $57: a one-eyed creature appears in the air above each player.
+- $EB: a mark that stays 5 seconds. $FD: a boss that loses its extra sprites.
+
+180 of the 393 enemy numbers are placed nowhere, and 14 of the 45 wave lists are called by nobody (I).
+
+## Bosses that split or change
+
+![Beetle Master and Eifflelyte split in two](screens/boss_splits.png)
+
+After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, forced here by lowering the energy or starting the behaviour):
+
+| Boss | When | What |
+|---|---|---|
+| Huge Frogger, first meeting in battle 1 | energy under 100 (I) | $FC: leaves with the text HURRY UP! |
+| small Eifflelyte, first meeting in battle 2 | energy 0 (it has 4) | $D8: shines white and grows; after three steps it has its 128 points |
+| Eifflelyte | energy 0 | $FE, then its head goes on alone with 32 points |
+| Eifflelyte's head | 4 or less, once | $D3: bursts and comes back as **two heads** |
+| Beetle Master | 48 or less, once | $CA: disappears and comes back as **two bosses**, each with an energy bar |
+
+Clawhead, Aqua Slug, Lavicus and Famardy do nothing of the kind.
+
+## How a boss chooses
+
+1. An enemy number (`EnemyTypes`, 8 bytes) gives the side (8 boss, 4 enemy), the type, a palette, the entry, the set of moves, the set of
+   reactions (bosses) and the item left behind.
+2. The entry is a sequence of up to 8 behaviours (`EnemyEntryScripts`).
+3. Then the program draws a sequence of behaviours (`BehaviourSequences`, 393 of them) from the set of moves. A boss has 32, and 8 are open at a
+   time: `BossEnergyPhase` slides that window with the energy, so the moves change as the boss gets weaker. An enemy takes its 16 in turn.
+4. While a boss holds a monster (wrestling, $B0), another set is used (`BossGripMoves`): the throws $F0 to $F6.
+5. In between, every 1 to 10 frames depending on the boss and the difficulty, a boss looks at what the player is doing (16 situations) and may
+   drop its sequence for a reaction (`BossReactions`). This is why the last difficulties look as if the boss reads the buttons.
+
+The energy of a boss is the same at every difficulty; only its speed and the pace of its reactions change (see the table of the bosses).
+
+Most enemies leave or are destroyed in their first sequence. The unused places of their sets hold 0 or 1, which are sequences of bosses; no
+enemy was seen going that far.
+
+## Placed enemies and waves
+
+`EnemyLists` gives for each background, per column of 16 pixels, records of three words: enemy number, x, y (bit 15 of x: looks to the
+right). A number of $FFF6 or more is an order:
+
+| Word | Order |
+|---|---|
+| $FFFF | end |
+| $FFFE / $FFFD | start / stop the waves |
+| $FFFC n | read the wave list n (`EnemyWaves`) |
+| $FFFB n | wait n frames |
+| $FFFA | hold the scrolling |
+| $FFF9 | wait until the enemies are gone, then free the scrolling |
+| $FFF8 | start the list again |
+| $FFF7 / $FFF6 | wait until the enemies / all objects are gone |
+
+Buildings and eggs also let enemies out (`DoorEnemies`, `EggEnemies`).
+
+## How the behaviours were checked
+
+`tools/mame_behaviours.lua` logged which behaviour runs with which enemy in seven battles fought to the end ([list](behaviours_seen.csv)). Then
+`tools/mame_behaviour_view.lua` started the behaviours of the bosses one by one in the battle of that boss, from a save state, and took eight
+pictures of each. These carry the tag C in the table; for most small enemies the description is only read in the code (I).

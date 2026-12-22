@@ -15,6 +15,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_watchmode.lua` | fast run: logs changes of RAM words (`WORDS`, default the screen mode) with a snapshot |
 | `merge_shots.py` | merges full-size MAME frames for the docs |
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
+| `enemies.py` | `make enemies`: behaviours, bosses, enemy types, placed enemies and waves ([docs/enemy_table.md](../docs/enemy_table.md)) |
 | `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles that no list of the program refers to, and their sheets |
 | `unused_actions.py` | `make unused-actions`: animations that no MAME run displayed |
 | `mame_actions.lua` | `ACTLOG`, `ENELOG`: animations and enemy routines played during a run |
@@ -28,6 +29,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `samples.py` | V ROMs cut along `m1/samples.csv`, with WAV copies, and back (`make samples-source`, `make samples-check`) |
 | `names_from_tables.py` | adds a name for each routine of the numbered tables (behaviours, steps, items...) to `symbols/rom_names.csv` |
 | `mame_behaviours.lua` | logs which enemy or boss uses which behaviour number (`docs/behaviours_seen.csv`) |
+| `mame_behaviour_view.lua` | pictures of single behaviours of a boss or an enemy, started by hand from a save state (`docs/enemies.md`) |
 | `mame_blockcov.lua` | fast coverage: one breakpoint per instruction, same result as the full trace, about 40 times faster |
 | `card_stage.py` | changes the battle in a memory card save (level select) |
 | `relocate.py` | test build with every module moved by 16 bytes, to find addresses left as numbers (`make relocate`) |

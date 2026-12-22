@@ -498,6 +498,9 @@ addr,name,tag,note
 01C6AA,HiddenPortrait_Check,C,item $20 + 4 x background + monster when a player in action $33 is on the spot
 01C796,Behaviour_74_Init,C,"behaviour $74 of table $03D2DA, shared by 18 numbers, not seen in the logged runs"
 01C79C,Behaviour_74_Run,C,"behaviour $74 of table $03D6DA, shared by 17 numbers, not seen in the logged runs"
+01C7A4,BossHitReactions,I,bytes: behaviour of a boss after each kind of hit
+01C7C0,BossHitReactions2,I,"as BossHitReactions, second set"
+01C99C,EnemyHitReactions,C,"8 bytes per enemy type - $0A: behaviours once destroyed"
 01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
 01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
 01CBA6,Scenery_PlaceNear,I,creates the waiting scenery that comes near the screen
@@ -844,8 +847,10 @@ addr,name,tag,note
 027D62,Boss_FE_Run,C,behaviour $FE of table $03D6DA
 027FC0,Common_FF_Init,C,behaviour $FF of table $03D2DA
 027FD2,Common_FF_Run,C,behaviour $FF of table $03D6DA
+0281D0,BossLowEnergy,C,"7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master"
 0283F2,Boss_FreeExtraSprites,C,frees the sprites that boss a0 only uses in some actions
 0284D8,Boss_JumpSpeeds,I,takes speed and jump of boss a0 from the table $029F0A
+02A28A,EifflelyteGrowthEnergy,C,"energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)"
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
 02AC16,Obj_IsRightHalf,C,d0 = -1 when object a3 is right of the middle of the screen
 02ADF6,Enemy_SpawnTyped,I,"creates an object with type d6, energy d4 and behaviour d7 at object a0"
@@ -1309,15 +1314,28 @@ addr,name,tag,note
 0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
 0420DC,StepInitTable,C,init routine of each action step
 042258,StepRunTable,C,run routine of each action step
+0423D4,BossEnergyPhase,C,"64 bytes per boss type - 3, index energy / 8: phase 0 to 7, first of the 8 sequences to draw from"
 042594,HiddenPortraitSpots,C,"backgrounds 0-6: x, y of the hidden portrait"
+0425B4,DoorEnemies,C,"4 bytes: behaviours of the enemies that a building lets out ($1E, $1F, $15), or always $4A"
 042960,PaletteSetTable,C,256 palette numbers per screen
 04360E,TextTaskTable,C,setup routine of each fix-layer task
 049CF8,EnemyLists,I,"same format as SceneryLists, for the enemies"
+04ABAE,EnemyWaves,C,offsets of the 45 lists of waves
+04B9E8,EggEnemies,C,"8 bytes each: three enemy numbers let out by the egg $EC, $FFFF"
 04BA28,SceneryLists,C,"9 backgrounds: index address, data address"
 04C4B4,PlayerActionLists,C,address of the action list of each monster (3 lists)
 04C686,ActionSteps,C,"steps of each action: 8 bytes, $FF = end"
 04CE06,EnergyMaxByLevel,I,maximum energy per power level
 04CE0E,EnemyTypes,I,8 bytes each; byte 6 = item dropped
+04DA56,EnemyEntryScripts,C,8 behaviours each: how an enemy comes in
+04DBA6,EnemyMoveSets,C,"2 bytes each: set in the normal state, set while wrestling"
+04DC5A,BossMoves,C,64 bytes per set: 32 sequence numbers; 8 are open at a time
+04E05A,BossGripMoves,C,"as BossMoves, while the boss holds a monster; also second form of Eifflelyte"
+04E45A,EnemyMoves,C,"32 bytes per set: 16 sequence numbers, in turn"
+04ED9A,EnemyGripMoves,C,"as EnemyMoves, while wrestling"
+04F6DA,BehaviourSequences,C,"393 sequences of 8 behaviours, 0 = end"
+050322,BossReactions,C,"512 bytes per set: sequence for each of 16 situations of the player, 16 choices"
+052322,BossReactionCounts,I,how many of the 16 choices are open
 052A22,SceneryTypes,C,"85 types x 4: owner, picture, setup script, behaviour script"
 052B76,ScenerySetupScripts,C,8 bytes each; value - 3 = item dropped
 052C66,SceneryBehaviourScripts,I,8 bytes each; event run by the element

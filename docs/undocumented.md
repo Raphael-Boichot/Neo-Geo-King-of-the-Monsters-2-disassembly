@@ -68,3 +68,8 @@ or less, gets a 1-up, once.
 Forced here on background 0: spot moved under the player, energy and boss flag written.
 
 ![The hidden 1-up](screens/hidden_1up.png)
+
+## Moves of bosses and enemies that the game never starts
+
+Thirty complete behaviours have no way to start, among them Eifflelyte taking its head off and growing a new body: see
+[enemies.md](enemies.md#never-used), with pictures (forced in MAME).

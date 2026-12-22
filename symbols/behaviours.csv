@@ -1,0 +1,239 @@
+number,kind,description,tag
+01,enemy,"comes in from its side, stops, waits half a second and starts again, twice, then leaves",I
+02,enemy,flies across the screen and drops $11 above the player,I
+03,enemy,"as $02, drops from farther away",I
+04,enemy,"as $02, turns up while it leaves",I
+05,enemy,"as $03, turns up while it leaves",I
+06,enemy,"walks across the screen, slow; dies with $7F",I
+07,enemy,"destroyed: three explosions, then $18",I
+08,enemy,"jumps out and lands: becomes $09, or falls in a hole ($0D)",C
+09,enemy,"on foot: stops to shoot $0E, then goes after the nearest player for up to 15 s and leaves with $19",I
+0A,enemy,"flies in and slows down, then goes to $0B",I
+0B,enemy,"opens and drops small enemies ($08), then flies away",I
+0C,enemy,"destroyed in the air: burns and falls; $0D over a hole, $0F on the ground",I
+0D,enemy,falls in a hole and disappears,I
+0E,shot,shot of $09,I
+0F,enemy,explodes several times and disappears,I
+10,enemy,comes in and turns through the steps of a table,I
+11,shot,"bomb: falls, explodes on the ground ($0F or $12)",I
+12,enemy,chain of explosions on the ground,I
+13,enemy,as $02 with its own path,I
+14,enemy,"falls in; the ones that are hit give their item, destroyed with $5E",I
+15,enemy,"jumps in (power P, item 2) and starts to shoot with $20",C
+16,enemy,"three parts that fly together: each turns to the player, opens and shoots $23",I
+17,enemy,three pieces thrown up that fall and explode,I
+18,enemy,"destroyed on the ground: burns 2 s, then a last explosion",I
+19,enemy,"destroyed on foot: drops its item, burns 2 s",I
+1A,shot,"guided shell: goes up, then turns to the player for 30 to 40 frames",I
+1B,enemy,"three steps of a table, then leaves with $24",I
+1C,shot,bomb of $2C and $68: falls and becomes $1D,I
+1D,shot,"rolls on the ground after the nearest player, blinks and disappears",I
+1E,enemy,"as $15, farther jump, longer wait",I
+1F,enemy,"as $15, jump more than twice as fast",I
+20,enemy,drives on and fires $1A,I
+21,enemy,"destroyed on wheels: burns 3 s, explosions",I
+22,enemy,"marks a player with two aims, then a huge column of light falls from the sky",C
+23,shot,shot of $16: straight,I
+24,enemy,"destroyed on foot, drops its item: steps of a table",I
+25,enemy,"grows out of the ground in four steps, picture $4A",C
+26,enemy,"small round one dropped by $29: lands, then goes after the player, bounces",C
+27,enemy,"flies past with a wing of two ($28), drops $11 and leaves",I
+28,enemy,wingman of $27,I
+29,enemy,"flies in, opens and drops three $26, then leaves",I
+2A,enemy,three on wheels in a line: each brakes and fires $1A,I
+2B,enemy,$2A destroyed: drops the item; the parts burn with $21,I
+2C,enemy,"flies in with a wingman ($2D), drops $1C, turns away",I
+2D,enemy,wingman of $2C,I
+2E,enemy,floats along the points of a table (path 1),C
+2F,enemy,"as $2E, path 2, back to its start",C
+30,enemy,"spirals out of the screen, starts downwards",C
+31,enemy,"as $30, starts to the left",C
+32,enemy,"as $30, starts upwards",C
+33,enemy,"as $2E, path 3",C
+34,enemy,"as $2E, path 4",C
+35,enemy,"as $2E, path 5",C
+36,enemy,"as $2E, path 6",C
+37,enemy,"as $2E, path 7",I
+38,enemy,"as $2E, path 8",I
+39,enemy,"stands until the nearest player is close, then opens fire",I
+3A,enemy,$39 and its family destroyed: drops the item,I
+3B,enemy,"stands and shoots, own table",I
+3C,enemy,walks for one second at a time; falls in holes,I
+3D,enemy,"waits 280 frames, then moves (family of $59 to $5D)",I
+3E,enemy,"two of them circle the players, then jump",I
+3F,enemy,floats on and comes down; destroyed with $7F,I
+40,enemy,"as $3F, drifts to one side",I
+41,enemy,"as $3F, falls faster",I
+42,enemy,"as $3F, turns while it falls",I
+43,enemy,"as $3F, start from a corner",I
+44,enemy,"as $3F, start from the other corner",I
+45,enemy,"as $3F, slow",I
+46,enemy,"hidden portrait: opens and shows its text, then $47",I
+47,enemy,"hidden portrait hit: removes the text, drops a 1-up",I
+48,enemy,"walks to the nearest player, jumps up and falls on them",I
+49,enemy,"appears in the air, waits, then walks with $06",C
+4A,enemy,"jumps in and drives after the player, 32 frames between two turns",I
+4B,shot,straight shot with a shadow,I
+4C,enemy,partner created by $48,I
+4D,enemy,"floats for 19 s, steps of a table",I
+4E,enemy,"three parts in a line, steps of a table",I
+4F,enemy,$4E being destroyed: each part explodes,I
+50,enemy,"as $06, stops at random",C
+51,enemy,"as $1B, other table",I
+52,enemy,"as $39, looks to the left",I
+53,enemy,"as $39, looks down to the left",I
+54,enemy,"as $39, looks up to the right",I
+55,enemy,"as $39, looks to the right",I
+56,enemy,"as $39, looks to the left, other picture",I
+57,enemy,"appears in the air above a player; creates $49 above the other one, then becomes $49",C
+58,enemy,"as $22, other shots",I
+59,enemy,"as $3D, waits 290 frames",I
+5A,enemy,"as $3D, waits 300 frames",I
+5B,enemy,"as $3D, from the right, waits 296 frames",I
+5C,enemy,"as $3D, from the right, waits 306 frames",I
+5D,enemy,"as $3D, from the right, waits 316 frames",I
+5E,enemy,"holds on to a monster and takes its energy, with a looping sound",I
+5F,enemy,"goes round the point of its creator, steps of a table",I
+60,enemy,"creates two $4D, explodes",I
+61,enemy,"as $5F, starts lower",I
+62,enemy,"flies in with a stop, 32 frames between two starts",I
+63,effect,short animation in the air,I
+64,effect,short animation,I
+65,enemy,"rises, then goes after the player with $66; takes energy at a touch ($5E)",I
+66,enemy,"goes after the player, bounces, brakes and starts again; $5E at a touch",I
+67,enemy,"comes to the front, waits 270 frames, turns and leaves",I
+68,enemy,"flies past with a wing of two, drops $1C, turns back once",I
+69,enemy,"two pictures one above the other, crosses the screen",I
+6A,enemy,"appears with three copies of itself, then $66",I
+6B,enemy,falls from the top; $5E at a touch,I
+6C,enemy,"flies in, brakes, one second later flies off",I
+6D,enemy,zigzags across the screen for 5 s,I
+6E,enemy,"flies in, brakes, then goes after the player with random turns",I
+6F,enemy,"loses its sprites, then $7E",I
+70,boss,"stands, turned to the target, 30 frames",C
+71,boss,"short stop, 4 frames",I
+72,boss,takes the nearest player as target,C
+73,boss,takes the player that $0041A8 chooses as target,I
+77,enemy,type $25 is thrown up and falls,I
+78,boss,"goes to the other side of the target, 120 frames at most",C
+79,boss,"as $78, faster",C
+7A,boss,high jump to another place on the screen,C
+7B,boss,high jump to the other side of the screen,C
+7C,boss,"as $79 for a boss whose body is hidden: up, across, down",C
+7D,boss,flies up out of the screen and comes down on the other side,C
+7E,enemy,disappears in a small explosion,C
+7F,enemy,disappears in a big explosion of five parts,C
+80,boss,walks to the target to grab it ($B0),C
+81,boss,"as $80, faster",C
+82,boss,walks to the target,C
+83,boss,"as $82, faster",C
+84,boss,"walks to the side of the target, at arm's length",C
+85,boss,"as $84, faster",C
+86,boss,flies up out of the screen and comes down on the target,C
+87,boss,glides over the lava to the side of the target,C
+88,boss,glides over the lava to the target,C
+89,boss,"as $87, slower, behind the target",I
+8A,boss,"as $89, faster",I
+8B,boss,jumps on the target,C
+8C,boss,hops to arm's length of the target,C
+8D,boss,"as $8C, faster",C
+8E,boss,"as $7C, longer",C
+8F,boss,does nothing,I
+90,boss,3 blows while it closes in (first blow of the boss),C
+91,boss,5 blows (first blow of the boss),C
+94,boss,"3 blows (second blow of the boss: horns, stinger, turn)",C
+95,boss,5 blows (second blow of the boss),C
+96,boss,"5 blows, third blow of Huge Frogger (upward, with a wave)",C
+97,boss,"5 blows, fourth blow of Huge Frogger (low turn)",C
+98,boss,one single blow,C
+99,boss,jumps on the target back first,C
+9A,boss,long jump on the target,C
+9B,boss,"charge: rises, then flies flat across the screen",C
+9F,boss,"boss destroyed: two parts fly off, then it disappears",C
+A0,boss,"Eifflelyte's head leaves its body, which shrinks: second form, with its own energy",C
+A1,boss,a small body appears under Eifflelyte's head and grows: back to the first form and its energy,C
+A2,boss,hop to the side of the target,C
+A3,boss,high jump away,C
+A4,boss,"cries out, 30 to 90 frames",C
+A5,boss,jumps back on its feet,C
+A6,boss,"bent forward, out of breath",I
+A7,boss,guards,C
+A8,boss,"hit, light",C
+A9,boss,"hit, stronger",C
+AA,boss,"knocked down, flies back, lands on its back",C
+AB,boss,"as $AA, farther",C
+AC,boss,falls straight down,C
+AD,boss,"hit hard, bent double",C
+AE,boss,flattened on the ground,C
+AF,boss,knocked down in flames,C
+B0,boss,"wrestling: the boss holds the monster for a second; if the monster does not get out, a move of the grip set ($F0 to $F6) follows",C
+B1,boss,wrestling: the boss is held by the monster,C
+B2,boss,falls in a hole and climbs out,C
+B3,boss,"dizzy, up to 10 s ($B4 after it)",C
+B4,boss,dizzy: end,I
+B6,boss,walks back one second,C
+B7,boss,"hop out of a hole, faster",C
+B8,boss,runs to the target,C
+B9,boss,runs to the side of the target,C
+BA,boss,high jump on the spot,C
+BB,boss,"squats, turning slowly to the target",I
+BC,boss,"as $7A, faster",C
+BD,boss,"as $7B, faster and higher",C
+BE,boss,"electrocuted, bent forward (skeleton seen)",C
+BF,boss,"electrocuted, bent back (skeleton seen)",C
+C0,boss,Huge Frogger spits $E5,C
+C1,boss,"Clawhead buries its heads, which come out under the target ($E2)",C
+C2,boss,Clawhead spits a net ($E1) that holds the target,C
+C3,boss,Clawhead lifts the target with its horns and throws it,C
+C4,boss,"Aqua Slug goes in its shell, which turns round; $E3 comes out",C
+C5,boss,Aqua Slug goes in its shell and slides at the target,C
+C6,boss,"Lavicus flies up, turns red and falls on the target",C
+C7,boss,Lavicus spits yellow bolts ($E4),C
+C8,boss,Beetle Master bends down and charges,C
+C9,boss,Beetle Master melts into the ground and comes out under the target,C
+CA,boss,"Beetle Master flashes, disappears and comes back as two bosses, each with an energy bar (once, at energy 48 or less)",C
+CB,boss,Beetle Master opens its belly and fires a rainbow ($E6),C
+CC,boss,Aqua Slug spits three bubbles ($E9),C
+CD,boss,Eifflelyte's body disappears for a moment; the head charges three balls and sends a green ring ($E5),C
+CE,boss,Lavicus throws a pink egg ($EC),C
+CF,boss,Famardy throws a pink egg ($EC),C
+D0,boss,Huge Frogger dissolves and comes back on the target,C
+D1,boss,"as $D0, a little farther",C
+D2,boss,"as $D0, at arm's length",C
+D3,boss,"Eifflelyte's head bursts and comes back as two heads (once, energy 4 or less)",C
+D4,boss,Eifflelyte flies at the target and turns round it,C
+D5,boss,"as $D0, on the other side of the screen",C
+D6,boss,Famardy spits three blue balls ($E0),C
+D7,boss,Lavicus holds the target with lightning and lifts it,C
+D8,boss,"the small Eifflelyte at the start of battle 2, energy 0: shines white and grows one step (three steps), with new energy",C
+D9,boss,Famardy spits a green ball ($EA),C
+DA,boss,short low flight round the target,C
+DB,boss,flies off in a random direction for a second,C
+DF,boss,Eifflelyte breaks up: three parts fly off,I
+E0,shot,ball of $D6,I
+E1,shot,"claw or rock of $C2, falls and lies one second",I
+E2,shot,ball that falls from $C1,I
+E3,shot,"drop of $C4: goes up, then to the target for 2 s",I
+E4,shot,lava ball of $C7,I
+E5,shot,bullet of $C0 and $CD,I
+E6,shot,"shot of $CB, breaks up in $E7 and $E8",I
+E7,shot,part of $E6,I
+E8,shot,"part of $E6, other side",I
+E9,shot,bubble of $CC,I
+EA,shot,wave of $D9,I
+EB,shot,mark that stays 5 s,I
+EC,shot,"egg of $CE: lands, opens and lets small enemies out",I
+F0,grip,Clawhead throws the held monster up with its heads,C
+F1,grip,"Huge Frogger swallows the held monster, jumps and spits it out",C
+F2,grip,Aqua Slug freezes the held monster in ice,C
+F3,grip,Eifflelyte slams the held monster on the ground on both sides,C
+F4,grip,"Beetle Master throws the held monster, which turns purple",C
+F5,grip,"Lavicus lifts the held monster, spits it in the lava and dives",C
+F6,grip,Eifflelyte's head sucks the held monster until it breaks free,I
+F7,grip,Famardy turns red and hits with a long arm from its open belly,C
+F8,grip,Famardy hits with a long arm from its mouth,C
+FB,boss,"Eifflelyte destroyed: explosions, then two of the parts fly off",C
+FC,boss,Huge Frogger of battle 1 with little energy: walks off with the text HURRY UP!,C
+FD,boss,loses its extra sprites,I
+FE,boss,"boss destroyed: 16 explosions, then the end; Eifflelyte's head goes on alone with a quarter of the energy",C
+FF,any,removes the object,C

@@ -893,7 +893,7 @@ loc_030E5C:
 sub_030E5E:
 	andi.w	#0x7,d5	| 030E5E
 	lsl.w	#0x3,d5	| 030E62
-	lea.l	(dat_04B9E8).l,a4	| 030E64
+	lea.l	(EggEnemies).l,a4	| 030E64
 	adda.w	d5,a4	| 030E6A
 loc_030E6C:
 	cmpi.w	#0xFFFF,(a4)	| 030E6C
@@ -10797,7 +10797,7 @@ sub_03A3C2:
 	jsr	(sub_028CFA).l	| 03A428
 	dc.w	0x117C,0xFFFF,0x004E	| 03A42E: move.b #$ff, $4e(a0)
 	moveq	#0x0,d0	| 03A434
-	lea.l	(dat_050322).l,a3	| 03A436
+	lea.l	(BossReactions).l,a3	| 03A436
 	move.b	0x48(a0),d0	| 03A43C
 	lsl.l	#0x8,d0	| 03A440
 	lsl.l	#0x1,d0	| 03A442
@@ -10814,7 +10814,7 @@ sub_03A3C2:
 	move.w	(a3,d2.w),d0	| 03A462
 	move.w	d0,0x44(a0)	| 03A466
 	lsl.w	#0x3,d0	| 03A46A
-	lea.l	(dat_04F6DA).l,a4	| 03A46C
+	lea.l	(BehaviourSequences).l,a4	| 03A46C
 	adda.w	d0,a4	| 03A472
 	lea.l	0x28(a0),a3	| 03A474
 	move.l	(a4)+,(a3)+	| 03A478
@@ -10890,7 +10890,7 @@ loc_03A55E:
 loc_03A562:
 	rts	| 03A562
 sub_03A564:
-	lea.l	(dat_052322).l,a3	| 03A564
+	lea.l	(BossReactionCounts).l,a3	| 03A564
 	moveq	#0x0,d2	| 03A56A
 	move.b	0x2(a0),d2	| 03A56C
 	subq.w	#0x3,d2	| 03A570

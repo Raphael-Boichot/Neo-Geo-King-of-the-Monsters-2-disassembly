@@ -27,12 +27,13 @@ I inferred, ? doubt) are defined in that repository's
 - [x] Main loop, the 12 screen modes, VBlank, sound queue, palette effects, fix-layer tasks, object and sprite pools
 - [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
 - [x] Soft DIPs and languages ([docs/languages.md](docs/languages.md)); behaviours of players, enemies, bosses and scenery by table number
-- [ ] What each numbered behaviour does; sprite drawing and backgrounds in detail
+- [x] What each numbered behaviour of enemies and bosses does, enemy records and waves ([docs/enemies.md](docs/enemies.md), `make enemies`)
+- [ ] Sprite drawing and backgrounds in detail; behaviours of the scenery
 - [x] Work RAM map (`make ram-access`), every address used by the code named
 - [ ] Rest of the [object fields](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
 - [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
-- [ ] The other data typed by its reader (records of enemies, scenery, frames)
+- [ ] The other data typed by its reader (scenery, frames)
 
 ## Stage 3. Other builds
 
