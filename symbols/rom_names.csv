@@ -16,6 +16,8 @@ addr,name,tag,note
 000848,Input_Copy,C,"copies the BIOS joypad bytes to the game, or replays the demo inputs in mode 5"
 0008D6,Palette_LoadSet,C,"4 frames: loads the 256 palettes listed by set $101010 (table $042960, palettes at $080000)"
 00095C,Fix_ClearScreen,C,fills the fix layer
+0009B8,TextTask_ClearAll,C,empties the 16 fix-layer tasks
+0009D2,Obj_ClearAll,C,"empties every object, sprite and waiting scenery block and the two bosses"
 000A66,Game_PlayerStart,C,PLAYER_START entry
 000B78,Start_Update,C,handles the start buttons kept by PLAYER_START
 000C9E,Player_SpawnWaiting,C,starts the players whose flag is $FF ($1013B6 / $1013B7)
@@ -23,6 +25,7 @@ addr,name,tag,note
 001086,Mode03_Intro,C,logo and story (seen in MAME)
 0010A0,Mode06_TitleInit,C,screen seen after it: title
 0011A0,Mode07_Title,C,title screen with the start countdown (seen in MAME)
+0011B6,Country_Read,C,"country, 50 Hz flag and bLanguage from the system ROM and the settings"
 001212,Intro_CheatCode,C,"AES only, during the intro: B A B Up B A B Up gives 99 credits (seen in MAME with the AES flag forced)"
 001266,CheatCodeInputs,C,"button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end"
 001270,Mode08_SelectInit,C,screen seen after it: select
@@ -34,6 +37,22 @@ addr,name,tag,note
 001850,Mode0B_Game,C,"game: setup and update routines of step wStep, other tables in the versus game"
 0018A6,Step_Next,C,asks for the setup of the next step
 0018B2,Step_SetupDone,C,clears bStepSetup
+001B36,GameStep_GameOverSetup,I,continue and game over (step 29)
+001C0E,GameStep_GameOverUpdate,I,continue and game over (step 29)
+001EC8,GameStep_ResultSetup,C,result and bonus points after battles 1 to 6
+001F48,GameStep_ResultUpdate,C,result and bonus points
+0025EA,GameStep_ResultSetup7,C,after battle 7 (step 26)
+00261E,GameStep_ResultUpdate7,C,after battle 7
+0027E8,GameStep_BattleSetup1,C,background and players of battle 1 (step 1)
+002802,GameStep_BattleSetup5,C,battle 5 (step 16)
+00281E,GameStep_BattleSetup2,C,battle 2 (step 4)
+00283A,GameStep_BattleSetup3,C,battle 3 (step 10)
+002856,GameStep_BattleSetup4,C,battle 4 (step 13)
+002870,GameStep_BattleSetup6,C,battle 6 (step 22)
+00288C,GameStep_BattleSetup7,C,battle 7 (step 25)
+0029DA,Stage_Init,C,clears the flags of a stage and its objects before the background is set up
+002A88,GameStep_BattleUpdate,C,the same for the seven battles
+002EB2,Stage_CountFrames,C,adds one to wStageFrames or wBossFrames while a player is alive
 002FFC,Credits_DrawAES,C,credits of both players on the AES (seen in MAME)
 0030D6,Tool1_SoundTest,C,hidden sound test (forced in MAME)
 0031CA,Tool2_PaletteEditor,C,hidden palette editor (forced in MAME)
@@ -49,57 +68,1230 @@ addr,name,tag,note
 003F44,Math_AngleToVector,C,"angle d0 and speed d1 to d0 = x speed, d1 = y speed (system ROM sine table)"
 003FD4,Bg_GetTerrain,I,reads the fix or background tile under a point and returns its terrain type
 004074,Obj_GetSprite,C,a1 = sprite block number d1 of object a0 in pool d0; d0 = -1 when it has none
+0040C2,Obj_FreeSprites,C,"frees the 8 sprites of object a0, d0 = sprite pool"
 0040FA,Obj_FreeSprite,C,frees sprite block d1 of object a0
-0043AA,Grapple_Chance,C,"d0 = -1 when the frame counter picks a set bit of the mask for this enemy and difficulty"
-0043F0,GrappleMaskByDifficulty,C,"6 enemy types x 8 difficulties: mask number"
+004158,Player_Nearest,C,a1 = the player alone or the closest in x to object a0
+0043AA,Grapple_Chance,C,d0 = -1 when the frame counter picks a set bit of the mask for this enemy and difficulty
+0043F0,GrappleMaskByDifficulty,C,6 enemy types x 8 difficulties: mask number
 004420,GrappleMasks,C,"8 masks of 32 bits, 30 to 12 bits set"
+00483E,Bg_AddHole,I,"copies hole shape d2 to the hole map $10B1E2 at d0,d1 (backgrounds 3 and 5)"
+00487C,Obj_SetGround,I,"height of object a0: $30 above a hole of the map $10B1E2, else not below 0"
+0048D6,Bg_HoleHeight,I,"d0 = $30 if the point d0,d1 is on a hole, else 0"
+0049B4,Random_Byte,C,d0 = next byte of RandomTable
 004A48,Video_SetAutoAnim,C,writes the auto-animation speed to REG_LSPCMODE
 004A68,Score_Add,C,"adds the BCD points at $1013CE to player d0, updates the high score"
-00553E,Bg_CrushTiles,C,"VBlank: ground tile + 1 and darker palette where a monster steps"
-0055E4,Bg_DrawPatches,C,"VBlank: writes the replaced background parts"
+004ABE,Obj_AddEnergy,C,"adds d0 to the energy of a3, up to the maximum of its level"
+004AF4,Timer_Reset,C,"battle timer: by background in a stage, $12 for the last form of boss 9, else the BATTLE TIME setting"
+004B96,Music_PlayStage,C,requests the music of the stage or of the boss (docs/sound.md)
+004C26,Bg_DrawAll,C,redraws both backgrounds around the camera
+004C8E,Bg_QueueTiles,I,queues a row or column of background tiles for direction wBgDirection
+004CFC,Bg_UploadTiles,I,VBlank: writes the queued tiles to video memory
+0051F2,Bg_ScreenNumber,C,"d3 = number of the 320 x 256 screen at d1,d2 in the map of the background, 0 none"
+005388,Bg_CrushGround,C,changes the ground tiles under object a0 and the parts joined to them
+0054B2,Bg_QueueCrush,I,queues one ground tile for Bg_CrushTiles
+00553E,Bg_CrushTiles,C,VBlank: ground tile + 1 and darker palette where a monster steps
+0055E4,Bg_DrawPatches,C,VBlank: writes the replaced background parts
 005640,Bg_Setup,I,"selects background d0 and sets the camera to d1, d2"
+005906,Camera_Update,C,moves both cameras and queues the tiles that come on screen
+005B44,Camera_GetDirections,C,"d0 = scroll directions allowed on the screen at d1,d2, d0 = background 0 or 1"
+005B8C,Camera_Follow,C,"front camera: middle of the players and bosses, speed and limits"
+005EF8,Camera_FollowBack,C,back camera: follows the front one or moves by itself
+006008,Obj_HeavyLanding,I,"a monster lands: sound, quake, crushed ground and dust"
+00616C,Camera_Quake,C,moves the camera along the quake table
 00621A,SpriteList_Clear,I,empties the draw order list at $1065EA
 006380,SpriteList_Build,I,sorts the active sprite blocks into the draw order list
+00644E,SpriteList_Prepare,I,animates the 112 sprite blocks and marks the list ready
 0064B4,SpriteList_Draw,I,VBlank part of the sprite drawing
 006B50,Sprite_UpdateAll,C,animates the 112 sprite blocks
 006B70,Sprite_Animate,C,"next frame of a block, or new action when +$4D is set"
 006C1C,Sprite_LoadFrame,C,frame of the current picture
 006C9E,Sprite_SetAction,C,"picture, speed, offset and boxes from type +$02 and action +$04"
-008136,Grapple_Reverse,I,"the held side becomes the holder"
+00738E,Hit_TestSprites,I,does the attack box of sprite a0 touch the body box of sprite a1
+008136,Grapple_Reverse,I,the held side becomes the holder
+008478,Hit_TakeEnergy,C,removes the energy of a hit of a0 from a3 (table $05C752 for players)
 008660,PalFx_Upload,C,VBlank: copies the palettes changed by the effects to palette RAM
 0086AE,PalFx_Clear,C,stops the 32 palette effects
 0086D0,PalFx_Update,C,"runs the 32 palette effects (fades, flashes)"
+008746,PalFx_00_Update,C,"palette effect type $00 of table $008748, shared by 8 numbers"
 008748,PalFxTable,C,routine of each palette effect type
+008788,PalFx_01_Update,C,palette effect type $01 of table $008748
+0087A6,PalFx_02_Update,C,palette effect type $02 of table $008748
+0087E8,PalFx_03_Update,C,"palette effect type $03 of table $008748, shared by 4 numbers"
+008988,PalFx_07_Update,C,palette effect type $07 of table $008748
+0089B0,PalFx_08_Update,C,palette effect type $08 of table $008748
+008A2A,PalFx_Stop,C,stops the effect of type bPalFxType on palette bPalFxPalette
 008A5A,PalFx_Start,C,starts palette effect $106F0E in a free slot
 008B18,TextTask_Update,C,runs the 16 fix-layer tasks
 008B4A,TextTaskUpdateTable,C,update routine of each fix-layer task type
 008BCA,TextTask_Draw,C,VBlank: draws the fix-layer tasks
 008BFA,TextTaskDrawTable,C,draw routine of each fix-layer task type
+008C7A,TextUpdate_00,C,"kind of fix-layer task $00 of table $008B4A, shared by 19 numbers"
+008C7C,TextDraw_01,C,kind of fix-layer task $01 of table $008BFA
+008CA2,TextDraw_02,C,kind of fix-layer task $02 of table $008BFA
+008D74,TextUpdate_03,C,kind of fix-layer task $03 of table $008B4A
+008FA6,TextDraw_03,C,kind of fix-layer task $03 of table $008BFA
+009018,TextUpdate_04,C,"kind of fix-layer task $04 of table $008B4A, shared by 2 numbers"
+009080,TextUpdate_08,C,kind of fix-layer task $08 of table $008B4A
+00914A,TextDraw_04,C,"kind of fix-layer task $04 of table $008BFA, shared by 2 numbers"
+0091A0,TextDraw_0A,C,kind of fix-layer task $0A of table $008BFA
+0091FC,TextDraw_05,C,kind of fix-layer task $05 of table $008BFA
+00923C,TextUpdate_09,C,kind of fix-layer task $09 of table $008B4A
+0092BA,TextDraw_09,C,kind of fix-layer task $09 of table $008BFA
+009302,TextUpdate_06,C,kind of fix-layer task $06 of table $008B4A
+009714,TextDraw_06,C,kind of fix-layer task $06 of table $008BFA
+009BD0,TextUpdate_07,C,kind of fix-layer task $07 of table $008B4A
+009E64,TextDraw_07,C,kind of fix-layer task $07 of table $008BFA
+00A042,TextUpdate_0B,C,kind of fix-layer task $0B of table $008B4A
+00A18C,TextDraw_0B,C,kind of fix-layer task $0B of table $008BFA
+00A206,TextUpdate_0C,C,kind of fix-layer task $0C of table $008B4A
+00A2B8,TextDraw_0C,C,kind of fix-layer task $0C of table $008BFA
+00A41A,TextUpdate_0D,C,kind of fix-layer task $0D of table $008B4A
+00A4F8,TextDraw_0D,C,kind of fix-layer task $0D of table $008BFA
+00A680,TextUpdate_0E,C,kind of fix-layer task $0E of table $008B4A
+00A87A,TextDraw_0E,C,kind of fix-layer task $0E of table $008BFA
+00A92A,TextUpdate_0F,C,kind of fix-layer task $0F of table $008B4A
+00AD46,TextDraw_0F,C,kind of fix-layer task $0F of table $008BFA
+00AED8,TextUpdate_10,C,kind of fix-layer task $10 of table $008B4A
+00AF7E,TextDraw_10,C,kind of fix-layer task $10 of table $008BFA
+00B042,TextTask_Stop,C,frees the tasks with the number wTextTask
 00B082,TextTask_Start,C,starts fix-layer task number $107A18 in a free slot
 00B0D6,Sound_Request,C,queues sound code $107BDE (two bytes when the high byte is not 0)
 00B118,Sound_SendNext,C,VBlank: sends one queued byte to the Z80
 00B140,Card_Load,I,memory card: BIOS card command 2
 00B2A4,Demo_ReplayInputs,C,plays the recorded inputs of the demo; bit 4 of $100001 disables it
+00B422,GameStep_BonusSeaSetup,C,bonus round under water (step 18)
+00B42C,GameStep_BonusRockSetup,C,bonus round on the rock (step 6)
+00B4D0,GameStep_BonusIntroUpdate,C,both bonus rounds
+00B5FA,GameStep_BonusSeaPlaySetup,C,bonus round under water (step 19)
+00B6F4,GameStep_BonusSeaPlayUpdate,C,bonus round under water (step 19)
+00B89E,GameStep_BonusRockPlaySetup,C,bonus round on the rock (step 7)
+00B9EA,GameStep_BonusRockPlayUpdate,C,bonus round on the rock (step 7)
+00BDA4,GameStep_BonusSeaEndSetup,C,bonus round under water (step 20)
+00BDE0,GameStep_BonusSeaEndUpdate,C,bonus round under water (step 20)
+00C01E,GameStep_BonusRockEndSetup,C,bonus round on the rock (step 8)
+00C046,GameStep_BonusRockEndUpdate,C,bonus round on the rock (step 8)
+00C204,GameStep_BattleIntro1,C,"battle 1, map and name of the place (game step 0)"
+00C20C,GameStep_BattleIntro5,C,battle 5 (step 15)
+00C216,GameStep_BattleIntro2,C,battle 2 (step 3)
+00C220,GameStep_BattleIntro3,C,battle 3 (step 9)
+00C22A,GameStep_BattleIntro4,C,battle 4 (step 12)
+00C234,GameStep_BattleIntro6,C,battle 6 (step 21)
+00C23E,GameStep_BattleIntro7,C,battle 7 (step 24)
+00C29C,GameStep_BattleIntroUpdate,C,the same for the seven battles
+00C978,Story_00_Setup,C,story step $00 of table $041400
+00C99A,Story_00_Update,C,story step $00 of table $041468
+00C9A2,Story_01_Setup,C,story step $01 of table $041400
+00C9B8,Story_01_Update,C,story step $01 of table $041468
+00C9C0,Story_02_Setup,C,story step $02 of table $041400
+00C9CE,Story_02_Update,C,story step $02 of table $041468
+00C9F4,Story_03_Setup,C,story step $03 of table $041400
+00CA1A,Story_03_Update,C,story step $03 of table $041468
+00CA22,Story_04_Setup,C,story step $04 of table $041400
+00CA38,Story_04_Update,C,story step $04 of table $041468
+00CA5E,Story_05_Setup,C,story step $05 of table $041400
+00CA7A,Story_05_Update,C,story step $05 of table $041468
+00CA88,Story_06_Setup,C,story step $06 of table $041400
+00CAA2,Story_06_Update,C,story step $06 of table $041468
+00CAB0,Story_07_Setup,C,story step $07 of table $041400
+00CAD4,Story_07_Update,C,story step $07 of table $041468
+00CAF4,Story_08_Setup,C,story step $08 of table $041400
+00CB06,Story_08_Update,C,story step $08 of table $041468
+00CB12,Story_09_Setup,C,story step $09 of table $041400
+00CB18,Story_09_Update,C,story step $09 of table $041468
+00CB2A,Story_0A_Setup,C,story step $0A of table $041400
+00CB4C,Story_0A_Update,C,story step $0A of table $041468
+00CB5A,Story_0B_Setup,C,story step $0B of table $041400
+00CB82,Story_0B_Update,C,story step $0B of table $041468
+00CBAA,Story_0C_Setup,C,story step $0C of table $041400
+00CBBC,Story_0C_Update,C,story step $0C of table $041468
+00CBCA,Story_0D_Setup,C,story step $0D of table $041400
+00CBF4,Story_0D_Update,C,story step $0D of table $041468
+00CBFC,Story_0E_Setup,C,story step $0E of table $041400
+00CC02,Story_0E_Update,C,story step $0E of table $041468
+00CC24,Story_0F_Setup,C,story step $0F of table $041400
+00CC36,Story_0F_Update,C,story step $0F of table $041468
+00CC6A,Story_10_Setup,C,story step $10 of table $041400
+00CC82,Story_10_Update,C,story step $10 of table $041468
+00CCAC,Story_11_Setup,C,story step $11 of table $041400
+00CCDE,Story_11_Update,C,story step $11 of table $041468
+00CCF8,Story_12_Setup,C,story step $12 of table $041400
+00CD22,Story_12_Update,C,story step $12 of table $041468
+00CD48,Story_13_Setup,C,story step $13 of table $041400
+00CD54,Story_13_Update,C,story step $13 of table $041468
+00CD6E,Story_14_Setup,C,story step $14 of table $041400
+00CD9E,Story_14_Update,C,story step $14 of table $041468
+00CDC4,Story_15_Setup,C,story step $15 of table $041400
+00CE04,Story_15_Update,C,story step $15 of table $041468
+00CE5A,Story_16_Setup,C,story step $16 of table $041400
+00CE92,Story_16_Update,C,story step $16 of table $041468
+00CEBE,Story_17_Setup,C,story step $17 of table $041400
+00CED2,Story_17_Update,C,story step $17 of table $041468
+00CEDA,Story_18_Setup,C,story step $18 of table $041400
+00CF0A,Story_18_Update,C,story step $18 of table $041468
+00CF12,Story_19_Setup,C,story step $19 of table $041400
+00CF26,Story_19_Update,C,story step $19 of table $041468
+00D70C,Select_00_Setup,C,step of the select screens $00 of table $04176A
+00D764,Select_00_Update,C,step of the select screens $00 of table $0417A6
+00D788,Select_01_Setup,C,step of the select screens $01 of table $04176A
+00D79A,Select_01_Update,C,step of the select screens $01 of table $0417A6
+00D7C4,Select_02_Setup,C,step of the select screens $02 of table $04176A
+00D7D6,Select_02_Update,C,step of the select screens $02 of table $0417A6
+00D7E2,Select_03_Setup,C,step of the select screens $03 of table $04176A
+00D800,Select_03_Update,C,step of the select screens $03 of table $0417A6
+00D842,Select_04_Setup,C,step of the select screens $04 of table $04176A
+00D854,Select_04_Update,C,step of the select screens $04 of table $0417A6
+00D874,Select_05_Setup,C,step of the select screens $05 of table $04176A
+00D8C6,Select_05_Update,C,step of the select screens $05 of table $0417A6
+00D8D2,Select_06_Setup,C,step of the select screens $06 of table $04176A
+00D8E4,Select_06_Update,C,step of the select screens $06 of table $0417A6
+00D930,Select_07_Setup,C,step of the select screens $07 of table $04176A
+00D942,Select_07_Update,C,step of the select screens $07 of table $0417A6
+00D976,Select_08_Setup,C,step of the select screens $08 of table $04176A
+00D9B4,Select_08_Update,C,step of the select screens $08 of table $0417A6
+00D9DA,Select_09_Setup,C,step of the select screens $09 of table $04176A
+00D9F8,Select_09_Update,C,step of the select screens $09 of table $0417A6
+00DA0C,Select_0A_Setup,C,step of the select screens $0A of table $04176A
+00DA2A,Select_0A_Update,C,step of the select screens $0A of table $0417A6
+00DA32,Select_0B_Setup,C,step of the select screens $0B of table $04176A
+00DA66,Select_0B_Update,C,step of the select screens $0B of table $0417A6
+00DA80,Select_0C_Setup,C,step of the select screens $0C of table $04176A
+00DAAA,Select_0C_Update,C,step of the select screens $0C of table $0417A6
+00DAC4,Select_0D_Setup,C,step of the select screens $0D of table $04176A
+00DB52,Select_0D_Update,C,step of the select screens $0D of table $0417A6
+00DB66,Select_0E_Setup,C,step of the select screens $0E of table $04176A
+00DB9C,Select_0E_Update,C,step of the select screens $0E of table $0417A6
+00E9C8,GameStep_EndingSetup,C,ending (step 27)
+00EA16,GameStep_EndingUpdate,C,ending (step 27)
+00EB5E,Ending_00_Setup,C,ending step $00 of table $00EAF8
+00EC22,Ending_00_Update,C,ending step $00 of table $00EB36
+00ED92,Ending_01_Setup,C,ending step $01 of table $00EAF8
+00ED9A,Ending_01_Update,C,ending step $01 of table $00EB36
+00EDA6,Ending_02_Setup,C,ending step $02 of table $00EAF8
+00EDCE,Ending_02_Update,C,ending step $02 of table $00EB36
+00EDD4,Ending_03_Setup,C,ending step $03 of table $00EAF8
+00EE28,Ending_03_Update,C,ending step $03 of table $00EB36
+00EE40,Ending_04_Setup,C,ending step $04 of table $00EAF8
+00EE78,Ending_04_Update,C,ending step $04 of table $00EB36
+00EE7E,Ending_05_Setup,C,ending step $05 of table $00EAF8
+00EF1E,Ending_05_Update,C,ending step $05 of table $00EB36
+00EF24,Ending_06_Setup,C,ending step $06 of table $00EAF8
+00EF46,Ending_06_Update,C,ending step $06 of table $00EB36
+00EF5C,Ending_07_Setup,C,ending step $07 of table $00EAF8
+00EF94,Ending_07_Update,C,ending step $07 of table $00EB36
+00EF9A,Ending_08_Setup,C,ending step $08 of table $00EAF8
+00EFB8,Ending_08_Update,C,ending step $08 of table $00EB36
+00EFD6,Ending_09_Setup,C,ending step $09 of table $00EAF8
+00EFDE,Ending_09_Update,C,ending step $09 of table $00EB36
+00F11E,Sprite_Init,C,makes sprite block a0 active with default flags
+0100F6,GameStep_28_Setup,I,"step 28, after the ending"
+010144,GameStep_28_Update,I,"step 28, after the ending"
 011558,ChargeButtonMask,C,"buttons that can be held for a special move at power level 0, 1, 2, 3"
 01155C,Player_RunAction,C,runs the current step of the player action
 01161A,Player_ClampToScreen,I,keeps the player inside the screen
+011984,Player_AllocSprite,C,Sprite_Alloc in the pool of player a0
+01199A,Player_AllocSpriteForced,C,"as Player_AllocSprite, frees the sprites of the player if the pool is full"
+011A24,Player_GetSprite,C,a1 = sprite d1 of player a0
+011A3A,Player_FreeSprites,C,frees the sprites of player a0
 011A54,Player_InitObject,I,links a new object to its owner and copies position and palette
+011AAE,Player_InitSprite,C,"sprite a1 takes type, side and position of player a0"
+012C38,Player_SoundByMonster,C,requests the sound of table a4 for the monster of player a0
+012D56,Step_40_Init,C,player action step $40 of table $0420DC
+012E10,Step_40_Run,C,player action step $40 of table $042258
+012F84,Step_41_Init,C,player action step $41 of table $0420DC
+012FC8,Step_41_Run,C,player action step $41 of table $042258
+01302C,Step_42_Init,C,player action step $42 of table $0420DC
+01306E,Step_42_Run,C,player action step $42 of table $042258
+01310C,Step_43_Init,C,player action step $43 of table $0420DC
+01317C,Step_43_Run,C,player action step $43 of table $042258
+013210,Step_44_Init,C,player action step $44 of table $0420DC
+01324C,Step_44_Run,C,player action step $44 of table $042258
+013254,Step_45_Init,C,player action step $45 of table $0420DC
+013290,Step_45_Run,C,player action step $45 of table $042258
+013298,Step_46_Init,C,player action step $46 of table $0420DC
+0132BA,Step_46_Run,C,player action step $46 of table $042258
+013450,Step_47_Init,C,player action step $47 of table $0420DC
+013482,Step_47_Run,C,player action step $47 of table $042258
+0134E8,Step_48_Init,C,player action step $48 of table $0420DC
+01358E,Step_5B_Init,C,player action step $5B of table $0420DC
+0135B6,Step_5D_Init,C,player action step $5D of table $0420DC
+013608,Step_48_Run,C,"player action step $48 of table $042258, shared by 3 numbers"
+013A60,Step_49_Init,C,player action step $49 of table $0420DC
+013AF8,Step_49_Run,C,player action step $49 of table $042258
+013C10,Step_4A_Init,C,player action step $4A of table $0420DC
+013C68,Step_5E_Init,C,player action step $5E of table $0420DC
+013D08,Step_4A_Run,C,"player action step $4A of table $042258, shared by 2 numbers"
+013DDE,Step_4B_Init,C,player action step $4B of table $0420DC
+013DFA,Step_4B_Run,C,player action step $4B of table $042258
+014054,Step_4C_Init,C,player action step $4C of table $0420DC
+0140CE,Step_4C_Run,C,player action step $4C of table $042258
+014352,Step_4D_Init,C,player action step $4D of table $0420DC
+014422,Step_4D_Run,C,player action step $4D of table $042258
+0144E2,Step_4E_Init,C,player action step $4E of table $0420DC
+014522,Step_4E_Run,C,player action step $4E of table $042258
+01455A,Step_4F_Init,C,player action step $4F of table $0420DC
+0145E8,Step_4F_Run,C,player action step $4F of table $042258
+014768,Step_50_Init,C,player action step $50 of table $0420DC
+0147B6,Step_50_Run,C,player action step $50 of table $042258
+014896,Step_51_Init,C,player action step $51 of table $0420DC
+0148EA,Step_51_Run,C,player action step $51 of table $042258
+0149E2,Step_52_Init,C,player action step $52 of table $0420DC
+014A48,Step_52_Run,C,player action step $52 of table $042258
+014B18,Step_53_Init,C,player action step $53 of table $0420DC
+014B54,Step_53_Run,C,player action step $53 of table $042258
+014BB6,Step_54_Init,C,player action step $54 of table $0420DC
+014BD6,Step_54_Run,C,player action step $54 of table $042258
+014C96,Step_55_Init,C,player action step $55 of table $0420DC
+014CE0,Step_55_Run,C,player action step $55 of table $042258
+014EA8,Step_56_Init,C,player action step $56 of table $0420DC
+014EE8,Step_56_Run,C,player action step $56 of table $042258
+014FAA,Step_57_Init,C,player action step $57 of table $0420DC
+014FCC,Step_57_Run,C,player action step $57 of table $042258
+01508A,Step_58_Init,C,player action step $58 of table $0420DC
+0150A8,Step_58_Run,C,player action step $58 of table $042258
+0150F6,Step_59_Init,C,player action step $59 of table $0420DC
+01515E,Step_59_Run,C,player action step $59 of table $042258
+0152B2,Step_5A_Init,C,player action step $5A of table $0420DC
+0152CA,Step_5A_Run,C,player action step $5A of table $042258
+0152F6,Step_5C_Init,C,player action step $5C of table $0420DC
+015334,Step_5C_Run,C,player action step $5C of table $042258
+0153A0,Step_00_Init,C,player action step $00 of table $0420DC
+0153A2,Step_00_Run,C,player action step $00 of table $042258
+0153AA,Step_01_Init,C,player action step $01 of table $0420DC
+015470,Step_01_Run,C,player action step $01 of table $042258
+015622,Step_02_Init,C,player action step $02 of table $0420DC
+015644,Step_02_Run,C,player action step $02 of table $042258
+0156C0,Step_03_Init,C,player action step $03 of table $0420DC
+015728,Step_03_Run,C,player action step $03 of table $042258
+01592E,Step_04_Init,C,player action step $04 of table $0420DC
+0159C8,Step_04_Run,C,player action step $04 of table $042258
+015A94,Step_05_Init,C,player action step $05 of table $0420DC
+015B2E,Step_05_Run,C,player action step $05 of table $042258
+015BFA,Step_06_Init,C,player action step $06 of table $0420DC
+015CC4,Step_06_Run,C,player action step $06 of table $042258
 016134,StepInit_Charge,C,hold a button: charge of a special move
 016162,StepRun_Charge,C,picks the special move when the button is released
+0162FA,Step_08_Init,C,player action step $08 of table $0420DC
+016312,Step_08_Run,C,player action step $08 of table $042258
+01636C,Step_09_Init,C,player action step $09 of table $0420DC
+016398,Step_09_Run,C,player action step $09 of table $042258
+016408,Step_0A_Init,C,player action step $0A of table $0420DC
+01642C,Step_0A_Run,C,player action step $0A of table $042258
+016494,Step_0B_Init,C,player action step $0B of table $0420DC
+016566,Step_0B_Run,C,player action step $0B of table $042258
+016686,Step_0C_Init,C,player action step $0C of table $0420DC
+0166B2,Step_0C_Run,C,player action step $0C of table $042258
+016766,Step_0D_Init,C,player action step $0D of table $0420DC
+016804,Step_0D_Run,C,player action step $0D of table $042258
+0168D0,Step_0E_Init,C,player action step $0E of table $0420DC
+01696E,Step_0E_Run,C,player action step $0E of table $042258
+016A3A,Step_0F_Init,C,player action step $0F of table $0420DC
+016A9E,Step_0F_Run,C,player action step $0F of table $042258
+016DFA,Step_10_Init,C,player action step $10 of table $0420DC
+016E20,Step_10_Run,C,player action step $10 of table $042258
+016F60,Step_11_Init,C,player action step $11 of table $0420DC
+016F94,Step_11_Run,C,player action step $11 of table $042258
 0170A8,StepInit_GeonSword,C,Super Geon move 1: draws the sword
+0170D2,Step_12_Run,C,player action step $12 of table $042258
+017144,Step_13_Init,C,player action step $13 of table $0420DC
+01718A,Step_13_Run,C,player action step $13 of table $042258
+0172A0,Step_14_Init,C,player action step $14 of table $0420DC
+0172C0,Step_14_Run,C,player action step $14 of table $042258
+017422,Step_15_Init,C,player action step $15 of table $0420DC
+01744A,Step_15_Run,C,player action step $15 of table $042258
+0174D4,Step_16_Init,C,player action step $16 of table $0420DC
+0174F8,Step_16_Run,C,player action step $16 of table $042258
 017538,StepInit_GeonFire,C,Super Geon move 2: flames
-01C6AA,HiddenPortrait_Check,C,"item $20 + 4 x background + monster when a player in action $33 is on the spot"
+0175B0,Step_17_Run,C,player action step $17 of table $042258
+017656,Step_18_Init,C,player action step $18 of table $0420DC
+01769E,Step_18_Run,C,player action step $18 of table $042258
+01778C,Step_19_Init,C,player action step $19 of table $0420DC
+0177B4,Step_19_Run,C,player action step $19 of table $042258
+017972,Step_1A_Init,C,player action step $1A of table $0420DC
+0179A8,Step_1A_Run,C,player action step $1A of table $042258
+017ABE,Step_1B_Init,C,player action step $1B of table $0420DC
+017B16,Step_1B_Run,C,player action step $1B of table $042258
+017E0E,Step_1C_Init,C,player action step $1C of table $0420DC
+017E50,Step_1C_Run,C,player action step $1C of table $042258
+017EAE,Step_1D_Init,C,player action step $1D of table $0420DC
+017F46,Step_1D_Run,C,player action step $1D of table $042258
+018012,Step_1E_Init,C,player action step $1E of table $0420DC
+01802E,Step_1E_Run,C,player action step $1E of table $042258
+018220,Step_1F_Init,C,player action step $1F of table $0420DC
+018240,Step_1F_Run,C,player action step $1F of table $042258
+01834C,Step_20_Init,C,player action step $20 of table $0420DC
+0183F8,Step_20_Run,C,player action step $20 of table $042258
+018750,Step_21_Init,C,player action step $21 of table $0420DC
+018782,Step_21_Run,C,player action step $21 of table $042258
+018880,Step_22_Init,C,player action step $22 of table $0420DC
+01890E,Step_22_Run,C,player action step $22 of table $042258
+018B2E,Step_23_Init,C,player action step $23 of table $0420DC
+018BDE,Step_23_Run,C,player action step $23 of table $042258
+019096,Step_24_Init,C,player action step $24 of table $0420DC
+019126,Step_24_Run,C,player action step $24 of table $042258
+019502,Step_25_Init,C,player action step $25 of table $0420DC
+01961A,Step_25_Run,C,player action step $25 of table $042258
+019726,Step_26_Init,C,player action step $26 of table $0420DC
+019816,Step_26_Run,C,player action step $26 of table $042258
+019910,Step_27_Init,C,player action step $27 of table $0420DC
+0199E2,Step_27_Run,C,player action step $27 of table $042258
+019A96,Step_28_Init,C,player action step $28 of table $0420DC
+019A9C,Step_2B_Init,C,player action step $2B of table $0420DC
+019AE4,Step_28_Run,C,"player action step $28 of table $042258, shared by 2 numbers"
+019BDC,Step_29_Init,C,player action step $29 of table $0420DC
+019C1E,Step_29_Run,C,player action step $29 of table $042258
+019CD2,Step_2A_Init,C,player action step $2A of table $0420DC
+019CFE,Step_2A_Run,C,player action step $2A of table $042258
+019D68,Step_2C_Init,C,player action step $2C of table $0420DC
+019D90,Step_2C_Run,C,player action step $2C of table $042258
+019DEE,Step_2D_Init,C,player action step $2D of table $0420DC
+019EB2,Step_2D_Run,C,player action step $2D of table $042258
+01A0CE,Step_2E_Init,C,player action step $2E of table $0420DC
+01A186,Step_2E_Run,C,player action step $2E of table $042258
+01A244,Step_2F_Init,C,player action step $2F of table $0420DC
+01A2F4,Step_2F_Run,C,player action step $2F of table $042258
+01A3B8,Step_30_Init,C,player action step $30 of table $0420DC
+01A47A,Step_30_Run,C,player action step $30 of table $042258
+01A500,Step_31_Init,C,player action step $31 of table $0420DC
+01A5B4,Step_31_Run,C,player action step $31 of table $042258
+01A944,Step_32_Init,C,player action step $32 of table $0420DC
+01AA04,Step_32_Run,C,player action step $32 of table $042258
+01AACA,Step_33_Init,C,player action step $33 of table $0420DC
+01AB14,Step_33_Run,C,player action step $33 of table $042258
+01AE34,Step_34_Init,C,player action step $34 of table $0420DC
+01AE7A,Step_34_Run,C,player action step $34 of table $042258
+01AF8C,Step_35_Init,C,player action step $35 of table $0420DC
+01AFB4,Step_35_Run,C,player action step $35 of table $042258
+01B080,Step_36_Init,C,player action step $36 of table $0420DC
+01B0A8,Step_36_Run,C,player action step $36 of table $042258
+01B154,Step_37_Init,C,player action step $37 of table $0420DC
+01B196,Step_37_Run,C,player action step $37 of table $042258
+01B39E,Step_38_Init,C,player action step $38 of table $0420DC
+01B4AA,Step_38_Run,C,player action step $38 of table $042258
+01B764,Step_39_Init,C,player action step $39 of table $0420DC
+01B782,Step_39_Run,C,player action step $39 of table $042258
+01B7CA,Step_3A_Init,C,player action step $3A of table $0420DC
+01B7E8,Step_3A_Run,C,player action step $3A of table $042258
+01B820,Step_3B_Init,C,player action step $3B of table $0420DC
+01B83E,Step_3B_Run,C,player action step $3B of table $042258
+01B8AC,Step_3C_Init,C,player action step $3C of table $0420DC
+01B960,Step_3C_Run,C,player action step $3C of table $042258
+01BA36,Step_3D_Init,C,player action step $3D of table $0420DC
+01BA54,Step_3D_Run,C,player action step $3D of table $042258
+01BAB4,Step_3E_Init,C,player action step $3E of table $0420DC
+01BAF0,Step_3E_Run,C,player action step $3E of table $042258
+01BB24,Step_3F_Init,C,player action step $3F of table $0420DC
+01BB62,Step_3F_Run,C,player action step $3F of table $042258
+01BBFA,Enemy_WaveUpdate,C,sends the next wave when the delay is over and no wait flag is set
+01BC38,Enemy_SpawnColumn,C,creates the enemies listed for the current stage column
+01BDC2,Enemy_SpawnWave,C,creates the enemies of the next step of the wave list
+01BF3C,Enemy_PoolUpdate,C,runs the 16 objects of pool 2 and lifts the waits when they are gone
+01C076,Enemy_LandOrFall,I,end of a fall: over a hole the object falls further
+01C5AC,Random_FromVBlank,C,d0 = RandomTable[(d0 + VBlank count) & $FF]
+01C5C4,Obj_Clear,C,clears the $80 bytes of object a1
+01C5D4,Enemy_BlowUpAll,C,"when bBlowUpEnemies is set, marks the enemies on screen as destroyed"
+01C666,Enemy_ScrollTimeout,C,lifts wScrollMaxX after 1200 frames without enemies
+01C6AA,HiddenPortrait_Check,C,item $20 + 4 x background + monster when a player in action $33 is on the spot
+01C796,Behaviour_74_Init,C,"behaviour $74 of table $03D2DA, shared by 18 numbers, not seen in the logged runs"
+01C79C,Behaviour_74_Run,C,"behaviour $74 of table $03D6DA, shared by 17 numbers, not seen in the logged runs"
+01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
+01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
+01CBA6,Scenery_PlaceNear,I,creates the waiting scenery that comes near the screen
+01D252,ScenerySetup_00_Init,C,setup script value $00 of table $01D0E2
+01D25C,ScenerySetup_03_Init,C,setup script value $03 of table $01D0E2
+01D26E,ScenerySetup_04_Init,C,setup script value $04 of table $01D0E2
+01D27A,ScenerySetup_05_Init,C,setup script value $05 of table $01D0E2
+01D286,ScenerySetup_06_Init,C,setup script value $06 of table $01D0E2
+01D292,ScenerySetup_07_Init,C,setup script value $07 of table $01D0E2
+01D29E,ScenerySetup_08_Init,C,setup script value $08 of table $01D0E2
+01D2AA,ScenerySetup_09_Init,C,setup script value $09 of table $01D0E2
+01D2B6,ScenerySetup_0A_Init,C,setup script value $0A of table $01D0E2
+01D2C2,ScenerySetup_0B_Init,C,setup script value $0B of table $01D0E2
+01D2CE,ScenerySetup_0C_Init,C,setup script value $0C of table $01D0E2
+01D2DA,ScenerySetup_0D_Init,C,setup script value $0D of table $01D0E2
+01D2E6,ScenerySetup_0E_Init,C,setup script value $0E of table $01D0E2
+01D2F2,ScenerySetup_0F_Init,C,setup script value $0F of table $01D0E2
+01D2FE,ScenerySetup_10_Init,C,setup script value $10 of table $01D0E2
+01D30A,ScenerySetup_11_Init,C,setup script value $11 of table $01D0E2
+01D316,ScenerySetup_12_Init,C,setup script value $12 of table $01D0E2
+01D322,ScenerySetup_13_Init,C,setup script value $13 of table $01D0E2
+01D32E,ScenerySetup_14_Init,C,setup script value $14 of table $01D0E2
+01D33A,ScenerySetup_15_Init,C,setup script value $15 of table $01D0E2
+01D346,ScenerySetup_16_Init,C,setup script value $16 of table $01D0E2
+01D352,ScenerySetup_17_Init,C,setup script value $17 of table $01D0E2
+01D35E,ScenerySetup_18_Init,C,setup script value $18 of table $01D0E2
+01D36A,ScenerySetup_19_Init,C,setup script value $19 of table $01D0E2
+01D376,ScenerySetup_1A_Init,C,setup script value $1A of table $01D0E2
+01D382,ScenerySetup_1B_Init,C,setup script value $1B of table $01D0E2
+01D38E,ScenerySetup_1C_Init,C,setup script value $1C of table $01D0E2
+01D39A,ScenerySetup_1D_Init,C,setup script value $1D of table $01D0E2
+01D3A6,ScenerySetup_00_Run,C,"setup script value $00 of table $01D15A, shared by 28 numbers"
+01D3B2,ScenerySetup_01_Init,C,setup script value $01 of table $01D0E2
+01D514,ScenerySetup_01_Run,C,setup script value $01 of table $01D15A
+01D520,ScenerySetup_02_Init,C,setup script value $02 of table $01D0E2
+01D5DC,ScenerySetup_02_Run,C,setup script value $02 of table $01D15A
+01D64C,SceneryEvent_00_Init,C,"behaviour script value $00 of table $01D1D2, shared by 3 numbers"
+01D652,SceneryEvent_00_Run,C,"behaviour script value $00 of table $01D212, shared by 3 numbers"
+01D654,SceneryEvent_01_Init,C,behaviour script value $01 of table $01D1D2
+01D660,SceneryEvent_01_Run,C,behaviour script value $01 of table $01D212
+01D708,SceneryEvent_02_Init,C,behaviour script value $02 of table $01D1D2
+01D718,SceneryEvent_02_Run,C,behaviour script value $02 of table $01D212
+01D87C,SceneryEvent_03_Init,C,behaviour script value $03 of table $01D1D2
+01D888,SceneryEvent_03_Run,C,behaviour script value $03 of table $01D212
+01DA7A,SceneryEvent_04_Init,C,behaviour script value $04 of table $01D1D2
+01DAD8,SceneryEvent_04_Run,C,behaviour script value $04 of table $01D212
+01DD18,SceneryEvent_05_Init,C,behaviour script value $05 of table $01D1D2
+01DD30,SceneryEvent_05_Run,C,behaviour script value $05 of table $01D212
+01DD8A,SceneryEvent_06_Init,C,behaviour script value $06 of table $01D1D2
 01DD90,Scenery_StatueUpdate,C,"behaviour 6: empty pedestal once a boss is there, used by the unplaced statue only"
+01DE08,SceneryEvent_07_Init,C,behaviour script value $07 of table $01D1D2
+01DE18,SceneryEvent_07_Run,C,behaviour script value $07 of table $01D212
+01E202,SceneryEvent_08_Init,C,behaviour script value $08 of table $01D1D2
+01E24C,SceneryEvent_08_Run,C,behaviour script value $08 of table $01D212
+01E338,SceneryEvent_09_Init,C,behaviour script value $09 of table $01D1D2
+01E4A8,SceneryEvent_09_Run,C,behaviour script value $09 of table $01D212
+01E654,SceneryEvent_0A_Init,C,behaviour script value $0A of table $01D1D2
+01E69C,SceneryEvent_0A_Run,C,behaviour script value $0A of table $01D212
+01E8CA,SceneryEvent_0B_Init,C,behaviour script value $0B of table $01D1D2
+01E8FA,SceneryEvent_0B_Run,C,behaviour script value $0B of table $01D212
+01E99A,SceneryEvent_0C_Init,C,behaviour script value $0C of table $01D1D2
+01E9C4,SceneryEvent_0C_Run,C,behaviour script value $0C of table $01D212
+01EB4C,SceneryEvent_0D_Init,C,behaviour script value $0D of table $01D1D2
+01EBA8,SceneryEvent_0D_Run,C,behaviour script value $0D of table $01D212
 01ECA6,Obj_SpawnLinked,I,spawns an object of type $2E tied to object a0
+01ED6E,Fx_InitSprite,C,same code as Player_InitSprite
+01EDC6,Fx_00_Init,C,effect $00 of table $0428A8
+01EDC8,Fx_00_Run,C,effect $00 of table $042904
+01EDD6,Fx_01_Init,C,effect $01 of table $0428A8
+01EE6C,Fx_01_Run,C,effect $01 of table $042904
+01EE9C,Fx_02_Init,C,effect $02 of table $0428A8
+01EF44,Fx_02_Run,C,effect $02 of table $042904
+01EFBC,Fx_03_Init,C,effect $03 of table $0428A8
+01EFD0,Fx_03_Run,C,effect $03 of table $042904
+01F45C,Fx_04_Init,C,effect $04 of table $0428A8
+01F490,Fx_04_Run,C,effect $04 of table $042904
+01F4EC,Fx_05_Init,C,effect $05 of table $0428A8
+01F57C,Fx_05_Run,C,effect $05 of table $042904
+01F5D6,Fx_06_Init,C,effect $06 of table $0428A8
+01F666,Fx_06_Run,C,effect $06 of table $042904
+01F7A8,Fx_08_Init,C,effect $08 of table $0428A8
+01F814,Fx_08_Run,C,effect $08 of table $042904
+01F886,Fx_09_Init,C,effect $09 of table $0428A8
+01F8BE,Fx_09_Run,C,effect $09 of table $042904
+01FC1C,Fx_07_Init,C,effect $07 of table $0428A8
+01FC96,Fx_07_Run,C,effect $07 of table $042904
+01FCFA,Fx_0A_Init,C,effect $0A of table $0428A8
+01FD2C,Fx_0A_Run,C,effect $0A of table $042904
+02007A,Fx_0B_Init,C,effect $0B of table $0428A8
+0200DE,Fx_0B_Run,C,effect $0B of table $042904
+020116,Fx_0C_Init,C,effect $0C of table $0428A8
+020140,Fx_0C_Run,C,effect $0C of table $042904
+02048C,Fx_0D_Init,C,effect $0D of table $0428A8
+020578,Fx_0D_Run,C,effect $0D of table $042904
+0206B2,Fx_0E_Init,C,effect $0E of table $0428A8
+0206CA,Fx_0E_Run,C,effect $0E of table $042904
+020880,Fx_0F_Init,C,effect $0F of table $0428A8
+0208FA,Fx_0F_Run,C,effect $0F of table $042904
+0209C4,Fx_10_Init,C,effect $10 of table $0428A8
+0209E6,Fx_10_Run,C,effect $10 of table $042904
+020B1E,Fx_11_Init,C,effect $11 of table $0428A8
+020B28,Fx_11_Run,C,effect $11 of table $042904
+020BDC,Fx_12_Init,C,effect $12 of table $0428A8
+020BEC,Fx_12_Run,C,effect $12 of table $042904
+020CC0,Fx_13_Init,C,effect $13 of table $0428A8
+020CC6,Fx_13_Run,C,effect $13 of table $042904
+020D08,Fx_14_Init,C,effect $14 of table $0428A8
+020D62,Fx_14_Run,C,effect $14 of table $042904
+020EB0,Fx_15_Init,C,effect $15 of table $0428A8
+020EDA,Fx_15_Run,C,effect $15 of table $042904
+020FFA,Fx_16_Init,C,effect $16 of table $0428A8
+02102E,Fx_16_Run,C,effect $16 of table $042904
+021082,HitReaction_00_Init,C,behaviour of an enemy or boss that was hit $00 of table $03DADA
+021088,HitReaction_00_Run,C,behaviour of an enemy or boss that was hit $00 of table $03DB7E
+02109E,HitReaction_01_Init,C,behaviour of an enemy or boss that was hit $01 of table $03DADA
+0210B8,HitReaction_01_Run,C,behaviour of an enemy or boss that was hit $01 of table $03DB7E
+0210C4,HitReaction_02_Init,C,behaviour of an enemy or boss that was hit $02 of table $03DADA
+02112A,HitReaction_02_Run,C,behaviour of an enemy or boss that was hit $02 of table $03DB7E
+021168,HitReaction_03_Init,C,behaviour of an enemy or boss that was hit $03 of table $03DADA
+0211B2,HitReaction_03_Run,C,behaviour of an enemy or boss that was hit $03 of table $03DB7E
+0211D4,HitReaction_04_Init,C,behaviour of an enemy or boss that was hit $04 of table $03DADA
+0211DC,HitReaction_04_Run,C,behaviour of an enemy or boss that was hit $04 of table $03DB7E
+021200,HitReaction_05_Init,C,behaviour of an enemy or boss that was hit $05 of table $03DADA
+021208,HitReaction_05_Run,C,behaviour of an enemy or boss that was hit $05 of table $03DB7E
+02122C,HitReaction_06_Init,C,behaviour of an enemy or boss that was hit $06 of table $03DADA
+021234,HitReaction_06_Run,C,behaviour of an enemy or boss that was hit $06 of table $03DB7E
+021258,HitReaction_07_Init,C,behaviour of an enemy or boss that was hit $07 of table $03DADA
+021260,HitReaction_07_Run,C,behaviour of an enemy or boss that was hit $07 of table $03DB7E
+021284,HitReaction_11_Init,C,behaviour of an enemy or boss that was hit $11 of table $03DADA
+02128A,HitReaction_11_Run,C,behaviour of an enemy or boss that was hit $11 of table $03DB7E
+02129C,HitReaction_12_Init,C,behaviour of an enemy or boss that was hit $12 of table $03DADA
+0212A8,HitReaction_12_Run,C,behaviour of an enemy or boss that was hit $12 of table $03DB7E
+0212B4,HitReaction_13_Init,C,behaviour of an enemy or boss that was hit $13 of table $03DADA
+0212C0,HitReaction_13_Run,C,behaviour of an enemy or boss that was hit $13 of table $03DB7E
+0212CC,HitReaction_14_Init,C,behaviour of an enemy or boss that was hit $14 of table $03DADA
+0212F4,HitReaction_14_Run,C,behaviour of an enemy or boss that was hit $14 of table $03DB7E
+021300,HitReaction_15_Init,C,behaviour of an enemy or boss that was hit $15 of table $03DADA
+02130C,HitReaction_15_Run,C,behaviour of an enemy or boss that was hit $15 of table $03DB7E
+021318,HitReaction_16_Init,C,behaviour of an enemy or boss that was hit $16 of table $03DADA
+02133A,HitReaction_16_Run,C,behaviour of an enemy or boss that was hit $16 of table $03DB7E
+021346,HitReaction_19_Init,C,behaviour of an enemy or boss that was hit $19 of table $03DADA
+02135E,HitReaction_19_Run,C,behaviour of an enemy or boss that was hit $19 of table $03DB7E
+02136A,HitReaction_1A_Init,C,behaviour of an enemy or boss that was hit $1A of table $03DADA
+021382,HitReaction_1A_Run,C,behaviour of an enemy or boss that was hit $1A of table $03DB7E
+02138E,HitReaction_1B_Init,C,behaviour of an enemy or boss that was hit $1B of table $03DADA
+0213A6,HitReaction_1B_Run,C,behaviour of an enemy or boss that was hit $1B of table $03DB7E
+0213B2,HitReaction_1C_Init,C,behaviour of an enemy or boss that was hit $1C of table $03DADA
+0213CA,HitReaction_1C_Run,C,behaviour of an enemy or boss that was hit $1C of table $03DB7E
+0213D6,HitReaction_1D_Init,C,behaviour of an enemy or boss that was hit $1D of table $03DADA
+0213EE,HitReaction_1D_Run,C,behaviour of an enemy or boss that was hit $1D of table $03DB7E
+0213FA,HitReaction_1E_Init,C,behaviour of an enemy or boss that was hit $1E of table $03DADA
+021412,HitReaction_1E_Run,C,behaviour of an enemy or boss that was hit $1E of table $03DB7E
+02141E,HitReaction_1F_Init,C,behaviour of an enemy or boss that was hit $1F of table $03DADA
+021436,HitReaction_1F_Run,C,behaviour of an enemy or boss that was hit $1F of table $03DB7E
+021442,HitReaction_21_Init,C,behaviour of an enemy or boss that was hit $21 of table $03DADA
+0214B2,HitReaction_21_Run,C,behaviour of an enemy or boss that was hit $21 of table $03DB7E
+0214BE,HitReaction_23_Init,C,behaviour of an enemy or boss that was hit $23 of table $03DADA
+0214D8,HitReaction_23_Run,C,behaviour of an enemy or boss that was hit $23 of table $03DB7E
+021500,HitReaction_24_Init,C,behaviour of an enemy or boss that was hit $24 of table $03DADA
+02151A,HitReaction_24_Run,C,behaviour of an enemy or boss that was hit $24 of table $03DB7E
+021548,HitReaction_25_Init,C,behaviour of an enemy or boss that was hit $25 of table $03DADA
+021562,HitReaction_25_Run,C,behaviour of an enemy or boss that was hit $25 of table $03DB7E
+021590,HitReaction_26_Init,C,behaviour of an enemy or boss that was hit $26 of table $03DADA
+0215AA,HitReaction_26_Run,C,behaviour of an enemy or boss that was hit $26 of table $03DB7E
+0215D8,HitReaction_27_Init,C,behaviour of an enemy or boss that was hit $27 of table $03DADA
+0215F2,HitReaction_27_Run,C,behaviour of an enemy or boss that was hit $27 of table $03DB7E
+021620,HitReaction_28_Init,C,behaviour of an enemy or boss that was hit $28 of table $03DADA
+02163A,HitReaction_28_Run,C,behaviour of an enemy or boss that was hit $28 of table $03DB7E
+02169A,HitReaction_08_Init,C,behaviour of an enemy or boss that was hit $08 of table $03DADA
+021760,HitReaction_08_Run,C,behaviour of an enemy or boss that was hit $08 of table $03DB7E
+0217DC,HitReaction_09_Init,C,behaviour of an enemy or boss that was hit $09 of table $03DADA
+021846,HitReaction_09_Run,C,behaviour of an enemy or boss that was hit $09 of table $03DB7E
+0218B8,HitReaction_0A_Init,C,behaviour of an enemy or boss that was hit $0A of table $03DADA
+0218F6,HitReaction_0A_Run,C,behaviour of an enemy or boss that was hit $0A of table $03DB7E
+021A3E,HitReaction_0B_Init,C,behaviour of an enemy or boss that was hit $0B of table $03DADA
+021ACA,HitReaction_0B_Run,C,behaviour of an enemy or boss that was hit $0B of table $03DB7E
+021BBE,HitReaction_0C_Init,C,behaviour of an enemy or boss that was hit $0C of table $03DADA
+021BFC,HitReaction_0C_Run,C,behaviour of an enemy or boss that was hit $0C of table $03DB7E
+021CEE,HitReaction_0D_Init,C,behaviour of an enemy or boss that was hit $0D of table $03DADA
+021E4E,HitReaction_0D_Run,C,behaviour of an enemy or boss that was hit $0D of table $03DB7E
+0221E2,HitReaction_0E_Init,C,behaviour of an enemy or boss that was hit $0E of table $03DADA
+0221E8,HitReaction_0E_Run,C,behaviour of an enemy or boss that was hit $0E of table $03DB7E
+022232,HitReaction_0F_Init,C,behaviour of an enemy or boss that was hit $0F of table $03DADA
+022258,HitReaction_0F_Run,C,behaviour of an enemy or boss that was hit $0F of table $03DB7E
+022260,HitReaction_10_Init,C,behaviour of an enemy or boss that was hit $10 of table $03DADA
+022284,HitReaction_10_Run,C,behaviour of an enemy or boss that was hit $10 of table $03DB7E
+0222EC,HitReaction_17_Init,C,behaviour of an enemy or boss that was hit $17 of table $03DADA
+022322,HitReaction_17_Run,C,behaviour of an enemy or boss that was hit $17 of table $03DB7E
+022346,HitReaction_18_Init,C,behaviour of an enemy or boss that was hit $18 of table $03DADA
+022364,HitReaction_18_Run,C,behaviour of an enemy or boss that was hit $18 of table $03DB7E
+022380,HitReaction_20_Init,C,behaviour of an enemy or boss that was hit $20 of table $03DADA
+0223AE,HitReaction_20_Run,C,behaviour of an enemy or boss that was hit $20 of table $03DB7E
+022478,HitReaction_22_Init,C,behaviour of an enemy or boss that was hit $22 of table $03DADA
+0224BA,HitReaction_22_Run,C,behaviour of an enemy or boss that was hit $22 of table $03DB7E
+0225FE,Behaviour_A0_Init,C,"behaviour $A0 of table $03D2DA, not seen in the logged runs"
+022634,Behaviour_A0_Run,C,"behaviour $A0 of table $03D6DA, not seen in the logged runs"
+022736,Behaviour_A1_Init,C,"behaviour $A1 of table $03D2DA, not seen in the logged runs"
+022772,Behaviour_A1_Run,C,"behaviour $A1 of table $03D6DA, not seen in the logged runs"
+02286C,Boss_A2_Init,C,behaviour $A2 of table $03D2DA
+0228C0,Boss_A3_Init,C,behaviour $A3 of table $03D2DA
+0228FA,AquaSlug_B7_Init,C,behaviour $B7 of table $03D2DA
+02293E,Boss_A2_Run,C,"behaviour $A2 of table $03D6DA, shared by 2 numbers"
+022A06,AquaSlug_B7_Run,C,behaviour $B7 of table $03D6DA
+022ACE,Boss_A4_Init,C,behaviour $A4 of table $03D2DA
+022B00,Boss_A4_Run,C,behaviour $A4 of table $03D6DA
+022B14,Boss_A5_Init,C,behaviour $A5 of table $03D2DA
+022B50,Boss_A5_Run,C,behaviour $A5 of table $03D6DA
+022B68,Boss_A6_Init,C,behaviour $A6 of table $03D2DA
+022B7E,Boss_A6_Run,C,behaviour $A6 of table $03D6DA
+022B92,Boss_A7_Init,C,behaviour $A7 of table $03D2DA
+022BA8,Boss_A7_Run,C,behaviour $A7 of table $03D6DA
+022BBC,Boss_A8_Init,C,behaviour $A8 of table $03D2DA
+022BEA,Boss_A8_Run,C,behaviour $A8 of table $03D6DA
+022C18,Boss_A9_Init,C,behaviour $A9 of table $03D2DA
+022C46,Boss_A9_Run,C,behaviour $A9 of table $03D6DA
+022C74,Boss_AA_Init,C,behaviour $AA of table $03D2DA
+022CDE,Boss_AA_Run,C,behaviour $AA of table $03D6DA
+022DE0,Behaviour_AB_Init,C,"behaviour $AB of table $03D2DA, not seen in the logged runs"
+022E4A,Behaviour_AB_Run,C,"behaviour $AB of table $03D6DA, not seen in the logged runs"
+022F4C,Boss_AC_Init,C,behaviour $AC of table $03D2DA
+022FA4,Boss_AC_Run,C,behaviour $AC of table $03D6DA
+023094,Boss_AD_Init,C,behaviour $AD of table $03D2DA
+0230C8,Boss_AD_Run,C,behaviour $AD of table $03D6DA
+0230FC,Boss_AE_Init,C,behaviour $AE of table $03D2DA
+02312A,Boss_AE_Run,C,behaviour $AE of table $03D6DA
+023156,Behaviour_AF_Init,C,"behaviour $AF of table $03D2DA, not seen in the logged runs"
+0231C0,Behaviour_AF_Run,C,"behaviour $AF of table $03D6DA, not seen in the logged runs"
+0232C2,Boss_B0_Init,C,behaviour $B0 of table $03D2DA
+02334A,Boss_B0_Run,C,behaviour $B0 of table $03D6DA
+0233EE,Boss_B1_Init,C,behaviour $B1 of table $03D2DA
+023454,Boss_B1_Run,C,behaviour $B1 of table $03D6DA
+0234B2,AquaSlug_B2_Init,C,behaviour $B2 of table $03D2DA
+0234EE,AquaSlug_B2_Run,C,behaviour $B2 of table $03D6DA
+02367A,Boss_B3_Init,C,behaviour $B3 of table $03D2DA
+0236AC,Boss_B3_Run,C,behaviour $B3 of table $03D6DA
+0236C4,Behaviour_B4_Run,C,"behaviour $B4 of table $03D6DA, not seen in the logged runs"
+0236D8,Boss_BE_Init,C,behaviour $BE of table $03D2DA
+0236F8,Behaviour_BF_Init,C,"behaviour $BF of table $03D2DA, not seen in the logged runs"
+023718,Boss_BE_Run,C,"behaviour $BE of table $03D6DA, shared by 2 numbers"
+02372E,Frogger_C0_Init,C,behaviour $C0 of table $03D2DA
+023764,Frogger_C0_Run,C,behaviour $C0 of table $03D6DA
+0237D8,Clawhead_C1_Init,C,behaviour $C1 of table $03D2DA
+02388E,Clawhead_C1_Run,C,behaviour $C1 of table $03D6DA
+023A8A,Clawhead_C2_Init,C,behaviour $C2 of table $03D2DA
+023AC6,Clawhead_C2_Run,C,behaviour $C2 of table $03D6DA
+023B26,Clawhead_C3_Init,C,behaviour $C3 of table $03D2DA
+023B72,Clawhead_C3_Run,C,behaviour $C3 of table $03D6DA
+023C0C,AquaSlug_C4_Init,C,behaviour $C4 of table $03D2DA
+023C64,AquaSlug_C4_Run,C,behaviour $C4 of table $03D6DA
+023D3C,AquaSlug_C5_Init,C,behaviour $C5 of table $03D2DA
+023D7C,AquaSlug_C5_Run,C,behaviour $C5 of table $03D6DA
+023EA2,Lavicus_C6_Init,C,behaviour $C6 of table $03D2DA
+023EE2,Lavicus_C6_Run,C,behaviour $C6 of table $03D6DA
+024064,Lavicus_C7_Init,C,behaviour $C7 of table $03D2DA
+0240AC,Lavicus_C7_Run,C,behaviour $C7 of table $03D6DA
+02413A,Beetle_C8_Init,C,behaviour $C8 of table $03D2DA
+0241BE,Beetle_C8_Run,C,behaviour $C8 of table $03D6DA
+024358,Behaviour_C9_Init,C,"behaviour $C9 of table $03D2DA, not seen in the logged runs"
+024388,Behaviour_C9_Run,C,"behaviour $C9 of table $03D6DA, not seen in the logged runs"
+024712,Behaviour_CA_Init,C,"behaviour $CA of table $03D2DA, not seen in the logged runs"
+024758,Behaviour_CA_Run,C,"behaviour $CA of table $03D6DA, not seen in the logged runs"
+024B2A,Behaviour_CB_Init,C,"behaviour $CB of table $03D2DA, not seen in the logged runs"
+024B64,Behaviour_CB_Run,C,"behaviour $CB of table $03D6DA, not seen in the logged runs"
+024BB8,AquaSlug_CC_Init,C,behaviour $CC of table $03D2DA
+024C04,AquaSlug_CC_Run,C,behaviour $CC of table $03D6DA
+024C66,Eifflelyte_CD_Init,C,"behaviour $CD of table $03D2DA, shared by 3 numbers"
+024CAA,Eifflelyte_CD_Run,C,behaviour $CD of table $03D6DA
+024CF2,Behaviour_CE_Init,C,"behaviour $CE of table $03D2DA, not seen in the logged runs"
+024D4A,Behaviour_CF_Init,C,"behaviour $CF of table $03D2DA, not seen in the logged runs"
+024DA2,Behaviour_CE_Run,C,"behaviour $CE of table $03D6DA, shared by 2 numbers, not seen in the logged runs"
+024DD4,Frogger_D0_Init,C,behaviour $D0 of table $03D2DA
+024E2E,Frogger_D1_Init,C,behaviour $D1 of table $03D2DA
+024E88,Frogger_D2_Init,C,behaviour $D2 of table $03D2DA
+024EE2,Frogger_D0_Run,C,"behaviour $D0 of table $03D6DA, shared by 3 numbers"
+024FC2,Behaviour_D3_Init,C,"behaviour $D3 of table $03D2DA, not seen in the logged runs"
+024FE6,Behaviour_D3_Run,C,"behaviour $D3 of table $03D6DA, not seen in the logged runs"
+025366,Eifflelyte_D4_Init,C,behaviour $D4 of table $03D2DA
+02539C,Eifflelyte_D4_Run,C,behaviour $D4 of table $03D6DA
+025498,Frogger_D5_Init,C,behaviour $D5 of table $03D2DA
+0254BE,Frogger_D5_Run,C,behaviour $D5 of table $03D6DA
+02559C,Behaviour_D6_Run,C,"behaviour $D6 of table $03D6DA, not seen in the logged runs"
+0255CA,Lavicus_D7_Init,C,behaviour $D7 of table $03D2DA
+025694,Lavicus_D7_Run,C,behaviour $D7 of table $03D6DA
+0257FE,Eifflelyte_D8_Init,C,behaviour $D8 of table $03D2DA
+02587E,Eifflelyte_D8_Run,C,behaviour $D8 of table $03D6DA
+025922,Behaviour_D9_Run,C,"behaviour $D9 of table $03D6DA, not seen in the logged runs"
+025950,Behaviour_DA_Init,C,"behaviour $DA of table $03D2DA, not seen in the logged runs"
+025994,Behaviour_DA_Run,C,"behaviour $DA of table $03D6DA, not seen in the logged runs"
+025ABE,Behaviour_DB_Init,C,"behaviour $DB of table $03D2DA, not seen in the logged runs"
+025B28,Behaviour_DB_Run,C,"behaviour $DB of table $03D6DA, not seen in the logged runs"
+025B56,Eifflelyte_DF_Init,C,behaviour $DF of table $03D2DA
+025D9C,Eifflelyte_DF_Run,C,behaviour $DF of table $03D6DA
+025F68,Behaviour_E0_Init,C,"behaviour $E0 of table $03D2DA, not seen in the logged runs"
+02600E,Behaviour_E0_Run,C,"behaviour $E0 of table $03D6DA, not seen in the logged runs"
+02603A,Clawhead_E1_Init,C,behaviour $E1 of table $03D2DA
+0260E2,Clawhead_E1_Run,C,behaviour $E1 of table $03D6DA
+0261EE,Clawhead_E2_Init,C,behaviour $E2 of table $03D2DA
+026286,Clawhead_E2_Run,C,behaviour $E2 of table $03D6DA
+0262F4,AquaSlug_E3_Init,C,behaviour $E3 of table $03D2DA
+026384,AquaSlug_E3_Run,C,behaviour $E3 of table $03D6DA
+02648C,Lavicus_E4_Init,C,behaviour $E4 of table $03D2DA
+026570,Lavicus_E4_Run,C,behaviour $E4 of table $03D6DA
+0265CE,Boss_E5_Init,C,behaviour $E5 of table $03D2DA
+026694,Boss_E5_Run,C,behaviour $E5 of table $03D6DA
+0266E4,Behaviour_E6_Init,C,"behaviour $E6 of table $03D2DA, not seen in the logged runs"
+02677C,Behaviour_E6_Run,C,"behaviour $E6 of table $03D6DA, not seen in the logged runs"
+026828,Behaviour_E7_Init,C,"behaviour $E7 of table $03D2DA, not seen in the logged runs"
+0268BC,Behaviour_E7_Run,C,"behaviour $E7 of table $03D6DA, not seen in the logged runs"
+026928,Behaviour_E8_Init,C,"behaviour $E8 of table $03D2DA, not seen in the logged runs"
+0269BC,Behaviour_E8_Run,C,"behaviour $E8 of table $03D6DA, not seen in the logged runs"
+026A28,AquaSlug_E9_Init,C,behaviour $E9 of table $03D2DA
+026AD8,AquaSlug_E9_Run,C,behaviour $E9 of table $03D6DA
+026B8A,Behaviour_EA_Init,C,"behaviour $EA of table $03D2DA, not seen in the logged runs"
+026C02,Behaviour_EA_Run,C,"behaviour $EA of table $03D6DA, not seen in the logged runs"
+026C74,Behaviour_EB_Init,C,"behaviour $EB of table $03D2DA, not seen in the logged runs"
+026CDE,Behaviour_EB_Run,C,"behaviour $EB of table $03D6DA, not seen in the logged runs"
+026CFC,Behaviour_EC_Init,C,"behaviour $EC of table $03D2DA, not seen in the logged runs"
+026D52,Behaviour_EC_Run,C,"behaviour $EC of table $03D6DA, not seen in the logged runs"
+026F34,Behaviour_F0_Init,C,"behaviour $F0 of table $03D2DA, not seen in the logged runs"
+026FA4,Behaviour_F0_Run,C,"behaviour $F0 of table $03D6DA, not seen in the logged runs"
+026FE6,Frogger_F1_Init,C,behaviour $F1 of table $03D2DA
+02704C,Frogger_F1_Run,C,behaviour $F1 of table $03D6DA
+0271A6,AquaSlug_F2_Init,C,behaviour $F2 of table $03D2DA
+0271FC,AquaSlug_F2_Run,C,behaviour $F2 of table $03D6DA
+0272D8,Eifflelyte_F3_Init,C,behaviour $F3 of table $03D2DA
+027330,Eifflelyte_F3_Run,C,behaviour $F3 of table $03D6DA
+027376,Beetle_F4_Init,C,behaviour $F4 of table $03D2DA
+0273DC,Beetle_F4_Run,C,behaviour $F4 of table $03D6DA
+02745A,Behaviour_F5_Init,C,"behaviour $F5 of table $03D2DA, not seen in the logged runs"
+0274B8,Behaviour_F5_Run,C,"behaviour $F5 of table $03D6DA, not seen in the logged runs"
+0276B8,Eifflelyte_F6_Init,C,behaviour $F6 of table $03D2DA
+027734,Eifflelyte_F6_Run,C,behaviour $F6 of table $03D6DA
+0277B4,Behaviour_F7_Init,C,"behaviour $F7 of table $03D2DA, not seen in the logged runs"
+0277F6,Behaviour_F8_Init,C,"behaviour $F8 of table $03D2DA, not seen in the logged runs"
+027834,Behaviour_F7_Run,C,"behaviour $F7 of table $03D6DA, not seen in the logged runs"
+027984,Behaviour_F8_Run,C,"behaviour $F8 of table $03D6DA, not seen in the logged runs"
+027AE8,Eifflelyte_FB_Init,C,behaviour $FB of table $03D2DA
+027B0A,Eifflelyte_FB_Run,C,behaviour $FB of table $03D6DA
+027B32,Frogger_FC_Init,C,behaviour $FC of table $03D2DA
+027B7A,Frogger_FC_Run,C,behaviour $FC of table $03D6DA
+027CAE,Behaviour_FD_Init,C,"behaviour $FD of table $03D2DA, not seen in the logged runs"
+027CD0,Behaviour_FD_Run,C,"behaviour $FD of table $03D6DA, not seen in the logged runs"
+027D00,Boss_FE_Init,C,behaviour $FE of table $03D2DA
+027D62,Boss_FE_Run,C,behaviour $FE of table $03D6DA
+027FC0,Common_FF_Init,C,behaviour $FF of table $03D2DA
+027FD2,Common_FF_Run,C,behaviour $FF of table $03D6DA
+0283F2,Boss_FreeExtraSprites,C,frees the sprites that boss a0 only uses in some actions
+0284D8,Boss_JumpSpeeds,I,takes speed and jump of boss a0 from the table $029F0A
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
+02AC16,Obj_IsRightHalf,C,d0 = -1 when object a3 is right of the middle of the screen
+02ADF6,Enemy_SpawnTyped,I,"creates an object with type d6, energy d4 and behaviour d7 at object a0"
+02AE82,Enemy_SpawnChild,I,creates an object of the same type with behaviour d7 at object a0
 02AF1E,Obj_GetSpriteOrDie,C,Obj_GetSprite slot 0 of pool 2; deletes the object when it has none
+02AF3A,Enemy_MoveSprite1,C,sprite 1 follows the object; the object is deleted if it has none
 02AF6E,Obj_Delete,C,frees the sprites and the object
 02AF7C,Obj_Move,C,adds the speeds to the position and copies it to the sprite block
-02FF04,ItemEffects,I,"routine of each item"
-03015C,ItemScores,I,"points of each item"
+02B042,Enemy_AnimDone,C,d0 = -1 when sprite d1 shows the last picture of its animation
+02B06E,Enemy_NeedSprite1,C,"gives the object a sprite 1, or deletes it"
+02B334,Obj_IsOverHole,C,d0 = -1 when the terrain under the object has bit 10
+02B528,Sprite_FlipFromAngle,C,side of sprite a1 from angle d0
+02B584,Enemy_MoveShadow,I,sprite 7 follows the object
+02B686,Enemy_BlinkWithItem,C,an enemy that carries an item (+$5A) blinks every 32 VBlanks
+02B6B4,Point_IsNearScreen,C,"d0 = 0 when the point d0,d1 is within 60 pixels of the screen"
+02B730,Common_00_Init,C,behaviour $00 of table $03D2DA
+02B736,Common_00_Run,C,behaviour $00 of table $03D6DA
+02B758,Enemy_01_Init,C,behaviour $01 of table $03D2DA
+02B82E,Enemy_01_Run,C,behaviour $01 of table $03D6DA
+02B8D8,Enemy_02_Init,C,behaviour $02 of table $03D2DA
+02B9B4,Enemy_02_Run,C,behaviour $02 of table $03D6DA
+02B9BA,Enemy_03_Init,C,behaviour $03 of table $03D2DA
+02BA7C,Enemy_03_Run,C,behaviour $03 of table $03D6DA
+02BA82,Enemy_04_Init,C,behaviour $04 of table $03D2DA
+02BB42,Enemy_04_Run,C,behaviour $04 of table $03D6DA
+02BB48,Enemy_05_Init,C,behaviour $05 of table $03D2DA
+02BC08,Enemy_05_Run,C,behaviour $05 of table $03D6DA
+02BC0E,Enemy_06_Init,C,behaviour $06 of table $03D2DA
+02BCF2,Enemy_06_Run,C,behaviour $06 of table $03D6DA
+02BD6E,Enemy_07_Init,C,behaviour $07 of table $03D2DA
+02BFC0,Enemy_07_Run,C,behaviour $07 of table $03D6DA
+02BFEE,Common_08_Init,C,behaviour $08 of table $03D2DA
+02C07C,Common_08_Run,C,behaviour $08 of table $03D6DA
+02C170,Common_09_Init,C,behaviour $09 of table $03D2DA
+02C1BE,Common_09_Run,C,behaviour $09 of table $03D6DA
+02C478,Common_0A_Init,C,behaviour $0A of table $03D2DA
+02C512,Common_0A_Run,C,behaviour $0A of table $03D6DA
+02C588,Common_0B_Init,C,behaviour $0B of table $03D2DA
+02C602,Common_0B_Run,C,behaviour $0B of table $03D6DA
+02C6C2,Common_0C_Init,C,behaviour $0C of table $03D2DA
+02C762,Common_0C_Run,C,behaviour $0C of table $03D6DA
+02C826,Common_0D_Init,C,behaviour $0D of table $03D2DA
+02C8A8,Common_0D_Run,C,behaviour $0D of table $03D6DA
+02C8BA,Common_0E_Init,C,behaviour $0E of table $03D2DA
+02C93C,Common_0E_Run,C,behaviour $0E of table $03D6DA
+02C9DA,Enemy_0F_Init,C,behaviour $0F of table $03D2DA
+02CA56,Enemy_0F_Run,C,behaviour $0F of table $03D6DA
+02CB22,Frogger_10_Init,C,behaviour $10 of table $03D2DA
+02CBFE,Frogger_10_Run,C,behaviour $10 of table $03D6DA
+02CD84,Enemy_11_Init,C,behaviour $11 of table $03D2DA
+02CE02,Enemy_11_Run,C,behaviour $11 of table $03D6DA
+02CE7C,Enemy_12_Init,C,behaviour $12 of table $03D2DA
+02CECC,Enemy_12_Run,C,behaviour $12 of table $03D6DA
+02CF3A,Enemy_13_Init,C,behaviour $13 of table $03D2DA
+02CFF4,Enemy_13_Run,C,behaviour $13 of table $03D6DA
+02CFFA,Enemy_14_Init,C,behaviour $14 of table $03D2DA
+02D07A,Enemy_14_Run,C,behaviour $14 of table $03D6DA
+02D126,Enemy_15_Init,C,behaviour $15 of table $03D2DA
+02D21C,Enemy_15_Run,C,behaviour $15 of table $03D6DA
+02D222,Enemy_16_Init,C,behaviour $16 of table $03D2DA
+02D412,Enemy_16_Run,C,behaviour $16 of table $03D6DA
+02E4EE,Enemy_FaceAngle,C,side and picture of sprite a1 from angle d0 + d1
+02E550,Enemy_17_Init,C,behaviour $17 of table $03D2DA
+02E63C,Enemy_17_Run,C,behaviour $17 of table $03D6DA
+02E7EE,Enemy_18_Init,C,behaviour $18 of table $03D2DA
+02E88A,Enemy_18_Run,C,behaviour $18 of table $03D6DA
+02EBA8,Enemy_19_Init,C,behaviour $19 of table $03D2DA
+02EC52,Enemy_19_Run,C,behaviour $19 of table $03D6DA
+02EDA4,Enemy_1A_Init,C,behaviour $1A of table $03D2DA
+02EF74,Enemy_1A_Run,C,behaviour $1A of table $03D6DA
+02F10C,Enemy_1B_Init,C,behaviour $1B of table $03D2DA
+02F1B2,Enemy_1B_Run,C,behaviour $1B of table $03D6DA
+02F3A4,Enemy_1C_Init,C,behaviour $1C of table $03D2DA
+02F41C,Enemy_1C_Run,C,behaviour $1C of table $03D6DA
+02F4AC,Enemy_1D_Init,C,behaviour $1D of table $03D2DA
+02F530,Enemy_1D_Run,C,behaviour $1D of table $03D6DA
+02F662,Enemy_1E_Init,C,behaviour $1E of table $03D2DA
+02F746,Enemy_1E_Run,C,behaviour $1E of table $03D6DA
+02F74C,Enemy_1F_Init,C,behaviour $1F of table $03D2DA
+02F830,Enemy_1F_Run,C,behaviour $1F of table $03D6DA
+02F836,Enemy_20_Init,C,behaviour $20 of table $03D2DA
+02F88C,Enemy_20_Run,C,behaviour $20 of table $03D6DA
+02F946,Enemy_21_Init,C,behaviour $21 of table $03D2DA
+02F9DE,Enemy_21_Run,C,behaviour $21 of table $03D6DA
+02FB88,Enemy_22_Init,C,behaviour $22 of table $03D2DA
+02FCA4,Enemy_22_Run,C,behaviour $22 of table $03D6DA
+02FE1C,Enemy_23_Init,C,behaviour $23 of table $03D2DA
+02FEBC,Enemy_23_Run,C,behaviour $23 of table $03D6DA
+02FF04,ItemEffects,I,routine of each item
+03015C,ItemScores,I,points of each item
 0310D4,Item_Spawn,I,"creates item d4 at x d7, y d6, height d5"
+031232,Enemy_24_Init,C,behaviour $24 of table $03D2DA
+0312DE,Enemy_24_Run,C,behaviour $24 of table $03D6DA
+031452,Enemy_25_Init,C,behaviour $25 of table $03D2DA
+0314C4,Enemy_25_Run,C,behaviour $25 of table $03D6DA
+0315D2,Enemy_26_Init,C,behaviour $26 of table $03D2DA
+031660,Enemy_26_Run,C,behaviour $26 of table $03D6DA
+03196E,Enemy_27_Init,C,behaviour $27 of table $03D2DA
+031A7C,Enemy_27_Run,C,behaviour $27 of table $03D6DA
+031C2E,Behaviour_28_Init,C,"behaviour $28 of table $03D2DA, not seen in the logged runs"
+031CD4,Behaviour_28_Run,C,"behaviour $28 of table $03D6DA, not seen in the logged runs"
+031CDC,Enemy_29_Init,C,behaviour $29 of table $03D2DA
+031E46,Enemy_29_Run,C,behaviour $29 of table $03D6DA
+031FDC,Enemy_2A_Init,C,behaviour $2A of table $03D2DA
+03220E,Enemy_2A_Run,C,behaviour $2A of table $03D6DA
+032C4C,Enemy_2B_Init,C,behaviour $2B of table $03D2DA
+032EE8,Enemy_2B_Run,C,behaviour $2B of table $03D6DA
+032F2A,Enemy_2C_Init,C,behaviour $2C of table $03D2DA
+033086,Enemy_2C_Run,C,behaviour $2C of table $03D6DA
+0331D6,Behaviour_2D_Init,C,"behaviour $2D of table $03D2DA, not seen in the logged runs"
+0332CA,Behaviour_2D_Run,C,"behaviour $2D of table $03D6DA, not seen in the logged runs"
+0332D2,Enemy_2E_Init,C,behaviour $2E of table $03D2DA
+0332DA,Enemy_2E_Run,C,behaviour $2E of table $03D6DA
+0332E8,Enemy_2F_Init,C,behaviour $2F of table $03D2DA
+0332F0,Enemy_2F_Run,C,behaviour $2F of table $03D6DA
+03331E,Behaviour_30_Init,C,"behaviour $30 of table $03D2DA, not seen in the logged runs"
+033336,Behaviour_30_Run,C,"behaviour $30 of table $03D6DA, not seen in the logged runs"
+03333E,Behaviour_31_Init,C,"behaviour $31 of table $03D2DA, not seen in the logged runs"
+03335C,Behaviour_31_Run,C,"behaviour $31 of table $03D6DA, not seen in the logged runs"
+033364,Behaviour_32_Init,C,"behaviour $32 of table $03D2DA, not seen in the logged runs"
+03337C,Behaviour_32_Run,C,"behaviour $32 of table $03D6DA, not seen in the logged runs"
+033384,Enemy_33_Init,C,behaviour $33 of table $03D2DA
+03338C,Enemy_33_Run,C,behaviour $33 of table $03D6DA
+0333BA,Enemy_34_Init,C,behaviour $34 of table $03D2DA
+0333C2,Enemy_34_Run,C,behaviour $34 of table $03D6DA
+0333D0,Behaviour_35_Init,C,"behaviour $35 of table $03D2DA, not seen in the logged runs"
+0333D8,Behaviour_35_Run,C,"behaviour $35 of table $03D6DA, not seen in the logged runs"
+0333E6,Behaviour_36_Init,C,"behaviour $36 of table $03D2DA, not seen in the logged runs"
+0333EE,Behaviour_36_Run,C,"behaviour $36 of table $03D6DA, not seen in the logged runs"
+0333FC,Enemy_37_Init,C,behaviour $37 of table $03D2DA
+033404,Enemy_37_Run,C,behaviour $37 of table $03D6DA
+033432,Enemy_38_Init,C,behaviour $38 of table $03D2DA
+03343A,Enemy_38_Run,C,behaviour $38 of table $03D6DA
+033448,Enemy_39_Init,C,behaviour $39 of table $03D2DA
+03346C,Enemy_39_Run,C,behaviour $39 of table $03D6DA
+03352A,Enemy_3A_Init,C,behaviour $3A of table $03D2DA
+0335A8,Enemy_3A_Run,C,behaviour $3A of table $03D6DA
+0335EA,Enemy_3B_Init,C,behaviour $3B of table $03D2DA
+0335F2,Enemy_3B_Run,C,behaviour $3B of table $03D6DA
+0335FA,Enemy_3C_Init,C,behaviour $3C of table $03D2DA
+0336BC,Enemy_3C_Run,C,behaviour $3C of table $03D6DA
+03380C,Behaviour_3D_Init,C,"behaviour $3D of table $03D2DA, not seen in the logged runs"
+033830,Behaviour_3D_Run,C,"behaviour $3D of table $03D6DA, not seen in the logged runs"
+033838,Behaviour_3E_Init,C,"behaviour $3E of table $03D2DA, not seen in the logged runs"
+03398A,Behaviour_3E_Run,C,"behaviour $3E of table $03D6DA, not seen in the logged runs"
+033992,Enemy_3F_Init,C,behaviour $3F of table $03D2DA
+033A0C,Enemy_3F_Run,C,behaviour $3F of table $03D6DA
+033A88,Behaviour_40_Init,C,"behaviour $40 of table $03D2DA, not seen in the logged runs"
+033B16,Behaviour_40_Run,C,"behaviour $40 of table $03D6DA, not seen in the logged runs"
+033C32,Enemy_41_Init,C,behaviour $41 of table $03D2DA
+033CBA,Enemy_41_Run,C,behaviour $41 of table $03D6DA
+033DAA,Enemy_42_Init,C,behaviour $42 of table $03D2DA
+033E28,Enemy_42_Run,C,behaviour $42 of table $03D6DA
+033EE4,Enemy_43_Init,C,behaviour $43 of table $03D2DA
+033F76,Enemy_43_Run,C,behaviour $43 of table $03D6DA
+033F7E,Enemy_44_Init,C,behaviour $44 of table $03D2DA
+03400E,Enemy_44_Run,C,behaviour $44 of table $03D6DA
+034016,Enemy_45_Init,C,behaviour $45 of table $03D2DA
+034092,Enemy_45_Run,C,behaviour $45 of table $03D6DA
+03409A,Enemy_46_Init,C,behaviour $46 of table $03D2DA
+034138,Enemy_46_Run,C,behaviour $46 of table $03D6DA
+03435E,Behaviour_47_Init,C,"behaviour $47 of table $03D2DA, not seen in the logged runs"
+0343EA,Behaviour_47_Run,C,"behaviour $47 of table $03D6DA, not seen in the logged runs"
+0344AE,Enemy_48_Init,C,behaviour $48 of table $03D2DA
+034604,Enemy_48_Run,C,behaviour $48 of table $03D6DA
+034776,Enemy_49_Init,C,behaviour $49 of table $03D2DA
+03483A,Enemy_49_Run,C,behaviour $49 of table $03D6DA
+034948,Enemy_4A_Init,C,behaviour $4A of table $03D2DA
+034A38,Enemy_4A_Run,C,behaviour $4A of table $03D6DA
+034BA8,Enemy_4B_Init,C,behaviour $4B of table $03D2DA
+034C3C,Enemy_4B_Run,C,behaviour $4B of table $03D6DA
+034C98,Behaviour_4C_Init,C,"behaviour $4C of table $03D2DA, not seen in the logged runs"
+034D52,Behaviour_4C_Run,C,"behaviour $4C of table $03D6DA, not seen in the logged runs"
+034D5A,Enemy_4D_Init,C,behaviour $4D of table $03D2DA
+034E16,Enemy_4D_Run,C,behaviour $4D of table $03D6DA
+034FE8,Enemy_4E_Init,C,behaviour $4E of table $03D2DA
+0351EA,Enemy_4E_Run,C,behaviour $4E of table $03D6DA
+035836,Enemy_4F_Init,C,behaviour $4F of table $03D2DA
+035B4E,Enemy_4F_Run,C,behaviour $4F of table $03D6DA
+035B78,Enemy_50_Init,C,behaviour $50 of table $03D2DA
+035B80,Enemy_50_Run,C,behaviour $50 of table $03D6DA
+035C20,Enemy_51_Init,C,behaviour $51 of table $03D2DA
+035C28,Enemy_51_Run,C,behaviour $51 of table $03D6DA
+035D76,Behaviour_52_Init,C,"behaviour $52 of table $03D2DA, not seen in the logged runs"
+035D9C,Behaviour_52_Run,C,"behaviour $52 of table $03D6DA, not seen in the logged runs"
+035DA4,Enemy_53_Init,C,behaviour $53 of table $03D2DA
+035DCA,Enemy_53_Run,C,behaviour $53 of table $03D6DA
+035DD2,Enemy_54_Init,C,behaviour $54 of table $03D2DA
+035DF8,Enemy_54_Run,C,behaviour $54 of table $03D6DA
+035E00,Enemy_55_Init,C,behaviour $55 of table $03D2DA
+035E2A,Enemy_55_Run,C,behaviour $55 of table $03D6DA
+035E32,Enemy_56_Init,C,behaviour $56 of table $03D2DA
+035E5E,Enemy_56_Run,C,behaviour $56 of table $03D6DA
+035E66,Behaviour_57_Init,C,"behaviour $57 of table $03D2DA, not seen in the logged runs"
+035EC2,Behaviour_57_Run,C,"behaviour $57 of table $03D6DA, not seen in the logged runs"
+035ED0,Behaviour_58_Init,C,"behaviour $58 of table $03D2DA, not seen in the logged runs"
+035FD4,Behaviour_58_Run,C,"behaviour $58 of table $03D6DA, not seen in the logged runs"
+035FDC,Behaviour_59_Init,C,"behaviour $59 of table $03D2DA, not seen in the logged runs"
+036000,Behaviour_59_Run,C,"behaviour $59 of table $03D6DA, not seen in the logged runs"
+036008,Behaviour_5A_Init,C,"behaviour $5A of table $03D2DA, not seen in the logged runs"
+03602C,Behaviour_5A_Run,C,"behaviour $5A of table $03D6DA, not seen in the logged runs"
+036034,Behaviour_5B_Init,C,"behaviour $5B of table $03D2DA, not seen in the logged runs"
+03605A,Behaviour_5B_Run,C,"behaviour $5B of table $03D6DA, not seen in the logged runs"
+036062,Behaviour_5C_Init,C,"behaviour $5C of table $03D2DA, not seen in the logged runs"
+036088,Behaviour_5C_Run,C,"behaviour $5C of table $03D6DA, not seen in the logged runs"
+036090,Behaviour_5D_Init,C,"behaviour $5D of table $03D2DA, not seen in the logged runs"
+0360B6,Behaviour_5D_Run,C,"behaviour $5D of table $03D6DA, not seen in the logged runs"
+0360BE,Enemy_5E_Init,C,behaviour $5E of table $03D2DA
+036250,Enemy_5E_Run,C,behaviour $5E of table $03D6DA
+03638E,Enemy_5F_Init,C,behaviour $5F of table $03D2DA
+036462,Enemy_5F_Run,C,behaviour $5F of table $03D6DA
+036476,Item_00_Effect,C,item $00 of table $02FF04
+0365FE,Item_01_Effect,C,item $01 of table $02FF04
+03666A,Item_02_Effect,C,item $02 of table $02FF04
+0366A0,Item_03_Effect,C,item $03 of table $02FF04
+03672A,Item_04_Effect,C,item $04 of table $02FF04
+036778,Item_05_Effect,C,item $05 of table $02FF04
+0367C8,Item_2C_Effect,C,"item $2C of table $02FF04, shared by 3 numbers"
+036818,Item_06_Effect,C,"item $06 of table $02FF04, shared by 4 numbers"
+03686C,Item_09_Effect,C,"item $09 of table $02FF04, shared by 5 numbers"
+036892,Item_0A_Effect,C,item $0A of table $02FF04
+0368F2,Item_0B_Effect,C,"item $0B of table $02FF04, shared by 16 numbers"
+0369B4,Item_20_Effect,C,"item $20 of table $02FF04, shared by 24 numbers"
+0369C4,Item_1F_Effect,C,"item $1F of table $02FF04, shared by 9 numbers"
+036A38,Enemy_60_Init,C,behaviour $60 of table $03D2DA
+036A8E,Enemy_60_Run,C,behaviour $60 of table $03D6DA
+036ABA,Enemy_61_Init,C,behaviour $61 of table $03D2DA
+036B58,Enemy_61_Run,C,behaviour $61 of table $03D6DA
+036BAE,Behaviour_62_Init,C,"behaviour $62 of table $03D2DA, not seen in the logged runs"
+036C64,Behaviour_62_Run,C,"behaviour $62 of table $03D6DA, not seen in the logged runs"
+036D3C,Enemy_63_Init,C,behaviour $63 of table $03D2DA
+036DA4,Enemy_63_Run,C,behaviour $63 of table $03D6DA
+036DDC,Enemy_64_Init,C,behaviour $64 of table $03D2DA
+036E42,Enemy_64_Run,C,behaviour $64 of table $03D6DA
+036E58,Enemy_65_Init,C,behaviour $65 of table $03D2DA
+036EC2,Enemy_65_Run,C,behaviour $65 of table $03D6DA
+036F6E,Enemy_66_Init,C,behaviour $66 of table $03D2DA
+036FC8,Enemy_66_Run,C,behaviour $66 of table $03D6DA
+037190,Enemy_67_Init,C,behaviour $67 of table $03D2DA
+03721C,Enemy_67_Run,C,behaviour $67 of table $03D6DA
+0372C4,Enemy_68_Init,C,behaviour $68 of table $03D2DA
+037430,Enemy_68_Run,C,behaviour $68 of table $03D6DA
+03768C,Behaviour_69_Init,C,"behaviour $69 of table $03D2DA, not seen in the logged runs"
+037750,Behaviour_69_Run,C,"behaviour $69 of table $03D6DA, not seen in the logged runs"
+03785A,Enemy_6A_Init,C,behaviour $6A of table $03D2DA
+0379EA,Enemy_6A_Run,C,behaviour $6A of table $03D6DA
+037A98,Enemy_6B_Init,C,behaviour $6B of table $03D2DA
+037B26,Enemy_6B_Run,C,behaviour $6B of table $03D6DA
+037C18,Enemy_6C_Init,C,behaviour $6C of table $03D2DA
+037CB4,Enemy_6C_Run,C,behaviour $6C of table $03D6DA
+037DB0,Enemy_6D_Init,C,behaviour $6D of table $03D2DA
+037E54,Enemy_6D_Run,C,behaviour $6D of table $03D6DA
+037EE8,Enemy_6E_Init,C,behaviour $6E of table $03D2DA
+037F8E,Enemy_6E_Run,C,behaviour $6E of table $03D6DA
+0380C8,Behaviour_6F_Init,C,"behaviour $6F of table $03D2DA, not seen in the logged runs"
+0380E6,Behaviour_6F_Run,C,"behaviour $6F of table $03D6DA, not seen in the logged runs"
+0380FC,Boss_70_Init,C,behaviour $70 of table $03D2DA
+038118,Boss_70_Run,C,behaviour $70 of table $03D6DA
+038136,Frogger_71_Init,C,behaviour $71 of table $03D2DA
+038166,Frogger_71_Run,C,behaviour $71 of table $03D6DA
+03818A,Boss_72_Init,C,behaviour $72 of table $03D2DA
+038196,Boss_72_Run,C,behaviour $72 of table $03D6DA
+0381AC,Boss_73_Init,C,behaviour $73 of table $03D2DA
+0381B8,Boss_73_Run,C,behaviour $73 of table $03D6DA
+0381CE,Boss_78_Init,C,behaviour $78 of table $03D2DA
+038202,Boss_79_Init,C,behaviour $79 of table $03D2DA
+03823A,Boss_7A_Init,C,behaviour $7A of table $03D2DA
+038278,AquaSlug_7B_Init,C,"behaviour $7B of table $03D2DA, shared by 2 numbers"
+0382C2,Behaviour_7C_Init,C,"behaviour $7C of table $03D2DA, not seen in the logged runs"
+0382F2,Lavicus_7D_Init,C,behaviour $7D of table $03D2DA
+038330,Behaviour_BD_Init,C,"behaviour $BD of table $03D2DA, not seen in the logged runs"
+03837E,Boss_78_Run,C,"behaviour $78 of table $03D6DA, shared by 2 numbers"
+03840E,Boss_7A_Run,C,"behaviour $7A of table $03D6DA, shared by 2 numbers"
+0384B8,AquaSlug_7B_Run,C,"behaviour $7B of table $03D6DA, shared by 2 numbers"
+0385FE,Behaviour_7C_Run,C,"behaviour $7C of table $03D6DA, shared by 2 numbers, not seen in the logged runs"
+0386BC,Lavicus_7D_Run,C,behaviour $7D of table $03D6DA
+03876E,Behaviour_77_Init,C,"behaviour $77 of table $03D2DA, not seen in the logged runs"
+0387D0,Behaviour_77_Run,C,"behaviour $77 of table $03D6DA, not seen in the logged runs"
+038884,Enemy_7E_Init,C,behaviour $7E of table $03D2DA
+0388E4,Enemy_7E_Run,C,behaviour $7E of table $03D6DA
+038978,Enemy_7F_Init,C,behaviour $7F of table $03D2DA
+038B5C,Enemy_7F_Run,C,behaviour $7F of table $03D6DA
+038CDE,Boss_80_Init,C,"behaviour $80 of table $03D2DA, shared by 3 numbers"
+038D18,Boss_81_Init,C,"behaviour $81 of table $03D2DA, shared by 3 numbers"
+038D56,Eifflelyte_86_Init,C,behaviour $86 of table $03D2DA
+038D80,Lavicus_87_Init,C,"behaviour $87 of table $03D2DA, shared by 3 numbers"
+038DBC,Behaviour_89_Init,C,"behaviour $89 of table $03D2DA, not seen in the logged runs"
+038DF4,AquaSlug_8B_Init,C,"behaviour $8B of table $03D2DA, shared by 2 numbers"
+038E3E,AquaSlug_8D_Init,C,behaviour $8D of table $03D2DA
+038E8C,Boss_B8_Init,C,"behaviour $B8 of table $03D2DA, shared by 2 numbers"
+038ECE,Boss_80_Run,C,"behaviour $80 of table $03D6DA, shared by 8 numbers"
+039138,Eifflelyte_86_Run,C,behaviour $86 of table $03D6DA
+03922C,Lavicus_87_Run,C,behaviour $87 of table $03D6DA
+039314,Lavicus_88_Run,C,behaviour $88 of table $03D6DA
+0393FC,Behaviour_89_Run,C,"behaviour $89 of table $03D6DA, shared by 2 numbers, not seen in the logged runs"
+0394E4,AquaSlug_8B_Run,C,behaviour $8B of table $03D6DA
+039634,AquaSlug_8D_Run,C,"behaviour $8D of table $03D6DA, shared by 2 numbers"
+039784,Boss_8F_Init,C,behaviour $8F of table $03D2DA
+039790,Boss_8F_Run,C,behaviour $8F of table $03D6DA
+039792,Boss_90_Init,C,behaviour $90 of table $03D2DA
+0397C8,Boss_91_Init,C,behaviour $91 of table $03D2DA
+0397FE,Boss_90_Run,C,"behaviour $90 of table $03D6DA, shared by 2 numbers"
+03986A,Behaviour_94_Init,C,"behaviour $94 of table $03D2DA, not seen in the logged runs"
+0398A0,Boss_95_Init,C,behaviour $95 of table $03D2DA
+0398D6,Boss_95_Run,C,"behaviour $95 of table $03D6DA, shared by 2 numbers"
+039942,Behaviour_96_Init,C,"behaviour $96 of table $03D2DA, not seen in the logged runs"
+039980,Behaviour_97_Init,C,"behaviour $97 of table $03D2DA, not seen in the logged runs"
+0399D0,Behaviour_96_Run,C,"behaviour $96 of table $03D6DA, shared by 2 numbers, not seen in the logged runs"
+039A64,Behaviour_98_Init,C,"behaviour $98 of table $03D2DA, not seen in the logged runs"
+039A98,Behaviour_98_Run,C,"behaviour $98 of table $03D6DA, not seen in the logged runs"
+039AC0,Clawhead_99_Init,C,behaviour $99 of table $03D2DA
+039B14,Clawhead_99_Run,C,behaviour $99 of table $03D6DA
+039BBC,Frogger_9A_Init,C,behaviour $9A of table $03D2DA
+039C4A,Frogger_9A_Run,C,behaviour $9A of table $03D6DA
+039D00,Frogger_9B_Init,C,behaviour $9B of table $03D2DA
+039D68,Frogger_9B_Run,C,behaviour $9B of table $03D6DA
+039E6C,Eifflelyte_9F_Init,C,behaviour $9F of table $03D2DA
+039FA0,Eifflelyte_9F_Run,C,behaviour $9F of table $03D6DA
+03A0DA,Behaviour_BA_Init,C,"behaviour $BA of table $03D2DA, not seen in the logged runs"
+03A112,Behaviour_BA_Run,C,"behaviour $BA of table $03D6DA, not seen in the logged runs"
+03A18E,Boss_BB_Init,C,behaviour $BB of table $03D2DA
+03A1E6,Behaviour_B6_Init,C,"behaviour $B6 of table $03D2DA, not seen in the logged runs"
+03A246,Boss_BB_Run,C,"behaviour $BB of table $03D6DA, shared by 2 numbers"
+03A2D6,Behaviour_BC_Init,C,"behaviour $BC of table $03D2DA, not seen in the logged runs"
 03A31A,Sprite_InitFromObj,C,clears sprite block a1 and copies the position of object a0
+03A382,Boss_AnimDone,C,d0 = -1 when sprite 0 shows the last picture of its animation
+03A5B2,Boss_FaceTarget,I,"turns towards the target +$38, with the turning animation"
+03A67E,Boss_FaceTargetNow,C,turns towards the target +$38 at once
+03A6DC,Boss_FlipSprites,C,side of sprites 0 to 2 = side of the object
+03A72E,Boss_PlaceSprites,C,"sprites 0 to 2 and 7 at x, y and height of the object"
+03A7BE,Boss_PlaceSpritesXY,C,"as Boss_PlaceSprites, keeps the height of sprite 0"
+03A9CA,Boss_SpawnShot,I,creates an object of side $28 with behaviour d7 at boss a0
+03AA74,Boss_SetPicture,C,animation d7 on the sprites of boss a0
+03AB5A,Boss_ShowShadow,I,sprite 7 = picture $7F behind the boss
+03ABB4,Boss_ChaseTarget,I,"speed towards the target +$38, d7 = way to approach"
+03AE02,Boss_SetSpriteHeights,C,height of sprites 0 to 2 from +$7A and the height of the object
+03AE6C,Boss_MoveSprites,C,x and y of sprites 0 to 2 and 7 from the object
+03B104,Boss_HideShadowOverHole,C,sprite 7 hidden when the terrain has bit 10
 03B42C,Debug_DrawObject,C,bit 2 of $100001: shows fields of the current enemies in hex (forced in MAME)
+03C45C,Text_62_Start,C,"wTextTask value $62 of table $04360E, shared by 11 numbers"
+03C45E,Text_03_Start,C,wTextTask value $03 of table $04360E
+03C482,Text_06_Start,C,wTextTask value $06 of table $04360E
+03C4C8,Text_07_Start,C,wTextTask value $07 of table $04360E
+03C528,Text_04_Start,C,wTextTask value $04 of table $04360E
+03C54C,Text_33_Start,C,wTextTask value $33 of table $04360E
+03C568,Text_34_Start,C,wTextTask value $34 of table $04360E
+03C584,Text_1A_Start,C,wTextTask value $1A of table $04360E
+03C598,Text_35_Start,C,wTextTask value $35 of table $04360E
+03C5B0,Text_36_Start,C,wTextTask value $36 of table $04360E
+03C5D6,Text_37_Start,C,wTextTask value $37 of table $04360E
+03C5FA,Text_38_Start,C,wTextTask value $38 of table $04360E
+03C61C,Text_39_Start,C,wTextTask value $39 of table $04360E
+03C62C,Text_3A_Start,C,wTextTask value $3A of table $04360E
+03C650,Text_3B_Start,C,wTextTask value $3B of table $04360E
+03C674,Text_3C_Start,C,wTextTask value $3C of table $04360E
+03C68C,Text_3D_Start,C,wTextTask value $3D of table $04360E
+03C6CC,Text_3E_Start,C,wTextTask value $3E of table $04360E
+03C704,Text_3F_Start,C,wTextTask value $3F of table $04360E
+03C714,Text_40_Start,C,wTextTask value $40 of table $04360E
+03C72C,Text_41_Start,C,wTextTask value $41 of table $04360E
+03C7A6,Text_42_Start,C,wTextTask value $42 of table $04360E
+03C7D4,Text_43_Start,C,wTextTask value $43 of table $04360E
+03C836,Text_44_Start,C,wTextTask value $44 of table $04360E
+03C858,Text_45_Start,C,wTextTask value $45 of table $04360E
+03C868,Text_46_Start,C,wTextTask value $46 of table $04360E
+03C88A,Text_47_Start,C,wTextTask value $47 of table $04360E
+03C90A,Text_48_Start,C,wTextTask value $48 of table $04360E
+03C92C,Text_49_Start,C,wTextTask value $49 of table $04360E
+03C93C,Text_4A_Start,C,wTextTask value $4A of table $04360E
+03C94C,Text_4B_Start,C,wTextTask value $4B of table $04360E
+03C96E,Text_4C_Start,C,wTextTask value $4C of table $04360E
+03C97E,Text_4D_Start,C,wTextTask value $4D of table $04360E
+03C996,Text_4E_Start,C,wTextTask value $4E of table $04360E
+03C9BA,Text_4F_Start,C,wTextTask value $4F of table $04360E
+03C9DC,Text_50_Start,C,wTextTask value $50 of table $04360E
+03C9EC,Text_51_Start,C,wTextTask value $51 of table $04360E
+03CA1A,Text_52_Start,C,wTextTask value $52 of table $04360E
+03CA7E,Text_53_Start,C,wTextTask value $53 of table $04360E
+03CAC6,Text_54_Start,C,wTextTask value $54 of table $04360E
+03CAE0,Text_55_Start,C,wTextTask value $55 of table $04360E
+03CAF2,Text_56_Start,C,wTextTask value $56 of table $04360E
+03CB0E,Text_57_Start,C,wTextTask value $57 of table $04360E
+03CB20,Text_58_Start,C,wTextTask value $58 of table $04360E
+03CB3C,Text_59_Start,C,wTextTask value $59 of table $04360E
+03CB4E,Text_5A_Start,C,wTextTask value $5A of table $04360E
+03CB94,Text_5B_Start,C,wTextTask value $5B of table $04360E
+03CBB6,Text_5C_Start,C,wTextTask value $5C of table $04360E
+03CBD8,Text_5E_Start,C,wTextTask value $5E of table $04360E
+03CBEA,Text_5F_Start,C,wTextTask value $5F of table $04360E
+03CBFC,Text_60_Start,C,wTextTask value $60 of table $04360E
+03CC08,Text_61_Start,C,wTextTask value $61 of table $04360E
+03CC1C,Text_64_Start,C,wTextTask value $64 of table $04360E
+03CC28,Text_65_Start,C,wTextTask value $65 of table $04360E
+03CC34,Text_66_Start,C,wTextTask value $66 of table $04360E
+03CC40,Text_13_Start,C,wTextTask value $13 of table $04360E
+03CC4A,Text_14_Start,C,wTextTask value $14 of table $04360E
+03CC7E,Text_09_Start,C,wTextTask value $09 of table $04360E
+03CC94,Text_00_Start,C,wTextTask value $00 of table $04360E
+03CC9E,Text_0D_Start,C,wTextTask value $0D of table $04360E
+03CCB8,Text_11_Start,C,wTextTask value $11 of table $04360E
+03CCC6,Text_12_Start,C,wTextTask value $12 of table $04360E
+03CCD4,Text_1F_Start,C,wTextTask value $1F of table $04360E
+03CCF0,Text_01_Start,C,wTextTask value $01 of table $04360E
+03CD12,Text_0E_Start,C,wTextTask value $0E of table $04360E
+03CD44,Text_08_Start,C,wTextTask value $08 of table $04360E
+03CD54,Text_0A_Start,C,wTextTask value $0A of table $04360E
+03CD88,Text_0C_Start,C,wTextTask value $0C of table $04360E
+03CDA4,Text_18_Start,C,wTextTask value $18 of table $04360E
+03CDB8,Text_0F_Start,C,wTextTask value $0F of table $04360E
+03CDC2,Text_10_Start,C,wTextTask value $10 of table $04360E
+03CDFE,Text_19_Start,C,wTextTask value $19 of table $04360E
+03CE20,Text_05_Start,C,wTextTask value $05 of table $04360E
+03CE7C,Text_15_Start,C,wTextTask value $15 of table $04360E
+03CEC4,Text_20_Start,C,wTextTask value $20 of table $04360E
+03CECE,Text_1B_Start,C,wTextTask value $1B of table $04360E
+03CED8,Text_1C_Start,C,wTextTask value $1C of table $04360E
+03CF00,Text_17_Start,C,wTextTask value $17 of table $04360E
+03CF18,Text_21_Start,C,wTextTask value $21 of table $04360E
+03CF3A,Text_16_Start,C,wTextTask value $16 of table $04360E
+03CF44,Text_1D_Start,C,wTextTask value $1D of table $04360E
+03CF4E,Text_22_Start,C,wTextTask value $22 of table $04360E
+03CF58,Text_23_Start,C,wTextTask value $23 of table $04360E
+03CF62,Text_75_Start,C,wTextTask value $75 of table $04360E
+03CF6C,Text_76_Start,C,wTextTask value $76 of table $04360E
+03CF76,Text_77_Start,C,wTextTask value $77 of table $04360E
+03CF80,Text_78_Start,C,wTextTask value $78 of table $04360E
+03CF8A,Text_79_Start,C,wTextTask value $79 of table $04360E
+03CF94,Text_0B_Start,C,wTextTask value $0B of table $04360E
+03CFAC,Text_02_Start,C,wTextTask value $02 of table $04360E
+03CFBC,Text_24_Start,C,wTextTask value $24 of table $04360E
+03CFEA,Text_25_Start,C,wTextTask value $25 of table $04360E
+03D018,Text_26_Start,C,wTextTask value $26 of table $04360E
+03D02A,Text_27_Start,C,wTextTask value $27 of table $04360E
+03D03C,Text_28_Start,C,wTextTask value $28 of table $04360E
+03D04E,Text_29_Start,C,wTextTask value $29 of table $04360E
+03D060,Text_2A_Start,C,wTextTask value $2A of table $04360E
+03D078,Text_2B_Start,C,wTextTask value $2B of table $04360E
+03D0AC,Text_2C_Start,C,wTextTask value $2C of table $04360E
+03D0E0,Text_2D_Start,C,wTextTask value $2D of table $04360E
+03D0F8,Text_1E_Start,C,wTextTask value $1E of table $04360E
+03D110,Text_2E_Start,C,wTextTask value $2E of table $04360E
+03D124,Text_2F_Start,C,wTextTask value $2F of table $04360E
+03D13C,Text_30_Start,C,wTextTask value $30 of table $04360E
+03D180,Text_31_Start,C,wTextTask value $31 of table $04360E
+03D1B2,Text_32_Start,C,wTextTask value $32 of table $04360E
+03D1E4,Text_67_Start,C,wTextTask value $67 of table $04360E
+03D1F0,Text_68_Start,C,wTextTask value $68 of table $04360E
+03D204,Text_5D_Start,C,wTextTask value $5D of table $04360E
+03D236,Text_69_Start,C,wTextTask value $69 of table $04360E
+03D26A,Text_6A_Start,C,wTextTask value $6A of table $04360E
+03D2A2,Text_6B_Start,C,wTextTask value $6B of table $04360E
 0407E2,DemoSetupTable,C,setup routine of each demo step
 0407FE,DemoUpdateTable,C,update routine of each demo step
 04081A,GameSetupTable,C,setup routine of each game step
@@ -118,23 +1310,23 @@ addr,name,tag,note
 04BA28,SceneryLists,C,"9 backgrounds: index address, data address"
 04C4B4,PlayerActionLists,C,address of the action list of each monster (3 lists)
 04C686,ActionSteps,C,"steps of each action: 8 bytes, $FF = end"
-04CE06,EnergyMaxByLevel,I,"maximum energy per power level"
-04CE0E,EnemyTypes,I,"8 bytes each; byte 6 = item dropped"
+04CE06,EnergyMaxByLevel,I,maximum energy per power level
+04CE0E,EnemyTypes,I,8 bytes each; byte 6 = item dropped
 052A22,SceneryTypes,C,"85 types x 4: owner, picture, setup script, behaviour script"
-052B76,ScenerySetupScripts,C,"8 bytes each; value - 3 = item dropped"
-052C66,SceneryBehaviourScripts,I,"8 bytes each; event run by the element"
-0549AC,FrameSizeIndex,C,"width and height to size number"
-054AAC,FrameSizeBytes,C,"bytes of one tile list per size number"
-054B80,FrameSizeData,C,"tile lists of each size number"
+052B76,ScenerySetupScripts,C,8 bytes each; value - 3 = item dropped
+052C66,SceneryBehaviourScripts,I,8 bytes each; event run by the element
+0549AC,FrameSizeIndex,C,width and height to size number
+054AAC,FrameSizeBytes,C,bytes of one tile list per size number
+054B80,FrameSizeData,C,tile lists of each size number
 054D28,PictureSpeeds,C,frames between two frames of a picture; bit 7 flag
 055358,SpriteActionTables,C,table of picture numbers by action for each of 101 sprite types
 059ED2,PictureBoxes,C,two box numbers per picture
 05B792,HitBoxes,I,boxes of 12 bytes
-05C912,BgPatches,C,"16 background parts replaced after an event"
+05C912,BgPatches,C,16 background parts replaced after an event
 084000,PictureOrigins,C,x and y offset of each picture
-086000,PictureTable,C,"2048 picture numbers: start of the frame list (x 16 from PictureFrames)"
-087000,PictureOffsets,C,"x and y offset of each frame"
-0D6000,BgBlocks,C,"background blocks of 20 x 16 tiles"
-0F2800,BgTerrainFlags,C,"flags of each terrain number"
-0F3000,BgTerrain,C,"terrain number of each background tile"
+086000,PictureTable,C,2048 picture numbers: start of the frame list (x 16 from PictureFrames)
+087000,PictureOffsets,C,x and y offset of each frame
+0D6000,BgBlocks,C,background blocks of 20 x 16 tiles
+0F2800,BgTerrainFlags,C,flags of each terrain number
+0F3000,BgTerrain,C,terrain number of each background tile
 0F5000,PictureFrames,C,"frame lists: flags and frame number, width - 1, height - 1"

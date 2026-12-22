@@ -26,7 +26,8 @@ I inferred, ? doubt) are defined in that repository's
 
 - [x] Main loop, the 12 screen modes, VBlank, sound queue, palette effects, fix-layer tasks, object and sprite pools
 - [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
-- [ ] Players, enemies, bosses, stages, soft DIPs; sprite drawing and backgrounds in detail
+- [x] Soft DIPs and languages ([docs/languages.md](docs/languages.md)); behaviours of players, enemies, bosses and scenery by table number
+- [ ] What each numbered behaviour does; sprite drawing and backgrounds in detail
 - [ ] Rest of the work RAM map (`make ram-access`) and of the [object fields](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
 - [ ] Data typed by its reader
@@ -43,4 +44,4 @@ I inferred, ? doubt) are defined in that repository's
 - [ ] M1: music data format, driver RAM; CD driver `SOUND3.Z80`
 - [x] Unreached sprite tiles, from the tile lists of the program ([docs/unreached](docs/unreached/README.md))
 - [x] Animations never played, picture numbers in no table (`docs/unreached/unused_animations.md`)
-- [ ] S1 and C ROM tile sheets, V samples
+- [x] S1 and C ROM tile sheets (`make gfx-source`, `make gfx-check`), V samples (`m1/samples.csv`, `make samples-source`, `make samples-check`)

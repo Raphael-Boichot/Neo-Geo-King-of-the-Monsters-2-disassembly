@@ -11,21 +11,41 @@ addr,name,tag,note
 101002,bPauseState,C,"bit 7 just opened, bit 6 open, low bits tool number"
 101003,bIs50Hz,C,$FF when bit 3 of REG_LSPCMODE is set (PAL)
 101004,bCountry,C,country code
+101005,bLanguage,C,"0 Japanese, 1 English (USA), 2 English (Europe), 3 Spanish; set by Country_Read"
 101006,wScreenMode,C,index in ScreenModeTable
 101008,wVBlankCount,C,counts VBlanks
+10100A,wFrameCount,C,passes of the main loop
+10100B,bFrameCountLow,C,low byte of wFrameCount
+10100C,wRandom,C,state of the random number routine
+10100E,bStartFlags,C,"bit 0 player 1 started, bit 1 player 2 started (then copied to BIOS_START_FLAG)"
 10100F,bPaletteLoad,C,"$FF starts Palette_LoadSet, 0 when done"
 101010,wPaletteSet,C,palette set of the screen
 101012,bStepSetup,C,$FF: run the setup routine of the step
 101014,wStep,C,step of the demo or of the game
+101016,wSubStep,C,step inside the current step
+10101A,wStepTimer,C,countdown of the current step
 101056,wMinFreeTime,C,lowest free time counted by Main_WaitVBlank
 101058,bCheatState,C,"$FF waiting, $0F code entered, 0 on MVS"
 101059,bCheatIndex,C,buttons of the code entered so far
 10105B,bAutoAnimSpeed,C,"auto-animation speed + 1, 0 stops it"
+10105C,bFreeze,I,"not 0: players, enemies and timer stand still ($FF start of a battle, $0F end)"
+10105E,bEnemyWaves,C,$FF: enemy waves are sent (Enemy_WaveUpdate)
+101060,wStageColumn,C,columns of 16 pixels already scrolled: index of the enemy and scenery lists of the background
+101062,wWaveStep,C,step in the current list of enemy waves
+101064,wWaveList,C,number of the list of enemy waves
+101066,wWaveTimer,C,frames before the next step of the waves
+101068,wWaveDelay,C,value reloaded in wWaveTimer
+10106A,tSceneryWaiting,C,64 scenery elements of 8 bytes waiting to come near the screen
 10126A,bVersusMode,C,set in the versus game
+1013B0,bDifficulty,C,difficulty 0 to 7
+1013B2,bPlayersStarted,I,"$0F player 1, $F0 player 2"
+1013B3,bPlayersSpawn,I,$FF: put the waiting players on the stage
 1013B4,bCreditsP1,C,AES credits of player 1 (BCD)
 1013B5,bCreditsP2,C,AES credits of player 2 (BCD)
 1013B6,bStateP1,I,$FF not playing
 1013B7,bStateP2,I,$FF not playing
+1013B8,bHeroesP1,C,lives of player 1 (HERO of the settings)
+1013B9,bHeroesP2,C,lives of player 2
 1013BA,wPadPrevP1,C,BIOS previous inputs of player 1
 1013BC,wPadP1,C,BIOS current inputs of player 1
 1013BE,wPadChangeP1,C,buttons just pressed by player 1
@@ -34,22 +54,112 @@ addr,name,tag,note
 1013C4,wPadP2,C,as player 1
 1013C6,wPadChangeP2,C,as player 1
 1013C8,wPadRepeatP2,C,as player 1
+1013CA,bDemoNumber,C,recorded demo in bits 0 and 1; bit 7 ends it
+1013CB,bDemoIndex,C,index in the recorded inputs
+1013CC,wDemoHold,C,frames left for the current recorded input
+1013CE,lBonusPoints,I,points given at the end of a battle
 1013D2,bBattleTimer,C,"time left (BCD), shown under TIME"
+1013D3,bTimerTick,C,"frames before the battle timer loses one, reloaded with $78"
+1013D4,wStageFrames,C,frames spent in the stage before the boss
+1013D6,wBossFrames,C,frames spent with the boss
+1013D8,wItemHits,I,objects of side 8 destroyed
 1013DA,objPlayer1,C,object block of player 1 ($100 bytes)
+1013DC,bMonsterP1,C,"monster of player 1: 0 Super Geon, 1 Atomic Guy, 2 Cyber Woo"
+1013DE,wActionP1,C,action of player 1 (object +$04)
+1013E4,lPlayer1X,C,"x of player 1 (object +$0A, 16.16)"
+1013E8,lPlayer1Y,C,"y of player 1 (object +$0E, 16.16)"
+1013EC,lPlayer1Height,C,"height of player 1 (object +$12, 16.16)"
+101416,wEnergyP1,C,energy of player 1 (object +$3C)
 1014DA,objPlayer2,C,object block of player 2 ($100 bytes)
+1014DC,bMonsterP2,C,as player 1
+1014DE,wActionP2,C,as player 1
+1014E4,lPlayer2X,C,as player 1
+1014E8,lPlayer2Y,C,as player 1
+1014EC,lPlayer2Height,C,as player 1
+101516,wEnergyP2,C,as player 1
+1015DA,objPool2,C,16 object blocks: enemies and scenery
+101DDA,objPool3,C,16 object blocks
+1025DA,objPool4,C,"16 object blocks, shared by pools 4 to 7"
 102DDA,lBossObjects,C,"objects of the two current bosses, negative = none"
+102DDE,lBossObject2,C,second of the two current bosses
 102DE2,bBossCount,C,number of bosses on screen
 102DE4,sprPool0,C,first $80-byte sprite block
+1031E4,sprPool1,C,8 sprite blocks
+1035E4,sprPool2,C,32 sprite blocks
+1045E4,sprPool3,C,32 sprite blocks
+1055E4,sprPool4,C,"32 sprite blocks, shared by pools 4 to 7"
+1065E4,wSpritesDrawn,I,sprites of the list being shown
+1065E6,wSpritesBuilt,I,sprites of the list just built
+1065E8,bEvenFrame,C,inverted at each sprite list; also used to flicker
+1065EA,tDrawOrder,I,256 entries of 8 bytes: draw order of the sprites
+106F02,bSpritesReady,C,$FF: a sprite list waits for the VBlank
+106F03,bVideoBusy,C,$FF while the main loop writes to video memory: the VBlank handler keeps out
+106F05,bPortraitFound,C,a hidden portrait has been shown in this stage
+106F06,bWaitEnemiesScroll,C,"no new wave until all enemies are gone, then the scroll limit wScrollMaxX is lifted"
+106F07,bWaitEnemies,C,no new wave until all enemies are gone
+106F08,bBlowUpEnemies,C,"$FF: destroys the enemies on screen, when the boss comes"
+106F09,bWaitAll,C,no new wave until all objects of the pool are gone
+106F0C,wEmptyTimer,C,frames without any enemy; after 1200 the scroll limit is lifted
 106F0E,wPalFxType,C,argument of PalFx_Start
+106F0F,bPalFxType,C,low byte of wPalFxType
+106F10,wPalFxPalette,C,palette number for PalFx_Start
+106F11,bPalFxPalette,C,low byte
+106F12,wPalFxSpeed,I,"argument of PalFx_Start, copied to +$05"
+106F13,bPalFxSpeed,I,low byte
 106F18,tPalFx,C,32 palette effects of 8 bytes
 107018,tPalFxBuffer,C,32 palettes waiting for the VBlank copy
 107A18,wTextTask,C,argument of TextTask_Start
+107A1A,bTextTaskFailed,I,$FF after TextTask_Start when no task is free
 107A1C,tTextTasks,C,16 fix-layer tasks of 20 bytes
+107BDC,bTextDone,I,$FF when a text task has finished
 107BDD,bSoundOff,C,set when the demo sound is off: Sound_Request does nothing
 107BDE,wSoundCode,C,argument of Sound_Request
+107BDF,bSoundTestCode,C,code chosen in the hidden sound test
 107BE0,bSoundWrite,C,write index of the sound queue
 107BE1,bSoundRead,C,read index of the sound queue
 107BE2,tSoundQueue,C,sound bytes waiting for the Z80
+107CE2,bBgRedraw,C,"high bits: columns of the front background to draw, low bits: of the back one"
+107CE4,wBgDirection,C,"directions of the scroll, for the choice of the drawing routine"
 107CE6,wBackground,I,number of the current background
+1080E8,wBgQueueWrite,I,write index of the tile columns queue
+1080EA,wBgQueueRead,I,read index of the tile columns queue
 1080EC,lCameraX,I,camera x (16.16)
+1080EE,wCameraXFraction,C,fraction of lCameraX
 1080F0,lCameraY,I,camera y (16.16)
+1080F2,wCameraYFraction,C,fraction of lCameraY
+1080F4,lCamera2X,C,x of the back background (16.16)
+1080F8,lCamera2Y,C,y of the back background (16.16)
+10B1B6,wCameraStartX,C,"camera x at the start of the background, only written"
+10B1B8,wCameraStartY,C,"camera y at the start of the background, only written"
+10B1BA,wScroll,C,directions allowed now for the camera (low byte bScroll)
+10B1BB,bScroll,C,"bit 0 down and 1 up by itself, 2 stop, 3 right, 5 to 7 limits near the boss"
+10B1BC,wScroll2,C,directions allowed for the back background
+10B1BD,bScroll2,C,"low byte: bit 0 down, 1 up, 3 follows the camera"
+10B1BE,wBgColumnX,C,x of the last tile column drawn
+10B1C0,wBgRowY,C,y of the last tile row drawn
+10B1C2,wBg2ColumnX,C,the same for the back background
+10B1C4,wBg2RowY,C,the same for the back background
+10B1C6,wScreenX,C,x of the 320-pixel screen where the camera is
+10B1C8,wScreenY,C,y of the 256-pixel screen where the camera is
+10B1CA,wScreen2X,C,the same for the back background
+10B1CC,wScreen2Y,C,the same for the back background
+10B1CE,wScrollMinX0,C,lowest camera x of the background
+10B1D0,wScrollMaxX,C,highest camera x while enemies are left ($7FFF none)
+10B1D2,wScrollMinX,C,lowest camera x now: follows 80 pixels behind
+10B1D4,wBossX,C,camera x of the boss arena ($7FFF none); its width is $288
+10B1D6,wCameraSpeedX,C,"top speed of the camera, grows by 4 up to $40 while it moves"
+10B1D8,wCameraSpeedY,C,as wCameraSpeedX
+10B1DA,wQuakeOffset,C,pixels added to lCameraY by the quake
+10B1DC,wQuakeStep,C,index in the quake table
+10B1DE,bQuake,C,"$FF short quake, positive long quake, 0 none"
+10B1DF,bBossFight,C,"0 stage, $0F the boss comes, $FF boss fight"
+10B1E0,bScrollLock,C,"bit 0 down, 1 up, 2 left, 3 right: the camera may not move that way"
+10B1E1,bBgFullRedraw,C,$FF: draw the whole background
+10FD88,bSetTime,C,setting BATTLE TIME
+10FD8A,bSetHero,C,setting HERO (lives)
+10FD8B,bSetContinue,C,setting CONTINUE
+10FD8C,bSetDifficulty,C,setting DIFFICULTY
+10FD8D,bSetDemoSound,C,setting DEMO SOUND
+10FD8E,bSetCreditDisplay,C,setting CREDIT DISP.
+10FD8F,bSetVsContinue,C,setting VS CONTINUE
+10FD91,bSetLanguage,C,"setting LANGUAGE, Europe only: 0 English, 1 Spanish"

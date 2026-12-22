@@ -7,7 +7,7 @@ The text strings of the program were read by eye on 2026-12-22 (every run of cap
 | Address | In the ROM | Correct | Where |
 |---|---|---|---|
 | `$0450EA` | `EXECTIVE PRODUCER` | EXECUTIVE PRODUCER | staff roll |
-| `$045EAE` | `ATENTION: APRETA EL BOTON A.` | ATENCION (Spanish) | Spanish message, use not found yet |
+| `$045EAE` | `ATENTION: APRETA EL BOTON A.` | ATENCION (Spanish) | [Spanish version](languages.md), game type select |
 
 ## Grammar
 

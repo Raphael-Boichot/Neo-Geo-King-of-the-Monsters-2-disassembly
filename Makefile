@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles unused-actions rom-map compare-builds m1-source m1-check
+.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles unused-actions rom-map compare-builds m1-source m1-check gfx-source gfx-check samples-source samples-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -76,6 +76,22 @@ m1-check: roms/mvs/039-m1.m1 m1/m1.asm
 	tail -c +27192 $< > build/m1_music.bin
 	z80asm -o build/039-m1.m1 m1/m1.asm
 	$(PY) tools/romtool.py check build/039-m1.m1 15eb5ea10fecdbdbcfd06225ae6d88bb239592e7
+
+# graphics (S1, C1-C4) as indexed PNG tile sheets in build/gfx, and back
+gfx-source:
+	$(PY) tools/gfx.py extract roms/mvs build/gfx
+
+gfx-check:
+	$(PY) tools/gfx.py build build/gfx build/gfx_rom
+	for f in s1.s1 c1.c1 c2.c2 c3.c3 c4.c4; do grep " roms/mvs/039-$$f$$" roms.sha1; done | sed 's|roms/mvs|build/gfx_rom|' | sha1sum -c
+
+# samples (V2, V4) cut along m1/samples.csv in build/samples, and back
+samples-source:
+	$(PY) tools/samples.py extract roms/mvs m1/samples.csv build/samples
+
+samples-check:
+	$(PY) tools/samples.py build m1/samples.csv build/samples build/samples_rom
+	for f in v2.v2 v4.v4; do grep " roms/mvs/039-$$f$$" roms.sha1; done | sed 's|roms/mvs|build/samples_rom|' | sha1sum -c
 
 # stage data of the older revision and the prototype against retail (docs/prototype.md)
 compare-builds: build/p1.bin

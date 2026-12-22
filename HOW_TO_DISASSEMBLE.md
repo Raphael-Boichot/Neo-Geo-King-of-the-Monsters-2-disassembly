@@ -19,6 +19,8 @@ pip install capstone
 |---|---|
 | `make source` | trace, label, write `src/` (overwrites it) and loop until the image is identical (about 10 s) |
 | `make check` | assemble, link, split into the two P ROMs and compare the SHA-1s |
+| `make gfx-source`, `make gfx-check` | graphics as PNG sheets in `build/gfx`, and back to the same ROMs |
+| `make samples-source`, `make samples-check` | the same for the samples, in `build/samples` |
 | `make m1-source`, `make m1-check` | the same for the Z80 sound program, `m1/m1.asm` |
 | `make stats` / `make missed` | counts behind the status table / code that ran in MAME but was not traced |
 | `tools/mame_coverage.sh NAME kotm2 BOT=1 SEED=1 LAST=4800` | traced run into `coverage/NAME.txt` (`MAME=/usr/games/mame`) |

@@ -10,11 +10,11 @@ dumps are in [docs/intake.md](docs/intake.md).
 
 | Level | Retail P ROMs (`039-p1.p1`, `039-p2.p2`) | Older revision, prototype | M1, S1, C, V ROMs | NGCD |
 |---|---|---|---|---|
-| L0 identical rebuild | done: `make check` gives both SHA-1s | not started | M1 done: `make m1-check`; S1, C, V not started | not started (files extracted) |
-| L1 every byte typed | partial: code, data, free split; data not typed by reader | not started | M1 partial: code and main tables; music data not typed | not started |
+| L0 identical rebuild | done: `make check` gives both SHA-1s | not started | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
+| L1 every byte typed | partial: code, data, free split; data not typed by reader | not started | S1, C and V done; M1 partial: music data not typed | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 17,767<!--f:covered--> addresses run in 3<!--f:coverage_runs--> MAME runs (31.7<!--f:coverage_pct--> % of the traced instructions) | not started | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | partial: 139<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 62 names | not started |
-| L4 RAM names applied | partial: 54<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
+| L3 names | partial: 1,331<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 62 names | not started |
+| L4 RAM names applied | partial: 164<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started | not started |
 | L6 understanding | partial: hidden content | not started | partial: sound codes, unused tune and samples | not started |
 
@@ -28,6 +28,7 @@ Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
 - [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Unreached tiles](docs/unreached/README.md): 1,459 sprite tiles that nothing in the program shows, [in context](docs/unreached/unreached_in_context_1.png) and the [full list](docs/Unreached_tiles.png)
+- [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings
 - [Sound](docs/sound.md): an unused tune, three samples never played, the sound codes and the music of each place
 - [Prototype and older revision](docs/prototype.md): what changed before the final game
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
