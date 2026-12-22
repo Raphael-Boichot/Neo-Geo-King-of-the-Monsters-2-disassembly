@@ -245,7 +245,7 @@ loc_021B:
 	ld a,e	; 021B
 	cp 0d0h	; 021C
 	jp nc,PlayEffectSequence	; 021E
-	call loc_0395	; 0221
+	call EffectBank18_Get	; 0221
 	push af	; 0224
 	xor a	; 0225
 	ld (0ff28h),a	; 0226
@@ -270,7 +270,7 @@ PlayEffectBank1A:
 	or a	; 0244
 	ret nz	; 0245
 loc_0246:
-	call loc_03AA	; 0246
+	call EffectBank1A_Get	; 0246
 	push af	; 0249
 	ld a,001h	; 024A
 	ld (0ff28h),a	; 024C
@@ -492,7 +492,8 @@ loc_038A:
 	add hl,de	; 0392
 	ld a,(hl)	; 0393
 	ret	; 0394
-loc_0395:
+; EffectBank18_Get [C] E = number: IX = record of EffectBank18
+EffectBank18_Get:
 	push de	; 0395
 	ld l,e	; 0396
 	ld h,000h	; 0397
@@ -509,7 +510,8 @@ loc_0395:
 	pop ix	; 03A6
 	pop de	; 03A8
 	ret	; 03A9
-loc_03AA:
+; EffectBank1A_Get [C] E = number: IX = record of EffectBank1A
+EffectBank1A_Get:
 	push de	; 03AA
 	ld l,e	; 03AB
 	ld h,000h	; 03AC
@@ -707,7 +709,7 @@ PlayVoiceB:
 loc_051C:
 	cp 0d0h	; 051C
 	jp nc,loc_0894	; 051E
-	call loc_07F1	; 0521
+	call VoiceBank19_Get	; 0521
 	ld iy,0fcd3h	; 0524
 	ld (iy+9),000h	; 0528
 	jr loc_0539	; 052C
@@ -1033,7 +1035,8 @@ loc_07C8:
 	ld (iy+5),e	; 07EA
 	call Ym_WriteA	; 07ED
 	ret	; 07F0
-loc_07F1:
+; VoiceBank19_Get [C] A = number: IX = record of VoiceBank19
+VoiceBank19_Get:
 	ld l,a	; 07F1
 	ld h,000h	; 07F2
 	ld c,l	; 07F4
@@ -2833,7 +2836,7 @@ loc_158A:
 	bit 3,(ix+0)	; 158D
 	ex (sp),ix	; 1591
 	jp nz,loc_1461	; 1593
-	call loc_0395	; 1596
+	call EffectBank18_Get	; 1596
 	call loc_0262	; 1599
 	jp loc_1461	; 159C
 loc_159F:
@@ -2885,7 +2888,7 @@ loc_15DB:
 	call loc_1772	; 15F0
 	push hl	; 15F3
 	ld a,(0fe40h)	; 15F4
-	call loc_07F1	; 15F7
+	call VoiceBank19_Get	; 15F7
 	pop hl	; 15FA
 	push iy	; 15FB
 	ld iy,0fc83h	; 15FD
@@ -2921,7 +2924,7 @@ loc_1634:
 	ld hl,(0fe40h)	; 1634
 	call loc_174C	; 1637
 	push hl	; 163A
-	call loc_07F1	; 163B
+	call VoiceBank19_Get	; 163B
 	pop hl	; 163E
 	push iy	; 163F
 	ld iy,0fc83h	; 1641
@@ -2955,7 +2958,7 @@ loc_165F:
 	jp loc_1461	; 1675
 loc_1678:
 	ld a,e	; 1678
-	call loc_07F1	; 1679
+	call VoiceBank19_Get	; 1679
 	ld l,(ix+10)	; 167C
 	ld h,(ix+11)	; 167F
 	push iy	; 1682
@@ -3136,7 +3139,7 @@ loc_1772:
 	ld l,e	; 178B
 	ret	; 178C
 loc_178D:
-	ld de,loc_273F	; 178D
+	ld de,Music37_TimerA	; 178D
 	call Ym_WriteA	; 1790
 	ret	; 1793
 	ld de,02700h	; 1794 not referenced
@@ -3165,7 +3168,8 @@ loc_17B8:
 	pop de	; 17BC
 	pop bc	; 17BD
 	ret	; 17BE
-loc_17BF:
+; Fm_LoadPatch [C] A = instrument number in FmPatches
+Fm_LoadPatch:
 	push af	; 17BF
 	push ix	; 17C0
 	push hl	; 17C2
@@ -3182,7 +3186,7 @@ loc_17BF:
 	add hl,de	; 17CE
 	pop de	; 17CF
 	add hl,de	; 17D0
-	ld de,dat_2C50	; 17D1
+	ld de,FmPatches	; 17D1
 	add hl,de	; 17D4
 	push hl	; 17D5
 	pop ix	; 17D6
@@ -4552,7 +4556,7 @@ loc_226B:
 	ld (ix+0),a	; 2273
 	ld l,(ix+9)	; 2276
 	ld h,(ix+10)	; 2279
-	call loc_2402	; 227C
+	call Track_ReadByte	; 227C
 	ld (ix+9),l	; 227F
 	ld (ix+10),h	; 2282
 	ld a,(0fe3ch)	; 2285
@@ -4750,7 +4754,8 @@ loc_23F8:
 	pop af	; 23FF
 	ei	; 2400
 	ret	; 2401
-loc_2402:
+; Track_ReadByte [C] reads the next byte of a track: length and note
+Track_ReadByte:
 	ld a,(0fe3ch)	; 2402
 	ld b,a	; 2405
 	ex af,af'	; 2406
@@ -4765,13 +4770,13 @@ loc_2402:
 	jp c,loc_24FD	; 2415
 	bit 7,a	; 2418
 	jp nz,loc_2420	; 241A
-	jp loc_2402	; 241D
+	jp Track_ReadByte	; 241D
 loc_2420:
 	sub 080h	; 2420
 	ex af,af'	; 2422
 	ld c,a	; 2423
 	ex af,af'	; 2424
-	call loc_17BF	; 2425
+	call Fm_LoadPatch	; 2425
 	ld a,(0fe3ch)	; 2428
 	call loc_19A7	; 242B
 	inc hl	; 242E
@@ -4781,7 +4786,7 @@ loc_2420:
 	call nz,loc_2471	; 2436
 	bit 7,(hl)	; 2439
 	call nz,loc_2469	; 243B
-	jp loc_2402	; 243E
+	jp Track_ReadByte	; 243E
 loc_2441:
 	ld a,(0fe3ch)	; 2441
 	cp 008h	; 2444
@@ -4841,7 +4846,7 @@ loc_248F:
 	ex af,af'	; 248F
 	ld a,(0fe3ch)	; 2490
 	ex af,af'	; 2493
-	call loc_2A3A	; 2494
+	call Track_SetLength	; 2494
 	ld (ix+4),b	; 2497
 	ld (ix+5),a	; 249A
 	inc hl	; 249D
@@ -4904,7 +4909,7 @@ loc_24FD:
 	sub 030h	; 24FD
 	inc hl	; 24FF
 	exx	; 2500
-	ld hl,loc_2402	; 2501
+	ld hl,Track_ReadByte	; 2501
 	push hl	; 2504
 	ld e,a	; 2505
 	add a,a	; 2506
@@ -4917,44 +4922,44 @@ loc_24FD:
 ; MusicOpcodeTable [C] 48 jp instructions: bytes $30 to $5F of the music data
 MusicOpcodeTable:
 	jp loc_25A0	; 2510
-	jp loc_2954	; 2513
-	jp loc_2954	; 2516
-	jp loc_2736	; 2519
-	jp loc_29AC	; 251C
-	jp loc_29C8	; 251F
-	jp loc_29E1	; 2522
-	jp loc_273F	; 2525
-	jp loc_29AC	; 2528
-	jp loc_294E	; 252B
-	jp loc_2A31	; 252E
-	jp loc_29F9	; 2531
+	jp Music31_Repeat	; 2513
+	jp Music31_Repeat	; 2516
+	jp Music33_Tempo	; 2519
+	jp Music34_RepeatEnd	; 251C
+	jp Music35_Call	; 251F
+	jp Music36_Return	; 2522
+	jp Music37_TimerA	; 2525
+	jp Music34_RepeatEnd	; 2528
+	jp Music39_Jump	; 252B
+	jp Music3A_Transpose	; 252E
+	jp Music3B_Effect	; 2531
 	jp loc_25A0	; 2534
-	jp loc_2A1B	; 2537
+	jp Music3D_Gate	; 2537
 	jp loc_25A0	; 253A
-	jp loc_2A25	; 253D
-	jp loc_290C	; 2540
-	jp loc_2908	; 2543
-	jp loc_2940	; 2546
-	jp loc_2A0A	; 2549
-	jp loc_2868	; 254C
-	jp loc_2862	; 254F
-	jp loc_281B	; 2552
-	jp loc_280F	; 2555
+	jp Music3F_Fade	; 253D
+	jp Music40_End	; 2540
+	jp Music41_Halt	; 2543
+	jp Music42_Restart	; 2546
+	jp Music43_VoiceB	; 2549
+	jp Music44_Side	; 254C
+	jp Music45_Clear	; 254F
+	jp Music46_SampleB	; 2552
+	jp Music47_NextTune	; 2555
 	jp loc_25A0	; 2558
 	jp loc_25A0	; 255B
 	jp loc_25A0	; 255E
-	jp loc_27B0	; 2561
-	jp loc_27A2	; 2564
+	jp Music4B_VibratoB	; 2561
+	jp Music4C_VibratoBOn	; 2564
 	jp loc_2853	; 2567
-	jp loc_2799	; 256A
+	jp Music4E_Lfo	; 256A
 	jp loc_2785	; 256D
-	jp loc_277C	; 2570
+	jp Music50_ChipWrite	; 2570
 	jp loc_2775	; 2573
 	jp loc_27A9	; 2576
 	jp loc_275D	; 2579
 	jp loc_2725	; 257C
 	jp loc_270B	; 257F
-	jp loc_2702	; 2582
+	jp Music56_Volume	; 2582
 	jp loc_26B5	; 2585
 	jp loc_26A2	; 2588
 	jp loc_2681	; 258B
@@ -5157,7 +5162,8 @@ loc_26E8:
 	ld (0fab9h),a	; 26FD
 	inc hl	; 2700
 	ret	; 2701
-loc_2702:
+; Music56_Volume [C] 1 byte: volume + $80
+Music56_Volume:
 	exx	; 2702
 	ld a,(hl)	; 2703
 	sub 080h	; 2704
@@ -5189,7 +5195,8 @@ loc_2725:
 	pop hl	; 2733
 	inc hl	; 2734
 	ret	; 2735
-loc_2736:
+; Music33_Tempo [C] 1 byte: timer B of the YM2610
+Music33_Tempo:
 	exx	; 2736
 	ld a,(hl)	; 2737
 	exx	; 2738
@@ -5197,7 +5204,8 @@ loc_2736:
 	exx	; 273C
 	inc hl	; 273D
 	ret	; 273E
-loc_273F:
+; Music37_TimerA [C] 2 bytes: registers $25 and $24
+Music37_TimerA:
 	exx	; 273F
 	push ix	; 2740
 	ld ix,0faceh	; 2742
@@ -5235,7 +5243,8 @@ loc_2775:
 	ld (0fe1eh),a	; 2777
 	inc hl	; 277A
 	ret	; 277B
-loc_277C:
+; Music50_ChipWrite [C] 2 bytes: register and value
+Music50_ChipWrite:
 	exx	; 277C
 	ld d,(hl)	; 277D
 	inc hl	; 277E
@@ -5259,14 +5268,16 @@ loc_2785:
 	exx	; 2796
 	inc hl	; 2797
 	ret	; 2798
-loc_2799:
+; Music4E_Lfo [C] 1 byte: register $22 of the YM2610
+Music4E_Lfo:
 	exx	; 2799
 	ld e,(hl)	; 279A
 	ld d,022h	; 279B
 	call Ym_WriteA	; 279D
 	inc hl	; 27A0
 	ret	; 27A1
-loc_27A2:
+; Music4C_VibratoBOn [C] 1 byte
+Music4C_VibratoBOn:
 	exx	; 27A2
 	ld a,(hl)	; 27A3
 	ld (0fc36h),a	; 27A4
@@ -5278,7 +5289,8 @@ loc_27A9:
 	ld (0fc37h),a	; 27AB
 	inc hl	; 27AE
 	ret	; 27AF
-loc_27B0:
+; Music4B_VibratoB [C] 8 bytes: vibrato of the ADPCM-B notes
+Music4B_VibratoB:
 	exx	; 27B0
 	ld a,(0fc3bh)	; 27B1
 	or a	; 27B4
@@ -5338,13 +5350,15 @@ loc_27EC:
 	inc hl	; 2809
 	ld (0fab0h),de	; 280A
 	ret	; 280E
-loc_280F:
+; Music47_NextTune [C] 1 byte: code of the tune to start
+Music47_NextTune:
 	exx	; 280F
 	ld a,(hl)	; 2810
 	call loc_104E	; 2811
 	ld sp,(0fe24h)	; 2814
 	jp loc_23E8	; 2818
-loc_281B:
+; Music46_SampleB [C] 1 byte: sample of the ADPCM-B notes
+Music46_SampleB:
 	exx	; 281B
 	ld a,(hl)	; 281C
 	cp 040h	; 281D
@@ -5390,12 +5404,14 @@ loc_285B:
 	djnz loc_285B	; 285E
 	exx	; 2860
 	ret	; 2861
-loc_2862:
+; Music45_Clear [C] clears $FC41
+Music45_Clear:
 	exx	; 2862
 	xor a	; 2863
 	ld (0fc41h),a	; 2864
 	ret	; 2867
-loc_2868:
+; Music44_Side [C] 1 byte: left, right or both
+Music44_Side:
 	ld a,(0fe3ch)	; 2868
 	cp 005h	; 286B
 	jr c,loc_287C	; 286D
@@ -5499,12 +5515,14 @@ loc_2905:
 	exx	; 2905
 	inc hl	; 2906
 	ret	; 2907
-loc_2908:
+; Music41_Halt [C] stops the Z80
+Music41_Halt:
 	exx	; 2908
 	di	; 2909
 	halt	; 290A
 	ret	; 290B
-loc_290C:
+; Music40_End [C] end of the tune
+Music40_End:
 	exx	; 290C
 loc_290D:
 	xor a	; 290D
@@ -5527,21 +5545,24 @@ loc_292F:
 	call Bank_SetDefault	; 2936
 	ld sp,(0fe24h)	; 2939
 	jp loc_23E8	; 293D
-loc_2940:
+; Music42_Restart [C] back to the first byte of the track
+Music42_Restart:
 	exx	; 2940
 	ld l,(ix+11)	; 2941
 	ld h,(ix+12)	; 2944
 	ld (ix+9),l	; 2947
 	ld (ix+10),h	; 294A
 	ret	; 294D
-loc_294E:
+; Music39_Jump [C] 2 bytes: address; ends most looping tunes
+Music39_Jump:
 	exx	; 294E
 	ld e,(hl)	; 294F
 	inc hl	; 2950
 	ld h,(hl)	; 2951
 	ld l,e	; 2952
 	ret	; 2953
-loc_2954:
+; Music31_Repeat [C] start of a passage played n times; 1 byte: n
+Music31_Repeat:
 	ld hl,0f827h	; 2954
 	call loc_296D	; 2957
 	exx	; 295A
@@ -5606,7 +5627,8 @@ loc_29A4:
 	ld d,000h	; 29A8
 	add hl,de	; 29AA
 	ret	; 29AB
-loc_29AC:
+; Music34_RepeatEnd [C] end of the passage
+Music34_RepeatEnd:
 	ld hl,0f827h	; 29AC
 	call loc_296D	; 29AF
 	ld a,(hl)	; 29B2
@@ -5629,7 +5651,8 @@ loc_29C3:
 	dec (hl)	; 29C5
 	exx	; 29C6
 	ret	; 29C7
-loc_29C8:
+; Music35_Call [C] plays a passage kept elsewhere; 2 bytes: address
+Music35_Call:
 	ld hl,0f957h	; 29C8
 	call loc_296D	; 29CB
 	inc (hl)	; 29CE
@@ -5649,7 +5672,8 @@ loc_29C8:
 	ld (hl),d	; 29DE
 	exx	; 29DF
 	ret	; 29E0
-loc_29E1:
+; Music36_Return [C] end of a passage that was called
+Music36_Return:
 	exx	; 29E1
 	push hl	; 29E2
 	ld hl,0f957h	; 29E3
@@ -5668,7 +5692,8 @@ loc_29E1:
 loc_29F7:
 	pop hl	; 29F7
 	ret	; 29F8
-loc_29F9:
+; Music3B_Effect [C] 1 byte: number in EffectBank18
+Music3B_Effect:
 	exx	; 29F9
 	push ix	; 29FA
 	push iy	; 29FC
@@ -5680,7 +5705,8 @@ loc_29F9:
 	pop ix	; 2A06
 	inc hl	; 2A08
 	ret	; 2A09
-loc_2A0A:
+; Music43_VoiceB [C] 1 byte: number in VoiceBank19
+Music43_VoiceB:
 	exx	; 2A0A
 	push ix	; 2A0B
 	push iy	; 2A0D
@@ -5692,14 +5718,16 @@ loc_2A0A:
 	pop ix	; 2A17
 	inc hl	; 2A19
 	ret	; 2A1A
-loc_2A1B:
+; Music3D_Gate [C] 1 byte: row of GateTable
+Music3D_Gate:
 	exx	; 2A1B
 	ld b,(hl)	; 2A1C
 	ld a,(0fe3ch)	; 2A1D
 	call loc_2A7C	; 2A20
 	inc hl	; 2A23
 	ret	; 2A24
-loc_2A25:
+; Music3F_Fade [C] 1 byte: speed
+Music3F_Fade:
 	exx	; 2A25
 	ld a,001h	; 2A26
 	ld (0fe27h),a	; 2A28
@@ -5707,14 +5735,16 @@ loc_2A25:
 	ld (iy+2),a	; 2A2C
 	inc hl	; 2A2F
 	ret	; 2A30
-loc_2A31:
+; Music3A_Transpose [C] 1 byte: semitones + $88
+Music3A_Transpose:
 	exx	; 2A31
 	ld a,(hl)	; 2A32
 	sub 088h	; 2A33
 	ld (ix+7),a	; 2A35
 	inc hl	; 2A38
 	ret	; 2A39
-loc_2A3A:
+; Track_SetLength [C] length of a note in ticks
+Track_SetLength:
 	push hl	; 2A3A
 	ld c,a	; 2A3B
 	rrca	; 2A3C
@@ -5750,7 +5780,7 @@ loc_2A63:
 	ld a,c	; 2A63
 	ld e,b	; 2A64
 	ld d,000h	; 2A65
-	ld hl,dat_2BBC	; 2A67
+	ld hl,GateTable	; 2A67
 	add hl,de	; 2A6A
 	add a,a	; 2A6B
 	add a,a	; 2A6C
@@ -5971,7 +6001,8 @@ dat_2BA6:
 	defb 008h,008h,008h,008h,00ah,00eh,00eh,00fh	; 2BA6
 dat_2BAE:
 	defb 0ebh,002h,0d5h,001h,0c0h,000h,051h,000h,032h,000h,028h,000h,01eh,000h	; 2BAE
-dat_2BBC:
+; GateTable [C] ticks cut from the end of a note: 8 columns of the length / 4, 8 rows chosen by command $3D
+GateTable:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,001h,001h,001h,001h,001h,001h,001h,001h	; 2BBC
 	defb 001h,001h,001h,001h,002h,002h,002h,002h,001h,001h,002h,002h,002h,002h,003h,003h	; 2BCC
 	defb 001h,001h,002h,002h,003h,003h,004h,004h,001h,001h,002h,003h,003h,004h,005h,005h	; 2BDC
@@ -5986,7 +6017,8 @@ MusicBanks:
 	defb 000h,000h,000h,000h,000h,001h,001h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2C20
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,001h,000h,000h,000h,000h,000h,000h,000h	; 2C30
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2C40
-dat_2C50:
+; FmPatches [C] 101 FM instruments of 52 bytes; the tunes use 35 of them
+FmPatches:
 	defb 001h,004h,000h,000h,000h,000h,000h,000h,006h,001h,014h,000h,01ah,000h,000h,001h	; 2C50
 	defb 003h,001h,019h,019h,019h,019h,002h,006h,002h,00ch,00ah,00ah,009h,00fh,001h,001h	; 2C60
 	defb 000h,00ah,004h,005h,002h,005h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 2C70

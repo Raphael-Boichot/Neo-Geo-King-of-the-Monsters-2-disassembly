@@ -219,6 +219,7 @@ for doc in DOCS:
                 warn('untagged', f'{doc}:{line}: "{m.group(0)}" (the files say {fmt(v)} {key})')
 
 # ------------------------------------------------------------------ docnames
+ALL_NAMES = set(ALL_NAMES) | {r['name'] for r in csv.DictReader(open('m1/names.csv'))}     # routines of the sound program
 # names that are not symbols: tool parameters (any word that tools/ itself uses) and file names of other repositories
 TOOL_WORDS = set()
 for t in glob.glob('tools/*.lua') + glob.glob('tools/*.sh') + glob.glob('tools/*.py') + ['Makefile']:

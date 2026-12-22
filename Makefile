@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery enemies unused-tiles unused-actions rom-map compare-builds m1-source m1-check gfx-source gfx-check samples-source samples-check
+.PHONY: relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery enemies unused-tiles unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -83,6 +83,10 @@ m1-check: roms/mvs/039-m1.m1 m1/m1.asm
 	tail -c +27192 $< > build/m1_music.bin
 	z80asm -o build/039-m1.m1 m1/m1.asm
 	$(PY) tools/romtool.py check build/039-m1.m1 15eb5ea10fecdbdbcfd06225ae6d88bb239592e7
+
+# list of the tunes (docs/music_table.md); stops on a byte that the format does not explain
+music: roms/mvs/039-m1.m1
+	$(PY) tools/music.py $< docs/music_table.md
 
 # graphics (S1, C1-C4) as indexed PNG tile sheets in build/gfx, and back
 gfx-source:

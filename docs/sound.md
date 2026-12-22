@@ -7,10 +7,11 @@ so the effects were played twice in different orders and only the samples common
 
 ## Never played
 
-- **Tune `$28` (C):** a complete 52-second tune that ends by itself. No request for it was found in the 68000 program, and no run sent it. Its drums
-  are samples shared with other tunes. Being a one-shot tune, it may have been meant for a story or ending scene (I).
+- **No hidden tune (C):** every byte of the music area is read by a tune that the game can start ([music.md](music.md#is-there-hidden-music)). Tune `$28`, 52 seconds long, is
+  never requested by the 68000 program, but tune `$27` starts it when it ends (seen in MAME). `$27` is requested at `$00FC80`, for the last of the seven scenes of `tbl_00F02E`.
+- **66 of the 101 FM instruments (C)** are in no tune.
 - **Three samples (C):** `$16D0-$16FF` (1.3 s), `$25E2-$25FF` (0.8 s) and `$2704-$2719` (0.6 s), in units of 256 bytes of the V ROMs.
-  They decode as normal ADPCM-A sounds and lie between used samples. No code plays them, and no tune did in 4.5 minutes each. Two still have a record in
+  They decode as normal ADPCM-A sounds and lie between used samples. No code plays them, and they are in no note of any tune (all the music was decoded). Two still have a record in
   the driver (`EffectBank18`, numbers `$B3` and `$15`) that the driver refuses from the 68000. The third has none.
 - **34 effect codes (C)** are accepted by the driver but not requested by the game. They bring nothing new: 31 repeat samples used elsewhere, with another side,
   volume or priority, and `$F7` to `$F9` are 0.03 s blanks.
@@ -67,6 +68,10 @@ Also seen: `$25` title, `$34` monster select, `$42`, `$43` and `$47` around the 
 `none` = no request found. `length_s`: for music, time of the last note (`loops` = still playing after 4.5 minutes); for effects, length of the sample at
 18.5 kHz. `samples`: ADPCM-A, start and end in units of 256 bytes.
 
+## The music data
+
+Format, commands, memory of the player and the check against MAME: [music.md](music.md). The 35 tunes with their length, loop and channels: [music_table.md](music_table.md).
+
 ## Not done
 
-Names of the effects by ear, the format of the music data, the RAM of the driver, and the CD version of the driver.
+Names of the effects by ear, the data of the SSG effects, and the CD version of the driver.

@@ -44,7 +44,8 @@ I inferred, ? doubt) are defined in that repository's
 ## Stage 4. Sound and graphics
 
 - [x] M1 (Z80) rebuild (`make m1-check`) and sound command map ([docs/sound.md](docs/sound.md))
-- [ ] M1: music data format, driver RAM; CD driver `SOUND3.Z80`
+- [x] M1: music data format and memory of the player ([docs/music.md](docs/music.md), `make music`)
+- [ ] CD driver `SOUND3.Z80`
 - [x] Unreached sprite tiles, from the tile lists of the program ([docs/unreached](docs/unreached/README.md))
 - [x] Animations never played, picture numbers in no table (`docs/unreached/unused_animations.md`)
 - [x] S1 and C ROM tile sheets (`make gfx-source`, `make gfx-check`), V samples (`m1/samples.csv`, `make samples-source`, `make samples-check`)

@@ -25,6 +25,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
 | `compare_builds.py` | `make compare-builds`: enemy delays, places and items that the older revision and the prototype have different |
 | `gen_m1.py`, `z80dis.py` | `make m1-source`: write `m1/m1.asm` from the sound program and `m1/names.csv` |
+| `music.py` | `make music`: walks every tune and writes [docs/music_table.md](../docs/music_table.md); `--dump` prints a tune, `--compare` checks it against MAME |
 | `gfx.py` | S1 and C ROMs to indexed PNG sheets and back (`make gfx-source`, `make gfx-check`) |
 | `samples.py` | V ROMs cut along `m1/samples.csv`, with WAV copies, and back (`make samples-source`, `make samples-check`) |
 | `names_from_tables.py` | adds a name for each routine of the numbered tables (behaviours, steps, items...) to `symbols/rom_names.csv` |
@@ -35,5 +36,6 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `relocate.py` | test build with every module moved by 16 bytes, to find addresses left as numbers (`make relocate`) |
 | `mame_romreads.lua` | logs every program word read as data, with the instruction that reads it |
 | `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |
+| `mame_music_log.lua` | plays one tune alone and logs each note that reaches the YM2610, for `music.py --compare` |
 | `rom_map.py` | `make rom-map`: the byte map of the program |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

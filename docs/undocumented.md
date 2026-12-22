@@ -39,6 +39,10 @@ The palette editor after some presses, and the viewer by type and action with th
 
 An edited save starts any battle, or the ending: see [memory card](memory_card.md).
 
+## A text left in the sound ROM (C)
+
+The M1 ROM holds `ABCDEFGHOJKLMNOPQRSTU` (an O for the I) at `$FEDE`, where the sound processor cannot read it. There is no hidden tune: see [the music](music.md#is-there-hidden-music).
+
 ## Hidden portraits (C, forced)
 
 Backgrounds 0 to 6 each have one secret spot, 8 pixels wide and high (`HiddenPortraitSpots`, `$042594`). A player in the victory pose (action
