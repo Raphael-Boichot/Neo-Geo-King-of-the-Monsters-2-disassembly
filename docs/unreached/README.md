@@ -77,7 +77,7 @@ A sprite can only show the pictures of the lists behind `SpriteActionTables`: `S
 numbers, 73 have valid frames but are in none of these lists ([list](unused_pictures.csv), `make unused-pictures`). 59 of them only repeat frames that are used. The other 14
 hold 326 tiles that no used picture and no background shows; these tiles are in the forced list, since the hidden viewer can show them.
 
-| Picture | What it shows (by eye, I) | Tiles of its own |
+| Picture | What it shows (by eye, I; the first six agreed by the owner) | Tiles of its own |
 |---|---|---:|
 | `$5FC` | a chain of explosions, 19 frames | 188 |
 | `$351` | a strip of water spray, 4 frames | 48 |
@@ -95,8 +95,9 @@ A picture that is in a list, but whose action never plays, is not counted here: 
 
 ![1 explosions, 2 water spray, 3 firework, 4 Lavicus, 5 yellow flash, 6 green splash, 7 THE NEXT THING, 8 fireball](../screens/unclear_pictures.png)
 
-*Forced, in the hidden viewers. 1 to 6 are asked for by no action; 7 and 8 have an action that no run displayed.* The answers, with their date and words, are in
-[owner_verdicts.csv](owner_verdicts.csv), in the same order; `open` means not answered yet.
+*Forced, in the hidden viewers. 1 to 6 are asked for by no action; 7 and 8 have an action that no run displayed.* Shown to the owner with these
+descriptions, who answered for all eight at once: "yeah, looks OK" (2026-12-22). So the descriptions are agreed. What the pictures were made for, and whether 7 and 8
+appear somewhere in the game, was not said and stays unknown. The record is [owner_verdicts.csv](owner_verdicts.csv), in the same order.
 
 ## 34 KB of an older build (C)
 

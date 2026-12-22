@@ -58,7 +58,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
 - [x] Animation, picture, background, scenery and enemy data written as tables (`symbols/data_layout.csv`), then the texts with their commands and the small tables: 100 % of the data bytes
 
-### Stage 3. MVS other ROMs, other builds and understanding: done, except the side work below
+### Stage 3. MVS other ROMs, other builds and understanding: done
 
 - [x] M1 (Z80) rebuild (`make m1-check`) and sound command map ([docs/sound.md](docs/sound.md))
 - [x] M1: music data format and memory of the player ([docs/music.md](docs/music.md), `make music`)
@@ -88,7 +88,7 @@ Side work already done on Sengoku 2, one pass at a time, each on the owner's go 
 4. [x] One sheet of frames per character, boss and enemy ([docs/characters.md](docs/characters.md), `docs/characters/sheets/`)
 5. [x] Universe BIOS 4.0 guides, a screenshot per step ([docs/unibios_guide.md](docs/unibios_guide.md), `docs/guide/`)
 6. [x] Save states at every battle, for one and two players ([docs/save_states.md](docs/save_states.md), `tools/save_states.sh`)
-7. [ ] Owner's verdicts on unclear content (the table is ready: [owner_verdicts.csv](docs/unreached/owner_verdicts.csv))
+7. [x] Owner's verdicts on unclear content ([owner_verdicts.csv](docs/unreached/owner_verdicts.csv))
 
 Then the Neo Geo CD version (Stage 4).
 
