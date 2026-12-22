@@ -13,8 +13,8 @@ dumps are in [docs/intake.md](docs/intake.md).
 | L0 identical rebuild | done: `make check` gives both SHA-1s | not started | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
 | L1 every byte typed | partial: code, data, free split; [pointer tables](symbols/pointers.csv) typed; other data as bytes | not started | S1, C and V done; M1 partial: music data not typed | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 47,735<!--f:covered--> addresses run in 7<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (85.2<!--f:coverage_pct--> % of the traced instructions) | not started | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | partial: 1,331<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 62 names | not started |
-| L4 RAM names applied | partial: 164<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
+| L3 names | partial: 1,337<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 62 names | not started |
+| L4 RAM names applied | partial: 169<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
 | L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | not started | not started | not started |
 | L6 understanding | partial: hidden content | not started | partial: sound codes, unused tune and samples | not started |
 
@@ -28,6 +28,7 @@ Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
 - [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Unreached tiles](docs/unreached/README.md): 1,459 sprite tiles that nothing in the program shows, [in context](docs/unreached/unreached_in_context_1.png) and the [full list](docs/Unreached_tiles.png)
+- [Memory card](docs/memory_card.md): what is saved, and how an edited save starts any battle or the ending
 - [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings
 - [Sound](docs/sound.md): an unused tune, three samples never played, the sound codes and the music of each place
 - [Prototype and older revision](docs/prototype.md): what changed before the final game

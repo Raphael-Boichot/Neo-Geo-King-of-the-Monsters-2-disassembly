@@ -16,5 +16,5 @@ with the flag written to 0: "forced".
 | `$004B62` | a BCD value (`$1013D2`) comes from the MVS setting `$10FD88`; fixed at 99 on the AES | I |
 | `$00945C`, `$009640` | the MVS checks that there is a credit before a player can join or continue | I |
 
-The texts `MEMORY CARD CONTINUE YES NO` (`$0456DA`) and `MEMORY CARD DATA SAVE` (`$049AB9`) belong to the memory card screens, which have not been
-run yet.
+The texts `MEMORY CARD CONTINUE YES NO` (`$0456DA`) and `MEMORY CARD DATA SAVE` (`$049AB9`) belong to the memory card screens, which work on the MVS too:
+see [memory card](memory_card.md).

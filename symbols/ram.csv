@@ -37,6 +37,11 @@ addr,name,tag,note
 101068,wWaveDelay,C,value reloaded in wWaveTimer
 10106A,tSceneryWaiting,C,64 scenery elements of 8 bytes waiting to come near the screen
 10126A,bVersusMode,C,set in the versus game
+1012EA,bPalEditField,C,"palette editor: field chosen, 0 palette, 1 colour, 2 to 4 red, green, blue"
+1012EB,bPalEditPalette,C,palette editor: palette number
+1012EC,bPalEditColour,C,palette editor: colour number
+1012F0,aPalEditSaved,C,"palette editor: palettes 0 to 3 of the game, put back when it closes"
+101370,aCardSave,C,the 64 bytes of the memory card save
 1013B0,bDifficulty,C,difficulty 0 to 7
 1013B2,bPlayersStarted,I,"$0F player 1, $F0 player 2"
 1013B3,bPlayersSpawn,I,$FF: put the waiting players on the stage

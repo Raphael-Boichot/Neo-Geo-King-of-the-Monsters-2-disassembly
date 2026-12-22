@@ -2792,7 +2792,7 @@ loc_00D9AE:
 Select_08_Update:
 	btst.b	#0x2,(ram_10127F-A5_BASE,a5)	| 00D9B4
 	beq.w	loc_00D9CE	| 00D9BA
-	jsr	(sub_00E920).l	| 00D9BE
+	jsr	(Card_AskContinue).l	| 00D9BE
 	btst.b	#0x1,(ram_10127F-A5_BASE,a5)	| 00D9C4
 	beq.w	loc_00D9D8	| 00D9CA
 loc_00D9CE:
@@ -3865,7 +3865,8 @@ sub_00E8E8:
 	move.b	#0x4,(ram_10128E-A5_BASE,a5)	| 00E912
 	jsr	(TextTask_Start).l	| 00E918
 	rts	| 00E91E
-sub_00E920:
+| Card_AskContinue [C] YES / NO of MEMORY CARD CONTINUE
+Card_AskContinue:
 	tst.b	(ram_101270-A5_BASE,a5)	| 00E920
 	beq.w	loc_00E930	| 00E924
 	tst.b	(ram_101276-A5_BASE,a5)	| 00E928

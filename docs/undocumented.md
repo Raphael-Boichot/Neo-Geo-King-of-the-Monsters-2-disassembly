@@ -18,7 +18,7 @@ The game then starts with 99 credits for each player instead of 3 and 4. A sound
 
 On the AES, Select pauses the game. If `$100000` (`bToolSelect`) is not zero, its lowest set bit opens a tool instead. The game only clears that byte.
 
-| Bit of `$100000` | Tool | Controls (code read) |
+| Bit of `$100000` | Tool | Controls (tools 1 and 7: tried in MAME, forced) |
 |---|---|---|
 | 0 | sound test: "Sound Code" and "Sound Mode" (Normal, PCM A 18, PCM A 1A, PCM B 19, Stop 14, Stop 15, Fade Out). "PCM B 19" plays nothing: the driver has no such sounds here ([sound](sound.md)) | directions change the code, B the mode, A plays |
 | 1 | palette editor ("PAL-00 CD-00 R-00 G-00 B-00") | Left / Right choose the field (palette, colour, red, green, blue); A +1, B -1, C +16, D -16 |
@@ -30,6 +30,14 @@ The tools were opened by writing `bPauseState` directly; Select itself could not
 They draw over the paused game:
 
 ![Sound test, palette editor, sprite viewer](screens/hidden_tools.png)
+
+The palette editor after some presses, and the viewer by type and action with the second type (player 1 moves the picture with the joystick):
+
+![Palette editor, viewer by type](screens/hidden_tools_2.png)
+
+## Level select with a memory card
+
+An edited save starts any battle, or the ending: see [memory card](memory_card.md).
 
 ## Hidden portraits (C, forced)
 

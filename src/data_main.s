@@ -365,7 +365,8 @@ dat_0410B6:
 	dc.b	0x02,0x00,0xFE,0x1F,0xFE,0x1F,0x02,0x00
 dat_0410BE:
 	dc.b	0x00,0x00,0x01,0x03
-dat_0410C2:
+| CardTitles [C] title of the save, one per country
+CardTitles:
 	dc.l	dat_040000
 	dc.l	dat_0401AC
 	dc.l	dat_040358

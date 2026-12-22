@@ -3306,13 +3306,13 @@ loc_00B13A:
 	addq.b	#0x1,(bSoundRead-A5_BASE,a5)	| 00B13A
 loc_00B13E:
 	rts	| 00B13E
-| Card_Load [I] memory card: BIOS card command 2
+| Card_Load [C] memory card: reads the save, checks its sum, sets wBackground (docs/memory_card.md)
 Card_Load:
 	movem.l	d1-d7/a0-a6,-(a7)	| 00B140
 	move.b	#0x2,(BIOS_CRDF-A5_BASE,a5)	| 00B144
 	move.w	#0x39,(BIOS_CRDNGH-A5_BASE,a5)	| 00B14A
 	clr.b	(BIOS_CRDFILE-A5_BASE,a5)	| 00B150
-	move.l	#ram_101370,(BIOS_CRDPTR-A5_BASE,a5)	| 00B154
+	move.l	#aCardSave,(BIOS_CRDPTR-A5_BASE,a5)	| 00B154
 	move.w	#0x40,(BIOS_CRDSIZE-A5_BASE,a5)	| 00B15C
 	movem.l	a5-a6,-(a7)	| 00B162
 	jsr	(CARD).l	| 00B166
@@ -3321,7 +3321,7 @@ Card_Load:
 	tst.b	(BIOS_CRDRESULT-A5_BASE,a5)	| 00B172
 	bne.w	loc_00B198	| 00B176
 	moveq	#0x0,d1	| 00B17A
-	lea.l	(ram_101370-A5_BASE,a5),a3	| 00B17C
+	lea.l	(aCardSave-A5_BASE,a5),a3	| 00B17C
 	move.w	#0x3F,d7	| 00B180
 loc_00B184:
 	add.b	(a3)+,d1	| 00B184
@@ -3333,14 +3333,15 @@ loc_00B184:
 loc_00B198:
 	movem.l	(a7)+,d1-d7/a0-a6	| 00B198
 	rts	| 00B19C
-sub_00B19E:
+| Card_Save [C] memory card: formats a blank card, writes the 64-byte save (docs/memory_card.md)
+Card_Save:
 	movem.l	d0-d7/a0-a6,-(a7)	| 00B19E
-	lea.l	(ram_101370-A5_BASE,a5),a3	| 00B1A2
+	lea.l	(aCardSave-A5_BASE,a5),a3	| 00B1A2
 	moveq	#0x3,d0	| 00B1A6
 	and.b	(bCountry-A5_BASE,a5),d0	| 00B1A8
 	add.w	d0,d0	| 00B1AC
 	add.w	d0,d0	| 00B1AE
-	lea.l	(dat_0410C2).l,a4	| 00B1B0
+	lea.l	(CardTitles).l,a4	| 00B1B0
 	movea.l	(a4,d0.w),a4	| 00B1B6
 	move.w	#0x3,d7	| 00B1BA
 loc_00B1BE:
@@ -3355,7 +3356,7 @@ loc_00B1D8:
 	dbra	d7,loc_00B1D8	| 00B1DA
 	clr.w	(a3)	| 00B1DE
 	moveq	#0x0,d0	| 00B1E0
-	lea.l	(ram_101370-A5_BASE,a5),a3	| 00B1E2
+	lea.l	(aCardSave-A5_BASE,a5),a3	| 00B1E2
 	move.w	#0x3F,d7	| 00B1E6
 loc_00B1EA:
 	add.b	(a3)+,d0	| 00B1EA
@@ -3382,7 +3383,7 @@ loc_00B23A:
 	move.b	#0x3,(BIOS_CRDF-A5_BASE,a5)	| 00B23A
 	move.w	#0x39,(BIOS_CRDNGH-A5_BASE,a5)	| 00B240
 	clr.b	(BIOS_CRDFILE-A5_BASE,a5)	| 00B246
-	move.l	#ram_101370,(BIOS_CRDPTR-A5_BASE,a5)	| 00B24A
+	move.l	#aCardSave,(BIOS_CRDPTR-A5_BASE,a5)	| 00B24A
 	move.w	#0x40,(BIOS_CRDSIZE-A5_BASE,a5)	| 00B252
 	movem.l	d7/a5-a6,-(a7)	| 00B258
 	jsr	(CARD).l	| 00B25C

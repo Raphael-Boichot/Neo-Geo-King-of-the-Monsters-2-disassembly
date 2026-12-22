@@ -56,6 +56,9 @@ addr,name,tag,note
 002FFC,Credits_DrawAES,C,credits of both players on the AES (seen in MAME)
 0030D6,Tool1_SoundTest,C,hidden sound test (forced in MAME)
 0031CA,Tool2_PaletteEditor,C,hidden palette editor (forced in MAME)
+003294,PalEdit_ReadColour,C,"palette editor: splits the colour into red, green, blue"
+0032CE,PalEdit_DrawFields,C,palette editor: draws the five values
+003444,PalEdit_WriteColour,C,palette editor: puts the colour together and writes it
 00347E,Tool8_SpriteViewer,C,hidden viewer: steps through the frames of a sprite block (forced in MAME)
 0037C0,Tool7_SpriteViewer,C,hidden viewer of any sprite picture number (forced in MAME)
 003A72,Fix_PrintHex,C,prints word d1 as 4 hex digits at fix address d0
@@ -157,7 +160,8 @@ addr,name,tag,note
 00B082,TextTask_Start,C,starts fix-layer task number $107A18 in a free slot
 00B0D6,Sound_Request,C,queues sound code $107BDE (two bytes when the high byte is not 0)
 00B118,Sound_SendNext,C,VBlank: sends one queued byte to the Z80
-00B140,Card_Load,I,memory card: BIOS card command 2
+00B140,Card_Load,C,"memory card: reads the save, checks its sum, sets wBackground (docs/memory_card.md)"
+00B19E,Card_Save,C,"memory card: formats a blank card, writes the 64-byte save (docs/memory_card.md)"
 00B2A4,Demo_ReplayInputs,C,plays the recorded inputs of the demo; bit 4 of $100001 disables it
 00B422,GameStep_BonusSeaSetup,C,bonus round under water (step 18)
 00B42C,GameStep_BonusRockSetup,C,bonus round on the rock (step 6)
@@ -260,6 +264,7 @@ addr,name,tag,note
 00DB52,Select_0D_Update,C,step of the select screens $0D of table $0417A6
 00DB66,Select_0E_Setup,C,step of the select screens $0E of table $04176A
 00DB9C,Select_0E_Update,C,step of the select screens $0E of table $0417A6
+00E920,Card_AskContinue,C,YES / NO of MEMORY CARD CONTINUE
 00E9C8,GameStep_EndingSetup,C,ending (step 27)
 00EA16,GameStep_EndingUpdate,C,ending (step 27)
 00EB5E,Ending_00_Setup,C,ending step $00 of table $00EAF8
@@ -1299,6 +1304,7 @@ addr,name,tag,note
 04090A,VersusSetupTable,C,setup routines of the versus game
 04093A,VersusUpdateTable,C,update routines of the versus game
 040976,HiddenItemSpots,I,"x, y of the hidden item spot of each stage (4 words per stage)"
+0410C2,CardTitles,C,"title of the save, one per country"
 0410D2,DemoInputTable,C,recorded inputs of the demo
 0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
 0420DC,StepInitTable,C,init routine of each action step

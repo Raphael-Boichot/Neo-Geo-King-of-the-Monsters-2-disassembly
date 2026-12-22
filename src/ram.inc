@@ -116,14 +116,14 @@
 	.equ	ram_1012A7,0x1012A7
 	.equ	ram_1012BA,0x1012BA
 	.equ	ram_1012BC,0x1012BC
-	.equ	ram_1012EA,0x1012EA
-	.equ	ram_1012EB,0x1012EB
-	.equ	ram_1012EC,0x1012EC
+	.equ	bPalEditField,0x1012EA
+	.equ	bPalEditPalette,0x1012EB
+	.equ	bPalEditColour,0x1012EC
 	.equ	ram_1012ED,0x1012ED
 	.equ	ram_1012EE,0x1012EE
 	.equ	ram_1012EF,0x1012EF
-	.equ	ram_1012F0,0x1012F0
-	.equ	ram_101370,0x101370
+	.equ	aPalEditSaved,0x1012F0
+	.equ	aCardSave,0x101370
 	.equ	ram_101384,0x101384
 	.equ	bDifficulty,0x1013B0
 	.equ	bPlayersStarted,0x1013B2

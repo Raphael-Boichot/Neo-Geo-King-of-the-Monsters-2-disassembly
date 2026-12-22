@@ -360,7 +360,7 @@ loc_001CC6:
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 001CE6
 	bra.w	loc_001EA0	| 001CEA
 loc_001CEE:
-	jsr	(sub_00B19E).l	| 001CEE
+	jsr	(Card_Save).l	| 001CEE
 	tst.b	(BIOS_CRDRESULT-A5_BASE,a5)	| 001CF4
 	beq.w	loc_001D0A	| 001CF8
 	move.b	#0xFF,(bTextDone-A5_BASE,a5)	| 001CFC
@@ -1751,7 +1751,7 @@ loc_0031FA:
 	dbra	d7,loc_0031F8	| 003204
 	rts	| 003208
 sub_00320A:
-	lea.l	(ram_1012F0-A5_BASE,a5),a3	| 00320A
+	lea.l	(aPalEditSaved-A5_BASE,a5),a3	| 00320A
 	lea.l	(0x400000).l,a4	| 00320E
 	moveq	#0x1F,d7	| 003214
 loc_003216:
@@ -1759,15 +1759,15 @@ loc_003216:
 	dbra	d7,loc_003216	| 003218
 	rts	| 00321C
 sub_00321E:
-	clr.b	(ram_1012EA-A5_BASE,a5)	| 00321E
-	clr.b	(ram_1012EB-A5_BASE,a5)	| 003222
-	clr.b	(ram_1012EC-A5_BASE,a5)	| 003226
+	clr.b	(bPalEditField-A5_BASE,a5)	| 00321E
+	clr.b	(bPalEditPalette-A5_BASE,a5)	| 003222
+	clr.b	(bPalEditColour-A5_BASE,a5)	| 003226
 	jsr	(sub_003248,pc)	| 00322A
 	jsr	(sub_003268,pc)	| 00322E
-	jsr	(sub_003294,pc)	| 003232
+	jsr	(PalEdit_ReadColour,pc)	| 003232
 	jsr	(sub_003410,pc)	| 003236
 	jsr	(sub_0031EC,pc)	| 00323A
-	jsr	(sub_0032CE,pc)	| 00323E
+	jsr	(PalEdit_DrawFields,pc)	| 00323E
 	jsr	(sub_00331C,pc)	| 003242
 	rts	| 003246
 sub_003248:
@@ -1782,7 +1782,7 @@ loc_003256:
 	rts	| 003266
 sub_003268:
 	lea.l	(0x400000).l,a3	| 003268
-	lea.l	(ram_1012F0-A5_BASE,a5),a4	| 00326E
+	lea.l	(aPalEditSaved-A5_BASE,a5),a4	| 00326E
 	moveq	#0x1F,d7	| 003272
 loc_003274:
 	move.l	(a3)+,(a4)+	| 003274
@@ -1792,7 +1792,8 @@ loc_003274:
 	lea.l	(0x400022).l,a3	| 003286
 	move.l	#0x1F000000,(a3)	| 00328C
 	rts	| 003292
-sub_003294:
+| PalEdit_ReadColour [C] palette editor: splits the colour into red, green, blue
+PalEdit_ReadColour:
 	jsr	(sub_00333E,pc)	| 003294
 	move.w	(a3),d0	| 003298
 	moveq	#0x0,d3	| 00329A
@@ -1815,17 +1816,18 @@ sub_003294:
 	addx.w	d3,d0	| 0032C6
 	move.b	d0,(ram_1012ED-A5_BASE,a5)	| 0032C8
 	rts	| 0032CC
-sub_0032CE:
+| PalEdit_DrawFields [C] palette editor: draws the five values
+PalEdit_DrawFields:
 	lea.l	(dat_040BEC).l,a3	| 0032CE
 	moveq	#0x4,d7	| 0032D4
-	move.b	(ram_1012EA-A5_BASE,a5),d3	| 0032D6
+	move.b	(bPalEditField-A5_BASE,a5),d3	| 0032D6
 loc_0032DA:
 	move.l	(a3)+,d0	| 0032DA
 	cmp.b	d3,d7	| 0032DC
 	bne.w	loc_0032E6	| 0032DE
 	addi.w	#0x1000,d0	| 0032E2
 loc_0032E6:
-	lea.l	(ram_1012EB-A5_BASE,a5),a4	| 0032E6
+	lea.l	(bPalEditPalette-A5_BASE,a5),a4	| 0032E6
 	move.b	(a4,d7.w),d1	| 0032EA
 	move.w	d1,d2	| 0032EE
 	lea.l	(dat_040BC6).l,a4	| 0032F0
@@ -1851,7 +1853,7 @@ loc_00332C:
 	rts	| 00333C
 sub_00333E:
 	moveq	#0x0,d2	| 00333E
-	move.b	(ram_1012EC-A5_BASE,a5),d2	| 003340
+	move.b	(bPalEditColour-A5_BASE,a5),d2	| 003340
 	add.b	d2,d2	| 003344
 	jmp	(loc_00334E).l	| 003346
 sub_00334C:
@@ -1859,10 +1861,10 @@ sub_00334C:
 loc_00334E:
 	lea.l	(0x400000).l,a3	| 00334E
 	moveq	#0x0,d0	| 003354
-	move.b	(ram_1012EB-A5_BASE,a5),d0	| 003356
+	move.b	(bPalEditPalette-A5_BASE,a5),d0	| 003356
 	cmpi.b	#0x3,d0	| 00335A
 	bhi.w	loc_003366	| 00335E
-	lea.l	(ram_1012F0-A5_BASE,a5),a3	| 003362
+	lea.l	(aPalEditSaved-A5_BASE,a5),a3	| 003362
 loc_003366:
 	lsl.w	#0x5,d0	| 003366
 	adda.w	d0,a3	| 003368
@@ -1873,7 +1875,7 @@ sub_00336E:
 	or.w	(wPadRepeatP2-A5_BASE,a5),d0	| 003372
 	andi.b	#0xC,d0	| 003376
 	beq.w	loc_0033AE	| 00337A
-	move.b	(ram_1012EA-A5_BASE,a5),d1	| 00337E
+	move.b	(bPalEditField-A5_BASE,a5),d1	| 00337E
 	addi.b	#0x1,d1	| 003382
 	andi.b	#0x8,d0	| 003386
 	bne.w	loc_00339C	| 00338A
@@ -1886,8 +1888,8 @@ loc_00339C:
 	bcs.w	loc_0033A6	| 0033A0
 	moveq	#0x0,d1	| 0033A4
 loc_0033A6:
-	move.b	d1,(ram_1012EA-A5_BASE,a5)	| 0033A6
-	jsr	(sub_0032CE,pc)	| 0033AA
+	move.b	d1,(bPalEditField-A5_BASE,a5)	| 0033A6
+	jsr	(PalEdit_DrawFields,pc)	| 0033AA
 loc_0033AE:
 	rts	| 0033AE
 sub_0033B0:
@@ -1896,9 +1898,9 @@ sub_0033B0:
 	andi.b	#0xF0,d0	| 0033B8
 	beq.w	loc_00340E	| 0033BC
 	lea.l	(dat_040BD6).l,a3	| 0033C0
-	lea.l	(ram_1012EB-A5_BASE,a5),a4	| 0033C6
+	lea.l	(bPalEditPalette-A5_BASE,a5),a4	| 0033C6
 	moveq	#0x0,d1	| 0033CA
-	move.b	(ram_1012EA-A5_BASE,a5),d1	| 0033CC
+	move.b	(bPalEditField-A5_BASE,a5),d1	| 0033CC
 	adda.w	d1,a4	| 0033D0
 	lsr.w	#0x4,d0	| 0033D2
 	move.b	(a3,d0.w),d0	| 0033D4
@@ -1908,12 +1910,12 @@ sub_0033B0:
 	move.b	d0,(a4)	| 0033E4
 	cmpi.b	#0x1,d1	| 0033E6
 	bhi.w	loc_0033FC	| 0033EA
-	jsr	(sub_003294,pc)	| 0033EE
-	jsr	(sub_0032CE).l	| 0033F2
+	jsr	(PalEdit_ReadColour,pc)	| 0033EE
+	jsr	(PalEdit_DrawFields).l	| 0033F2
 	bra.w	loc_003406	| 0033F8
 loc_0033FC:
-	jsr	(sub_003444,pc)	| 0033FC
-	jsr	(sub_0032CE).l	| 003400
+	jsr	(PalEdit_WriteColour,pc)	| 0033FC
+	jsr	(PalEdit_DrawFields).l	| 003400
 loc_003406:
 	jsr	(sub_003410,pc)	| 003406
 	jsr	(sub_0031EC,pc)	| 00340A
@@ -1923,7 +1925,7 @@ sub_003410:
 	lea.l	(dat_040BC6).l,a3	| 003410
 	move.l	#0x735B0000,d0	| 003416
 	moveq	#0x0,d1	| 00341C
-	move.b	(ram_1012EC-A5_BASE,a5),d1	| 00341E
+	move.b	(bPalEditColour-A5_BASE,a5),d1	| 00341E
 	moveq	#0xF,d7	| 003422
 loc_003424:
 	cmp.b	d1,d7	| 003424
@@ -1936,7 +1938,8 @@ loc_00342E:
 	clr.w	d0	| 00343C
 	dbra	d7,loc_003424	| 00343E
 	rts	| 003442
-sub_003444:
+| PalEdit_WriteColour [C] palette editor: puts the colour together and writes it
+PalEdit_WriteColour:
 	lea.l	(ram_1012EF-A5_BASE,a5),a3	| 003444
 	moveq	#0x0,d0	| 003448
 	moveq	#0x0,d1	| 00344A
@@ -1956,8 +1959,8 @@ sub_003444:
 	lsr.w	#0x1,d0	| 003466
 	or.w	d0,d1	| 003468
 	jsr	(sub_00333E,pc)	| 00346A
-	move.b	(ram_1012EB-A5_BASE,a5),d4	| 00346E
-	or.b	(ram_1012EC-A5_BASE,a5),d4	| 003472
+	move.b	(bPalEditPalette-A5_BASE,a5),d4	| 00346E
+	or.b	(bPalEditColour-A5_BASE,a5),d4	| 003472
 	beq.w	loc_00347C	| 003476
 	move.w	d1,(a3)	| 00347A
 loc_00347C:
