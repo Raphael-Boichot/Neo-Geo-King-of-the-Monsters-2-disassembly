@@ -150,7 +150,7 @@
 	.equ	ram_1013CB,0x1013CB
 	.equ	ram_1013CC,0x1013CC
 	.equ	ram_1013CE,0x1013CE
-	.equ	ram_1013D2,0x1013D2
+	.equ	bBattleTimer,0x1013D2
 	.equ	ram_1013D3,0x1013D3
 	.equ	ram_1013D4,0x1013D4
 	.equ	ram_1013D6,0x1013D6
@@ -201,9 +201,9 @@
 	.equ	ram_1015DA,0x1015DA
 	.equ	ram_101DDA,0x101DDA
 	.equ	ram_1025DA,0x1025DA
-	.equ	ram_102DDA,0x102DDA
+	.equ	lBossObjects,0x102DDA
 	.equ	ram_102DDE,0x102DDE
-	.equ	ram_102DE2,0x102DE2
+	.equ	bBossCount,0x102DE2
 	.equ	sprPool0,0x102DE4
 	.equ	ram_102E64,0x102E64
 	.equ	ram_102EE4,0x102EE4

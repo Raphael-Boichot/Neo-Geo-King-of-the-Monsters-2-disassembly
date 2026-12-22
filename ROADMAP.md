@@ -40,4 +40,5 @@ I inferred, ? doubt) are defined in that repository's
 
 - [ ] M1 (Z80) rebuild and sound command map; CD driver `SOUND3.Z80`
 - [x] Unreached sprite tiles, from the tile lists of the program ([docs/unreached](docs/unreached/README.md))
-- [ ] Picture numbers never asked for; S1 and C ROM tile sheets, V samples
+- [x] Animations never played, picture numbers in no table (`docs/unreached/unused_animations.md`)
+- [ ] S1 and C ROM tile sheets, V samples

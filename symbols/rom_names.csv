@@ -61,6 +61,10 @@ addr,name,tag,note
 00621A,SpriteList_Clear,I,empties the draw order list at $1065EA
 006380,SpriteList_Build,I,sorts the active sprite blocks into the draw order list
 0064B4,SpriteList_Draw,I,VBlank part of the sprite drawing
+006B50,Sprite_UpdateAll,C,animates the 112 sprite blocks
+006B70,Sprite_Animate,C,"next frame of a block, or new action when +$4D is set"
+006C1C,Sprite_LoadFrame,C,frame of the current picture
+006C9E,Sprite_SetAction,C,"picture, speed, offset and boxes from type +$02 and action +$04"
 008136,Grapple_Reverse,I,"the held side becomes the holder"
 008660,PalFx_Upload,C,VBlank: copies the palettes changed by the effects to palette RAM
 0086AE,PalFx_Clear,C,stops the 32 palette effects
@@ -85,6 +89,7 @@ addr,name,tag,note
 0170A8,StepInit_GeonSword,C,Super Geon move 1: draws the sword
 017538,StepInit_GeonFire,C,Super Geon move 2: flames
 01C6AA,HiddenPortrait_Check,C,"item $20 + 4 x background + monster when a player in action $33 is on the spot"
+01DD90,Scenery_StatueUpdate,C,"behaviour 6: empty pedestal once a boss is there, used by the unplaced statue only"
 01ECA6,Obj_SpawnLinked,I,spawns an object of type $2E tied to object a0
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
 02AF1E,Obj_GetSpriteOrDie,C,Obj_GetSprite slot 0 of pool 2; deletes the object when it has none
@@ -121,7 +126,12 @@ addr,name,tag,note
 0549AC,FrameSizeIndex,C,"width and height to size number"
 054AAC,FrameSizeBytes,C,"bytes of one tile list per size number"
 054B80,FrameSizeData,C,"tile lists of each size number"
+054D28,PictureSpeeds,C,frames between two frames of a picture; bit 7 flag
+055358,SpriteActionTables,C,table of picture numbers by action for each of 101 sprite types
+059ED2,PictureBoxes,C,two box numbers per picture
+05B792,HitBoxes,I,boxes of 12 bytes
 05C912,BgPatches,C,"16 background parts replaced after an event"
+084000,PictureOrigins,C,x and y offset of each picture
 086000,PictureTable,C,"2048 picture numbers: start of the frame list (x 16 from PictureFrames)"
 087000,PictureOffsets,C,"x and y offset of each frame"
 0D6000,BgBlocks,C,"background blocks of 20 x 16 tiles"

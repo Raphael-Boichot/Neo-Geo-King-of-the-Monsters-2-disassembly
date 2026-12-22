@@ -24,6 +24,7 @@ if dbg and os.getenv("DEBUG_CMDS") then
   for c in (os.getenv("DEBUG_CMDS") .. "||"):gmatch("(.-)||") do if c ~= "" then dbg:command(c) end end
   dbg:command("go")
 end
+if os.getenv("ACTLOG") then dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "") .. "mame_actions.lua") end
 local inputs = dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "") .. "mame_inputs.lua")
 if os.getenv("BOT") then dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "") .. "mame_bot.lua") end
 emu.register_frame_done(function()

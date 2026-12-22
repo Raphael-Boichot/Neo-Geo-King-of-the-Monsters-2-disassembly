@@ -11,8 +11,8 @@ but read from the program instead of from MAME runs: all tile lists of this game
 | of which in background blocks that no map uses | 7 |
 | of which in no list at all | 915 |
 
-Checked against six MAME runs: attract mode, one and two random players, and the whole game with each monster (forced,
-`tools/mame_advance.lua`: every battle and bonus was opened, but only for about 35 seconds each). 17,863 tiles were displayed and none of them is in the list.
+Checked against 77 MAME runs, among them every battle fought in full with each monster, all bosses up to the ending, the versus game, the attract mode and the
+Japanese system ROM (`tools/mame_battle.lua`, [conditions](unused_animations.md)). 37,427 tile numbers were displayed and none of them is in the list.
 
 ## What is there (by eye, I)
 
@@ -34,5 +34,5 @@ Some frames mix tiles of unrelated pictures (12:76, 43:5, 50:4, 58:2): their til
 - Backgrounds are blocks of 20 x 16 tiles at `BgBlocks` (`$0D6000`), placed by two maps (`$052EDC`, `$053ADC`). Crushed ground is the same
   tile + 1. 16 parts are replaced after an event (`BgPatches`, `$05C912`).
 
-A picture number that the program defines but never asks for still counts as reached here: finding those is the next step.
+A picture number that the program defines but never asks for still counts as reached here: see [animations never played](unused_animations.md).
 The unused blocks and frames were not forced in MAME.

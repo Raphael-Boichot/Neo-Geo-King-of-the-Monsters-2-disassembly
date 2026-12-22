@@ -16,6 +16,10 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `merge_shots.py` | merges full-size MAME frames for the docs |
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
 | `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles that no list of the program refers to, and their sheets |
+| `unused_actions.py` | `make unused-actions`: animations that no MAME run displayed |
+| `mame_actions.lua` | `ACTLOG`, `ENELOG`: animations and enemy routines played during a run |
+| `mame_battle.lua` | bot that fights the battles to the end, with or without help |
+| `mame_force_action.lua` | shows chosen animations on their own monster (forced) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
 | `rom_map.py` | `make rom-map`: the byte map of the program |

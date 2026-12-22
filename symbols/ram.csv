@@ -34,8 +34,11 @@ addr,name,tag,note
 1013C4,wPadP2,C,as player 1
 1013C6,wPadChangeP2,C,as player 1
 1013C8,wPadRepeatP2,C,as player 1
+1013D2,bBattleTimer,C,"time left (BCD), shown under TIME"
 1013DA,objPlayer1,C,object block of player 1 ($100 bytes)
 1014DA,objPlayer2,C,object block of player 2 ($100 bytes)
+102DDA,lBossObjects,C,"objects of the two current bosses, negative = none"
+102DE2,bBossCount,C,number of bosses on screen
 102DE4,sprPool0,C,first $80-byte sprite block
 106F0E,wPalFxType,C,argument of PalFx_Start
 106F18,tPalFx,C,32 palette effects of 8 bytes
