@@ -24,6 +24,8 @@ pip install capstone
 | `make m1-source`, `make m1-check` | the same for the Z80 sound program, `m1/m1.asm` |
 | `make stats` / `make missed` | counts behind the status table / code that ran in MAME but was not traced |
 | `tools/mame_coverage.sh NAME kotm2 BOT=1 SEED=1 LAST=4800` | traced run into `coverage/NAME.txt` (`MAME=/usr/games/mame`) |
+| `make builds-source` | regenerate `builds/` (older revision and prototype) from the names in `symbols/`: run it after `make source` |
+| `make builds-check` | rebuild both and compare with the SHA-1 of the dumps |
 | `make relocate` | test build with every file moved by 16 bytes, in `build/reloc/roms/kotm2` |
 | `make consistency` | figures quoted in the docs, links, no SNK file tracked, fresh source |
 

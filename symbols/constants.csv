@@ -1,0 +1,7 @@
+name,value,note
+PTR_END,05CDA6,end of the used part of P1: longs of the P2 data are not taken as code pointers
+SECURITY,040728,security code of the cartridge: written for the a5 of the system ROM
+SECURITY_END,0407A2,end of the security code
+SIZE_INDEX,0549AC,FrameSizeIndex: used by the row kind `tiles` of data_layout.csv
+SIZE_BYTES,054AAC,bytes of the tile list of each size
+SIZE_DATA,054B80,FrameSizeData: address of the tile lists of each size

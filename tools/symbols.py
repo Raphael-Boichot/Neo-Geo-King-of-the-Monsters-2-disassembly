@@ -14,7 +14,8 @@ MAME (the docs say MAME when it ran), I = inferred, ? = doubt.
 import csv
 import os
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'symbols')
+# tools/port.py sets KOTM2_SYMBOLS to write the source of the older revision and of the prototype
+ROOT = os.environ.get('KOTM2_SYMBOLS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'symbols')
 
 
 NOTES = {}      # address -> (tag, note) of every loaded name
@@ -169,3 +170,26 @@ def load_comments(name):
 
 
 COMMENTS = load_comments('comments.csv')
+
+
+def load_constants(name):
+    """symbols/constants.csv: name,value,note - the few ROM addresses that the tools themselves need."""
+    with open(os.path.join(ROOT, name), newline='') as f:
+        return {r['name']: int(r['value'], 16) for r in csv.DictReader(f)}
+
+
+CONSTANTS = load_constants('constants.csv')
+
+
+def load_auto(name):
+    """auto_names.csv (other builds only, written by tools/port.py): addr,name - the automatic label (loc_ADDR...) that
+    the same place has in the retail source, so that the sources can be compared line by line."""
+    path = os.path.join(ROOT, name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline='') as f:
+        return {int(r['addr'], 16): r['name'] for r in csv.DictReader(f)}
+
+
+AUTO_NAMES = load_auto('auto_names.csv')
+AUTO_SUFFIX = os.environ.get('KOTM2_SUFFIX', '')       # end of the automatic labels that have no retail counterpart

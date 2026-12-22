@@ -484,7 +484,9 @@ def trace(rom, hints):
 COVERAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'coverage')
 
 
-def mame_addresses(cov_dir=COVERAGE_DIR):
+def mame_addresses():
+    """tools/port.py sets KOTM2_COVERAGE to the same addresses moved to another build."""
+    cov_dir = os.environ.get('KOTM2_COVERAGE') or COVERAGE_DIR
     ran = set()
     for f in sorted(glob.glob(os.path.join(cov_dir, '*.txt'))):
         ran |= {int(x, 16) for x in open(f).read().split()}

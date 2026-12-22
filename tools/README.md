@@ -35,6 +35,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_behaviour_view.lua` | pictures of single behaviours of a boss or an enemy, started by hand from a save state (`docs/enemies.md`) |
 | `mame_blockcov.lua` | fast coverage: one breakpoint per instruction, same result as the full trace, about 40 times faster |
 | `card_stage.py` | changes the battle in a memory card save (level select) |
+| `port.py` | source of the older revision and the prototype: aligns them with the retail program, moves the names, rebuilds, lists the changes (`make builds-source`) |
 | `relocate.py` | test build with every module moved by 16 bytes, to find addresses left as numbers (`make relocate`) |
 | `mame_romreads.lua` | logs every program word read as data, with the instruction that reads it |
 | `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |

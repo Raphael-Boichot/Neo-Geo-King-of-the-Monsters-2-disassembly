@@ -60,11 +60,11 @@ def swap(b):
     return bytes(b[i ^ 1] for i in range(len(b)))
 
 
-FOREIGN_A5 = 0x040728, 0x0407A2     # security code: written for the a5 of the system ROM, not of the game
+FOREIGN_A5 = S.CONSTANTS['SECURITY'], S.CONSTANTS['SECURITY_END']     # code written for the a5 of the system ROM, not of the game
 A5_BASE = 0x108000      # a5: set only by the 4 `lea $108000,a5` of the traced code (C, code read)
 A4_BASE = None
 LAST_USED = 0x0FEDB0    # first byte of the final fill of P2 (docs/intake.md)
-PTR_END = 0x05CDA6      # end of the used part of P1: longs of the P2 data are not taken as code pointers
+PTR_END = S.CONSTANTS['PTR_END']      # end of the used part of P1: longs of the P2 data are not taken as code pointers
 MIN_PTR = 0x200         # ROM pointers below the header end are not taken as labels (small numbers)
 
 # instructions whose immediate long can be the address of a routine; in and, add, sub it is a mask or a number
@@ -154,12 +154,14 @@ class Gen:
             return
         if addr in S.ROM_NAMES:
             name = S.ROM_NAMES[addr]
+        elif addr in S.AUTO_NAMES:
+            name = S.AUTO_NAMES[addr]
         elif own is not None:
-            name = ('sub_' if kind == 'call' else 'loc_') + f'{addr:06X}'
+            name = ('sub_' if kind == 'call' else 'loc_') + f'{addr:06X}' + S.AUTO_SUFFIX
         elif kind == 'table':
-            name = f'tbl_{addr:06X}'
+            name = f'tbl_{addr:06X}{S.AUTO_SUFFIX}'
         else:
-            name = f'dat_{addr:06X}'
+            name = f'dat_{addr:06X}{S.AUTO_SUFFIX}'
         self.labels[addr] = name
 
     def collect(self):
@@ -178,7 +180,7 @@ class Gen:
                           ('table' if '(pc, d' in ins.op_str else 'data'))
             for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                 v = int(mm.group(1), 16)
-                if mn in ADDRESS_MOVES and routine_ptr(t, v):
+                if mn in ADDRESS_MOVES and routine_ptr(t, v) and a not in t.hints.get('number', ()):
                     self.want(v, 'code')
                 elif a in t.hints.get('address', ()):
                     self.want(v, 'data')
@@ -277,7 +279,7 @@ class Gen:
 
         def imm(mm):
             neg, v = mm.group(1), int(mm.group(2), 16)
-            if not neg and (mn in ADDRESS_MOVES and routine_ptr(t, v) or ins.address in t.hints.get('address', ())):
+            if not neg and (mn in ADDRESS_MOVES and routine_ptr(t, v) and ins.address not in t.hints.get('number', ()) or ins.address in t.hints.get('address', ())):
                 return '#' + self.ref(v)
             if not neg and mn.endswith('.l') and v in S.BIOS_CALLS:
                 return '#' + S.BIOS_CALLS[v]

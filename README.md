@@ -10,12 +10,12 @@ dumps are in [docs/intake.md](docs/intake.md).
 
 | Level | Retail P ROMs (`039-p1.p1`, `039-p2.p2`) | Older revision, prototype | M1, S1, C, V ROMs | NGCD |
 |---|---|---|---|---|
-| L0 identical rebuild | done: `make check` gives both SHA-1s | not started | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
-| L1 every byte typed | done: code, data, free split; [pointer tables](symbols/pointers.csv) typed; all the data written as [tables and texts](symbols/data_layout.csv) | not started | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
-| L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 47,735<!--f:covered--> addresses run in 7<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (85.1<!--f:coverage_pct--> % of the traced instructions) | not started | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | partial: 1,383<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 94 names | not started |
-| L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started | not started |
-| L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | not started | not started | not started |
+| L0 identical rebuild | done: `make check` gives both SHA-1s | done: `make builds-check`, [builds/](builds/README.md) | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
+| L1 every byte typed | done: code, data, free split; [pointer tables](symbols/pointers.csv) typed; all the data written as [tables and texts](symbols/data_layout.csv) | done, from the retail tables | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
+| L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 47,735<!--f:covered--> addresses run in 7<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (85.1<!--f:coverage_pct--> % of the traced instructions) | traced (0 unresolved jumps); played in MAME but not logged | M1 partial: traced, every sound code played in MAME | not started |
+| L3 names | partial: 1,383<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 94 names | not started |
+| L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | done: same RAM names and addresses | not started | not started |
+| L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | partial: split source, not moved | not started | not started |
 | L6 understanding | partial: hidden content, enemies and bosses | not started | partial: sound codes, music, unused samples and instruments | not started |
 
 Every address that ran in MAME was already in the static trace made without the MAME logs (2026-12-22).
@@ -33,7 +33,7 @@ Findings so far:
 - [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings
 - [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place
 - [Music](docs/music.md): the format of the tunes, checked note by note in MAME, and why there is no hidden tune
-- [Prototype and older revision](docs/prototype.md): what changed before the final game
+- [Prototype and older revision](docs/prototype.md): what changed before the final game; both have their [own source](builds/README.md), with the same names and a list of every changed line
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers

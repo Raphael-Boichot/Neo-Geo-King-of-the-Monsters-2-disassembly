@@ -38,7 +38,7 @@ I inferred, ? doubt) are defined in that repository's
 ## Stage 3. Other builds
 
 - [x] Older revision (`kotm2a`) and prototype (`kotm2p`): list what changed ([docs/prototype.md](docs/prototype.md))
-- [ ] Older revision and prototype: rebuild and port the names
+- [x] Older revision and prototype: byte for byte rebuild with the names of the retail program ([builds/](builds/README.md), `make builds-source`, `make builds-check`)
 - [ ] NGCD program (`039_P1.PRG`, `039_P2.PRG`), then `039_P3.PRG`, which `IPL.TXT` does not load
 
 ## Stage 4. Sound and graphics

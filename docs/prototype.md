@@ -3,6 +3,9 @@
 The prototype (`kotm2p`) and the older revision (`kotm2a`) against the retail program (`kotm2`), compared on 2026-12-22.
 Addresses are those of the retail program, with the prototype's in brackets. Tags: C read in the code or seen in MAME, I inferred.
 
+Every changed line is in [builds/kotm2a/changes.diff](../builds/kotm2a/changes.diff) and [builds/kotm2p/changes.diff](../builds/kotm2p/changes.diff);
+both programs have their own source, with the same names ([builds/](../builds/README.md)).
+
 **In short:** the prototype is almost the final game. Its texts, sprites, samples and backgrounds are the same; only the code
 and the stage data differ. In the final game the bosses of battles 1 to 4 get help less often, Eifflelyte's second form has half
 the energy, and the hidden 1-ups need low energy.
@@ -55,6 +58,9 @@ Much closer: the stage data are the same, one picture speed differs (`$054F94`),
 - `$00A7F2`: no "continue" text from game step `$1A` on.
 - `$01177C`: the limit of the player's walk after a battle follows the scroll instead of a fixed position.
 - `$004292` and `$01D678`: special cases for the hide-out (background 6) and Famardy.
+- `$0025E4`: when no player is left, the older revision skips `sub_002A98` for that step.
+- `$001784` to `$001D98`: retail also clears `bBossFight` when a game starts, and freezes the action during the game over.
+- `Fx_0D_Init` (`$02048C`): retail sets the timer again.
 
 The prototype has none of the other changes either, so the order is prototype, older revision, retail (I).
 

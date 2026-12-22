@@ -26,6 +26,7 @@ Checks (one report line each)
   makefile  the P ROM SHA-1 that the Makefile checks is the one the docs quote
   source    (--roundtrip) tools/gen_source.py regenerates src/ identically into a temporary folder,
             and `make check` rebuilds 039-p1.p1 and 039-p2.p2 byte for byte
+  builds    (--roundtrip) the same for the older revision and the prototype (tools/port.py, builds/)
 
 Add a tag when a doc starts quoting a new figure, and a fact here when the figure is new: the point is
 that a changed count fails here instead of staying stale in three files.
@@ -101,6 +102,10 @@ for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv'))
             bad('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
         else:
             ok('symbols', f'{path}: {len(rows)} rows')
+        continue
+    if path == 'symbols/constants.csv':
+        if any(list(r) != ['name', 'value', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['value'] or '') for r in rows):
+            bad('symbols', f'{path}: columns or value')
         continue
     if path in LAYOUTS:
         key, cols = LAYOUTS[path]
@@ -356,6 +361,26 @@ if A.roundtrip:
             bad('source', 'make check: ' + (r.stdout + r.stderr)[-300:])
         else:
             ok('source', r.stdout.strip().splitlines()[-1])
+        # builds/: made from src/ and symbols/ by tools/port.py
+        if os.path.exists('roms/mvs/kotm2a') and os.path.exists('roms/mvs/kotm2p'):
+            with tempfile.TemporaryDirectory() as tmp:
+                sets = ('kotm2a', 'kotm2p')
+                runs = [subprocess.Popen([sys.executable, 'tools/port.py', n, os.path.join(tmp, n)], stdout=subprocess.DEVNULL,
+                                         stderr=subprocess.PIPE, text=True) for n in sets]
+                for n, r in zip(sets, runs):
+                    err = r.communicate()[1]
+                    old = {os.path.relpath(x, f'builds/{n}') for x in glob.glob(f'builds/{n}/**/*.*', recursive=True) if os.path.isfile(x)}
+                    new = {os.path.relpath(x, f'{tmp}/{n}') for x in glob.glob(f'{tmp}/{n}/**/*.*', recursive=True) if os.path.isfile(x)}
+                    diff = (old ^ new) | {x for x in old & new if not filecmp.cmp(f'builds/{n}/{x}', f'{tmp}/{n}/{x}', shallow=False)}
+                    if r.returncode or diff:
+                        bad('builds', f'builds/{n} is not what port.py writes (make builds-source): ' + (err[-300:] or ', '.join(sorted(diff))))
+                    else:
+                        ok('builds', f'builds/{n} is fresh')
+        r = subprocess.run(['make', '-s', 'builds-check'], capture_output=True, text=True)
+        if r.returncode or r.stdout.count('OK') != 4:
+            bad('builds', 'make builds-check: ' + (r.stdout + r.stderr)[-300:])
+        else:
+            ok('builds', 'both rebuild the dumps')
 
 print(f'\n{len(FAIL)} failed, {len(WARN)} warnings' + ('' if HAVE_ROM else ' (no ROM: ROM checks skipped)'))
 sys.exit(1 if FAIL else 0)

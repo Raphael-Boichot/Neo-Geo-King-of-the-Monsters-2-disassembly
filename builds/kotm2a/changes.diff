@@ -1,0 +1,247 @@
+Retail program (-) to older revision (+), without comments: made by tools/port.py from src/ and builds/kotm2a/src/
+--- src/bonus_story.s
++++ builds/kotm2a/src/bonus_story.s
+@@ -859,10 +859,10 @@
+ 	beq.w	loc_00BFD2
+ 	tst.b	(objPlayer1-A5_BASE,a5)
+-	beq.w	loc_00C016
++	beq.w	loc_00C01C
+ loc_00BFD2:
+ 	tst.b	(bStateP2-A5_BASE,a5)
+ 	beq.w	loc_00BFE2
+ 	tst.b	(objPlayer2-A5_BASE,a5)
+-	beq.w	loc_00C016
++	beq.w	loc_00C01C
+ loc_00BFE2:
+ 	clr.b	(bFreeze-A5_BASE,a5)
+--- src/data_objects.s
++++ builds/kotm2a/src/data_objects.s
+@@ -4614,5 +4614,5 @@
+ 	dc.b	0x82,0x83,0x02,0x7F,0x01,0x03,0x03,0x03,0x03,0x03,0x03,0x03,0x03,0x7F,0x7F,0x7F
+ 	dc.b	0x7F,0x7F,0x7F,0x7F,0x7F,0x7F,0x7F,0x7F,0x7F,0x7F,0x08,0x0A,0x7F,0x7F,0x7F,0x7F
+-	dc.b	0x7F,0x7F,0x7F,0x7F,0x81,0x03,0x03,0x03,0x03,0x02,0x01,0x01,0x81,0x0B,0x08,0x05
++	dc.b	0x7F,0x7F,0x7F,0x7F,0x81,0x03,0x03,0x03,0x03,0x02,0x01,0x01,0x01,0x0B,0x08,0x05
+ 	dc.b	0x06,0x09,0x09,0x02,0x07,0x0C,0x0A,0x0A,0x01,0x0C,0x0A,0x0A,0x7F,0x01,0x0A,0x83
+ 	dc.b	0x02,0x02,0x02,0x0A,0x04,0x01,0x01,0x01,0x01,0x01,0x01,0x30,0x08,0x07,0x0C,0x02
+--- src/engine.s
++++ builds/kotm2a/src/engine.s
+@@ -679,11 +679,4 @@
+ 	cmpi.b	#0x1,(bBossCount-A5_BASE,a5)
+ 	bne.w	loc_004312
+-	cmpi.w	#0x6,(wBackground-A5_BASE,a5)
+-	beq.w	loc_0042B0
+-	cmpi.b	#0x5,0x2(a1)
+-	beq.w	loc_004312
+-	cmpi.b	#0x7,0x2(a1)
+-	beq.w	loc_004312
+-loc_0042B0:
+ 	clr.b	(bFinalBoss-A5_BASE,a5)
+ 	jsr	(sub_005FF0).l
+@@ -695,7 +688,15 @@
+ 	bne.w	loc_0042DE
+ 	cmpi.b	#0x9,0x2(a1)
+-	beq.w	loc_004312
++	beq.w	loc_0042D6a
+ 	jsr	(Music_PlayStage,pc)
++	bra.w	loc_0042D6a
+ loc_0042DE:
++	cmpi.b	#0x5,0x2(a1)
++	beq.w	loc_004312
++	cmpi.b	#0x7,0x2(a1)
++	beq.w	loc_004312
++loc_0042D6a:
++	cmpi.b	#0x9,0x2(a1)
++	beq.w	loc_004312
+ 	move.w	#0x41,(wTextTask-A5_BASE,a5)
+ 	jsr	(TextTask_Start).l
+--- src/game.s
++++ builds/kotm2a/src/game.s
+@@ -149,5 +149,4 @@
+ 	clr.w	(wEmptyTimer-A5_BASE,a5)
+ 	clr.b	(bHiddenItemReady-A5_BASE,a5)
+-	clr.b	(bBossFight-A5_BASE,a5)
+ 	move.b	#0xFF,(bFreeze-A5_BASE,a5)
+ 	move.b	#0x7,(bAutoAnimSpeed-A5_BASE,a5)
+@@ -245,5 +244,4 @@
+ 	rts
+ GameStep_GameOverSetup:
+-	move.b	#0xF,(bFreeze-A5_BASE,a5)
+ 	tst.b	(bVersusMode-A5_BASE,a5)
+ 	bne.w	loc_001B68
+@@ -392,5 +390,4 @@
+ 	beq.w	loc_001EA0
+ loc_001D94:
+-	clr.b	(bFreeze-A5_BASE,a5)
+ 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)
+ 	jsr	(LSP_1ST).l
+@@ -939,4 +936,7 @@
+ 	addq.w	#0x1,(wSubStep-A5_BASE,a5)
+ loc_0025E4:
++	move.b	(objPlayer1-A5_BASE,a5),d0
++	or.b	(objPlayer2-A5_BASE,a5),d0
++	beq.w	loc_0025E8
+ 	jsr	(sub_002A98,pc)
+ loc_0025E8:
+--- src/palette_text.s
++++ builds/kotm2a/src/palette_text.s
+@@ -2590,6 +2590,4 @@
+ 	move.b	#0xF,0x8(a0)
+ loc_00A7F2:
+-	cmpi.w	#0x1A,(wStep-A5_BASE,a5)
+-	bcc.w	loc_00A832
+ 	btst.b	#0x4,0x5(a3)
+ 	bne.w	loc_00A80E
+--- src/player.s
++++ builds/kotm2a/src/player.s
+@@ -2725,8 +2725,7 @@
+ 	tst.b	(bVersusMode-A5_BASE,a5)
+ 	bne.w	loc_01179E
+-	cmpi.b	#0x0,(bBossFight-A5_BASE,a5)
+-	ble.w	loc_01179E
+-	move.w	#0x2F8,d0
+-	add.w	(wBossX-A5_BASE,a5),d0
++	tst.b	(bBossFight-A5_BASE,a5)
++	bmi.w	loc_01179E
++	move.w	#0x6B8,d0
+ 	cmp.w	0xA(a0),d0
+ 	bge.w	loc_01179E
+@@ -4679,5 +4678,5 @@
+ 	jsr	(Player_AllocSpriteForced).l
+ 	clr.b	0x3(a2)
+-	cmpi.w	#0x3C,0x4(a1)
++	move.w	#0x3C,0x4(a1)
+ 	bne.w	loc_013244
+ 	move.b	#0xAB,0x3(a2)
+@@ -4697,5 +4696,5 @@
+ 	jsr	(Player_AllocSpriteForced).l
+ 	clr.b	0x3(a2)
+-	cmpi.w	#0x3C,0x4(a1)
++	move.w	#0x3C,0x4(a1)
+ 	bne.w	loc_013288
+ 	move.b	#0xAB,0x3(a2)
+--- src/scenery.s
++++ builds/kotm2a/src/scenery.s
+@@ -1746,30 +1746,7 @@
+ 	jsr	(Obj_GetSprite).l
+ 	tst.w	d0
+-	bne.w	loc_01D6B8
++	bne.w	loc_01D706
+ 	tst.w	0x4(a1)
+ 	bne.w	loc_01D6EA
+-	cmpi.w	#0x6,(wBackground-A5_BASE,a5)
+-	bne.w	loc_01D6C8
+-	tst.w	(lBossObjects-A5_BASE,a5)
+-	bmi.w	loc_01D692
+-	movea.l	(lBossObjects-A5_BASE,a5),a3
+-	bra.w	loc_01D69E
+-loc_01D692:
+-	tst.w	(lBossObject2-A5_BASE,a5)
+-	bmi.w	loc_01D6C8
+-	movea.l	(lBossObject2-A5_BASE,a5),a3
+-loc_01D69E:
+-	tst.b	(0.w,a3)
+-	beq.w	loc_01D6C8
+-	cmpi.b	#0x9,0x2(a3)
+-	bne.w	loc_01D6C8
+-	tst.b	0x59(a3)
+-	beq.w	loc_01D6C8
+-loc_01D6B8:
+-	moveq	#0x3,d0
+-	jsr	(Obj_FreeSprites).l
+-	clr.b	(0.w,a0)
+-	bra.w	loc_01D706
+-loc_01D6C8:
+ 	subq.w	#0x1,0x70(a0)
+ 	bgt.w	loc_01D706
+@@ -5017,6 +4994,4 @@
+ Fx_0D_Init:
+ 	clr.w	0x7E(a0)
+-	jsr	(sub_005FF0).l
+-	jsr	(Timer_Reset).l
+ 	move.w	#0x41,(wTextTask-A5_BASE,a5)
+ 	jsr	(TextTask_Start).l
+@@ -5887,7 +5862,7 @@
+ 	rts
+ HitReaction_02_Run:
++	tst.b	0x30(a0)
++	bmi.w	loc_021150
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_02115C
+ 	cmpi.w	#0xF000,0x2A(a1)
+ 	bcc.w	loc_021150
+@@ -5898,5 +5873,4 @@
+ 	move.w	#0xFFFF,0x28(a1)
+ 	move.w	#0xFFFF,0x2A(a1)
+-loc_02115C:
+ 	clr.b	0x4C(a0)
+ 	move.b	#0xFF,0x4D(a0)
+@@ -5905,6 +5879,4 @@
+ HitReaction_03_Init:
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_0211AC
+ 	move.w	#0x1,0x4(a1)
+ 	move.b	#0xFF,0x4D(a1)
+@@ -5917,14 +5889,10 @@
+ 	move.l	0x12(a0),0x24(a1)
+ 	move.l	0x12(a0),0x1E(a0)
+-loc_0211AC:
+ 	clr.b	0x51(a0)
+ 	rts
+ HitReaction_03_Run:
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_0211C8
+ 	bset.b	#0x1,0x49(a1)
+ 	clr.w	0x7A(a0)
+-loc_0211C8:
+ 	clr.b	0x4C(a0)
+ 	move.b	#0xFF,0x4D(a0)
+@@ -5935,9 +5903,6 @@
+ HitReaction_04_Run:
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_0211F4
+ 	bset.b	#0x1,0x49(a1)
+ 	move.w	#0x1,0x7A(a0)
+-loc_0211F4:
+ 	clr.b	0x4C(a0)
+ 	move.b	#0xFF,0x4D(a0)
+@@ -5948,9 +5913,6 @@
+ HitReaction_05_Run:
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_021220
+ 	bset.b	#0x1,0x49(a1)
+ 	move.w	#0x2,0x7A(a0)
+-loc_021220:
+ 	clr.b	0x4C(a0)
+ 	move.b	#0xFF,0x4D(a0)
+@@ -5961,9 +5923,6 @@
+ HitReaction_06_Run:
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_02124C
+ 	bset.b	#0x1,0x49(a1)
+ 	move.w	#0x3,0x7A(a0)
+-loc_02124C:
+ 	clr.b	0x4C(a0)
+ 	move.b	#0xFF,0x4D(a0)
+@@ -5974,9 +5933,6 @@
+ HitReaction_07_Run:
+ 	jsr	(Obj_GetSpriteOrDie).l
+-	tst.w	d0
+-	bne.w	loc_021278
+ 	bset.b	#0x1,0x49(a1)
+ 	move.w	#0x4,0x7A(a0)
+-loc_021278:
+ 	clr.b	0x4C(a0)
+ 	move.b	#0xFF,0x4D(a0)
+@@ -6075,5 +6031,5 @@
+ 	jsr	(sub_021668).l
+ 	move.w	#0x313,0xA(a0)
+-	move.w	#0x4E,0xE(a0)
++	move.w	#0x4F,0xE(a0)
+ 	clr.b	0x51(a0)
+ 	rts

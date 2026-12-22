@@ -12,12 +12,15 @@ index  records per line, `@` first number: writes `#n` (hexadecimal) at the end 
 import csv
 import os
 
-PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'symbols', 'data_layout.csv')
+import symbols as S
+
+PATH = os.path.join(S.ROOT, 'data_layout.csv')
 SIZES = {'t': 1, 'b': 1, 'B': 1, 'w': 2, 'W': 2, 'l': 4}        # t: a character
 SCRIPT = (('end', 0), ('next line', 0), ('speed', 1), ('palette', 1), ('position', 2), ('sound', 2), ('clear the row', 0),
           ('draw the row', 0), ('change the letter size', 0), ('column', 1))  # name and argument bytes of each command, table_text_commands
 ARGUMENT = (0xFFFC, 0xFFFB)                                     # commands of the enemy lists followed by a word
-SIZE_INDEX, SIZE_BYTES, SIZE_DATA, SIZE_COUNT = 0x0549AC, 0x054AAC, 0x054B80, 106
+SIZE_INDEX, SIZE_BYTES, SIZE_DATA = (S.CONSTANTS[n] for n in ('SIZE_INDEX', 'SIZE_BYTES', 'SIZE_DATA'))
+SIZE_COUNT = 106
 
 
 def cells(text):
