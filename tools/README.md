@@ -1,0 +1,15 @@
+# Tools
+
+Adapted from the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly) (commit `5de5e83`),
+itself adapted from the SP-S2 BIOS disassembly (same author).
+
+| Tool | What it does |
+|---|---|
+| `romtool.py` | swap MAME order and 68000 order, check a SHA-1 |
+| `trace.py`, `hints.txt` | recursive-descent tracer and its hand corrections |
+| `gen_source.py`, `symbols.py` | write `src/` from the trace and the names, until the rebuild is identical |
+| `stats.py`, `missed.py`, `ram_access.py` | counts, untraced code seen in MAME, work RAM accesses |
+| `check_repo_consistency.py`, `hooks/pre-push` | checks before a push (`git config core.hooksPath tools/hooks`) |
+| `mame_coverage.sh`, `mame_trace.lua`, `mame_run.lua`, `mame_inputs.lua` | traced and fast MAME runs |
+| `mame_bot.lua` | `BOT=1`: seeded random player, `P2=1` for two players |
+| `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

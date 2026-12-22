@@ -1,0 +1,69 @@
+# King of the Monsters 2 disassembly (MVS / AES, then Neo Geo CD)
+# Put your own dumps in roms/ (git-ignored):
+#   roms/mvs/039-*.*          the MAME `kotm2` set, unzipped
+#   roms/mvs/kotm2a/, kotm2p/ the older revision and the prototype (MAME `kotm2a`, `kotm2p`)
+#   roms/ngcd/track01.bin     the data track of the CD image (MODE1/2352)
+PY ?= python3
+
+all: check
+
+# SHA-1 of every input file (roms.sha1)
+roms-check:
+	sha1sum -c roms.sha1
+
+# extract the files of the CD data track to build/ngcd/files and check them against ngcd/files.csv
+ngcd-files: roms/ngcd/track01.bin
+	$(PY) tools/ngcd_extract.py $< build/ngcd/files build/ngcd/files.csv
+	diff ngcd/files.csv build/ngcd/files.csv && echo "OK ngcd files"
+
+# ---------------------------------------------------------------- P ROMs (68000)
+AS := m68k-linux-gnu-as -m68000 --register-prefix-optional
+LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
+P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
+P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
+
+.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency
+
+# figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
+consistency: build/prom.mame
+	$(PY) tools/check_repo_consistency.py --roundtrip
+
+# source -> 1 MB image -> MAME order -> the two 512 KB P ROMs, compared with the SHA-1s of the dumps
+check: build/039-p1.p1 build/039-p2.p2
+	$(PY) tools/romtool.py check build/039-p1.p1 $(P1_SHA1)
+	$(PY) tools/romtool.py check build/039-p2.p2 $(P2_SHA1)
+
+build/p1.o: $(wildcard src/*.s src/*.inc)
+	@mkdir -p build
+	$(AS) -I src -al=build/p1.lst -o $@ src/p1.s
+
+build/p1.bin: build/p1.o
+	$(LD) -o $@ $<
+
+# MAME order (16-bit words byte-swapped), then P1 = first half, P2 = second half
+build/rebuilt.mame: build/p1.bin
+	$(PY) tools/romtool.py swap $< $@
+
+build/039-p1.p1: build/rebuilt.mame
+	head -c 524288 $< > $@
+
+build/039-p2.p2: build/rebuilt.mame
+	tail -c +524289 $< > $@
+
+# the two dumps joined: input of the tracer and the generator
+build/prom.mame: roms/mvs/039-p1.p1 roms/mvs/039-p2.p2
+	@mkdir -p build
+	cat $^ > $@
+
+# regenerate src/ from the dumps (OVERWRITES src/): trace, labels, assemble-compare loop
+source: build/prom.mame
+	$(PY) tools/gen_source.py $< src tools/hints.txt
+
+stats: build/prom.mame
+	$(PY) tools/stats.py $< src coverage
+
+missed: build/prom.mame
+	$(PY) tools/missed.py $< coverage
+
+ram-access:
+	$(PY) tools/ram_access.py src/p1.s build/ram_access.csv build/ram_map.csv

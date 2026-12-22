@@ -1,0 +1,39 @@
+# Roadmap
+
+Game: King of the Monsters 2 - The Next Thing (SNK 1992, NGH 039, MAME `kotm2`). Same order as the
+[Sengoku 2 roadmap](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/blob/main/ROADMAP.md): cartridge
+first, then the CD. Levels L0-L6 and evidence tags (C read in code or seen in MAME, W public reference,
+I inferred, ? doubt) are defined in that repository's
+[SKILL.md](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/blob/main/SKILL.md).
+
+## Stage 0. Intake: done (2026-12-22)
+
+- [x] Dumps identified against MAME's list ([docs/intake.md](docs/intake.md), `roms.sha1`)
+- [x] CD data track extracted (`make ngcd-files`, `ngcd/files.csv`)
+- [x] Tools copied from Sengoku 2 and adapted
+
+## Stage 1. Retail P ROMs: rebuild and trace (L0-L2)
+
+- [x] L0: `make source` + `make check` rebuild `039-p1.p1` and `039-p2.p2` byte for byte
+- [x] Static trace: 0<!--f:unresolved--> unresolved computed jumps out of 68<!--f:computed_jumps-->;
+      91<!--f:speculative--> speculative entries (code that follows a routine end but that nothing found so far
+      refers to) and 399<!--f:raw_words--> instructions kept as raw words (GNU as encodes them differently)
+- [x] First MAME coverage: attract mode and two bot games
+- [ ] Coverage of the later stages, bosses and ending (search bot, as for Sengoku 2)
+- [ ] Decide which speculative entries are really dead code
+
+## Stage 2. Retail names, RAM map, editable tree (L3-L5)
+
+- [ ] Screen modes (table at `$0004D8`), VBlank, tasks and objects, then players and enemies
+- [ ] Work RAM map from `make ram-access`, object fields, soft DIPs
+- [ ] Data typed by its reader; P ROM byte map
+
+## Stage 3. Other builds
+
+- [ ] Older revision (`kotm2a`) and prototype (`kotm2p`): rebuild, port the names, list what changed
+- [ ] NGCD program (`039_P1.PRG`, `039_P2.PRG`), then `039_P3.PRG`, which `IPL.TXT` does not load
+
+## Stage 4. Sound and graphics
+
+- [ ] M1 (Z80) rebuild and sound command map; CD driver `SOUND3.Z80`
+- [ ] S1 and C ROM tile sheets, V samples, unreached tiles, hidden content and debug switches

@@ -1,0 +1,62 @@
+addr,name,tag,note
+10FD80,BIOS_SYSTEM_MODE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD82,BIOS_MVS_FLAG,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD83,BIOS_COUNTRY_CODE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD84,BIOS_GAME_DIP,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD94,BIOS_P1STATUS,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD95,BIOS_P1PREVIOUS,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD96,BIOS_P1CURRENT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD97,BIOS_P1CHANGE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD98,BIOS_P1REPEAT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD99,BIOS_P1TIMER,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD9A,BIOS_P2STATUS,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD9B,BIOS_P2PREVIOUS,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD9C,BIOS_P2CURRENT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD9D,BIOS_P2CHANGE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD9E,BIOS_P2REPEAT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD9F,BIOS_P2TIMER,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDAC,BIOS_STATCURNT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDAD,BIOS_STATCHANGE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDAE,BIOS_USER_REQUEST,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDAF,BIOS_USER_MODE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDB4,BIOS_START_FLAG,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDBE,BIOS_MESS_POINT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDC2,BIOS_MESS_BUSY,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDC4,BIOS_CRDF,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDC6,BIOS_CRDRESULT,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDC8,BIOS_CRDPTR,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDCC,BIOS_CRDSIZE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDCE,BIOS_CRDNGH,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD0,BIOS_CRDFILE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD2,BIOS_YEAR,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD3,BIOS_MONTH,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD4,BIOS_DAY,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD5,BIOS_WEEKDAY,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD6,BIOS_HOUR,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD7,BIOS_MINUTE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDD8,BIOS_SECOND,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FDDA,BIOS_SELECT_TIMER,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FE80,BIOS_DEVMODE,W,NeoGeoDev wiki 68k ASM defines / BIOS RAM locations
+10FD81,BIOS_SYSRET_STATUS,W,"NeoGeoDev wiki BIOS RAM locations: function code that SYSTEM_RETURN runs (0-6, SystemReturnModes); the low byte of the word BIOS_SYSTEM_MODE"
+10FEE4,BIOS_INT1_FRAME_COUNTER,W,NeoGeoDev wiki BIOS RAM locations: frame counter of SystemInt1
+10FEE3,BIOS_INT1_SKIP,W,"NeoGeoDev wiki BIOS RAM locations: when non-zero, SystemInt1 only does the calendar check"
+10FE88,BIOS_FRAME_COUNTER,W,NeoGeoDev wiki BIOS RAM locations: long incremented by every SystemIo call
+10FDDB,BIOS_COMPULSION_FRAME_TIMER,W,NeoGeoDev wiki BIOS RAM locations: frame countdown (59) of the start compulsion; BIOS_SELECT_TIMER counts the seconds
+10FDB0,BIOS_CREDIT_DEC1,W,"NeoGeoDev wiki CREDIT_CHECK / BIOS RAM locations: credits asked for player 1, cleared by CREDIT_CHECK when not enough"
+10FDB1,BIOS_CREDIT_DEC2,W,NeoGeoDev wiki CREDIT_CHECK: credits asked for player 2 (reached as 1(a0) from BIOS_CREDIT_DEC1)
+10FEDD,BIOS_STATCHANGE_RAW,W,"NeoGeoDev wiki BIOS RAM locations: Select and Start of P1-P4, positive logic (bit 0 Start P1, bit 1 Select P1, ...)"
+10FDA0,BIOS_P3STATUS,W,"NeoGeoDev wiki BIOS RAM locations (P3 block, $10FDA0-$10FDA5); ControllerSetup writes it. With a mahjong controller on P1 (BIOS_P1STATUS 3), WaitFrameGetP1 reads its extra key rows from this block"
+10FDA1,BIOS_P3PREVIOUS,W,NeoGeoDev wiki BIOS RAM locations (P3 block); WaitFrameGetP1 reads it for a P1 mahjong controller
+10FDA2,BIOS_P3CURRENT,W,NeoGeoDev wiki BIOS RAM locations (P3 block); WaitFrameGetP1 writes it for a P1 mahjong controller
+10FDA6,BIOS_P4STATUS,W,"NeoGeoDev wiki BIOS RAM locations (P4 block, $10FDA6-$10FDAB); ControllerSetup writes it"
+10FDB2,BIOS_CREDIT_DEC3,W,NeoGeoDev wiki BIOS RAM locations: credits asked for player 3 (CreditCheck)
+10FDB6,BIOS_PLAYER_MOD1,W,"NeoGeoDev wiki BIOS RAM locations: player 1 status set by the game (0 never played, 1 playing, 2 continue shown, 3 game over); PlayTimeCount copies MOD1-4 to PlayerModPrevious each frame"
+10FDC5,BIOS_CARD_MODE,W,"NeoGeoDev wiki BIOS RAM locations (""internal use?""): CardErrorFull keeps the CARD function in it and CardRestoreRequest puts it back in BIOS_CRDF; CardErrorNotFormatted reads and writes it"
+10FDCF,BIOS_CRDNGH_LO,W,low byte of BIOS_CRDNGH (NGH number); the directory search compares the two bytes one by one
+10FE8A,BIOS_FRAME_COUNTER_LO,W,low word of BIOS_FRAME_COUNTER (SoundSlotSwitch times its wait with it)
+10FE8B,BIOS_FRAME_COUNTER_LSB,W,"lowest byte of BIOS_FRAME_COUNTER: bit 0 picks which LED counter SystemIoMvs refreshes, bit 6 paces the I/O check"
+10FEBF,BIOS_BRAM_USED,W,"NeoGeoDev wiki BIOS RAM locations: 1 while the system ROM is using backup RAM (unlocked), 0 otherwise"
+10FEC5,BIOS_TITLE_MODE,W,NeoGeoDev wiki BIOS RAM locations: set to 1 by newer games in their USER title command; CheckSettingMode and DemoEndCheck test it
+10FEDC,BIOS_STATCURNT_RAW,W,NeoGeoDev wiki BIOS RAM locations: START and SELECT bits of every player (positive logic); ReadControllers writes it
+10FEE1,BIOS_FRAME_SKIP,W,NeoGeoDev wiki BIOS RAM locations: frames to skip in the demo-end / start check; decremented by SystemIo
+10FDB7,BIOS_PLAYER_MOD2,W,"NeoGeoDev wiki BIOS RAM locations: player 2 status set by the game"
