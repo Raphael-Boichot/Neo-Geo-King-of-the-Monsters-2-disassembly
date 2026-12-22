@@ -30,6 +30,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_picture_view.lua` | shows any picture in the hidden sprite viewer (forced) |
 | `mame_type_view.lua`, `type_sheets.py` | every action of a type in the hidden viewer (forced), and the sheets of [docs/characters.md](../docs/characters.md) |
 | `mame_unibios_guide.lua` | plays a list of buttons on the AES driver with the Universe BIOS 4.0, menus included ([docs/unibios_guide.md](../docs/unibios_guide.md)) |
+| `save_states.sh`, `mame_save_states.lua`, `mame_state_check.lua` | save states at every battle for one and two players, and their check ([docs/save_states.md](../docs/save_states.md)) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
 | `compare_builds.py` | `make compare-builds`: enemy delays, places and items that the older revision and the prototype have different |

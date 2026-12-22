@@ -61,7 +61,8 @@ Same method as in Sengoku 2. For each routine tagged I:
 Result on 2026-12-22: 80 names went from I to C. 63 routines had already run and 16 tables were checked by their readers (one of them only in a forced run). Reading the code again corrected 6 names and the notes
 of 6 more. One routine had to be forced. No routine is left that nothing reaches, apart from the known [dead code](docs/dead_code.md).
 
-**Running it:** `mame kotm2 … -debug -debugger none -state_directory DIR -autoboot_script tools/mame_force.lua`, with a save state taken in a boss battle. About 30 s for
+**Running it:** `mame kotm2 … -debug -debugger none -state_directory DIR -autoboot_script tools/mame_force.lua`, with a save state taken in a boss battle
+(`tools/save_states.sh` makes one for every battle, [docs/save_states.md](docs/save_states.md)). About 30 s for
 1,500 frames. The variables are listed at the top of the script.
 
 Recipes:

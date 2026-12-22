@@ -10,7 +10,7 @@ kept up to date after every verification pass. Of the 40,639 sprite tiles that a
 
 The [character sheets](../characters.md) (44 types filmed in the hidden viewer) added nothing to either list.
 
-All the others were displayed in 130 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
+All the others were displayed in 161 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
 every battle fought in full with each monster, one and two players, all bosses, both endings, the versus game, the attract mode and the Japanese system ROM.
 
 ### Never seen (C)
@@ -28,7 +28,7 @@ The first three lines (1,458 tiles) cannot appear without a change of the ROM, s
 
 - **A skipped first frame**: a picture whose speed is 1 goes to its second frame before the first one is drawn (`Sprite_Animate`, `$006B70`). Pictures `$19F`, `$334` and `$335`
   start with a frame that nothing else shows, so its 8 tiles never appear, although the pictures play in every battle.
-- **Ground crushed twice**: crushed ground is the same tile + 1. Once in 130 runs, a tile was crushed again and became tile + 2 (`$00D76`), which no list holds.
+- **Ground crushed twice**: crushed ground is the same tile + 1. Once in 161 runs, a tile was crushed again and became tile + 2 (`$00D76`), which no list holds.
   `Bg_QueueCrush` (`$0054B2`) only looks for the same place in the short queue of changes not yet drawn (I for the cause).
 
 ### Seen only in forced runs (C, forced)

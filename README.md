@@ -72,6 +72,7 @@ More pages on this game:
 - [Music](docs/music.md): the format of the tunes, checked note by note in MAME, and why there is no hidden tune
 - [Prototype and older revision](docs/prototype.md): what changed before the final game; both have their [own source](builds/README.md), with the same names and a list of every changed line
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
+- [Save states](docs/save_states.md): a script that makes one at every battle and boss, for one and two players
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers
 - [How the picture is made](docs/drawing.md): sprites, backgrounds, camera, and the ground: lava, sand pits, high ground
