@@ -180,8 +180,7 @@ def facts():
     for k, parts in areas.items():
         here = [(a, t) for a, t in rows if any(lo <= a < hi for lo, hi in parts)]
         F[f'tag_{k}_c'] = sum(t == 'C' for _, t in here)
-        F[f'tag_{k}_i'] = sum(t in 'WI' for _, t in here)
-        F[f'tag_{k}_q'] = sum(t == '?' for _, t in here)
+        F[f'tag_{k}_i'] = sum(t != 'C' for _, t in here)
         F[f'tag_{k}_n'] = len(here)
         F[f'tag_{k}_r'] = sum(f'{a:06X}' in seen for a, _ in here)
     lists = [open(f'docs/unreached/{n}.csv').read().split('\n')[1:-1] for n in ('unreached_labels', 'forced_only')]

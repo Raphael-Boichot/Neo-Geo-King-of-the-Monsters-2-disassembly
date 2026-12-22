@@ -44,4 +44,4 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |
 | `mame_music_log.lua` | plays one tune alone and logs each note that reaches the YM2610, for `music.py --compare` |
 | `rom_map.py` | `make rom-map`: the byte map of the program |
-| `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (`make ngcd-files`, `make spr-map`) |
+| `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

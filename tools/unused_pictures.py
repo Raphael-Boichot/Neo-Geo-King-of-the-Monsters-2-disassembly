@@ -4,7 +4,7 @@
 Usage: unused_pictures.py PROGRAM_IN_68000_ORDER OUT_DIR   (run from the repository root; make unused-pictures)
 A sprite only shows the pictures of the lists behind SpriteActionTables (Sprite_SetAction, $006C9E, is the only place that loads them).
 Writes unused_pictures.csv (every such picture, with the pictures just before and after it that are used, and the number of tiles that nothing
-else shows) and unused/unused_pictures_N.png: the frames that no used picture shows, in the ROM palettes.
+else shows) and unused_pictures.png: the frames that no used picture shows, in the ROM palettes.
 """
 import csv
 import os
@@ -58,13 +58,12 @@ def main(src, out):
         near = [next((q for q in r if q in owner), None) for r in (range(p, -1, -1), range(p, PICTURES))]
         rows.append([f'{p:03X}', len(mine), len(own), len(fresh)] + ['' if q is None else f'{owner[q]:02X}' for q in near])
         drawn += [(f'${p:X}' if i == 0 else f'.{i}', U.draw_frame(rom, pix, at(*x[:2]), x[2:], set())) for i, x in enumerate(own)]
-    os.makedirs(f'{out}/unused', exist_ok=True)
     with open(f'{out}/unused_pictures.csv', 'w', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['picture', 'frames', 'frames_of_its_own', 'tiles_of_its_own', 'type_before', 'type_after'])
         w.writerows(rows)
-    for i in range(U.sheets(drawn, f'{out}/unused/unused_pictures')):
-        print(f'{out}/unused/unused_pictures_{i + 1}.png')
+    for i in range(U.sheets(drawn, f'{out}/unused_pictures')):
+        print(f'{out}/unused_pictures_{i + 1}.png')
     print(f'{len(rows)} pictures that no action asks for, {sum(r[2] > 0 for r in rows)} with frames of their own ({len(drawn)}), {len(new)} tiles')
 
 

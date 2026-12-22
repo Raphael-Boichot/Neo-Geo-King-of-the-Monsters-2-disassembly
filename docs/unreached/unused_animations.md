@@ -71,7 +71,7 @@ These can still turn up in a situation that the runs did not reach. Only the sta
 
 ## Pictures in no table
 
-![Pictures in no table](unused/pictures_in_no_table.png)
+![Pictures in no table](pictures_in_no_table.png)
 
 The game only finds a picture through the tables above. 362 defined picture numbers are in none of them. Most repeat frames used elsewhere; the sheet shows
 the frames that nothing else uses, drawn from the ROM: poses of Lavicus and Huge Frogger, red helicopters, an explosion in sequence, a wall of water.

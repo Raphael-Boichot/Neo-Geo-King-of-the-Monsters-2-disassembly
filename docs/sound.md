@@ -5,6 +5,22 @@ blocked and each code was sent alone after a reset (`$07`), while every write to
 so the effects were played twice in different orders and only the samples common to both runs were kept. Full list:
 [sound_commands.csv](sound_commands.csv).
 
+## Never played
+
+- **No hidden tune (C):** every byte of the music area is read by a tune that the game can start ([music.md](music.md#is-there-hidden-music)). Tune `$28`, 52 seconds long, is
+  never requested by the 68000 program, but tune `$27` starts it when it ends (seen in MAME). `$27` is requested at `$00FC80`, for the last of the seven scenes of `tbl_00F02E`.
+- **66 of the 101 FM instruments (C)** are in no tune.
+- **Three samples (C):** `$16D0-$16FF` (1.3 s), `$25E2-$25FF` (0.8 s) and `$2704-$2719` (0.6 s), in units of 256 bytes of the V ROMs.
+  They decode as normal ADPCM-A sounds and lie between used samples. No code plays them, and they are in no note of any tune (all the music was decoded). Two still have a record in
+  the driver (`EffectBank18`, numbers `$B3` and `$15`) that the driver refuses from the 68000. The third has none.
+- **34 effect codes (C)** are accepted by the driver but not requested by the game. They bring nothing new: 31 repeat samples used elsewhere, with another side,
+  volume or priority, and `$F7` to `$F9` are 0.03 s blanks.
+- **20 test records (I):** numbers `$B4` to `$C7` of `EffectBank18` cut the sample ROM in blocks of 128 KB, as if to listen to it from end to end.
+  No code reaches them (C).
+
+How "no request" was decided: every immediate value and every table that feeds `Sound_Request` was read, and the codes sent were logged in
+21 runs (7 battles with 3 monsters, fought with help). A code computed in a way not understood would escape this.
+
 ## The 68000 side (C)
 
 `Sound_Request` (`$00B0D6`) puts `wSoundCode` in a queue, high byte first when it is not 0. `Sound_SendNext` (`$00B118`) sends one byte per VBlank to `$320000`.
@@ -46,22 +62,6 @@ From the tables at `$004C0E` (stage), `$004C16` (boss) and `$004C1E` (boss in th
 
 Also seen: `$25` title, `$34` monster select, `$42`, `$43` and `$47` around the battles and the bonus rounds.
 
-## Never played
-
-- **No hidden tune (C):** every byte of the music area is read by a tune that the game can start ([music.md](music.md#is-there-hidden-music)). Tune `$28`, 52 seconds long, is
-  never requested by the 68000 program, but tune `$27` starts it when it ends (seen in MAME). `$27` is requested at `$00FC80`, for the last of the seven scenes of `tbl_00F02E`.
-- **66 of the 101 FM instruments (C)** are in no tune.
-- **Three samples (C):** `$16D0-$16FF` (1.3 s), `$25E2-$25FF` (0.8 s) and `$2704-$2719` (0.6 s), in units of 256 bytes of the V ROMs.
-  They decode as normal ADPCM-A sounds and lie between used samples. No code plays them, and they are in no note of any tune (all the music was decoded). Two still have a record in
-  the driver (`EffectBank18`, numbers `$B3` and `$15`) that the driver refuses from the 68000. The third has none.
-- **34 effect codes (C)** are accepted by the driver but not requested by the game. They bring nothing new: 31 repeat samples used elsewhere, with another side,
-  volume or priority, and `$F7` to `$F9` are 0.03 s blanks.
-- **20 test records (I):** numbers `$B4` to `$C7` of `EffectBank18` cut the sample ROM in blocks of 128 KB, as if to listen to it from end to end.
-  No code reaches them (C).
-
-How "no request" was decided: every immediate value and every table that feeds `Sound_Request` was read, and the codes sent were logged in
-21 runs (7 battles with 3 monsters, fought with help). A code computed in a way not understood would escape this.
-
 ## The table
 
 [sound_commands.csv](sound_commands.csv), one row per code. `requested`: `seen` = sent during the 21 runs, `in the code` = a request was read but not seen,
@@ -72,6 +72,6 @@ How "no request" was decided: every immediate value and every table that feeds `
 
 Format, commands, memory of the player and the check against MAME: [music.md](music.md). The 35 tunes with their length, loop and channels: [music_table.md](music_table.md).
 
-## Open points
+## Not done
 
 Names of the effects by ear, the data of the SSG effects, and the CD version of the driver.

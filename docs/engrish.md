@@ -2,13 +2,14 @@
 
 The text strings of the program were read by eye on 2026-12-22 (every run of capital letters in P1; texts drawn as sprites were not read). Addresses are where the text starts. The screen is inferred from the neighbouring strings (I).
 
-## English: misspellings
+## Misspellings
 
 | Address | In the ROM | Correct | Where |
 |---|---|---|---|
 | `$0450EA` | `EXECTIVE PRODUCER` | EXECUTIVE PRODUCER | staff roll |
+| `$045EAE` | `ATENTION: APRETA EL BOTON A.` | ATENCION (Spanish) | [Spanish version](languages.md), game type select |
 
-## English: grammar
+## Grammar
 
 | Address | In the ROM | Better |
 |---|---|---|
@@ -18,12 +19,6 @@ The text strings of the program were read by eye on 2026-12-22 (every run of cap
 | `$0477E8` | `BREAK THROUGH OBSTACLES BY USING JOYSTICK.` | BY USING THE JOYSTICK. |
 | `$047AC4` | `KNOCK OUT ALL ENEMIES WITHIN TIME LIMIT.` | WITHIN THE TIME LIMIT. |
 | `$04922A` | `JUST SO SO!` | JUST SO-SO! |
-
-## Spanish: misspellings
-
-| Address | In the ROM | Correct | Where |
-|---|---|---|---|
-| `$045EAE` | `ATENTION: APRETA EL BOTON A.` | ATENCION | [Spanish version](languages.md), game type select |
 
 ## Staff names
 
