@@ -954,7 +954,7 @@ loc_073B:
 	ld (iy+10),e	; 0747
 	call Ym_WriteA	; 074A
 	ret	; 074D
-; AdpcmB_End [I] end of an ADPCM-B sample: repeat or stop
+; AdpcmB_End [C] end of an ADPCM-B sample: repeat or stop
 AdpcmB_End:
 	di	; 074E
 	push iy	; 074F
@@ -1328,7 +1328,7 @@ loc_0A3B:
 	pop hl	; 0A4C
 	pop af	; 0A4D
 	ret	; 0A4E
-; Fm_AllOff [I]
+; Fm_AllOff [C] stops the four FM channels (key off)
 Fm_AllOff:
 	ld de,02801h	; 0A4F
 	call Ym_WriteA	; 0A52
@@ -1339,7 +1339,7 @@ Fm_AllOff:
 	ld de,02806h	; 0A61
 	call Ym_WriteA	; 0A64
 	ret	; 0A67
-; Ssg_AllOff [I]
+; Ssg_AllOff [C] volume 0 on the three SSG channels
 Ssg_AllOff:
 	ld a,(0fe44h)	; 0A68
 	cp 004h	; 0A6B
@@ -1856,7 +1856,7 @@ Cmd03_Restart:
 	call Ym_WriteA	; 0E66
 	call Ym_WriteB	; 0E69
 	jp Reset	; 0E6C
-; Cmd04_AllOff [I]
+; Cmd04_AllOff [C] stops every voice; effects stay off until another code
 Cmd04_AllOff:
 	di	; 0E6F
 	xor a	; 0E70
@@ -6921,7 +6921,7 @@ VoiceBank19Allowed:
 VoiceBank1BAllowed:
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 632C
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,000h	; 633C
-; VoiceBank19 [I] records of 26 bytes for ADPCM-B
+; VoiceBank19 [C] records of 26 bytes for ADPCM-B
 VoiceBank19:
 	defb 001h,000h,028h,0e3h,028h,000h,000h,028h,0ffh,027h,0b3h,06eh,080h,000h,030h,000h	; 634C
 	defb 000h,000h,000h,000h,000h,000h,000h,000h,000h,000h,001h,0e4h,028h,013h,029h,000h	; 635C
@@ -7039,7 +7039,7 @@ EffectNumbers:
 	defb 04eh,04fh,050h,051h,055h,056h,057h,0d0h,0d2h,000h,0d4h,0d5h,0d6h,0d7h,0d8h,002h	; 6986
 	defb 002h,00fh,0d3h,003h,0d9h,0dah,0dbh,0d1h,004h,01dh,01eh,02eh,019h,01ah,01bh,0dch	; 6996
 	defb 0ddh,0deh,0dfh,0e0h,0e1h,0e2h,0e3h,0cah,0cbh,0cch,000h,000h,000h,000h,000h,000h	; 69A6
-; OverrideCode [I] this code plays even when effects are off
+; OverrideCode [C] the one code that plays even when effects are off: $7F
 OverrideCode:
 	defb 07fh	; 69B6
 dat_69B7:
@@ -7052,6 +7052,6 @@ dat_69F7:
 	defb 000h,000h,000h,000h,0ddh,008h,0e6h,007h,0e8h,00eh,048h,00dh,0d5h,00bh,02bh,00bh	; 6A07
 	defb 0ach,009h,0a6h,00dh,02fh,00ch,000h,000h,03fh,00ah,021h,009h,022h,008h,000h,000h	; 6A17
 	defb 000h,000h,000h,000h,09eh,008h,0ach,007h,048h,00eh,0e9h,00ch,07fh,00bh,0dbh,00ah	; 6A27
-; MusicData [I] music data from here on, to $13FFF of the ROM
+; MusicData [C] music data from here on, to $13FFF of the ROM
 ; the bytes come from the dump (build/m1_music.bin)
 	incbin "build/m1_music.bin"

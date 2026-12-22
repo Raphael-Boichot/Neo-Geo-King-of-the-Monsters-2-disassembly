@@ -38,7 +38,7 @@ Each byte is code (237,300<!--f:bytes_code-->), data (657,318<!--f:bytes_data-->
 ### Names by tag
 
 C: confirmed (read in the code or seen in MAME). I: inferred (one name from a public reference is counted here). ?: doubt. "Ran": the routine started in a logged MAME run;
-data and tables do not run, so the last area has none.
+data and tables do not run, so that area has none. How they were checked: [SKILL.md](SKILL.md#verifying-routines-by-forcing-them-in-mame).
 
 | ROM area | Addresses | C | I | ? | Total | Ran in MAME |
 |---|---|---|---|---|---|---|
@@ -48,7 +48,9 @@ data and tables do not run, so the last area has none.
 | Waves, scenery and effects | $01BBFA-$0283F1 | 395<!--f:tag_sce_c--> | 0<!--f:tag_sce_i--> | 0<!--f:tag_sce_q--> | 395<!--f:tag_sce_n--> | 324<!--f:tag_sce_r--> |
 | Enemies, bosses and items | $0283F2-$03C45B | 472<!--f:tag_ene_c--> | 0<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 472<!--f:tag_ene_n--> | 405<!--f:tag_ene_r--> |
 | Tables and data | $03D2DA-$0FFFFF | 76<!--f:tag_dat_c--> | 1<!--f:tag_dat_i--> | 0<!--f:tag_dat_q--> | 77<!--f:tag_dat_n--> | 0<!--f:tag_dat_r--> |
-| **All** |  | 1,975<!--f:tag_all_c--> | 1<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
+| **All of the 68000 program** |  | 1,975<!--f:tag_all_c--> | 1<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
+| Work RAM | $100000-$10FFFF | 325<!--f:tag_ram_c--> | 0<!--f:tag_ram_i--> | 0<!--f:tag_ram_q--> | 325<!--f:tag_ram_n--> | |
+| Sound program (Z80) | $0000-$6A37 of the M1 ROM | 94<!--f:tag_snd_c--> | 0<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 94<!--f:tag_snd_n--> | |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups

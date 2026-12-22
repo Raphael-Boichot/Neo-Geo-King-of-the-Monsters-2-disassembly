@@ -162,7 +162,7 @@ PauseToolTable:
 Pause_Tool0:
 	cmpi.w	#0xB,(wScreenMode-A5_BASE,a5)	| 0005FC
 	bne.w	loc_00062C	| 000602
-	tst.b	(bFreeze-A5_BASE,a5)	| 000606
+	tst.b	(bFightState-A5_BASE,a5)	| 000606
 	bne.w	loc_000646	| 00060A
 loc_00062C:
 	clr.b	(bPauseState-A5_BASE,a5)	| 00060E
@@ -636,7 +636,7 @@ Player_SpawnWaiting:
 	tst.b	(0.w,a0)	| 000C78
 	bne.w	loc_000CD8	| 000C7C
 	move.b	#0x1,0x1(a0)	| 000C80
-	tst.b	(bPlayersSpawn-A5_BASE,a5)	| 000C86
+	tst.b	(bPlayersFresh-A5_BASE,a5)	| 000C86
 	beq.w	loc_000CCC	| 000C8A
 	jsr	(Player_SpawnNew,pc)	| 000C8E
 	bra.w	loc_000CD0	| 000C92
@@ -652,7 +652,7 @@ loc_000CD8:
 	tst.b	(0.w,a0)	| 000CB0
 	bne.w	loc_000D10	| 000CB4
 	move.b	#0x2,0x1(a0)	| 000CB8
-	tst.b	(bPlayersSpawn-A5_BASE,a5)	| 000CBE
+	tst.b	(bPlayersFresh-A5_BASE,a5)	| 000CBE
 	beq.w	loc_000D04	| 000CC2
 	jsr	(Player_SpawnNew,pc)	| 000CC6
 	bra.w	loc_000D08	| 000CCA
@@ -662,7 +662,7 @@ loc_000D08:
 	clr.b	0x3F(a0)	| 000CD2
 	clr.b	0x57(a0)	| 000CD6
 loc_000D10:
-	clr.b	(bPlayersSpawn-A5_BASE,a5)	| 000CDA
+	clr.b	(bPlayersFresh-A5_BASE,a5)	| 000CDA
 	movea.l	(a7)+,a0	| 000CDE
 	rts	| 000CE0
 | Player_SpawnNew [C] new player: power level 1, full energy
@@ -732,7 +732,7 @@ loc_000D48:
 	move.l	d0,0x92(a0)	| 000DD6
 	jsr	(Player_SetPalette).l	| 000DDA
 	move.b	0x3(a0),0x83(a0)	| 000DE0
-	tst.b	(bFreeze-A5_BASE,a5)	| 000DE6
+	tst.b	(bFightState-A5_BASE,a5)	| 000DE6
 	beq.w	loc_000E58	| 000DEA
 	btst.b	#0x0,(bScroll-A5_BASE,a5)	| 000DEE
 	beq.w	loc_000E3E	| 000DF4
@@ -843,8 +843,8 @@ Mode02_IntroInit:
 	move.w	d0,(wPaletteSet-A5_BASE,a5)	| 000F82
 	move.b	d1,(bPaletteLoad-A5_BASE,a5)	| 000F86
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 000F8A
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 000F8E
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 000F92
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 000F8E
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 000F92
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 000F96
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 000F9A
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 000F9E
@@ -914,8 +914,8 @@ Mode06_TitleInit:
 	move.w	#0x1,(wPaletteSet-A5_BASE,a5)	| 0010AA
 	move.b	d1,(bPaletteLoad-A5_BASE,a5)	| 0010B0
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 0010B4
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0010B8
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0010BC
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0010B8
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0010BC
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0010C0
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0010C4
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0010C8
@@ -1027,8 +1027,8 @@ Mode08_SelectInit:
 	move.w	d0,(wPaletteSet-A5_BASE,a5)	| 001266
 	move.b	d1,(bPaletteLoad-A5_BASE,a5)	| 00126A
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 00126E
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 001272
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 001276
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 001272
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 001276
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 00127A
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 00127E
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 001282
@@ -1288,8 +1288,8 @@ Mode04_DemoInit:
 	move.w	d0,(wPaletteSet-A5_BASE,a5)	| 001684
 	move.b	d1,(bPaletteLoad-A5_BASE,a5)	| 001688
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 00168C
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 001690
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 001694
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 001690
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 001694
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 001698
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 00169C
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0016A0
@@ -1310,7 +1310,7 @@ Mode04_DemoInit:
 	jsr	(SpriteList_Clear).l	| 0016E2
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 0016E8
 	jsr	(Video_SetAutoAnim).l	| 0016EC
-	clr.b	(bFreeze-A5_BASE,a5)	| 0016F2
+	clr.b	(bFightState-A5_BASE,a5)	| 0016F2
 	clr.b	(bBonusRound-A5_BASE,a5)	| 0016F6
 	move.b	#0xFF,(bStepSetup-A5_BASE,a5)	| 0016FA
 	clr.w	(wStep-A5_BASE,a5)	| 001700

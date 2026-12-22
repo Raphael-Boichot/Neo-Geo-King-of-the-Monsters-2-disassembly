@@ -132,7 +132,7 @@ loc_00B432:
 	clr.w	(wPaletteSet-A5_BASE,a5)	| 00B43C
 	clr.w	(wStageFrames-A5_BASE,a5)	| 00B440
 	clr.w	(wBossFrames-A5_BASE,a5)	| 00B444
-	clr.w	(wItemHits-A5_BASE,a5)	| 00B448
+	clr.w	(wBossHits-A5_BASE,a5)	| 00B448
 	clr.b	(bUnused5F-A5_BASE,a5)	| 00B44C
 	clr.b	(bEnemyWaves-A5_BASE,a5)	| 00B450
 	clr.w	(wStageColumn-A5_BASE,a5)	| 00B454
@@ -146,7 +146,7 @@ loc_00B432:
 	clr.w	(wEmptyTimer-A5_BASE,a5)	| 00B474
 	clr.b	(bBgRedraw-A5_BASE,a5)	| 00B478
 	move.b	#0xFF,(bPaletteLoad-A5_BASE,a5)	| 00B47C
-	clr.b	(bFreeze-A5_BASE,a5)	| 00B482
+	clr.b	(bFightState-A5_BASE,a5)	| 00B482
 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 00B486
 	jsr	(LSP_1ST).l	| 00B48C
 	jsr	(Fix_ClearScreen).l	| 00B492
@@ -293,7 +293,7 @@ loc_00B6C6:
 	move.w	#0x3A,(wTextTask-A5_BASE,a5)	| 00B6C6
 	jsr	(TextTask_Start).l	| 00B6CC
 	move.b	#0xF,(bBonusRound-A5_BASE,a5)	| 00B6D2
-	clr.b	(bFreeze-A5_BASE,a5)	| 00B6D8
+	clr.b	(bFightState-A5_BASE,a5)	| 00B6D8
 	clr.w	(bBattleTimer-A5_BASE,a5)	| 00B6DC
 	move.w	#0x1F,(wStepVar1-A5_BASE,a5)	| 00B6E0
 	clr.l	(wStepVar0-A5_BASE,a5)	| 00B6E6
@@ -368,14 +368,14 @@ loc_00B7F6:
 	jsr	(PalFx_Start).l	| 00B836
 	move.w	#0x41,(wTextTask-A5_BASE,a5)	| 00B83C
 	jsr	(TextTask_Start).l	| 00B842
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 00B848
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 00B848
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 00B84E
 	bra.w	loc_00B896	| 00B852
 loc_00B856:
 	tst.w	(bTextDone-A5_BASE,a5)	| 00B856
 	beq.w	loc_00B890	| 00B85A
 	jsr	(Enemy_SpawnColumnCall).l	| 00B85E
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 00B864
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 00B864
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 00B86A
 loc_00B86E:
 	tst.b	(bEnemyWaves-A5_BASE,a5)	| 00B86E
@@ -465,7 +465,7 @@ loc_00B920:
 	move.w	#0x3A,(wTextTask-A5_BASE,a5)	| 00B996
 	jsr	(TextTask_Start).l	| 00B99C
 	move.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 00B9A2
-	clr.b	(bFreeze-A5_BASE,a5)	| 00B9A8
+	clr.b	(bFightState-A5_BASE,a5)	| 00B9A8
 	move.w	#0x1000,(bBattleTimer-A5_BASE,a5)	| 00B9AC
 	move.w	#0x1F,(wStepVar1-A5_BASE,a5)	| 00B9B2
 	clr.l	(wStepVar0-A5_BASE,a5)	| 00B9B8
@@ -551,7 +551,7 @@ loc_00BAF8:
 	jsr	(PalFx_Start).l	| 00BB38
 	move.w	#0x41,(wTextTask-A5_BASE,a5)	| 00BB3E
 	jsr	(TextTask_Start).l	| 00BB44
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 00BB4A
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 00BB4A
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 00BB50
 	bra.w	loc_00BD9C	| 00BB54
 loc_00BB58:
@@ -563,7 +563,7 @@ loc_00BB58:
 	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 00BB72
 	clr.l	(wStepVar1-A5_BASE,a5)	| 00BB78
 	clr.l	(lStepVar3-A5_BASE,a5)	| 00BB7C
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 00BB80
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 00BB80
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 00BB86
 loc_00BB8A:
 	tst.b	(bActionStepP1-A5_BASE,a5)	| 00BB8A
@@ -721,7 +721,7 @@ loc_00BDA2:
 	rts	| 00BDA2
 | GameStep_BonusSeaEndSetup [C] bonus round under water (step 20)
 GameStep_BonusSeaEndSetup:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 00BDA4
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 00BDA4
 	clr.w	(wSubStep-A5_BASE,a5)	| 00BDAA
 	move.b	(wStepVar0-A5_BASE,a5),d0	| 00BDAE
 	move.b	(wStepTimer-A5_BASE,a5),d1	| 00BDB2
@@ -729,7 +729,7 @@ GameStep_BonusSeaEndSetup:
 	abcd	d1,d0	| 00BDB8
 	cmpi.b	#0x30,d0	| 00BDBA
 	bcs.w	loc_00BDCE	| 00BDBE
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 00BDC2
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 00BDC2
 	move.w	#0x8000,(wSubStep-A5_BASE,a5)	| 00BDC8
 loc_00BDCE:
 	clr.b	(bStepSetup-A5_BASE,a5)	| 00BDCE
@@ -805,7 +805,7 @@ loc_00BEBE:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 00BEC6
 	beq.w	loc_00C016	| 00BECA
 loc_00BECE:
-	clr.b	(bFreeze-A5_BASE,a5)	| 00BECE
+	clr.b	(bFightState-A5_BASE,a5)	| 00BECE
 	move.w	#0x3B,(wTextTask-A5_BASE,a5)	| 00BED2
 	jsr	(TextTask_Start).l	| 00BED8
 	move.w	#0x1E,(wStepVar1-A5_BASE,a5)	| 00BEDE
@@ -877,7 +877,7 @@ loc_00BFD2:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 00BFDA
 	beq.w	loc_00C016	| 00BFDE
 loc_00BFE2:
-	clr.b	(bFreeze-A5_BASE,a5)	| 00BFE2
+	clr.b	(bFightState-A5_BASE,a5)	| 00BFE2
 	move.w	#0x3B,(wTextTask-A5_BASE,a5)	| 00BFE6
 	jsr	(TextTask_Start).l	| 00BFEC
 	move.w	#0x1E,(wStepVar1-A5_BASE,a5)	| 00BFF2
@@ -896,7 +896,7 @@ loc_00C01C:
 	rts	| 00C01C
 | GameStep_BonusRockEndSetup [C] bonus round on the rock (step 8)
 GameStep_BonusRockEndSetup:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 00C01E
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 00C01E
 	move.w	#0x64,(wTextTask-A5_BASE,a5)	| 00C024
 	jsr	(TextTask_Stop).l	| 00C02A
 	clr.w	(wSubStep-A5_BASE,a5)	| 00C030
@@ -964,7 +964,7 @@ loc_00C112:
 	move.w	#0x45,(wActionP2-A5_BASE,a5)	| 00C112
 	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 00C118
 loc_00C11E:
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 00C11E
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 00C11E
 	move.w	#0x1A,(wTextTask-A5_BASE,a5)	| 00C124
 	jsr	(TextTask_Start).l	| 00C12A
 	jsr	(Enemy_SpawnColumnCall).l	| 00C130
@@ -985,7 +985,7 @@ loc_00C162:
 	move.w	#0x32,(wTextTask-A5_BASE,a5)	| 00C16A
 	jsr	(TextTask_Stop).l	| 00C170
 loc_00C176:
-	clr.b	(bFreeze-A5_BASE,a5)	| 00C176
+	clr.b	(bFightState-A5_BASE,a5)	| 00C176
 	move.w	#0x3B,(wTextTask-A5_BASE,a5)	| 00C17A
 	jsr	(TextTask_Start).l	| 00C180
 	move.w	#0x1E,(wStepVar0-A5_BASE,a5)	| 00C186

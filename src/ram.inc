@@ -56,7 +56,7 @@
 	.equ	bCheatIndex,0x101059
 	.equ	bHiddenItemReady,0x10105A
 	.equ	bAutoAnimSpeed,0x10105B
-	.equ	bFreeze,0x10105C
+	.equ	bFightState,0x10105C
 	.equ	bBonusRound,0x10105D
 	.equ	bEnemyWaves,0x10105E
 	.equ	bUnused5F,0x10105F
@@ -127,7 +127,7 @@
 	.equ	wCardBattle,0x101384
 	.equ	bDifficulty,0x1013B0
 	.equ	bPlayersStarted,0x1013B2
-	.equ	bPlayersSpawn,0x1013B3
+	.equ	bPlayersFresh,0x1013B3
 	.equ	bCreditsP1,0x1013B4
 	.equ	bCreditsP2,0x1013B5
 	.equ	bStateP1,0x1013B6
@@ -154,7 +154,7 @@
 	.equ	bTimerTick,0x1013D3
 	.equ	wStageFrames,0x1013D4
 	.equ	wBossFrames,0x1013D6
-	.equ	wItemHits,0x1013D8
+	.equ	wBossHits,0x1013D8
 	.equ	objPlayer1,0x1013DA
 	.equ	bSideP1,0x1013DB
 	.equ	bMonsterP1,0x1013DC
@@ -232,7 +232,7 @@
 	.equ	aSpriteY,0x106DEA
 	.equ	bSpritesReady,0x106F02
 	.equ	bVideoBusy,0x106F03
-	.equ	bEnemy16Flags,0x106F04
+	.equ	bEnemy23Hit,0x106F04
 	.equ	bPortraitFound,0x106F05
 	.equ	bWaitEnemiesScroll,0x106F06
 	.equ	bWaitEnemies,0x106F07
@@ -269,8 +269,8 @@
 	.equ	wBackground,0x107CE6
 	.equ	tBgQueue,0x107CE8
 	.equ	ram_108000,0x108000
-	.equ	wBgQueueWrite,0x1080E8
-	.equ	wBgQueueRead,0x1080EA
+	.equ	wBgQueueRead,0x1080E8
+	.equ	wBgQueueWrite,0x1080EA
 	.equ	lCameraX,0x1080EC
 	.equ	wCameraXFraction,0x1080EE
 	.equ	lCameraY,0x1080F0

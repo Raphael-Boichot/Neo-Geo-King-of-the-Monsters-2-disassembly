@@ -1250,9 +1250,9 @@ loc_0083EE:
 loc_0083FA:
 	cmpi.b	#0x8,0x1(a4)	| 0083FC
 	bne.w	loc_008474	| 008402
-	tst.w	(wItemHits-A5_BASE,a5)	| 008406
+	tst.w	(wBossHits-A5_BASE,a5)	| 008406
 	bmi.w	loc_008474	| 00840A
-	addq.w	#0x1,(wItemHits-A5_BASE,a5)	| 00840E
+	addq.w	#0x1,(wBossHits-A5_BASE,a5)	| 00840E
 	bra.w	loc_008474	| 008412
 loc_008414:
 	cmpi.b	#0x4,0x1(a3)	| 008416
@@ -1360,9 +1360,9 @@ loc_00855C:
 loc_008568:
 	cmpi.b	#0x8,0x1(a3)	| 00856A
 	bne.w	loc_00857E	| 008570
-	tst.w	(wItemHits-A5_BASE,a5)	| 008574
+	tst.w	(wBossHits-A5_BASE,a5)	| 008574
 	bmi.w	loc_00857E	| 008578
-	addq.w	#0x1,(wItemHits-A5_BASE,a5)	| 00857C
+	addq.w	#0x1,(wBossHits-A5_BASE,a5)	| 00857C
 loc_00857E:
 	movem.l	(a7)+,d0-d1/a1	| 008580
 	rts	| 008584

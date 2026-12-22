@@ -72,6 +72,13 @@ Recipes:
   its behaviour: `NEXT=16:69:7A=3`. The pictures are then those of the walker's type, so they say nothing about how the unused enemy looked.
 - **High ground** exists only in backgrounds 3 and 5. In battle 4, walkers at y `$50` to `$70` coming from the right meet its edge and turn round.
 
+Names of RAM variables (28 checked on 2026-12-22, 6 corrected):
+
+- Read every place that writes it and every branch that tests it, then log its changes in a battle with the screen mode and the energies beside it.
+- The sign of a flag is easy to turn round: `bFightState` was called "freeze", but `$FF` is the fight and 0 or `$0F` stop the joystick. `bStateP1` = `$FF` is a player who
+  plays, not one who does not.
+- In a queue, the index the VBlank moves is the read index, even when the VBlank "writes" to the video memory.
+
 Debugger traps:
 
 - Numbers are hexadecimal, `a0` is the register: write `0A0` for the number, and `0xB…` for a number that starts with B.

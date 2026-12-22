@@ -13,7 +13,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
 -	beq.w	loc_00C016
 +	beq.w	loc_00C01C
  loc_00BFE2:
- 	clr.b	(bFreeze-A5_BASE,a5)
+ 	clr.b	(bFightState-A5_BASE,a5)
 --- src/data_objects.s
 +++ builds/kotm2a/src/data_objects.s
 @@ -4614,5 +4614,5 @@
@@ -60,18 +60,18 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	clr.w	(wEmptyTimer-A5_BASE,a5)
  	clr.b	(bHiddenItemReady-A5_BASE,a5)
 -	clr.b	(bBossFight-A5_BASE,a5)
- 	move.b	#0xFF,(bFreeze-A5_BASE,a5)
+ 	move.b	#0xFF,(bFightState-A5_BASE,a5)
  	move.b	#0x7,(bAutoAnimSpeed-A5_BASE,a5)
 @@ -245,5 +244,4 @@
  	rts
  GameStep_GameOverSetup:
--	move.b	#0xF,(bFreeze-A5_BASE,a5)
+-	move.b	#0xF,(bFightState-A5_BASE,a5)
  	tst.b	(bVersusMode-A5_BASE,a5)
  	bne.w	loc_001B68
 @@ -392,5 +390,4 @@
  	beq.w	loc_001EA0
  loc_001D94:
--	clr.b	(bFreeze-A5_BASE,a5)
+-	clr.b	(bFightState-A5_BASE,a5)
  	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)
  	jsr	(LSP_1ST).l
 @@ -939,4 +936,7 @@

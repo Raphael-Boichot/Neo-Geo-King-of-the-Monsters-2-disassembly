@@ -52,7 +52,7 @@ PalFx_Update:
 	bne.w	PalFx_00_Update	| 008614
 	cmpi.w	#0xB,(wScreenMode-A5_BASE,a5)	| 008618
 	bne.w	loc_00870E	| 00861E
-	tst.b	(bFreeze-A5_BASE,a5)	| 008622
+	tst.b	(bFightState-A5_BASE,a5)	| 008622
 	beq.w	loc_00870E	| 008626
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00862A
 	bne.w	loc_00870E	| 00862E
@@ -1103,7 +1103,7 @@ TextUpdate_06:
 loc_00931A:
 	tst.b	0x4(a0)	| 009252
 	bne.w	loc_009712	| 009256
-	tst.b	(bFreeze-A5_BASE,a5)	| 00925A
+	tst.b	(bFightState-A5_BASE,a5)	| 00925A
 	beq.w	loc_009712	| 00925E
 	cmpi.b	#0x2,0xC(a0)	| 009262
 	beq.w	loc_009712	| 009268
@@ -1740,7 +1740,7 @@ TextUpdate_07:
 	tst.b	0x3(a0)	| 009B08
 	bne.w	loc_009BF2	| 009B0C
 	clr.b	0x4(a0)	| 009B10
-	tst.b	(bFreeze-A5_BASE,a5)	| 009B14
+	tst.b	(bFightState-A5_BASE,a5)	| 009B14
 	beq.w	loc_009E62	| 009B18
 	clr.b	0x5(a0)	| 009B1C
 	move.b	#0x10,0x4(a0)	| 009B20
@@ -2088,7 +2088,7 @@ loc_00A052:
 loc_00A07A:
 	tst.b	d0	| 009FB2
 	beq.w	loc_00A18A	| 009FB4
-	tst.b	(bFreeze-A5_BASE,a5)	| 009FB8
+	tst.b	(bFightState-A5_BASE,a5)	| 009FB8
 	beq.w	loc_00A18A	| 009FBC
 	move.b	(objPlayer1-A5_BASE,a5),d1	| 009FC0
 	or.b	(objPlayer2-A5_BASE,a5),d1	| 009FC4

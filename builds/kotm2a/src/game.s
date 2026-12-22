@@ -16,8 +16,8 @@ Mode0A_GameInit:
 	move.w	d0,(wPaletteSet-A5_BASE,a5)	| 0017B2
 	move.b	d1,(bPaletteLoad-A5_BASE,a5)	| 0017B6
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 0017BA
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0017BE
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0017C2
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0017BE
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0017C2
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0017C6
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0017CA
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0017CE
@@ -40,10 +40,10 @@ Mode0A_GameInit:
 	jsr	(SpriteList_Clear).l	| 001818
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 00181E
 	jsr	(Video_SetAutoAnim).l	| 001822
-	clr.b	(bFreeze-A5_BASE,a5)	| 001828
+	clr.b	(bFightState-A5_BASE,a5)	| 001828
 	clr.b	(bBonusRound-A5_BASE,a5)	| 00182C
 	move.b	#0xFF,(bStepSetup-A5_BASE,a5)	| 001830
-	move.b	#0xFF,(bPlayersSpawn-A5_BASE,a5)	| 001836
+	move.b	#0xFF,(bPlayersFresh-A5_BASE,a5)	| 001836
 	clr.b	(bPlayersStarted-A5_BASE,a5)	| 00183C
 	jsr	(Game_SetupPlayers,pc)	| 001840
 	addq.w	#0x1,(wScreenMode-A5_BASE,a5)	| 001844
@@ -154,7 +154,7 @@ loc_001974:
 	clr.b	(bCloudSoundCount-A5_BASE,a5)	| 0019AC
 	clr.w	(wEmptyTimer-A5_BASE,a5)	| 0019B0
 	clr.b	(bHiddenItemReady-A5_BASE,a5)	| 0019B4
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 0019B8
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 0019B8
 	move.b	#0x7,(bAutoAnimSpeed-A5_BASE,a5)	| 0019BE
 	move.w	#0x3C0,d1	| 0019C4
 	move.w	#0xA00,d2	| 0019C8
@@ -464,7 +464,7 @@ loc_001EC6:
 	rts	| 001EB8
 | GameStep_ResultSetup [C] result and bonus points after battles 1 to 6
 GameStep_ResultSetup:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 001EBA
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 001EBA
 	move.w	#0x64,(wTextTask-A5_BASE,a5)	| 001EC0
 	jsr	(TextTask_Stop).l	| 001EC6
 	lea.l	(dat_040AE0).l,a0	| 001ECC
@@ -604,7 +604,7 @@ loc_002080:
 	move.b	#0xFF,(bStepSetup-A5_BASE,a5)	| 0020A4
 	bra.w	loc_002116	| 0020AA
 loc_0020BC:
-	clr.b	(bFreeze-A5_BASE,a5)	| 0020AE
+	clr.b	(bFightState-A5_BASE,a5)	| 0020AE
 	move.w	#0x3B,(wTextTask-A5_BASE,a5)	| 0020B2
 	jsr	(TextTask_Start).l	| 0020B8
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 0020BE
@@ -638,7 +638,7 @@ loc_00211E:
 	jsr	(Step_Next,pc)	| 002118
 	rts	| 00211C
 loc_00212C:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 00211E
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 00211E
 	tst.b	(objPlayer1-A5_BASE,a5)	| 002124
 	beq.w	loc_002146	| 002128
 	lea.l	(objPlayer1-A5_BASE,a5),a3	| 00212C
@@ -870,7 +870,7 @@ loc_002484:
 loc_0024AC:
 	subq.w	#0x1,(wStepTimer-A5_BASE,a5)	| 00249E
 	bgt.w	loc_0025E4	| 0024A2
-	clr.b	(bFreeze-A5_BASE,a5)	| 0024A6
+	clr.b	(bFightState-A5_BASE,a5)	| 0024A6
 	move.w	#0x3B,(wTextTask-A5_BASE,a5)	| 0024AA
 	jsr	(TextTask_Start).l	| 0024B0
 	bra.w	loc_0025E0	| 0024B6
@@ -889,7 +889,7 @@ loc_0024F0:
 	move.w	#0x32,(wTextTask-A5_BASE,a5)	| 0024EA
 	jsr	(TextTask_Stop).l	| 0024F0
 loc_002504:
-	clr.b	(bFreeze-A5_BASE,a5)	| 0024F6
+	clr.b	(bFightState-A5_BASE,a5)	| 0024F6
 	move.w	#0x3B,(wTextTask-A5_BASE,a5)	| 0024FA
 	jsr	(TextTask_Start).l	| 002500
 	bra.w	loc_0025E0	| 002506
@@ -900,7 +900,7 @@ loc_002518:
 	jsr	(Sound_Request).l	| 002518
 	move.w	#0x7,(wSoundCode-A5_BASE,a5)	| 00251E
 	jsr	(Sound_Request).l	| 002524
-	move.b	#0xFF,(bPlayersSpawn-A5_BASE,a5)	| 00252A
+	move.b	#0xFF,(bPlayersFresh-A5_BASE,a5)	| 00252A
 	jsr	(Step_Next,pc)	| 002530
 	bra.w	loc_0025E8	| 002534
 loc_002546:
@@ -953,7 +953,7 @@ loc_0025E8:
 	rts	| 0025E6
 | GameStep_ResultSetup7 [C] after battle 7 (step 26)
 GameStep_ResultSetup7:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0025E8
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 0025E8
 	move.w	#0x64,(wTextTask-A5_BASE,a5)	| 0025EE
 	jsr	(TextTask_Stop).l	| 0025F4
 	clr.w	(wSubStep-A5_BASE,a5)	| 0025FA
@@ -1017,7 +1017,7 @@ loc_0026CA:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 0026D0
 	beq.w	loc_002778	| 0026D4
 loc_0026DA:
-	clr.b	(bFreeze-A5_BASE,a5)	| 0026D8
+	clr.b	(bFightState-A5_BASE,a5)	| 0026D8
 	move.w	#0x8,(wPalFxType-A5_BASE,a5)	| 0026DC
 	move.w	#0x7B,(wPalFxPalette-A5_BASE,a5)	| 0026E2
 	jsr	(PalFx_Stop).l	| 0026E8
@@ -1203,7 +1203,7 @@ Stage_Init:
 	clr.b	(bStageDone-A5_BASE,a5)	| 0029DC
 	clr.w	(wStageFrames-A5_BASE,a5)	| 0029E0
 	clr.w	(wBossFrames-A5_BASE,a5)	| 0029E4
-	clr.w	(wItemHits-A5_BASE,a5)	| 0029E8
+	clr.w	(wBossHits-A5_BASE,a5)	| 0029E8
 	clr.b	(bUnused5F-A5_BASE,a5)	| 0029EC
 	clr.b	(bEnemyWaves-A5_BASE,a5)	| 0029F0
 	clr.w	(wStageColumn-A5_BASE,a5)	| 0029F4
@@ -1220,7 +1220,7 @@ Stage_Init:
 	clr.w	(wSubStep-A5_BASE,a5)	| 002A20
 	clr.b	(bBgRedraw-A5_BASE,a5)	| 002A24
 	move.b	#0xFF,(bPaletteLoad-A5_BASE,a5)	| 002A28
-	clr.b	(bFreeze-A5_BASE,a5)	| 002A2E
+	clr.b	(bFightState-A5_BASE,a5)	| 002A2E
 	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 002A32
 	jsr	(LSP_1ST).l	| 002A38
 	jsr	(Fix_ClearScreen).l	| 002A3E
@@ -1446,7 +1446,7 @@ loc_002D5A:
 loc_002DC4:
 	movem.l	(a7)+,d0-d1/a1	| 002DC2
 loc_002DC8:
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 002DC6
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 002DC6
 	jsr	(StageScript_Reset).l	| 002DCC
 	jsr	(StageScript_Update).l	| 002DD2
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 002DD8

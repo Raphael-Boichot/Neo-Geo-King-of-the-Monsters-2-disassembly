@@ -1660,8 +1660,8 @@ Bg_UploadQueue:
 	moveq	#0xF,d0	| 004DE6
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004DE8
 	beq.w	loc_004EF2	| 004DEC
-	move.w	(wBgQueueWrite-A5_BASE,a5),d0	| 004DF0
-	cmp.w	(wBgQueueRead-A5_BASE,a5),d0	| 004DF4
+	move.w	(wBgQueueRead-A5_BASE,a5),d0	| 004DF0
+	cmp.w	(wBgQueueWrite-A5_BASE,a5),d0	| 004DF4
 	beq.w	loc_004EEC	| 004DF8
 	moveq	#0x1F,d3	| 004DFC
 loc_004DFE:
@@ -1731,10 +1731,10 @@ loc_004EC0:
 	move.w	(a3)+,(0.w,a6)	| 004ECA
 	dbra	d7,loc_004EC0	| 004ECE
 loc_004ED2:
-	addq.w	#0x1,(wBgQueueWrite-A5_BASE,a5)	| 004ED2
-	andi.w	#0x7F,(wBgQueueWrite-A5_BASE,a5)	| 004ED6
-	move.w	(wBgQueueWrite-A5_BASE,a5),d0	| 004EDC
-	cmp.w	(wBgQueueRead-A5_BASE,a5),d0	| 004EE0
+	addq.w	#0x1,(wBgQueueRead-A5_BASE,a5)	| 004ED2
+	andi.w	#0x7F,(wBgQueueRead-A5_BASE,a5)	| 004ED6
+	move.w	(wBgQueueRead-A5_BASE,a5),d0	| 004EDC
+	cmp.w	(wBgQueueWrite-A5_BASE,a5),d0	| 004EE0
 	dbeq	d3,loc_004DFE	| 004EE4
 	bne.w	loc_004EF2	| 004EE8
 loc_004EEC:
@@ -1930,7 +1930,7 @@ Bg_QueueColumn:
 	move.w	#0x1F0,d4	| 005146
 loc_00514A:
 	lea.l	(tBgQueue-A5_BASE,a5),a4	| 00514A
-	move.w	(wBgQueueRead-A5_BASE,a5),d0	| 00514E
+	move.w	(wBgQueueWrite-A5_BASE,a5),d0	| 00514E
 	lsl.w	#0x3,d0	| 005152
 	move.w	d7,(a4,d0.w)	| 005154
 	move.l	a3,0x4(a4,d0.w)	| 005158
@@ -1944,8 +1944,8 @@ loc_00514A:
 	move.w	(a2,d2.w),d2	| 00516E
 	add.w	d2,d1	| 005172
 	move.w	d1,0x2(a4,d0.w)	| 005174
-	addq.w	#0x1,(wBgQueueRead-A5_BASE,a5)	| 005178
-	andi.w	#0x7F,(wBgQueueRead-A5_BASE,a5)	| 00517C
+	addq.w	#0x1,(wBgQueueWrite-A5_BASE,a5)	| 005178
+	andi.w	#0x7F,(wBgQueueWrite-A5_BASE,a5)	| 00517C
 	movem.l	(a7)+,d0-d2/a2-a4	| 005182
 	rts	| 005186
 | Bg_CopyBlock [C] copies one block of 16 x 16 to the background buffer
@@ -2367,8 +2367,8 @@ Bg_Setup:
 	move.w	d0,(wQuakeOffset-A5_BASE,a5)	| 0056A6
 	move.w	d0,(wCameraSpeedX-A5_BASE,a5)	| 0056AA
 	move.w	d0,(wCameraSpeedY-A5_BASE,a5)	| 0056AE
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0056B2
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0056B6
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0056B2
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0056B6
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0056BA
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0056BE
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0056C2
@@ -2494,8 +2494,8 @@ Bg_Restart:
 	move.w	d0,(wQuakeOffset-A5_BASE,a5)	| 0058A0
 	move.w	d0,(wCameraSpeedX-A5_BASE,a5)	| 0058A4
 	move.w	d0,(wCameraSpeedY-A5_BASE,a5)	| 0058A8
-	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0058AC
-	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0058B0
+	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0058AC
+	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0058B0
 	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0058B4
 	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0058B8
 	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0058BC
@@ -4229,7 +4229,7 @@ Sprite_SetTiles:
 	rts	| 006E56
 | Hit_Update [C] hits of the frame: player 1 and first boss on even frames, player 2 and second boss on odd ones
 Hit_Update:
-	tst.b	(bFreeze-A5_BASE,a5)	| 006E58
+	tst.b	(bFightState-A5_BASE,a5)	| 006E58
 	bpl.w	loc_006EB4	| 006E5C
 	cmpi.w	#0x6,(wBackground-A5_BASE,a5)	| 006E60
 	bne.w	loc_006E76	| 006E66

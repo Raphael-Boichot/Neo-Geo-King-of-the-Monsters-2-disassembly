@@ -184,6 +184,13 @@ def facts():
         F[f'tag_{k}_q'] = sum(t == '?' for _, t in here)
         F[f'tag_{k}_n'] = len(here)
         F[f'tag_{k}_r'] = sum(f'{a:06X}' in seen for a, _ in here)
+    # the work RAM and the sound program have their own rows
+    for k, path in (('ram', 'symbols/ram.csv'), ('snd', 'm1/names.csv')):
+        tags = [r['tag'] for r in csv.DictReader(open(path, newline=''))]
+        F[f'tag_{k}_c'] = tags.count('C')
+        F[f'tag_{k}_i'] = sum(t in 'WI' for t in tags)
+        F[f'tag_{k}_q'] = tags.count('?')
+        F[f'tag_{k}_n'] = len(tags)
     lists = [open(f'docs/unreached/{n}.csv').read().split('\n')[1:-1] for n in ('unreached_labels', 'forced_only')]
     F['tiles_never'], F['tiles_forced'] = map(len, lists)
     if {r[:5] for r in lists[0]} & {r[:5] for r in lists[1]}:

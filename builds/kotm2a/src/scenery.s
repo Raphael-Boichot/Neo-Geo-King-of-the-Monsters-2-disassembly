@@ -3709,7 +3709,7 @@ loc_01F078:
 	move.l	0x1C(a2),0xA(a0)	| 01F01C
 	move.l	0x20(a2),0xE(a0)	| 01F022
 	move.b	0x4A(a2),0x23(a0)	| 01F028
-	tst.b	(bFreeze-A5_BASE,a5)	| 01F02E
+	tst.b	(bFightState-A5_BASE,a5)	| 01F02E
 	beq.w	loc_01F10C	| 01F032
 	move.w	0xA(a0),d1	| 01F036
 	move.w	0xE(a0),d2	| 01F03A
@@ -3879,7 +3879,7 @@ loc_01F2F4:
 loc_01F2FE:
 	tst.b	0x78(a0)	| 01F2A0
 	bne.w	loc_01F32A	| 01F2A4
-	tst.b	(bFreeze-A5_BASE,a5)	| 01F2A8
+	tst.b	(bFightState-A5_BASE,a5)	| 01F2A8
 	beq.w	loc_01F32A	| 01F2AC
 	cmpi.w	#0xFFEC,0x24(a2)	| 01F2B0
 	bge.w	loc_01F32A	| 01F2B6
@@ -5283,7 +5283,7 @@ Fx_0E_Init:
 Fx_0E_Run:
 	tst.b	(bBossFight-A5_BASE,a5)	| 020660
 	bmi.w	loc_020878	| 020664
-	tst.b	(bFreeze-A5_BASE,a5)	| 020668
+	tst.b	(bFightState-A5_BASE,a5)	| 020668
 	bpl.w	loc_02076A	| 02066C
 	btst.b	#0x3,(bScroll-A5_BASE,a5)	| 020670
 	beq.w	loc_02076A	| 020676

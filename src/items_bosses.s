@@ -4414,7 +4414,7 @@ loc_03416C:
 	bne.w	loc_034272	| 034172
 	btst.b	#0x2,0x7F(a0)	| 034176
 	bne.w	loc_0341BC	| 03417C
-	tst.b	(bFreeze-A5_BASE,a5)	| 034180
+	tst.b	(bFightState-A5_BASE,a5)	| 034180
 	beq.w	loc_03425E	| 034184
 	move.w	#0x10,0x4(a1)	| 034188
 	move.b	#0xFF,0x4D(a1)	| 03418E

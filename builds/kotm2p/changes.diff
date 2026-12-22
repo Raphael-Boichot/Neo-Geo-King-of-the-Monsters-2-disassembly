@@ -13,7 +13,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	beq.w	loc_00C016
 +	beq.w	loc_00C01C
  loc_00BFE2:
- 	clr.b	(bFreeze-A5_BASE,a5)
+ 	clr.b	(bFightState-A5_BASE,a5)
 --- src/data_main.s
 +++ builds/kotm2p/src/data_main.s
 @@ -1228,5 +1228,4 @@
@@ -385,12 +385,12 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	clr.w	(wEmptyTimer-A5_BASE,a5)
  	clr.b	(bHiddenItemReady-A5_BASE,a5)
 -	clr.b	(bBossFight-A5_BASE,a5)
- 	move.b	#0xFF,(bFreeze-A5_BASE,a5)
+ 	move.b	#0xFF,(bFightState-A5_BASE,a5)
  	move.b	#0x7,(bAutoAnimSpeed-A5_BASE,a5)
 @@ -245,5 +244,4 @@
  	rts
  GameStep_GameOverSetup:
--	move.b	#0xF,(bFreeze-A5_BASE,a5)
+-	move.b	#0xF,(bFightState-A5_BASE,a5)
  	tst.b	(bVersusMode-A5_BASE,a5)
  	bne.w	loc_001B68
 @@ -282,6 +280,4 @@
@@ -403,7 +403,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 @@ -392,5 +388,4 @@
  	beq.w	loc_001EA0
  loc_001D94:
--	clr.b	(bFreeze-A5_BASE,a5)
+-	clr.b	(bFightState-A5_BASE,a5)
  	bclr.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)
  	jsr	(LSP_1ST).l
 @@ -571,30 +566,7 @@
@@ -437,7 +437,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	move.b	#0xFF,(bStepSetup-A5_BASE,a5)
 -	bra.w	loc_002116
  loc_0020BC:
- 	clr.b	(bFreeze-A5_BASE,a5)
+ 	clr.b	(bFightState-A5_BASE,a5)
 @@ -617,7 +589,4 @@
  	jsr	(Select_Player1).l
  loc_002106:
@@ -992,7 +992,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 @@ -3798,9 +3763,4 @@
  	beq.w	loc_01472E
  loc_0146EE:
--	tst.b	(bFreeze-A5_BASE,a5)
+-	tst.b	(bFightState-A5_BASE,a5)
 -	bpl.w	loc_014724
 -	movea.l	0x38(a0),a3
 -	tst.b	(0.w,a3)

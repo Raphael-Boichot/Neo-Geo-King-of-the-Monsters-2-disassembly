@@ -1,12 +1,12 @@
 addr,name,tag,note
 100000,bToolSelect,C,debug: lowest set bit = hidden tool opened by Select; the game only clears it
 100001,bDebugSwitches,C,"debug switches, only cleared by the game (docs/debug_switches.md)"
-100002,wPlayFrames,I,VBlanks counted while the game runs (VBlank_Handler)
+100002,wPlayFrames,C,VBlanks counted while the game runs (VBlank_Handler); nothing reads it
 100004,bCoinSound,C,set by COIN_SOUND
 100006,lHighScore,C,high score of the normal game (BCD)
 10000A,lHighScoreVersus,C,high score of the versus game (BCD)
-10000E,lScoreP1,I,"score of player 1 (BCD), ends at $100012"
-100012,lScoreP2,I,"score of player 2 (BCD), ends at $100016"
+10000E,lScoreP1,C,"score of player 1 (BCD), ends at $100012"
+100012,lScoreP2,C,"score of player 2 (BCD), ends at $100016"
 100016,tRanking,C,"ten best scores, 8 bytes each: score (BCD), 3 letters, battle. The score additions start here and go down"
 10001A,tRankingNames,C,letters and battle of the first entry of tRanking
 10005E,tRankingLast,C,tenth entry of tRanking
@@ -55,7 +55,7 @@ addr,name,tag,note
 101059,bCheatIndex,C,buttons of the code entered so far
 10105A,bHiddenItemReady,C,$FF: the hidden item of the stage (HiddenItemSpots) has not come out yet
 10105B,bAutoAnimSpeed,C,"auto-animation speed + 1, 0 stops it"
-10105C,bFreeze,I,"not 0: players, enemies and timer stand still ($FF start of a battle, $0F end)"
+10105C,bFightState,C,"$FF the fight runs; $0F a scene plays: no joystick, no blows; 0 outside the battles"
 10105D,bBonusRound,C,"0 battle, $0F bonus round on the sea, $F0 bonus round on the rock"
 10105E,bEnemyWaves,C,$FF: enemy waves are sent (Enemy_WaveUpdate)
 10105F,bUnused5F,C,"only cleared, never read"
@@ -125,12 +125,12 @@ addr,name,tag,note
 101370,aCardSave,C,the 64 bytes of the memory card save
 101384,wCardBattle,C,battle number of the memory card save (+20)
 1013B0,bDifficulty,C,difficulty 0 to 7
-1013B2,bPlayersStarted,I,"$0F player 1, $F0 player 2"
-1013B3,bPlayersSpawn,I,$FF: put the waiting players on the stage
+1013B2,bPlayersStarted,C,"players who have come into the game since it began: $0F player 1, $F0 player 2"
+1013B3,bPlayersFresh,C,$FF: the next players come in with power level 1 and full energy (Player_SpawnNew); 0: they keep what they had
 1013B4,bCreditsP1,C,AES credits of player 1 (BCD)
 1013B5,bCreditsP2,C,AES credits of player 2 (BCD)
-1013B6,bStateP1,I,$FF not playing
-1013B7,bStateP2,I,$FF not playing
+1013B6,bStateP1,C,"$FF plays, 0 does not play, $8F joined during a battle ($8E after the continue question), then $0F or $0E while choosing a monster"
+1013B7,bStateP2,C,as bStateP1
 1013B8,bHeroesP1,C,lives of player 1 (HERO of the settings)
 1013B9,bHeroesP2,C,lives of player 2
 1013BA,wPadPrevP1,C,BIOS previous inputs of player 1
@@ -148,12 +148,12 @@ addr,name,tag,note
 1013CA,bDemoNumber,C,recorded demo in bits 0 and 1; bit 7 ends it
 1013CB,bDemoIndex,C,index in the recorded inputs
 1013CC,wDemoHold,C,frames left for the current recorded input
-1013CE,lBonusPoints,I,points given at the end of a battle
+1013CE,lBonusPoints,C,"points just given (BCD): end of a battle, bonus round or item; shown by the texts"
 1013D2,bBattleTimer,C,"time left (BCD), shown under TIME"
 1013D3,bTimerTick,C,"frames before the battle timer loses one, reloaded with $78"
 1013D4,wStageFrames,C,frames spent in the stage before the boss
 1013D6,wBossFrames,C,frames spent with the boss
-1013D8,wItemHits,I,objects of side 8 destroyed
+1013D8,wBossHits,C,blows taken by the bosses of the stage; nothing uses the count
 1013DA,objPlayer1,C,object block of player 1 ($100 bytes)
 1013DB,bSideP1,C,side of player 1 (object +$01)
 1013DC,bMonsterP1,C,"monster of player 1: 0 Super Geon, 1 Atomic Guy, 2 Cyber Woo"
@@ -173,7 +173,7 @@ addr,name,tag,note
 101416,wEnergyP1,C,energy of player 1 (object +$3C)
 101419,bInvincibleP1,C,not 0: player 1 cannot be hit (object +$3F)
 101431,bBlinkP1,C,"frames left of the invincibility, the monster blinks (object +$57)"
-101439,bBlockedP1,I,result of the last scenery test sub_0044D2 (object +$5F)
+101439,bBlockedP1,C,result of Obj_MoveInBounds (object +$5F): not 0 when the player could not move; during a stage command it then goes to action $02
 10144A,wActionVar70P1,C,counter of the current action (object +$70)
 101458,wActionVar7EP1,C,counter of the current action (object +$7E)
 1014DA,objPlayer2,C,object block of player 2 ($100 bytes)
@@ -195,7 +195,7 @@ addr,name,tag,note
 101516,wEnergyP2,C,as player 1
 101519,bInvincibleP2,C,as player 1
 101531,bBlinkP2,C,as player 1
-101539,bBlockedP2,I,as player 1
+101539,bBlockedP2,C,as player 1
 101558,wActionVar7EP2,C,as player 1
 1015DA,objPool2,C,16 object blocks: enemies and scenery
 101DDA,objPool3,C,16 object blocks
@@ -223,15 +223,15 @@ addr,name,tag,note
 1045E4,sprPool3,C,32 sprite blocks
 1055E4,sprPool4,C,"32 sprite blocks, shared by pools 4 to 7"
 1065E2,tDrawOrderPre,C,tDrawOrder - 8: start of loops that add 8 first
-1065E4,wSpritesDrawn,I,sprites of the list being shown
-1065E6,wSpritesBuilt,I,sprites of the list just built
+1065E4,wSpritesDrawn,C,"hardware sprites used by the list being shown, 140 at most"
+1065E6,wSpritesBuilt,C,hardware sprites used by the list just built
 1065E8,bEvenFrame,C,inverted at each sprite list; also used to flicker
 1065E9,bDrawOrderEnd,C,always $FF: end mark just before tDrawOrder
-1065EA,tDrawOrder,I,256 entries of 8 bytes: draw order of the sprites
+1065EA,tDrawOrder,C,"256 depths of 8 bytes: up to 7 sprite block numbers each, $FF = free"
 106DEA,aSpriteY,C,"140 words: vertical position and height of the hardware sprites, copied in the VBlank"
 106F02,bSpritesReady,C,$FF: a sprite list waits for the VBlank
 106F03,bVideoBusy,C,$FF while the main loop writes to video memory: the VBlank handler keeps out
-106F04,bEnemy16Flags,I,bit 0 is cleared and tested by the behaviours $16 and $23 only
+106F04,bEnemy23Hit,C,"bit 0: the shot $23 has hit a player; its owner, enemy $16, clears and tests it"
 106F05,bPortraitFound,C,a hidden portrait has been shown in this stage
 106F06,bWaitEnemiesScroll,C,"no new wave until all enemies are gone, then the scroll limit wScrollMaxX is lifted"
 106F07,bWaitEnemies,C,no new wave until all enemies are gone
@@ -243,20 +243,20 @@ addr,name,tag,note
 106F0F,bPalFxType,C,low byte of wPalFxType
 106F10,wPalFxPalette,C,palette number for PalFx_Start
 106F11,bPalFxPalette,C,low byte
-106F12,wPalFxSpeed,I,"argument of PalFx_Start, copied to +$05"
-106F13,bPalFxSpeed,I,low byte
-106F14,wPalFxTarget,I,"argument of PalFx_Start type 8, copied to +$02 (low byte)"
-106F15,bPalFxTarget,I,low byte
+106F12,wPalFxSpeed,C,"argument of PalFx_Start, copied to +$05: frames between two steps for type 8, kind of speed (0 = there and back) for the fades 3 to 6"
+106F13,bPalFxSpeed,C,low byte
+106F14,wPalFxTarget,C,"argument of PalFx_Start type 8, copied to +$02: number of the list of palettes to show in turn"
+106F15,bPalFxTarget,C,low byte
 106F16,bPalFxArg7,C,"argument of PalFx_Start type 8, copied to +$07"
 106F17,bPalFxArg6,C,"argument of PalFx_Start type 8, copied to +$06"
 106F18,tPalFx,C,32 palette effects of 8 bytes
 107018,tPalFxBuffer,C,32 palettes waiting for the VBlank copy
 107618,aPalFxWork,C,16 bytes of work data for each of the 32 palette effects
 107A18,wTextTask,C,argument of TextTask_Start
-107A1A,bTextTaskFailed,I,$FF after TextTask_Start when no task is free
+107A1A,bTextTaskFailed,C,$FF after TextTask_Start when no task is free
 107A1C,tTextTasks,C,16 fix-layer tasks of 20 bytes
 107B5C,aTextRows,C,two rows of 32 fix tiles built by the text task 3
-107BDC,bTextDone,I,$FF when a text task has finished
+107BDC,bTextDone,C,$FF when a text task has finished or been stopped
 107BDD,bSoundOff,C,set when the demo sound is off: Sound_Request does nothing
 107BDE,wSoundCode,C,argument of Sound_Request
 107BDF,bSoundTestCode,C,code chosen in the hidden sound test
@@ -265,13 +265,13 @@ addr,name,tag,note
 107BE2,tSoundQueue,C,sound bytes waiting for the Z80
 107CE2,bBgRedraw,C,"high bits: columns of the front background to draw, low bits: of the back one"
 107CE4,wBgDirection,C,"directions of the scroll, for the choice of the drawing routine"
-107CE6,wBackground,I,number of the current background
+107CE6,wBackground,C,"number of the current background: 0 to 6 the battles, 7 and more the other screens"
 107CE8,tBgQueue,C,128 entries of 8 bytes: tile columns and rows waiting for the VBlank
-1080E8,wBgQueueWrite,I,write index of the tile columns queue
-1080EA,wBgQueueRead,I,read index of the tile columns queue
-1080EC,lCameraX,I,camera x (16.16)
+1080E8,wBgQueueRead,C,next entry of tBgQueue to send to video memory (Bg_UploadQueue)
+1080EA,wBgQueueWrite,C,next free entry of tBgQueue (Bg_QueueColumn)
+1080EC,lCameraX,C,camera x (16.16)
 1080EE,wCameraXFraction,C,fraction of lCameraX
-1080F0,lCameraY,I,camera y (16.16)
+1080F0,lCameraY,C,camera y (16.16)
 1080F2,wCameraYFraction,C,fraction of lCameraY
 1080F4,lCamera2X,C,x of the back background (16.16)
 1080F8,lCamera2Y,C,y of the back background (16.16)
@@ -323,4 +323,4 @@ addr,name,tag,note
 10FD8F,bSetVsContinue,C,setting VS CONTINUE
 10FD91,bSetLanguage,C,"setting LANGUAGE, Europe only: 0 English, 1 Spanish"
 10FDD1,bCardFileLow,C,"low byte of BIOS_CRDFILE, bit 0 tested after a save"
-10FE00,wDevCredits,I,"credits shown when BIOS_DEVMODE is set, in place of $D00034"
+10FE00,wDevCredits,C,"credits shown when BIOS_DEVMODE is set, in place of $D00034"

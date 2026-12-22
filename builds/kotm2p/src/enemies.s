@@ -5101,7 +5101,7 @@ loc_02D33E:
 	clr.b	0x7B(a0)	| 02D098
 	move.w	#0x2D,0x7C(a0)	| 02D09C
 	move.w	#0x384,0x7E(a0)	| 02D0A2
-	andi.b	#0xFE,(bEnemy16Flags-A5_BASE,a5)	| 02D0A8
+	andi.b	#0xFE,(bEnemy23Hit-A5_BASE,a5)	| 02D0A8
 	jsr	(Obj_GetSpriteOrDie).l	| 02D0AE
 	move.w	0x1C(a1),d0	| 02D0B4
 	addi.w	#0x80,d0	| 02D0B8
@@ -5778,7 +5778,7 @@ loc_02DDEE:
 loc_02DE14:
 	btst.b	#0x6,0x71(a0)	| 02DAF6
 	beq.w	loc_02E54E	| 02DAFC
-	btst.b	#0x0,(bEnemy16Flags-A5_BASE,a5)	| 02DB00
+	btst.b	#0x0,(bEnemy23Hit-A5_BASE,a5)	| 02DB00
 	bne.w	loc_02DEF6	| 02DB06
 	movea.l	0x6A(a0),a3	| 02DB0A
 	tst.b	(0.w,a3)	| 02DB0E
@@ -5854,7 +5854,7 @@ loc_02DF2C:
 	cmpi.w	#0x7,d0	| 02DC16
 	beq.w	loc_02E54A	| 02DC1A
 	ori.b	#0x80,0x70(a0)	| 02DC1E
-	andi.b	#0xFE,(bEnemy16Flags-A5_BASE,a5)	| 02DC24
+	andi.b	#0xFE,(bEnemy23Hit-A5_BASE,a5)	| 02DC24
 	btst.b	#0x7,0x7B(a0)	| 02DC2A
 	bne.w	loc_02E20E	| 02DC30
 	btst.b	#0x0,0x70(a0)	| 02DC34
@@ -7918,7 +7918,7 @@ loc_02FEB6:
 Enemy_23_Run:
 	btst.b	#0x0,0x22(a0)	| 02FB9E
 	beq.w	loc_02FED0	| 02FBA4
-	ori.b	#0x1,(bEnemy16Flags-A5_BASE,a5)	| 02FBA8
+	ori.b	#0x1,(bEnemy23Hit-A5_BASE,a5)	| 02FBA8
 	bra.w	loc_02FEFC	| 02FBAE
 loc_02FED0:
 	btst.b	#0x7,0x22(a0)	| 02FBB2

@@ -113,7 +113,7 @@ loc_0112FC:
 	move.b	#0xFF,0x60(a0)	| 01131A
 	bra.w	loc_011556	| 011320
 loc_011324:
-	tst.b	(bFreeze-A5_BASE,a5)	| 011324
+	tst.b	(bFightState-A5_BASE,a5)	| 011324
 	bpl.w	loc_011556	| 011328
 	tst.w	0x58(a0)	| 01132C
 	beq.w	loc_011384	| 011330
@@ -339,7 +339,7 @@ loc_0115FE:
 	rts	| 011618
 | Player_ClampToScreen [C] keeps the player inside the screen
 Player_ClampToScreen:
-	tst.b	(bFreeze-A5_BASE,a5)	| 01161A
+	tst.b	(bFightState-A5_BASE,a5)	| 01161A
 	beq.w	loc_01179E	| 01161E
 	moveq	#0x0,d1	| 011622
 	cmpi.b	#0x2,0x2(a0)	| 011624
@@ -479,7 +479,7 @@ loc_0117E0:
 	rts	| 0117E4
 | Player_SandPull [C] battle 4: the three sand pits pull the player, action $18 in the middle
 Player_SandPull:
-	tst.b	(bFreeze-A5_BASE,a5)	| 0117E6
+	tst.b	(bFightState-A5_BASE,a5)	| 0117E6
 	bpl.w	loc_01196C	| 0117EA
 	cmpi.w	#0x4,(wBackground-A5_BASE,a5)	| 0117EE
 	bne.w	loc_01196C	| 0117F4
@@ -1350,7 +1350,7 @@ loc_012332:
 	rts	| 012336
 | StageCmd_04_MoveCamera [C] stage command $04: camera goes to x, y ($FFFF: unchanged)
 StageCmd_04_MoveCamera:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012338
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 012338
 	ori.b	#0xF0,(bScrollLock-A5_BASE,a5)	| 01233E
 	moveq	#0x3,d2	| 012344
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 012346
@@ -1417,7 +1417,7 @@ loc_012414:
 	move.w	(lCameraY-A5_BASE,a5),d2	| 012420
 	jsr	(Camera_GetDirections).l	| 012424
 	move.w	d0,(wScroll-A5_BASE,a5)	| 01242A
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 01242E
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 01242E
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012434
 loc_012438:
 	rts	| 012438
@@ -1455,7 +1455,7 @@ loc_012496:
 StageCmd_07_Wait:
 	tst.b	(wStepVar2-A5_BASE,a5)	| 01249A
 	bne.w	loc_0124A8	| 01249E
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0124A2
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 0124A2
 loc_0124A8:
 	tst.b	(bStepVar2-A5_BASE,a5)	| 0124A8
 	beq.w	loc_0124D8	| 0124AC
@@ -1473,7 +1473,7 @@ loc_0124C4:
 loc_0124D8:
 	subq.w	#0x1,(wStepVar1-A5_BASE,a5)	| 0124D8
 	bge.w	loc_0124EA	| 0124DC
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 0124E0
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 0124E0
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0124E6
 loc_0124EA:
 	rts	| 0124EA
@@ -1652,12 +1652,12 @@ StageCmd_0E_Background:
 StageCmd_0F_WaitBossCount:
 	tst.w	(wStepVar2-A5_BASE,a5)	| 012738
 	bne.w	loc_012746	| 01273C
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012740
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 012740
 loc_012746:
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 012746
 	cmp.b	(bBossCount-A5_BASE,a5),d0	| 01274A
 	bne.w	loc_01275C	| 01274E
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 012752
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 012752
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012758
 loc_01275C:
 	rts	| 01275C
@@ -1746,7 +1746,7 @@ loc_01286C:
 	rts	| 012870
 | StageCmd_13_WaitText [C] stage command $13: waits for a time and for the end of a text
 StageCmd_13_WaitText:
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012872
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 012872
 	tst.w	(wStepVar1-A5_BASE,a5)	| 012878
 	beq.w	loc_01288C	| 01287C
 	subq.w	#0x1,(wStepVar1-A5_BASE,a5)	| 012880
@@ -1757,7 +1757,7 @@ loc_01288C:
 	beq.w	loc_0128A6	| 012890
 	subq.w	#0x1,(wStepVar2-A5_BASE,a5)	| 012894
 	bgt.w	loc_0124EA	| 012898
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 01289C
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 01289C
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128A2
 loc_0128A6:
 	rts	| 0128A6
@@ -1782,7 +1782,7 @@ loc_0128D6:
 StageCmd_16_WaitBossReady:
 	tst.w	(wStepVar2-A5_BASE,a5)	| 0128DC
 	bne.w	loc_0128EA	| 0128E0
-	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0128E4
+	move.b	#0xF,(bFightState-A5_BASE,a5)	| 0128E4
 loc_0128EA:
 	tst.w	(lBossObjects-A5_BASE,a5)	| 0128EA
 	bmi.w	loc_0128FE	| 0128EE
@@ -1796,7 +1796,7 @@ loc_0128FE:
 	tst.b	0x4C(a3)	| 01290A
 	bne.w	loc_01291C	| 01290E
 loc_012912:
-	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 012912
+	move.b	#0xFF,(bFightState-A5_BASE,a5)	| 012912
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012918
 loc_01291C:
 	rts	| 01291C
@@ -3770,7 +3770,7 @@ Step_4E_Init:
 	movea.l	0x38(a0),a3	| 0144F8
 	cmpi.b	#0x2D,0x2(a3)	| 0144FC
 	bne.w	loc_014520	| 014502
-	tst.b	(bFreeze-A5_BASE,a5)	| 014506
+	tst.b	(bFightState-A5_BASE,a5)	| 014506
 	bpl.w	loc_014520	| 01450A
 	move.w	#0x67,(wSoundCode-A5_BASE,a5)	| 01450E
 	jsr	(Sound_Request).l	| 014514
@@ -3897,7 +3897,7 @@ loc_0146D4:
 	move.w	d0,0x74(a0)	| 0146E6
 	beq.w	loc_01472E	| 0146EA
 loc_0146EE:
-	tst.b	(bFreeze-A5_BASE,a5)	| 0146EE
+	tst.b	(bFightState-A5_BASE,a5)	| 0146EE
 	bpl.w	loc_014724	| 0146F2
 	movea.l	0x38(a0),a3	| 0146F6
 	tst.b	(0.w,a3)	| 0146FA
@@ -4991,7 +4991,7 @@ loc_015660:
 	subq.w	#0x1,0x72(a0)	| 01567A
 	bgt.w	loc_0156B0	| 01567E
 loc_015682:
-	tst.b	(bFreeze-A5_BASE,a5)	| 015682
+	tst.b	(bFightState-A5_BASE,a5)	| 015682
 	bpl.w	loc_0156A4	| 015686
 	move.w	(wPadChangeP1-A5_BASE,a5),d0	| 01568A
 	cmpi.b	#0x1,0x1(a0)	| 01568E
@@ -6883,7 +6883,7 @@ loc_017210:
 	move.b	#0xFF,0x23(a0)	| 017214
 	move.b	#0xFF,0x4A(a1)	| 01721A
 loc_017220:
-	tst.b	(bFreeze-A5_BASE,a5)	| 017220
+	tst.b	(bFightState-A5_BASE,a5)	| 017220
 	bpl.w	loc_01729E	| 017224
 	lea.l	(wPadPrevP1-A5_BASE,a5),a3	| 017228
 	cmpi.b	#0x1,0x1(a0)	| 01722C
@@ -8802,7 +8802,7 @@ loc_018E66:
 	ble.w	loc_018E88	| 018E6C
 	tst.w	0x8(a0)	| 018E70
 	beq.w	loc_018E88	| 018E74
-	tst.b	(bFreeze-A5_BASE,a5)	| 018E78
+	tst.b	(bFightState-A5_BASE,a5)	| 018E78
 	bpl.w	loc_018E88	| 018E7C
 	subq.w	#0x1,0x72(a0)	| 018E80
 	bgt.w	loc_018EA6	| 018E84
@@ -9671,7 +9671,7 @@ loc_019BAA:
 	addi.w	#0xFFDC,0x7E(a0)	| 019BB2
 	move.w	#0x4,0x72(a0)	| 019BB8
 loc_019BBE:
-	tst.b	(bFreeze-A5_BASE,a5)	| 019BBE
+	tst.b	(bFightState-A5_BASE,a5)	| 019BBE
 	bpl.w	loc_019BCE	| 019BC2
 	subq.w	#0x1,0x7E(a0)	| 019BC6
 	bgt.w	loc_019BDA	| 019BCA
@@ -11315,7 +11315,7 @@ loc_01B408:
 	andi.w	#0xF,d0	| 01B408
 	cmpi.w	#0x3,0x4(a0)	| 01B40C
 	beq.w	loc_01B43E	| 01B412
-	tst.b	(bFreeze-A5_BASE,a5)	| 01B416
+	tst.b	(bFightState-A5_BASE,a5)	| 01B416
 	bmi.w	loc_01B430	| 01B41A
 	moveq	#0x0,d0	| 01B41E
 	tst.b	0x23(a0)	| 01B420
@@ -11442,7 +11442,7 @@ loc_01B5B8:
 loc_01B5CA:
 	btst.b	#0x6,d0	| 01B5CA
 	beq.w	loc_01B602	| 01B5CE
-	tst.b	(bFreeze-A5_BASE,a5)	| 01B5D2
+	tst.b	(bFightState-A5_BASE,a5)	| 01B5D2
 	bpl.w	loc_01B602	| 01B5D6
 	move.w	#0x3,0x4(a0)	| 01B5DA
 	jsr	(Player_SandDirection).l	| 01B5E0
