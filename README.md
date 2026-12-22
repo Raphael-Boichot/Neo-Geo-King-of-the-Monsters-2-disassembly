@@ -1,7 +1,9 @@
 # Neo-Geo-King-of-the-Monsters-2-disassembly
-Disassembly of King of the Monsters 2 Neo Geo game, AES/MVS and NGCD versions, work in progress.
+## Work in progress
+Disassembly of King of the Monsters 2 Neo Geo game, AES/MVS and NGCD versions.
 
-Everything below is machine generated.
+## Because if it's not public, it does not exist
+This game is stupidely difficult but it's still a guilty pleasure for me to be disintegrated by ennemies having ruthless RNG and infinite lifebar when you die in two or three slams. So I wanted to know more: do I have a change of surviving more than one minute now ? Let's get started !
 
 ## Summary
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
