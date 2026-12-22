@@ -868,7 +868,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	lea.l	(wPadPrevP1-A5_BASE,a5),a3
 --- src/player.s
 +++ builds/kotm2p/src/player.s
-@@ -2436,7 +2436,5 @@
+@@ -147,7 +147,5 @@
  	clr.w	0x5A(a0)
  	jsr	(Player_SetPalette,pc)
 -	cmpi.w	#0x32,0x4(a0)
@@ -877,7 +877,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 +	moveq	#0x7,d7
  loc_0113A8:
  	move.w	d7,d1
-@@ -2445,12 +2443,18 @@
+@@ -156,12 +154,18 @@
  	bne.w	loc_0113DE
  	move.w	0x4(a1),d0
 -	cmpi.w	#0x50,d0
@@ -900,7 +900,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 +	beq.w	loc_0113DE
  	move.b	0x3(a0),0x44(a1)
  loc_0113DE:
-@@ -2725,8 +2729,7 @@
+@@ -436,8 +440,7 @@
  	tst.b	(bVersusMode-A5_BASE,a5)
  	bne.w	loc_01179E
 -	cmpi.b	#0x0,(bBossFight-A5_BASE,a5)
@@ -912,14 +912,14 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 +	move.w	#0x6B8,d0
  	cmp.w	0xA(a0),d0
  	bge.w	loc_01179E
-@@ -2844,6 +2847,4 @@
+@@ -555,6 +558,4 @@
  	cmpi.w	#0x2,d5
  	bcc.w	loc_011954
 -	cmpi.w	#0x0,0x3C(a0)
 -	ble.w	loc_011954
  	cmpi.w	#0x18,0x4(a0)
  	beq.w	loc_011954
-@@ -3374,11 +3375,4 @@
+@@ -1085,11 +1086,4 @@
  	tst.b	(objPlayer1-A5_BASE,a5)
  	bne.w	loc_012024
 -	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)
@@ -931,7 +931,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -loc_01201C:
  	andi.w	#0xFFFC,d2
  	bra.w	loc_0120F0
-@@ -3443,11 +3437,4 @@
+@@ -1154,11 +1148,4 @@
  	tst.b	(objPlayer2-A5_BASE,a5)
  	bne.w	loc_012126
 -	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)
@@ -943,7 +943,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -loc_01211E:
  	andi.w	#0xFFF3,d2
  	bra.w	loc_0121F2
-@@ -4043,24 +4030,4 @@
+@@ -1754,24 +1741,4 @@
  	clr.w	(wStepTimer-A5_BASE,a5)
  	rts
 -StageCmd_18_WaitTimer:
@@ -968,28 +968,28 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	rts
  Player_SetHurtPalette:
  	movem.l	d0-d1/a1-a3,-(a7)
-@@ -4679,5 +4646,5 @@
+@@ -2390,5 +2357,5 @@
  	jsr	(Player_AllocSpriteForced).l
  	clr.b	0x3(a2)
 -	cmpi.w	#0x3C,0x4(a1)
 +	cmpi.w	#0x6E,0x4(a1)
  	bne.w	loc_013244
  	move.b	#0xAB,0x3(a2)
-@@ -4697,5 +4664,5 @@
+@@ -2408,5 +2375,5 @@
  	jsr	(Player_AllocSpriteForced).l
  	clr.b	0x3(a2)
 -	cmpi.w	#0x3C,0x4(a1)
 +	cmpi.w	#0x6E,0x4(a1)
  	bne.w	loc_013288
  	move.b	#0xAB,0x3(a2)
-@@ -6056,6 +6023,4 @@
+@@ -3767,6 +3734,4 @@
  	beq.w	loc_0146C8
  	movea.l	0x38(a0),a3
 -	tst.b	(0.w,a3)
 -	beq.w	loc_01472E
  	cmpi.b	#0x9,0x2(a3)
  	bne.w	loc_014696
-@@ -6087,9 +6052,4 @@
+@@ -3798,9 +3763,4 @@
  	beq.w	loc_01472E
  loc_0146EE:
 -	tst.b	(bFreeze-A5_BASE,a5)
@@ -999,69 +999,69 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	beq.w	loc_014724
  	move.w	(wPadChangeP1-A5_BASE,a5),d0
  	cmpi.b	#0x1,0x1(a0)
-@@ -6101,5 +6061,5 @@
+@@ -3812,5 +3772,5 @@
  	subq.w	#0x1,0x72(a0)
  	bgt.w	loc_014766
 -loc_014724:
 +	movea.l	0x38(a0),a3
  	cmpi.b	#0x8,0x1(a3)
  	bne.w	loc_01473E
-@@ -6697,5 +6657,5 @@
+@@ -4408,5 +4368,5 @@
  	move.b	d0,0x30(a0)
  	jsr	(Player_InitSprite).l
 -	move.w	#0x3C,0x4(a1)
 +	move.w	#0x6E,0x4(a1)
  	rts
  Step_57_Run:
-@@ -6779,5 +6739,4 @@
+@@ -4490,5 +4450,4 @@
  	clr.w	0x70(a0)
  	move.w	#0x10,0x72(a0)
 -	move.w	#0x50,0x74(a0)
  	jsr	(Player_AllocSpriteForced).l
  	move.b	d0,0x30(a0)
-@@ -6875,6 +6834,4 @@
+@@ -4586,6 +4545,4 @@
  	add.l	d0,0x24(a1)
  loc_01526C:
 -	subq.w	#0x1,0x74(a0)
 -	ble.w	loc_0152A4
  	move.w	(wPadChangeP1-A5_BASE,a5),d0
  	cmpi.b	#0x1,0x1(a0)
-@@ -7650,6 +7607,4 @@
+@@ -5361,6 +5318,4 @@
  	tst.b	(bBossFight-A5_BASE,a5)
  	bpl.w	loc_015E3C
 -	cmpi.w	#0x18,0x3C(a0)
 -	bgt.w	loc_015E3C
  	move.l	0x16(a0),d0
  	or.l	0x1A(a0),d0
-@@ -8120,5 +8075,5 @@
+@@ -5831,5 +5786,5 @@
  	move.b	d0,0x30(a0)
  	jsr	(Player_InitSprite).l
 -	move.w	#0x15,0x4(a1)
 +	move.w	#0x50,0x4(a1)
  	move.w	(wPadP1-A5_BASE,a5),d0
  	cmpi.b	#0x1,0x1(a0)
-@@ -9970,5 +9925,5 @@
+@@ -7681,5 +7636,5 @@
  	cmp.w	0xE(a1),d0
  	bgt.w	loc_0181C2
 -	move.w	#0x53,0x4(a1)
 +	move.w	#0x27,0x4(a1)
  	clr.w	0x44(a1)
  	clr.w	0x16(a1)
-@@ -12972,5 +12927,5 @@
+@@ -10683,5 +10638,5 @@
  	move.b	d0,0x30(a0)
  	jsr	(Player_InitSprite).l
 -	move.w	#0x3C,0x4(a1)
 +	move.w	#0x6E,0x4(a1)
  	lea.l	(dat_0420CA).l,a4
  	jsr	(Player_SoundByMonster).l
-@@ -13186,5 +13141,5 @@
+@@ -10897,5 +10852,5 @@
  	move.b	d0,0x30(a0)
  	jsr	(Player_InitSprite).l
 -	move.w	#0x3C,0x4(a1)
 +	move.w	#0x6E,0x4(a1)
  	jsr	(Player_AllocSpriteForced).l
  	move.b	d0,0x31(a0)
-@@ -13789,5 +13744,5 @@
+@@ -11500,5 +11455,5 @@
  	move.b	d0,0x30(a0)
  	jsr	(Player_InitSprite).l
 -	move.w	#0x3C,0x4(a1)

@@ -173,6 +173,16 @@ def facts():
     F['coverage_runs'] = len(covs)
     F['covered'] = len(seen)
     m = re.search(r'^P1_SHA1\s*:=\s*([0-9a-f]{40})', open('Makefile').read(), re.M)
+    # names by tag per ROM area, quoted in the README table "Names by tag"; ran = routines seen running in the MAME logs
+    areas = {'eng': [(0, 0xB2A4)], 'scr': [(0xB2A4, 0x111B6), (0x3C45C, 0x3D2DA)], 'ply': [(0x111B6, 0x1BBFA)],
+             'sce': [(0x1BBFA, 0x283F2)], 'ene': [(0x283F2, 0x3C45C)], 'dat': [(0x3D2DA, 0x100000)], 'all': [(0, 0x100000)]}
+    rows = [(int(r['addr'], 16), r['tag']) for r in csv.DictReader(open('symbols/rom_names.csv', newline=''))]
+    for k, parts in areas.items():
+        here = [(a, t) for a, t in rows if any(lo <= a < hi for lo, hi in parts)]
+        F[f'tag_{k}_c'] = sum(t == 'C' for _, t in here)
+        F[f'tag_{k}_i'] = sum(t != 'C' for _, t in here)
+        F[f'tag_{k}_n'] = len(here)
+        F[f'tag_{k}_r'] = sum(f'{a:06X}' in seen for a, _ in here)
     F['p1_sha1'] = m.group(1)[:8] if m else None
     if HAVE_ROM:
         out = subprocess.run([sys.executable, 'tools/stats.py', A.rom], capture_output=True, text=True).stdout

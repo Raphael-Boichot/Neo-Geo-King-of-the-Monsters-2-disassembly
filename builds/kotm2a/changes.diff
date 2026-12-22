@@ -93,7 +93,7 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
  	bne.w	loc_00A80E
 --- src/player.s
 +++ builds/kotm2a/src/player.s
-@@ -2725,8 +2725,7 @@
+@@ -436,8 +436,7 @@
  	tst.b	(bVersusMode-A5_BASE,a5)
  	bne.w	loc_01179E
 -	cmpi.b	#0x0,(bBossFight-A5_BASE,a5)
@@ -105,14 +105,14 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
 +	move.w	#0x6B8,d0
  	cmp.w	0xA(a0),d0
  	bge.w	loc_01179E
-@@ -4679,5 +4678,5 @@
+@@ -2390,5 +2389,5 @@
  	jsr	(Player_AllocSpriteForced).l
  	clr.b	0x3(a2)
 -	cmpi.w	#0x3C,0x4(a1)
 +	move.w	#0x3C,0x4(a1)
  	bne.w	loc_013244
  	move.b	#0xAB,0x3(a2)
-@@ -4697,5 +4696,5 @@
+@@ -2408,5 +2407,5 @@
  	jsr	(Player_AllocSpriteForced).l
  	clr.b	0x3(a2)
 -	cmpi.w	#0x3C,0x4(a1)

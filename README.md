@@ -24,6 +24,21 @@ The retail program is 56,061<!--f:instructions--> instructions with 9,351<!--f:l
 Each byte is code (237,300<!--f:bytes_code-->), data (657,318<!--f:bytes_data-->) or free `$FF` fill
 (153,958<!--f:bytes_free-->).
 
+### Names by tag
+
+C: read in the code or seen in MAME. I: inferred (one name from a public reference is counted here). "Ran": the routine started in a logged MAME run;
+data and tables do not run, so the last area has none.
+
+| ROM area | C | I | Ran in MAME | Total |
+|---|---|---|---|---|
+| Engine: main loop, game steps, objects, sprites, hits, palettes, texts, card | 254<!--f:tag_eng_c--> | 17<!--f:tag_eng_i--> | 222<!--f:tag_eng_r--> | 271<!--f:tag_eng_n--> |
+| Screens: bonus rounds, story, choice screens, endings, texts | 499<!--f:tag_scr_c--> | 11<!--f:tag_scr_i--> | 477<!--f:tag_scr_r--> | 510<!--f:tag_scr_n--> |
+| Players | 244<!--f:tag_ply_c--> | 7<!--f:tag_ply_i--> | 239<!--f:tag_ply_r--> | 251<!--f:tag_ply_n--> |
+| Waves, scenery and effects | 388<!--f:tag_sce_c--> | 7<!--f:tag_sce_i--> | 324<!--f:tag_sce_r--> | 395<!--f:tag_sce_n--> |
+| Enemies, bosses and items | 443<!--f:tag_ene_c--> | 29<!--f:tag_ene_i--> | 405<!--f:tag_ene_r--> | 472<!--f:tag_ene_n--> |
+| Tables and data | 67<!--f:tag_dat_c--> | 10<!--f:tag_dat_i--> | 0<!--f:tag_dat_r--> | 77<!--f:tag_dat_n--> |
+| **All** | 1,895<!--f:tag_all_c--> | 81<!--f:tag_all_i--> | 1,667<!--f:tag_all_r--> | 1,976<!--f:tag_all_n--> |
+
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
 - [The two endings](docs/endings.md): a bad ending when the time runs out against the last boss in parts
