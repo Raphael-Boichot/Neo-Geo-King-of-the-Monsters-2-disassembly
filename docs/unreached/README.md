@@ -50,7 +50,8 @@ A picture that is in a list, but whose action never plays, is not counted here: 
 
 ## 34 KB of an older build (C)
 
-`$0CD94C` to `$0D5FFF` of the program is read by nothing. The prototype holds the same bytes at the same place, so they are older than it:
+`$0CD94C` to `$0D5FFF` of the program is read by nothing. The prototype holds the same bytes at the same place, and the lists
+are the ones the prototype itself uses (at `$054D1C` in its program, equal except for the addresses). So they come from a build close to the prototype:
 
 - `$0CE000`: the picture speeds and the picture lists by action, as at `$054D28`. Their addresses are written for `$2CE000`, so in that build the P2 data were at `$200000`;
 - before and after: 4,672 tiles of the tile lists, all still found `$BFC0` bytes lower in the current lists.

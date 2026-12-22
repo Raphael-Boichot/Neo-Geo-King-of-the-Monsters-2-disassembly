@@ -1,20 +1,373 @@
 start,end,row,index,tag,fields
+000100,000116,7t b w 2l w 2b,,W,"NEO-GEO, version, game number $0039, P ROM size, backup RAM address, its size, eye catcher, logo bank"
+000186,00018E,4w,,W,end of the cartridge header
+00042A,000432,8w,,C,words (read at $00041A)
+000698,0006A4,8w,,C,words (read at $000682)
+0006EA,00070E,w 2b,,C,"position, two bytes"
+00074E,00079E,4l,,C,longs (read at $00072C)
+001266,001270,16b,,C,bytes (read at $001232)
+0030C6,0030D6,16b,,C,bytes (read at $0030A2)
+00374C,00378C,4w,,C,"x, y per direction of the stick (low bytes read as bytes on the way back)"
+0037B0,0037C0,16b,,C,bytes (read at $00379C)
+003A32,003A72,4w,,C,"x, y per direction of the stick"
+003A96,003AA6,16b,,C,bytes (read at $003A82)
+003D88,003DB8,8w,,C,words (read at $003D26)
+003DB8,003DE8,8w,,C,words (read at $003D5C)
+0040A2,0040C2,4l,,C,sprite pools of an object
+0043F0,004420,16b,,C,bytes (read at $0043CE)
+004420,004440,4l,,C,longs (read at $0043D6)
+004B8E,004B96,16b,,C,bytes (read at $004B12)
+004C0E,004C1E,16b,,C,bytes (read at $004BFA)
+004C1E,004C26,16b,,C,bytes (read at $004BE6)
+005330,00533C,8w,,C,words (read at $005280)
+00533C,005348,8w,,C,words (read at $0051B6)
+005348,005388,8w,,C,words (read at $00516E)
+0057DE,00583E,2w 2b 2w 2b,,C,"player 1: x, y, byte, filler; player 2: the same; by stage"
+005FD0,005FF0,4l,,C,longs (read at $005ECE)
+0061CE,0061E6,16b,,C,bytes (read at $00617C)
+0061E6,00621A,16b,,C,bytes (read at $0061A0)
+008D64,008D74,16b,,C,bytes (read at $00AECE)
+00AD10,00AD18,16b,,C,bytes (read at $00AC30)
+00AD18,00AD46,16b,,C,bytes (read at $00AC12)
+00B02A,00B036,16b,,C,bytes (read at $00B004)
+00B036,00B042,16b,,C,bytes (read at $00AF1C)
+00C424,00C432,8w,,C,words (read at $00C3B8)
+00C432,00C442,8w,,C,words (read at $00C3C0)
+00C50C,00C512,8w,,C,words (read at $00C4E0)
+00C5B6,00C5D2,8w,,C,words (read at $00C59C)
+00C7D6,00C7E4,8w,,C,words (read at $00C7B4)
+00D438,00D43C,16b,,C,bytes (read at $00D42A)
+00DFBE,00DFC2,16b,,C,bytes (read at $00DFB2)
+00E32C,00E330,16b,,C,bytes (read at $00E31A)
+011558,01155C,16b,,C,bytes (read at $0114F0)
+01C7DC,01C99C,4l,,C,longs (read at $01C364)
+01C99C,01CACC,4l,,C,longs (read at $01C26E)
+01CACC,01CB34,8w,,C,words (read at $01C344)
 01CF3A,01D0E2,8b,1@30,C,steps of each building type (object +$28)
+022572,022592,8w,,C,words (read at $022392)
+022592,0225B2,8w,,C,words (read at $022452)
+0225B2,0225F2,8w,,C,words (read at $022494)
+0225F2,0225FE,8w,,C,words (read at $02253A)
 029D4A,029F0A,8W,,I,"x, height of the held monster: 8 pairs per boss"
 029F0A,02A28A,2b 2l 3w,,C,"8 difficulty rows per boss: speed, flag, gravity, x speed, delay, energy, timer (I for the names)"
+02A28A,02A2B2,8w,,C,words (read at $02590C)
+02A2BA,02A2DA,2w l,,C,"first word, distance limit, x speed"
+02A2DA,02A2FA,2w l,,C,"first word, distance limit, x speed"
+02A2FA,02A33A,8w,,C,words (read at $02984A)
+02A346,02A362,4W,,C,"pairs added to x (flipped with the monster) and tested, by step"
+02A362,02A37E,4W,,C,as above
+02A37E,02A39A,4W,,C,as above
+02A39A,02A3A8,8w,,C,words (read at $02251A)
+02A3A8,02A3B6,8w,,C,words (read at $028E40)
+02A3B6,02A3C4,8w,,C,words (read at $027D2A)
+02A3C4,02A3CC,16b,,C,bytes (read at $025C40)
+02A3CC,02A3DC,8w,,C,words (read at $025CAA)
+02A3DC,02A3FC,4l,,C,three pictures and a filler
+02A3FC,02A41C,4l,,C,longs (read at $028EB0)
+02A41C,02A42C,8w,,C,words (read at $025D2C)
+02A42C,02A434,8w,,C,words (read at $028ECE)
+02A434,02A454,4l,,C,longs (read at $02B020)
+02A454,02A45E,8w,,C,words (read at $02B1B6)
+02A45E,02A49E,4l,,C,longs (read at $02E9B4)
+02A49E,02A4A6,8w,,C,words (read at $02C24E)
+02A4A6,02A4E6,4l,,C,longs (read at $034420)
+02A4E6,02A566,4l,,C,longs (read at $02E71A)
+02A57E,02A7A6,4l,,C,longs (read at $02AAD0)
+02A7A6,02A7C6,4l,,C,longs (read at $035BDC)
+02A7C6,02A856,4l,,C,longs (read at $030D72)
+02A856,02A86A,4l,,C,longs (read at $02ECA4)
+030014,030114,16b,,C,bytes (read at $036984)
+030154,03015C,16b,,C,bytes (read at $034DFE)
 03015C,0303AC,l,1,C,points of an item
+03622C,036232,8w,,C,words (read at $036136)
+036232,036238,8w,,C,words (read at $036176)
+036238,03623E,W,,C,"word by the count at $2(a4), used in d6"
+03623E,036244,W,,C,as above
+036244,03624A,W,,C,as above
+03624A,036250,W,,C,as above
+037D9C,037DA6,w,,C,direction (byte $24 of the object) by step
+037DA6,037DB0,w,,C,the same when the direction was not 0
+037F7E,037F8E,8w,,C,words (read at $037F30)
+03AF56,03AF5A,16b,,C,bytes (read at $03AF10)
+03B4FE,03B50E,8w,,C,words (read at $03B4CC)
+03B50E,03B514,16b,,C,bytes (read at $038D4A)
 03B514,03BC14,8w,,C,pictures of the second and third parts of a boss by picture (64 pairs per boss)
+03BC14,03BC1C,16b,,C,bytes (read at $03AA8A)
 03BC1C,03C21C,8W,,C,depth of each part of a boss by picture (4 words)
+03C228,03C318,16b,,C,bytes (read at $03A528)
+03C318,03C334,8w,,C,words (read at $03AD4A)
+03C348,03C3D4,8w,,C,words (read at $03B06C)
+03C3D4,03C3F0,8w,,C,words (read at $03B24A)
+03C3F0,03C3F8,16b,,C,bytes (read at $039EEE)
+03C3F8,03C408,8w,,C,words (read at $039F22)
+03C408,03C428,4l,,C,longs (read at $039F3E)
+03C428,03C448,4l,,C,longs (read at $03B278)
+03C448,03C458,8w,,C,words (read at $039F60)
+03C458,03C45C,16b,,C,bytes (read at $03AC82)
+040000,040728,4l,,C,longs (read at $00B1BE)
+0407A2,0407E2,8w,,C,words (read at $000EBE)
+04096A,040972,16b,,C,bytes (read at $002F3C)
+040972,040976,16b,,C,bytes (read at $002FB2)
+040976,040996,2w,,C,"x, y of the hidden item of the stage, 0 = none"
+04099A,0409B2,8w,,C,words (read at $0027C4)
+0409D2,040A62,8w,,C,words (read at $002E0A)
+040A62,040A82,8w,,C,words (read at $002E4C)
+040A82,040AC2,4l,,C,longs (read at $001FDA)
+040AC2,040AE0,8w,,C,words (read at $001F0C)
+040AE0,040AFE,8w,,C,words (read at $001EE6)
+040AFE,040B1C,8w,,C,words (read at $001EFA)
+040B1C,040B24,16b,,C,bytes (read at $001A04)
+040B24,040B4C,20t,,C,text of the hidden sound page
+040B4C,040B84,8t,,C,"sound group names, 8 characters"
+040B84,040B8B,16b,,C,bytes (read at $0031AA)
+040B8B,040B9B,16b,,C,bytes (read at $003128)
+040B9B,040BAB,16b,,C,bytes (read at $00313E)
+040BAB,040BC6,16b,,C,bytes (read at $003256)
+040BC6,040BD6,16b,,C,bytes (read at $0032FC)
+040BD6,040BE6,16b,,C,bytes (read at $0033D4)
+040BE6,040BEC,16b,,C,bytes (read at $0033E0)
+040BEC,040BF1,strings,,C,"position, palette, length - 1, characters"
+040BF1,040C00,16b,,?,nothing found that reads it
+040C00,040C20,8w,,C,words (read at $00332C)
+040C20,040C60,8w,,C,words (read at $005424)
+040C60,040C80,8w,,C,words (read at $006650)
 040C80,040D80,16b,,C,number of tiles to skip by height and position
 040D80,040F40,4l,,C,address of each sprite block
+040F60,040F80,8w,,C,words (read at $008062)
+040F80,040FA0,8w,,C,words (read at $008024)
+040FA0,040FC0,8w,,C,words (read at $008062)
+040FC0,040FE0,8w,,C,words (read at $008024)
+040FE0,041000,8w,,C,words (read at $008062)
+041000,041020,8w,,C,words (read at $008024)
+041020,041024,l,,C,"32 bits, one per frame"
+041024,041044,8w,,C,words (read at $007A08)
+041044,041048,script,,C,text with commands
+041048,0410AE,8w,,?,nothing found that reads it
+0410AE,0410BE,8w,,C,words (read at $008880)
+0410BE,0410C2,16b,,C,bytes (read at $008872)
+0410E2,0411A4,8w,,C,words (read at $00B310)
+0411A4,0411B4,l,,C,"addresses outside the cartridge RAM and ROM ($E01000...), used with debug switch 5"
+0411B4,0411DA,16b,,C,bytes (read at $00BCAE)
+0411DA,0411E4,8w,,C,words (read at $00C5F8)
 0411E4,0413E4,4B,1,C,x and height of a sprite of the scene (I)
+0414D0,041554,2b w 2b,,C,"value of bScene12, frames, x step, y step, flag (reader at $00D494)"
+041554,04155E,8w,,C,words (read at $00D084)
+04155E,041574,16b,,C,bytes (read at $00E816)
+041574,04159E,16b,,C,bytes (read at $00E878)
+04159E,0415BE,8w,,C,words (read at $00E672)
+0415BE,0415DC,2l w,,C,"x speed, y speed, word $40"
+0415DC,0415FA,2l w,,C,as above
+0415FA,041618,2l w,,C,as above
+041618,041636,2l w,,C,as above
+041636,04163E,16b,,C,bytes (read at $00E350)
+04163E,04164A,16b,,C,bytes (read at $00DE34)
+04164A,041652,8w,,C,words (read at $00DDA0)
+041652,04168E,l 2w 2l 2w,,C,"object, words $28 and $2A, x, y, word $46, picture"
+04168E,0416CA,l 2w 2l 2w,,C,as above
+0416CA,04171A,l 2w 2l 2w,,C,as above
+04171A,04176A,l 2w 2l 2w,,C,as above
+041822,041830,8w,,C,words (read at $00FFE4)
+041830,041838,8w,,C,words (read at $00ECB2)
+041838,041846,8w,,C,words (read at $00FFE4)
+041846,04184E,8w,,C,words (read at $00ECB2)
+04184E,04185C,8w,,C,words (read at $00FFE4)
+04185C,041864,8w,,C,words (read at $00ECB2)
+041864,04186A,8w,,C,words (read at $00FD4C)
+04186A,041870,8w,,C,words (read at $00F9EC)
+041870,0418B0,8w,,C,words (read at $00F300)
+0418B0,0418D0,16b,,C,bytes (read at $00F2E6)
+0418D0,0418F0,16b,,C,bytes (read at $00F2CE)
+0418F0,041910,8w,,C,words (read at $00F7AA)
+041910,041930,4l,,C,longs (read at $00F7C2)
+041930,041940,8w,,C,words (read at $00F794)
+041940,041950,8w,,C,words (read at $00F79A)
+041950,041960,8w,,C,words (read at $00FDCA)
+041960,041970,8w,,C,words (read at $00FDD0)
+041AC8,041AE4,8w,,C,words (read at $010728)
+041AE4,041AF2,8W,,C,read through a second register: words
+041AF2,041B0E,l,,C,read through a second register: longs
+041B0E,041B2A,4l,,C,longs (read at $010A70)
+041B46,041BA4,8w,,C,words (read at $010D8A)
+041BDC,041C38,8w,,C,words (read at $010DC2)
+041CA8,041DE4,8w,,C,words (read at $0105FA)
+041DE4,041DE8,16b,,C,bytes (read at $012D0E)
+041DE8,041DF0,16b,,C,bytes (read at $012C26)
+041DF0,041E00,2w,,C,two words per screen of 320 pixels
+041E10,041E12,script,,C,text with commands
+041E12,041E20,16b,,?,nothing found that reads it
+041E20,041E40,16b,,C,bytes (read at $011EAA)
+041E40,041EC0,8w,,C,words (read at $011ED4)
+041F24,041F2C,16b,,C,bytes (read at $012672)
+041F2C,041F40,2b w,,C,"target colour, speed, last argument of PalFx_Start"
+041F40,041F50,16b,,C,bytes (read at $0122B0)
+041F50,041F70,16b,,C,bytes (read at $015CB6)
+041F70,041F74,16b,,C,bytes (read at $01299A)
+041F74,041F78,16b,,C,bytes (read at $015030)
+041F78,041F98,8w,,C,words (read at $014C26)
+041F98,041FA8,8w,,C,words (read at $017D7A)
+041FA8,041FB8,8w,,C,words (read at $0186B6)
+041FB8,041FBE,16b,,C,bytes (read at $018A46)
+041FBE,041FDE,8w,,C,words (read at $01926E)
+041FDE,041FFE,8w,,C,words (read at $01AEF0)
+041FFE,04200A,16b,,C,bytes (read at $01B24C)
+04200A,042012,16b,,C,bytes (read at $01B676)
+042012,04201A,8w,,C,words (read at $01383E)
+04202A,04205A,8w,,C,words (read at $0142B4)
+04205A,042066,8w,,C,words (read at $0142CA)
+042066,04206E,16b,,C,bytes (read at $0141BC)
+04206E,0420BE,16b,,C,bytes (read at $011CDA)
+0420BE,0420DC,8w,,C,words (read at $012C42)
 0423D4,042594,16b,,C,first sequence by energy / 8
+042594,0425B4,8w,,C,words (read at $01C6CA)
+0425B4,0425B8,16b,,C,bytes (read at $01D826)
+0425B8,0425CC,2B w,,C,"x, z, picture"
+0425CC,0425E0,16b,,C,bytes (read at $01DF62)
 0425E0,042698,8b,1,C,steps
+042698,0426A8,16b,,C,bytes (read at $01EEEE)
+0426A8,0426B0,16b,,C,bytes (read at $01F7B6)
+0426B0,0426B8,16b,,C,bytes (read at $01F198)
+0426B8,0426C4,8w,,C,words (read at $01F63C)
+0426C4,0426D0,16b,,C,bytes (read at $01F632)
+0426D0,042710,8w,,C,words (read at $01FC7A)
+042710,042720,16b,,C,bytes (read at $01FC74)
+042720,042760,4b 2w,,C,"picture, 3 bytes, x, y"
+042760,042768,16b,,C,bytes (read at $0201BA)
+042768,0427A0,4b 2W,,C,"picture, flip, 2 bytes, x, z"
+0427A0,0427B0,16b,,C,bytes (read at $0208CA)
+0427B0,0427F0,w 2b,,C,"x, y, 1 byte"
+0427F0,042810,w 2b,,C,"x, y, 1 byte"
+042810,042830,w 2b,,C,"x, y, picture"
+04283C,042868,8w,,C,words (read at $020CE8)
+042868,0428A8,8w,,C,words (read at $020F3E)
 042960,042F60,8w,8,C,palette numbers
 042F60,043360,16b,,C,palette fade
 043360,043420,8w,,C,palette fade
+043488,04360E,8w,,C,words (read at $0089DA)
+0437F6,043823,strings,,C,"position, palette, length - 1, characters"
+043823,043825,script,,C,text with commands
+04385C,04386A,8w,,C,words (read at $03C49A)
+04386A,043878,16b,,C,bytes (read at $03C4A6)
+043894,0438A2,8w,,C,words (read at $03C506)
+0438A2,0438B0,16b,,C,bytes (read at $03C50C)
+0438CC,0438DA,8w,,C,words (read at $03C506)
+0438DA,0438E8,16b,,C,bytes (read at $03C50C)
+0438E8,043999,script,,C,text with commands
+0439EC,043F2E,8w,,I,tile rectangle: palette and tile
+043F2E,043F56,8w,,C,words (read at $00928E)
+044136,044EF0,script,,C,text with commands
+044EF0,0451D7,strings,,C,"position, palette, length - 1, characters"
+0451D7,0451D9,script,,C,text with commands
+045370,045390,4l,,C,longs (read at $03CD96)
+045390,045396,b b w b b,,C,"routine, palette, position, two sizes"
+04539A,0453A0,b b w b b,,C,"routine, palette, position, two sizes"
+0453A4,0453AA,b b w b b,,C,"routine, palette, position, two sizes"
+0453AE,0453B4,b b w b b,,C,"routine, palette, position, two sizes"
+0453B8,0453BE,b b w b b,,C,"routine, palette, position, two sizes"
+0453C2,0453C8,b b w b b,,C,"routine, palette, position, two sizes"
+0453CC,0453D2,b b w b b,,C,"routine, palette, position, two sizes"
+0453D6,0453DC,b b w b b,,C,"routine, palette, position, two sizes"
+0453E0,0453E6,b b w b b,,C,"routine, palette, position, two sizes"
+0453EA,0453F0,b b w b b,,C,"routine, palette, position, two sizes"
+0453F4,0453FA,b b w b b,,C,"routine, palette, position, two sizes"
+0453FE,045404,b b w b b,,C,"routine, palette, position, two sizes"
+045408,04540E,b b w b b,,C,"routine, palette, position, two sizes"
+045412,045418,b b w b b,,C,"routine, palette, position, two sizes"
+04541C,045422,b b w b b,,C,"routine, palette, position, two sizes"
+045426,04542C,b b w b b,,C,"routine, palette, position, two sizes"
+045430,045436,b b w b b,,C,"routine, palette, position, two sizes"
+04543A,045440,b b w b b,,C,"routine, palette, position, two sizes"
+045444,04544A,b b w b b,,C,"routine, palette, position, two sizes"
+04544E,045454,b b w b b,,C,"routine, palette, position, two sizes"
+045458,04545E,b b w b b,,C,"routine, palette, position, two sizes"
+045462,045468,b b w b b,,C,"routine, palette, position, two sizes"
+04546C,045472,b b w b b,,C,"routine, palette, position, two sizes"
+045476,04547C,b b w b b,,C,"routine, palette, position, two sizes"
+045480,045486,b b w b b,,C,"routine, palette, position, two sizes"
+04548A,045490,b b w b b,,C,"routine, palette, position, two sizes"
+045494,04549A,b b w b b,,C,"routine, palette, position, two sizes"
+04549E,0454A4,b b w b b,,C,"routine, palette, position, two sizes"
+0454A8,0454AE,b b w b b,,C,"routine, palette, position, two sizes"
+0454B2,0454B8,b b w b b,,C,"routine, palette, position, two sizes"
+0454BC,0454C2,b b w b b,,C,"routine, palette, position, two sizes"
+0454C6,0454CC,b b w b b,,C,"routine, palette, position, two sizes"
+0454D0,0454D6,b b w b b,,C,"routine, palette, position, two sizes"
+0454DA,0454E0,b b w b b,,C,"routine, palette, position, two sizes"
+0454E4,0454EA,b b w b b,,C,"routine, palette, position, two sizes"
+0454EE,0454F4,b b w b b,,C,"routine, palette, position, two sizes"
+0454F8,0454FE,b b w b b,,C,"routine, palette, position, two sizes"
+045502,045508,b b w b b,,C,"routine, palette, position, two sizes"
+04550C,045512,b b w b b,,C,"routine, palette, position, two sizes"
+045516,04551C,b b w b b,,C,"routine, palette, position, two sizes"
+045520,045526,b b w b b,,C,"routine, palette, position, two sizes"
+04552A,045530,b b w b b,,C,"routine, palette, position, two sizes"
+045534,04553A,b b w b b,,C,"routine, palette, position, two sizes"
+04553E,045544,b b w b b,,C,"routine, palette, position, two sizes"
+045548,04554E,b b w b b,,C,"routine, palette, position, two sizes"
+045552,045558,b b w b b,,C,"routine, palette, position, two sizes"
+04555C,045562,b b w b b,,C,"routine, palette, position, two sizes"
+045566,0455AE,16b,,I,"tile rectangle: tile numbers, one palette for all"
+0455AE,04561A,8w,,I,tile rectangle: palette and tile
+04564A,045668,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045668,045716,strings,,C,"position, palette, length - 1, characters"
+0457D2,04587E,16b,,I,"tile rectangle: tile numbers, one palette for all"
+04587E,04589C,8w,,I,tile rectangle: palette and tile
+04589C,045934,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045934,0459B0,8w,,I,tile rectangle: palette and tile
+0459B0,0459DA,16b,,I,"tile rectangle: tile numbers, one palette for all"
+0459DA,045A12,8w,,I,tile rectangle: palette and tile
+045A12,045A1E,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045A1E,045A56,8w,,I,tile rectangle: palette and tile
+045A56,045A60,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045A60,045A98,8w,,I,tile rectangle: palette and tile
+045A98,045AA2,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045AA2,045B1A,8w,,I,tile rectangle: palette and tile
+045B1A,045B74,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045B74,045D8C,8w,,I,tile rectangle: palette and tile
+045D8C,045F02,16b,,I,"tile rectangle: tile numbers, one palette for all"
+045F22,046076,8w,,I,tile rectangle: palette and tile
 046076,0463F6,8w,,C,text tiles in pairs
 0463F6,046BF6,4w,1,C,text tiles in fours
+046BF6,0480B5,script,,C,text with commands
+048114,048D94,8w,,I,tile rectangle: palette and tile
+048D94,048E3C,16b,,C,bytes (read at $00975E)
+048E3C,048EE4,16b,,C,bytes (read at $0099B8)
+048EF4,048F28,16b,,C,bytes (read at $009A1C)
+048FA8,048FB6,16b,,C,bytes (read at $00987A)
+048FB6,048FBE,8w,,C,words (read at $0098BA)
+048FBE,048FC6,16b,,C,bytes (read at $0098F4)
+048FC6,048FCE,16b,,C,bytes (read at $009B4E)
+048FCE,048FD0,16b,,C,bytes (read at $009B96)
+048FD0,048FDE,8w,,C,words (read at $009FD0)
+048FDE,048FEC,8w,,C,words (read at $009EFE)
+048FEC,048FFA,16b,,C,bytes (read at $009E30)
+048FFA,049006,16b,,C,bytes (read at $009FEA)
+049006,049010,16b,,C,bytes (read at $00A588)
+049010,04901A,16b,,C,bytes (read at $00A618)
+04901A,04901C,b,,C,palettes of two texts
+04901C,049046,script,,C,text with commands
+049086,0492B1,script,,C,text with commands
+0492B1,0492B2,b,,C,filler
+0492B2,0492C6,strings,,C,"position, palette, length - 1, characters"
+0492C6,049387,script,,C,text with commands
+049387,049388,b,,C,filler
+049388,0493B0,strings,,C,"position, palette, length - 1, characters"
+0493B0,04940E,script,,C,text with commands
+04940E,04945B,strings,,C,"position, palette, length - 1, characters"
+04945B,04945D,script,,C,text with commands
+049460,049538,8w,,I,tile rectangle: palette and tile
+049538,0495D4,script,,C,text with commands
+0495D4,0495F6,strings,,C,"position, palette, length - 1, characters"
+0495F6,049748,script,,C,text with commands
+049750,049898,8w,,I,tile rectangle: palette and tile
+0498A0,0499F0,8w,,I,tile rectangle: palette and tile
+0499F0,049AAC,16b,,C,bytes (read at $00AE68)
+049AAC,049AE6,script,,C,text with commands
+049AEE,049B4E,16b,,I,"tile rectangle: tile numbers, one palette for all"
+049B4E,049B9D,script,,C,text with commands
+049B9D,049B9E,b,,C,filler
+049B9E,049C1E,script,,C,text with commands
+049C26,049CAE,8w,,I,tile rectangle: palette and tile
+049CC2,049CF8,16b,,I,"tile rectangle: tile numbers, one palette for all"
 049CF8,04ABAE,lists 049CF8 13,,C,"enemy lists: type, x, y; words from $FFF6 are commands (docs/enemies.md)"
 04ABAE,04B9E8,lists 04ABAE 45,,C,"waves: type, x, y; words from $FFF6 are commands"
 04B9E8,04BA28,4w,1,C,"three enemies, $FFFF"
@@ -22,6 +375,7 @@ start,end,row,index,tag,fields
 04C4C4,04C686,8w,,C,first step of each player action (row of ActionSteps)
 04C686,04C946,8b,1,C,steps of a player action
 04C966,04CE06,2w l,,I,"x to reach, time, value"
+04CE06,04CE0E,8w,,C,words (read at $000D3C)
 04CE0E,04DA56,8b,1,C,"object type, entry script, move set, hit reactions ... byte 6 = item (docs/enemies.md)"
 04DA56,04DBA6,8b,1,C,behaviours
 04DBA6,04DC5A,2b,1,C,"normal set, set while wrestling"
@@ -33,6 +387,8 @@ start,end,row,index,tag,fields
 052A22,052B76,4b,1,C,"object type, picture, setup script, behaviour script"
 052B76,052C66,8b,1,C,setup script
 052C66,052CA6,8b,1,C,behaviour script
+052CA6,052CB6,16b,,C,bytes (read at $01D3E4)
+052CB6,052CBC,16b,,C,bytes (read at $01E2A2)
 052CBC,052E64,8B,1@30,C,"x, height of the explosion by building type, 4 choices"
 052E64,052E9E,8B,,C,"x, height of the explosion, two small types"
 052E9E,052EDC,8B,8@30,C,depth of a building type

@@ -2564,6 +2564,7 @@ loc_011546:
 loc_011556:
 	rts	| 011556
 | ChargeButtonMask [C] buttons that can be held for a special move at power level 0, 1, 2, 3
+| row [C]: bytes (read at $0114F0)
 ChargeButtonMask:
 	dc.b	0x10,0x30,0x70,0x70
 | Player_RunAction [C] runs the current step of the player action

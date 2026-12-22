@@ -60,6 +60,7 @@ def swap(b):
     return bytes(b[i ^ 1] for i in range(len(b)))
 
 
+FOREIGN_A5 = 0x040728, 0x0407A2     # security code: written for the a5 of the system ROM, not of the game
 A5_BASE = 0x108000      # a5: set only by the 4 `lea $108000,a5` of the traced code (C, code read)
 A4_BASE = None
 LAST_USED = 0x0FEDB0    # first byte of the final fill of P2 (docs/intake.md)
@@ -290,6 +291,8 @@ class Gen:
         op = re.sub(r'(?<![0-9A-Fa-fx])0x0\((a[0-7])\)', r'(0.w,\1)', op)
 
         def a5rel(mm):                      # x(a5) -> (NAME-A5_BASE,a5)
+            if FOREIGN_A5[0] <= ins.address < FOREIGN_A5[1]:
+                return mm.group(0)
             d = int(mm.group(2), 16) * (-1 if mm.group(1) else 1)
             return f'({self.ram(A5_BASE + d)}-A5_BASE,a5{mm.group(3) or ""})'
         op = re.sub(r'(-?)0x([0-9A-Fa-f]+)\(a5(,[ad][0-7]\.[wl])?\)', a5rel, op)
@@ -321,7 +324,7 @@ class Gen:
             size = D.SIZES[c]
             if a >= addr and a == at and at + size <= end and not (at - BASE) in self.ptr_longs:
                 v = int.from_bytes(self.rom[at - BASE:at - BASE + size], 'big', signed=c.isupper())
-                text = str(v) if c.isupper() else f'0x{v:0{2 * size}X}'
+                text = chr(v) if c == 't' else str(v) if c.isupper() else f'0x{v:0{2 * size}X}'
                 if parts and parts[-1][0] == c.lower():
                     parts[-1][1].append(text)
                 else:
@@ -332,7 +335,8 @@ class Gen:
             a += size
         if not parts:
             return None, 0
-        return ''.join(f'{" ; " if i else chr(9)}dc.{c}\t{",".join(v)}' for i, (c, v) in enumerate(parts)) + \
+        return ''.join((' ; ' if i else '\t') + ('.ascii\t"' + ''.join(v) + '"' if c == 't' else f'dc.{c}\t{",".join(v)}')
+                       for i, (c, v) in enumerate(parts)) + \
             (f'\t| {note}' if note and addr == rows.order[k] else ''), at - addr
 
     def data_lines(self, start, end):

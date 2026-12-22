@@ -98,7 +98,7 @@ for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv'))
         if numbers != sorted(set(numbers)):
             errs.append('numbers not in order or twice')
         if errs:
-            fail('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
+            bad('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
         else:
             ok('symbols', f'{path}: {len(rows)} rows')
         continue
@@ -121,12 +121,12 @@ for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv'))
                 if not re.fullmatch(r'[0-9A-F]{6}', r['end']) or int(r['end'], 16) <= last or not r['row'] or not r['fields']:
                     errs.append(f'line {i}: end, row or fields'); continue
                 last = int(r['end'], 16) - 1
-                if r['tag'] not in ('C', 'I'):
+                if r['tag'] not in ('C', 'W', 'I', '?'):
                     errs.append(f'line {i}: tag')
             elif not os.path.exists('src/' + r['file']):
                 errs.append(f'line {i}: no src/{r["file"]}')
         if errs:
-            fail('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
+            bad('symbols', f'{path}: ' + '; '.join(errs[:5]) + (f' (+{len(errs) - 5})' if len(errs) > 5 else ''))
         else:
             ok('symbols', f'{path}: {len(rows)} rows')
         continue

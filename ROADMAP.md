@@ -17,7 +17,7 @@ I inferred, ? doubt) are defined in that repository's
 - [x] L0: `make source` + `make check` rebuild `039-p1.p1` and `039-p2.p2` byte for byte
 - [x] Static trace: 0<!--f:unresolved--> unresolved computed jumps out of 68<!--f:computed_jumps-->;
       91<!--f:speculative--> speculative entries (code that follows a routine end but that nothing found so far
-      refers to) and 398<!--f:raw_words--> instructions kept as raw words (GNU as encodes them differently)
+      refers to) and 399<!--f:raw_words--> instructions kept as raw words (GNU as encodes them differently)
 - [x] First MAME coverage: attract mode and two bot games
 - [x] Coverage of the 7 battles with each monster, the ending, two players, versus, game over, AES ([coverage](coverage/README.md))
 - [ ] Decide which speculative entries are really dead code
@@ -33,8 +33,7 @@ I inferred, ? doubt) are defined in that repository's
 - [ ] Rest of the [object fields](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
 - [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
-- [x] Animation, picture, background, scenery and enemy data written as tables (`symbols/data_layout.csv`): 95 % of the data bytes
-- [ ] The last 5 %: text commands and small tables
+- [x] Animation, picture, background, scenery and enemy data written as tables (`symbols/data_layout.csv`), then the texts with their commands and the small tables: 100 % of the data bytes
 
 ## Stage 3. Other builds
 

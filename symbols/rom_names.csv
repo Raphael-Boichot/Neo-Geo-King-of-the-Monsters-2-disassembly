@@ -500,7 +500,7 @@ addr,name,tag,note
 01C79C,Behaviour_74_Run,C,"behaviour $74 of table $03D6DA, shared by 17 numbers, not seen in the logged runs"
 01C7A4,BossHitReactions,I,bytes: behaviour of a boss after each kind of hit
 01C7C0,BossHitReactions2,I,"as BossHitReactions, second set"
-01C99C,EnemyHitReactions,C,"8 bytes per enemy type - $0A: behaviours once destroyed"
+01C99C,EnemyHitReactions,C,8 bytes per enemy type - $0A: behaviours once destroyed
 01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
 01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
 01CBA6,Scenery_PlaceNear,I,creates the waiting scenery that comes near the screen
@@ -1307,6 +1307,7 @@ addr,name,tag,note
 03D236,Text_69_Start,C,wTextTask value $69 of table $04360E
 03D26A,Text_6A_Start,C,wTextTask value $6A of table $04360E
 03D2A2,Text_6B_Start,C,wTextTask value $6B of table $04360E
+040728,Header_SecurityCode,W,fixed routine that every cartridge must hold: the system ROM compares it through the pointer at $000182; it is never run by the game
 0407E2,DemoSetupTable,C,setup routine of each demo step
 0407FE,DemoUpdateTable,C,update routine of each demo step
 04081A,GameSetupTable,C,setup routine of each game step

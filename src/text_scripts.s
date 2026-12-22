@@ -1040,4 +1040,4 @@ Text_6B_Start:
 	move.b	#0x81,0xE(a0)	| 03D2C6
 	move.b	#0x1E,0xD(a0)	| 03D2CC
 	move.b	#0xA,(0.w,a0)	| 03D2D2
-	rts	| 03D2D8
+	dc.w	0x4E75	| 03D2D8: rts 

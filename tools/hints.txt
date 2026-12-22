@@ -19,6 +19,14 @@ resolved $0092F2 ; same unrolled run
 longtable2 $002B80 ; jsr (a3) at $002B78: table[-$31A(a5) & 7][-$6FEA(a5)] (code read)
 resolved $002B78 ; two-level table $002B80
 ; dead code: nothing jumps here (decoded by hand after the relocation test)
+entry $00D2C2 ; nothing references it (code read)
+entry $00D2D4 ; nothing references it (code read)
+entry $00D30E ; nothing references it (code read)
+entry $00D36E ; nothing references it (code read)
+entry $00D386 ; nothing references it (code read)
+entry $00D39E ; nothing references it (code read)
+entry $02C31A ; nothing references it (code read)
+entry $040728 ; security code, checked by the system ROM through the pointer at $000182
 entry $002D54 ; nothing references it (code read)
 entry $01C784 ; nothing references it (code read)
 entry $01C78A ; nothing references it (code read)
@@ -37,7 +45,6 @@ number $01C92A ; not a pointer: neighbours are numbers
 number $01C94A ; not a pointer: neighbours are numbers
 number $01D018 ; not a pointer: neighbours are numbers
 number $02A234 ; not a pointer: neighbours are numbers
-number $04073E ; not a pointer: neighbours are numbers
 number $04101E ; not a pointer: neighbours are numbers
 number $041B9E ; not a pointer: neighbours are numbers
 number $04C9E8 ; not a pointer: neighbours are numbers
