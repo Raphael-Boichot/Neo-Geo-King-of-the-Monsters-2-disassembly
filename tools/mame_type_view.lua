@@ -4,6 +4,7 @@
 -- are emptied, the background columns get the height 0 and the text layer is cleared once; the numbers at the bottom are the viewer's.
 -- Environment: STATE (save state), LIST ("type:palette:action.frame,action.frame;type:..." in hexadecimal; palette is added to the colours, as object
 -- +$03 does), X, Y (place of the origin from the left and the bottom, default 160 and 56), TILELOG as in mame_tiles.lua.
+-- With PICS ("5FC.7,351.1", picture.frame) instead of LIST, the viewer by picture number is used (tool 6, bPauseState = $C7) and the files are P_NNN.png.
 -- Pictures: TT_AA.png, at the frame asked for. Never leave the viewer after it: the battle has lost its sprites.
 local m = manager.machine
 local s, screen = m.devices[":maincpu"].spaces["program"], m.screens[":screen"]
@@ -11,7 +12,9 @@ if os.getenv("TILELOG") then dofile("tools/mame_tiles.lua") end
 local TOOL, SPRITE = 0x101002, 0x102DE4
 local x, y = tonumber(os.getenv("X") or "160"), tonumber(os.getenv("Y") or "56")
 local jobs, i, t, n, held = {}, 0, 0, 0, nil
-for typ, pal, acts in os.getenv("LIST"):gmatch("(%x+):(%x+):([^;]+)") do
+local pics = os.getenv("PICS")
+for p, f in (pics or ""):gmatch("(%x+)%.(%x+)") do jobs[#jobs + 1] = {0, 0, tonumber(p, 16), tonumber(f, 16)} end
+for typ, pal, acts in (os.getenv("LIST") or ""):gmatch("(%x+):(%x+):([^;]+)") do
   for a, f in acts:gmatch("(%x+)%.(%x+)") do
     jobs[#jobs + 1] = {tonumber(typ, 16), tonumber(pal, 16), tonumber(a, 16), tonumber(f, 16)}
   end
@@ -26,7 +29,7 @@ end
 VIEW = emu.register_frame_done(function()
   n = n + 1
   if n == 2 then m:load(os.getenv("STATE")); return end
-  if n == 10 then s:write_u8(TOOL, 0xC8); return end
+  if n == 10 then s:write_u8(TOOL, pics and 0xC7 or 0xC8); return end
   if n < 14 then return end
   if n == 14 then
     for k = 1, 111 do s:write_u8(SPRITE + k * 0x80, 0) end
@@ -40,7 +43,7 @@ VIEW = emu.register_frame_done(function()
   if j then
     if not held and (s:read_u16(SPRITE + 0xC) == j[4] or t > 400) then held = t end
     if held and t == held + 4 then
-      screen:snapshot(string.format("%02X_%02X.png", j[1], j[3]))
+      screen:snapshot(pics and string.format("P_%03X.png", j[3]) or string.format("%02X_%02X.png", j[1], j[3]))
       if s:read_u16(SPRITE + 0xC) ~= j[4] then print("frame not reached", j[1], j[3], s:read_u16(SPRITE + 0xC)) end
     end
   end

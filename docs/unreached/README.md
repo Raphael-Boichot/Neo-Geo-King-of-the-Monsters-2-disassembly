@@ -91,6 +91,13 @@ hold 326 tiles that no used picture and no background shows; these tiles are in 
 
 A picture that is in a list, but whose action never plays, is not counted here: see [animations never played](unused_animations.md).
 
+## Unclear pictures: the owner's opinion
+
+![1 explosions, 2 water spray, 3 firework, 4 Lavicus, 5 yellow flash, 6 green splash, 7 THE NEXT THING, 8 fireball](../screens/unclear_pictures.png)
+
+*Forced, in the hidden viewers. 1 to 6 are asked for by no action; 7 and 8 have an action that no run displayed.* The answers, with their date and words, are in
+[owner_verdicts.csv](owner_verdicts.csv), in the same order; `open` means not answered yet.
+
 ## 34 KB of an older build (C)
 
 `$0CD94C` to `$0D5FFF` of the program is read by nothing. The prototype holds the same bytes at the same place, and the lists
