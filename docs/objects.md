@@ -15,6 +15,8 @@ Both kinds are $80 bytes; the first byte is not zero when the block is in use.
 | Object field | Meaning |
 |---|---|
 | +$01 / +$02 | side (1 player 1) / type (I) |
+| +$04 | action (players) or state |
+| +$08 | power level of a player, 0 to 2 |
 | +$0A, +$0E, +$12 | x, y, height (16.16) |
 | +$16, +$1A, +$1E | speeds (16.16) |
 | +$24, +$25 | angle, speed used by `Obj_SetVelocity` |

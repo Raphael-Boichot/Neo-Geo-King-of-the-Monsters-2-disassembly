@@ -13,7 +13,7 @@ dumps are in [docs/intake.md](docs/intake.md).
 | L0 identical rebuild | done: `make check` gives both SHA-1s | not started | not started | not started (files extracted) |
 | L1 every byte typed | partial: code, data, free split; data not typed by reader | not started | not started | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 17,767<!--f:covered--> addresses run in 3<!--f:coverage_runs--> MAME runs (31.7<!--f:coverage_pct--> % of the traced instructions) | not started | not started | not started |
-| L3 names | partial: 88<!--f:rom_names--> routines and tables named, tagged C / I | not started | not started | not started |
+| L3 names | partial: 101<!--f:rom_names--> routines and tables named, tagged C / I | not started | not started | not started |
 | L4 RAM names applied | partial: 51<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started | not started |
 | L6 understanding | partial: hidden content | not started | not started | not started |
@@ -26,6 +26,7 @@ Each byte is code (237,010<!--f:bytes_code-->), data (657,384<!--f:bytes_data-->
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor and two sprite viewers
+- [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
 
 No ROM, CD file or extracted asset is in this repository: they are SNK's. Use your own dumps.

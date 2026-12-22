@@ -69,12 +69,20 @@ addr,name,tag,note
 00B118,Sound_SendNext,C,VBlank: sends one queued byte to the Z80
 00B140,Card_Load,I,memory card: BIOS card command 2
 00B2A4,Demo_ReplayInputs,C,plays the recorded inputs of the demo; bit 4 of $100001 disables it
+011558,ChargeButtonMask,C,"buttons that can be held for a special move at power level 0, 1, 2, 3"
+01155C,Player_RunAction,C,runs the current step of the player action
+01161A,Player_ClampToScreen,I,keeps the player inside the screen
 011A54,Player_InitObject,I,links a new object to its owner and copies position and palette
+016134,StepInit_Charge,C,hold a button: charge of a special move
+016162,StepRun_Charge,C,picks the special move when the button is released
+0170A8,StepInit_GeonSword,C,Super Geon move 1: draws the sword
+017538,StepInit_GeonFire,C,Super Geon move 2: flames
 01ECA6,Obj_SpawnLinked,I,spawns an object of type $2E tied to object a0
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
 02AF1E,Obj_GetSpriteOrDie,C,Obj_GetSprite slot 0 of pool 2; deletes the object when it has none
 02AF6E,Obj_Delete,C,frees the sprites and the object
 02AF7C,Obj_Move,C,adds the speeds to the position and copies it to the sprite block
+0310D4,Item_Spawn,I,"creates item d4 at x d7, y d6, height d5"
 03A31A,Sprite_InitFromObj,C,clears sprite block a1 and copies the position of object a0
 03B42C,Debug_DrawObject,C,bit 2 of $100001: shows fields of the current enemies in hex (forced in MAME)
 0407E2,DemoSetupTable,C,setup routine of each demo step
@@ -83,7 +91,12 @@ addr,name,tag,note
 040892,GameUpdateTable,C,update routine of each game step
 04090A,VersusSetupTable,C,setup routines of the versus game
 04093A,VersusUpdateTable,C,update routines of the versus game
+040976,HiddenItemSpots,I,"x, y of the hidden item spot of each stage (4 words per stage)"
 0410D2,DemoInputTable,C,recorded inputs of the demo
 0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
+0420DC,StepInitTable,C,init routine of each action step
+042258,StepRunTable,C,run routine of each action step
 042960,PaletteSetTable,C,256 palette numbers per screen
 04360E,TextTaskTable,C,setup routine of each fix-layer task
+04C4B4,PlayerActionLists,C,address of the action list of each monster (3 lists)
+04C686,ActionSteps,C,"steps of each action: 8 bytes, $FF = end"

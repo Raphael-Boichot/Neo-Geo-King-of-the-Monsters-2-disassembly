@@ -2606,7 +2606,7 @@ sub_0029DA:
 	and.w	(wBackground-A5_BASE,a5),d0	| 002A6A
 	add.w	d0,d0	| 002A6E
 	add.w	d0,d0	| 002A70
-	lea.l	(dat_040976).l,a4	| 002A72
+	lea.l	(HiddenItemSpots).l,a4	| 002A72
 	tst.l	(a4,d0.w)	| 002A78
 	beq.w	loc_002A86	| 002A7C
 	move.b	#0xFF,(ram_10105A-A5_BASE,a5)	| 002A80
@@ -19639,7 +19639,7 @@ loc_0111E6:
 	move.l	d7,-(a7)	| 0111EE
 	jsr	(sub_0117E6,pc)	| 0111F0
 	jsr	(sub_01127C,pc)	| 0111F4
-	jsr	(sub_01155C,pc)	| 0111F8
+	jsr	(Player_RunAction,pc)	| 0111F8
 	move.l	(a7)+,d7	| 0111FC
 	move.w	0x4(a0),d0	| 0111FE
 	tst.b	0x60(a0)	| 011202
@@ -19648,7 +19648,7 @@ loc_0111E6:
 loc_011210:
 	cmpi.w	#0x1,d7	| 011210
 	bne.w	loc_011224	| 011214
-	jsr	(sub_01161A).l	| 011218
+	jsr	(Player_ClampToScreen).l	| 011218
 	jsr	(sub_011D04).l	| 01121E
 loc_011224:
 	lea.l	0x80(a0),a0	| 011224
@@ -19663,7 +19663,7 @@ loc_011234:
 	move.l	d7,-(a7)	| 01123C
 	jsr	(sub_0117E6,pc)	| 01123E
 	jsr	(sub_01127C,pc)	| 011242
-	jsr	(sub_01155C,pc)	| 011246
+	jsr	(Player_RunAction,pc)	| 011246
 	move.l	(a7)+,d7	| 01124A
 	move.w	0x4(a0),d0	| 01124C
 	tst.b	0x60(a0)	| 011250
@@ -19672,7 +19672,7 @@ loc_011234:
 loc_01125E:
 	cmpi.w	#0x1,d7	| 01125E
 	bne.w	loc_011272	| 011262
-	jsr	(sub_01161A).l	| 011266
+	jsr	(Player_ClampToScreen).l	| 011266
 	jsr	(sub_011D04).l	| 01126C
 loc_011272:
 	lea.l	0x80(a0),a0	| 011272
@@ -19856,7 +19856,7 @@ loc_0114DE:
 	beq.w	loc_011556	| 0114E4
 	move.w	0x8(a0),d1	| 0114E8
 	andi.w	#0x3,d1	| 0114EC
-	move.b	(tbl_011558,pc,d1.w),d1	| 0114F0
+	move.b	(ChargeButtonMask,pc,d1.w),d1	| 0114F0
 	move.w	0x2(a2),d0	| 0114F4
 	and.w	d1,d0	| 0114F8
 	beq.w	loc_011508	| 0114FA
@@ -19886,9 +19886,11 @@ loc_011546:
 	move.b	#0xFF,0x26(a0)	| 011550
 loc_011556:
 	rts	| 011556
-tbl_011558:
+| ChargeButtonMask [C] buttons that can be held for a special move at power level 0, 1, 2, 3
+ChargeButtonMask:
 	dc.b	0x10,0x30,0x70,0x70
-sub_01155C:
+| Player_RunAction [C] runs the current step of the player action
+Player_RunAction:
 	tst.b	0x26(a0)	| 01155C
 	beq.w	loc_0115CE	| 011560
 	bmi.w	loc_011592	| 011564
@@ -19908,13 +19910,13 @@ loc_011592:
 	andi.w	#0x3,d0	| 011596
 	add.w	d0,d0	| 01159A
 	add.w	d0,d0	| 01159C
-	lea.l	(dat_04C4B4).l,a3	| 01159E
+	lea.l	(PlayerActionLists).l,a3	| 01159E
 	movea.l	(a3,d0.w),a3	| 0115A4
 	move.w	0x4(a0),d0	| 0115A8
 	add.w	d0,d0	| 0115AC
 	move.w	(a3,d0.w),d0	| 0115AE
 	lsl.w	#0x3,d0	| 0115B2
-	lea.l	(dat_04C686).l,a3	| 0115B4
+	lea.l	(ActionSteps).l,a3	| 0115B4
 	adda.w	d0,a3	| 0115BA
 	lea.l	0x28(a0),a4	| 0115BC
 	move.l	(a3)+,(a4)+	| 0115C0
@@ -19931,7 +19933,7 @@ loc_0115CE:
 	move.b	0x28(a0,d0.w),d0	| 0115E6
 	add.w	d0,d0	| 0115EA
 	add.w	d0,d0	| 0115EC
-	lea.l	(dat_0420DC).l,a3	| 0115EE
+	lea.l	(StepInitTable).l,a3	| 0115EE
 	movea.l	(a3,d0.w),a3	| 0115F4
 	jsr	(a3)	| 0115F8
 	clr.b	0x26(a0)	| 0115FA
@@ -19941,11 +19943,12 @@ loc_0115FE:
 	move.b	0x28(a0,d0.w),d0	| 011604
 	add.w	d0,d0	| 011608
 	add.w	d0,d0	| 01160A
-	lea.l	(dat_042258).l,a3	| 01160C
+	lea.l	(StepRunTable).l,a3	| 01160C
 	movea.l	(a3,d0.w),a3	| 011612
 	jsr	(a3)	| 011616
 	rts	| 011618
-sub_01161A:
+| Player_ClampToScreen [I] keeps the player inside the screen
+Player_ClampToScreen:
 	tst.b	(ram_10105C-A5_BASE,a5)	| 01161A
 	beq.w	loc_01179E	| 01161E
 	moveq	#0x0,d1	| 011622
@@ -22525,7 +22528,7 @@ loc_0139CE:
 	move.w	0x12(a0),d5	| 0139DE
 	addi.w	#0x100,d5	| 0139E2
 	moveq	#0x8,d4	| 0139E6
-	jsr	(sub_0310D4).l	| 0139E8
+	jsr	(Item_Spawn).l	| 0139E8
 	move.w	#0x1F,0x4(a0)	| 0139EE
 	move.b	#0xFF,0x26(a0)	| 0139F4
 	bra.w	loc_013A5E	| 0139FA
@@ -22535,7 +22538,7 @@ loc_0139FE:
 	move.w	0x12(a0),d5	| 013A06
 	addi.w	#0x100,d5	| 013A0A
 	moveq	#0xA,d4	| 013A0E
-	jsr	(sub_0310D4).l	| 013A10
+	jsr	(Item_Spawn).l	| 013A10
 loc_013A16:
 	move.w	#0x3,0x4(a1)	| 013A16
 	clr.w	0x16(a1)	| 013A1C
@@ -24987,7 +24990,7 @@ loc_015D96:
 	and.w	(wBackground-A5_BASE,a5),d1	| 015DEA
 	add.w	d1,d1	| 015DEE
 	add.w	d1,d1	| 015DF0
-	lea.l	(dat_040976).l,a4	| 015DF2
+	lea.l	(HiddenItemSpots).l,a4	| 015DF2
 	move.w	0xA(a0),d0	| 015DF8
 	sub.w	(a4,d1.w),d0	| 015DFC
 	addq.w	#0x8,d0	| 015E00
@@ -25005,7 +25008,7 @@ loc_015D96:
 	moveq	#0x0,d5	| 015E2C
 loc_015E2E:
 	move.w	#0x800A,d4	| 015E2E
-	jsr	(sub_0310D4).l	| 015E32
+	jsr	(Item_Spawn).l	| 015E32
 	clr.b	(ram_10105A-A5_BASE,a5)	| 015E38
 loc_015E3C:
 	movea.l	a1,a2	| 015E3C
@@ -25210,7 +25213,8 @@ loc_01610C:
 	move.b	#0xF,0x26(a0)	| 01612C
 loc_016132:
 	rts	| 016132
-loc_016134:
+| StepInit_Charge [C] hold a button: charge of a special move
+StepInit_Charge:
 	clr.w	0x70(a0)	| 016134
 	move.w	#0xB4,0x72(a0)	| 016138
 	jsr	(sub_01199A).l	| 01613E
@@ -25220,7 +25224,8 @@ loc_016134:
 	move.w	#0x1A71,(wSoundCode-A5_BASE,a5)	| 016154
 	jsr	(Sound_Request).l	| 01615A
 	rts	| 016160
-loc_016162:
+| StepRun_Charge [C] picks the special move when the button is released
+StepRun_Charge:
 	moveq	#0x0,d1	| 016162
 	jsr	(sub_011A24).l	| 016164
 	tst.w	d0	| 01616A
@@ -25250,7 +25255,7 @@ loc_0161A2:
 loc_0161CA:
 	move.w	0x8(a0),d1	| 0161CA
 	andi.w	#0x3,d1	| 0161CE
-	lea.l	(tbl_011558).l,a4	| 0161D2
+	lea.l	(ChargeButtonMask).l,a4	| 0161D2
 	move.b	(a4,d1.w),d1	| 0161D8
 	move.w	0x2(a2),d0	| 0161DC
 	and.w	d1,d0	| 0161E0
@@ -26239,7 +26244,8 @@ loc_017096:
 	move.b	#0xF,0x26(a0)	| 0170A0
 loc_0170A6:
 	rts	| 0170A6
-loc_0170A8:
+| StepInit_GeonSword [C] Super Geon move 1: draws the sword
+StepInit_GeonSword:
 	jsr	(sub_01199A).l	| 0170A8
 	move.b	d0,0x30(a0)	| 0170AE
 	jsr	(sub_011AAE).l	| 0170B2
@@ -26545,7 +26551,8 @@ loc_017514:
 	move.b	#0xFF,0x26(a0)	| 017530
 loc_017536:
 	rts	| 017536
-loc_017538:
+| StepInit_GeonFire [C] Super Geon move 2: flames
+StepInit_GeonFire:
 	clr.w	0x70(a0)	| 017538
 	move.w	#0xC,0x72(a0)	| 01753C
 	jsr	(sub_01199A).l	| 017542
@@ -32063,7 +32070,7 @@ sub_01C6AA:
 	addi.w	#0x20,d5	| 01C714
 	addi.w	#0x20,d4	| 01C718
 	add.b	0x2(a1),d4	| 01C71C
-	jsr	(sub_0310D4).l	| 01C720
+	jsr	(Item_Spawn).l	| 01C720
 	dc.w	0x1B7C,0xFFFF,0xEF05	| 01C726: move.b #$ff, -$10fb(a5)
 	bra.w	loc_01C782	| 01C72C
 loc_01C730:
@@ -32084,7 +32091,7 @@ loc_01C730:
 	addi.w	#0x20,d5	| 01C76A
 	addi.w	#0x20,d4	| 01C76E
 	add.b	0x2(a1),d4	| 01C772
-	jsr	(sub_0310D4).l	| 01C776
+	jsr	(Item_Spawn).l	| 01C776
 	dc.w	0x1B7C,0xFFFF,0xEF05	| 01C77C: move.b #$ff, -$10fb(a5)
 loc_01C782:
 	rts	| 01C782
@@ -33299,7 +33306,7 @@ loc_01DB4A:
 	addi.w	#0xFFC8,d6	| 01DB8A
 	moveq	#0x0,d5	| 01DB8E
 	move.w	#0x8007,d4	| 01DB90
-	jsr	(sub_0310D4).l	| 01DB94
+	jsr	(Item_Spawn).l	| 01DB94
 	subq.b	#0x1,0x74(a0)	| 01DB9A
 	bmi.w	loc_01DCD4	| 01DB9E
 	move.b	#0xFF,0x74(a0)	| 01DBA2
@@ -33332,7 +33339,7 @@ loc_01DBCC:
 	addi.w	#0xFFC8,d6	| 01DC04
 	moveq	#0x0,d5	| 01DC08
 	move.w	#0x8008,d4	| 01DC0A
-	jsr	(sub_0310D4).l	| 01DC0E
+	jsr	(Item_Spawn).l	| 01DC0E
 	subq.b	#0x1,0x75(a0)	| 01DC14
 	bmi.w	loc_01DCD4	| 01DC18
 	move.b	#0xFF,0x75(a0)	| 01DC1C
@@ -33365,7 +33372,7 @@ loc_01DC42:
 	addi.w	#0xFFC8,d6	| 01DC7A
 	moveq	#0x0,d5	| 01DC7E
 	move.w	#0x8007,d4	| 01DC80
-	jsr	(sub_0310D4).l	| 01DC84
+	jsr	(Item_Spawn).l	| 01DC84
 	subq.b	#0x1,0x76(a0)	| 01DC8A
 	bmi.w	loc_01DCD4	| 01DC8E
 	move.b	#0xFF,0x76(a0)	| 01DC92
@@ -33887,7 +33894,7 @@ loc_01E408:
 	move.w	0xA(a0),d7	| 01E410
 	move.w	0xE(a0),d6	| 01E414
 	move.w	0x12(a0),d5	| 01E418
-	jsr	(sub_0310D4).l	| 01E41C
+	jsr	(Item_Spawn).l	| 01E41C
 loc_01E422:
 	moveq	#0x20,d6	| 01E422
 	moveq	#0x3,d7	| 01E424
@@ -34113,7 +34120,7 @@ loc_01E72E:
 	move.w	0xA(a0),d7	| 01E736
 	move.w	0xE(a0),d6	| 01E73A
 	move.w	0x12(a0),d5	| 01E73E
-	jsr	(sub_0310D4).l	| 01E742
+	jsr	(Item_Spawn).l	| 01E742
 loc_01E748:
 	moveq	#0x20,d6	| 01E748
 	moveq	#0x3,d7	| 01E74A
@@ -34285,7 +34292,7 @@ loc_01E972:
 	move.w	0xA(a0),d7	| 01E97A
 	move.w	0xE(a0),d6	| 01E97E
 	move.w	0x12(a0),d5	| 01E982
-	jsr	(sub_0310D4).l	| 01E986
+	jsr	(Item_Spawn).l	| 01E986
 loc_01E98C:
 	moveq	#0x3,d0	| 01E98C
 	jsr	(sub_0040C2).l	| 01E98E
@@ -34400,7 +34407,7 @@ loc_01EB18:
 	move.w	0xA(a0),d7	| 01EB20
 	move.w	0xE(a0),d6	| 01EB24
 	move.w	0x12(a0),d5	| 01EB28
-	jsr	(sub_0310D4).l	| 01EB2C
+	jsr	(Item_Spawn).l	| 01EB2C
 loc_01EB32:
 	move.w	0x16(a1),d0	| 01EB32
 	andi.w	#0xFFF,d0	| 01EB36
@@ -48205,7 +48212,7 @@ sub_02BF8C:
 	move.w	0x1E(a2),d5	| 02BFA4
 	moveq	#0x0,d4	| 02BFA8
 	move.b	0x5A(a0),d4	| 02BFAA
-	jsr	(sub_0310D4).l	| 02BFAE
+	jsr	(Item_Spawn).l	| 02BFAE
 loc_02BFB4:
 	rts	| 02BFB4
 loc_02BFB6:
@@ -51071,7 +51078,7 @@ loc_02EBA8:
 	move.w	0xA(a0),d7	| 02EBBC
 	move.w	0xE(a0),d6	| 02EBC0
 	move.w	0x1E(a0),d5	| 02EBC4
-	jsr	(sub_0310D4).l	| 02EBC8
+	jsr	(Item_Spawn).l	| 02EBC8
 loc_02EBCE:
 	jsr	(Obj_GetSpriteOrDie,pc)	| 02EBCE
 	tst.w	d0	| 02EBD2
@@ -53288,7 +53295,7 @@ sub_031040:
 	beq.w	loc_031058	| 031048
 	moveq	#0x0,d4	| 03104C
 	move.b	0x5A(a0),d4	| 03104E
-	jsr	(sub_0310D4).l	| 031052
+	jsr	(Item_Spawn).l	| 031052
 loc_031058:
 	rts	| 031058
 sub_03105A:
@@ -53334,7 +53341,8 @@ sub_0310A8:
 loc_0310CE:
 	movem.l	(a7)+,d1-d2/a1	| 0310CE
 	rts	| 0310D2
-sub_0310D4:
+| Item_Spawn [I] creates item d4 at x d7, y d6, height d5
+Item_Spawn:
 	move.l	a1,-(a7)	| 0310D4
 	move.w	d4,d0	| 0310D6
 	andi.w	#0xEFFF,d0	| 0310D8
@@ -53460,7 +53468,7 @@ loc_031296:
 	move.w	0xE(a0),d6	| 0312BE
 	subq.w	#0x2,d6	| 0312C2
 	move.w	0x1E(a0),d5	| 0312C4
-	jsr	(sub_0310D4).l	| 0312C8
+	jsr	(Item_Spawn).l	| 0312C8
 	bra.w	loc_0312D8	| 0312CE
 	jsr	(Obj_Delete).l	| 0312D2
 loc_0312D8:
@@ -55069,7 +55077,7 @@ loc_032C4C:
 	move.w	0x1E(a0),d5	| 032C64
 	moveq	#0x0,d4	| 032C68
 	move.b	0x5A(a0),d4	| 032C6A
-	jsr	(sub_0310D4).l	| 032C6E
+	jsr	(Item_Spawn).l	| 032C6E
 	clr.w	0x5A(a0)	| 032C74
 	bra.w	loc_032EE2	| 032C78
 loc_032C7C:
@@ -55215,7 +55223,7 @@ sub_032EA6:
 	move.w	0x1E(a2),d5	| 032EBE
 	moveq	#0x0,d4	| 032EC2
 	move.b	0x5A(a0),d4	| 032EC4
-	jsr	(sub_0310D4).l	| 032EC8
+	jsr	(Item_Spawn).l	| 032EC8
 	clr.w	0x5A(a0)	| 032ECE
 loc_032ED2:
 	rts	| 032ED2
@@ -55654,7 +55662,7 @@ loc_03352A:
 	move.w	0xA(a0),d7	| 03353E
 	move.w	0xE(a0),d6	| 033542
 	move.w	0x1E(a0),d5	| 033546
-	jsr	(sub_0310D4).l	| 03354A
+	jsr	(Item_Spawn).l	| 03354A
 loc_033550:
 	jsr	(Obj_GetSpriteOrDie).l	| 033550
 	tst.w	d0	| 033556
@@ -58039,7 +58047,7 @@ sub_035B10:
 	move.b	0x5A(a0),d4	| 035B2E
 	beq.w	loc_035B40	| 035B32
 	ori.w	#0x8000,d4	| 035B36
-	jsr	(sub_0310D4).l	| 035B3A
+	jsr	(Item_Spawn).l	| 035B3A
 loc_035B40:
 	rts	| 035B40
 loc_035B42:
@@ -66070,7 +66078,8 @@ dat_04096A:
 	dc.b	0x00,0x0F,0x03,0x09,0x0C,0x15,0x18,0x1B
 dat_040972:
 	dc.b	0x01,0x03,0x06,0x03
-dat_040976:
+| HiddenItemSpots [I] x, y of the hidden item spot of each stage (4 words per stage)
+HiddenItemSpots:
 	dc.b	0x07,0x20,0x00,0x2A,0x00,0x00,0x00,0x00,0x07,0x40,0x00,0x7A,0x00,0x00,0x00,0x00
 	dc.b	0x05,0x70,0x00,0x42,0x01,0xE0,0x00,0x20,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 dat_040996:
@@ -66763,7 +66772,8 @@ dat_0420D0:
 	dc.b	0x00,0xC2,0x00,0xC8,0x00,0xCE
 dat_0420D6:
 	dc.b	0x00,0xC3,0x00,0xC9,0x00,0xCF
-dat_0420DC:
+| StepInitTable [C] init routine of each action step
+StepInitTable:
 	dc.l	loc_0153A0
 	dc.l	loc_0153AA
 	dc.l	loc_015622
@@ -66771,7 +66781,7 @@ dat_0420DC:
 	dc.l	loc_01592E
 	dc.l	loc_015A94
 	dc.l	loc_015BFA
-	dc.l	loc_016134
+	dc.l	StepInit_Charge
 	dc.l	loc_0162FA
 	dc.l	loc_01636C
 	dc.l	loc_016408
@@ -66782,12 +66792,12 @@ dat_0420DC:
 	dc.l	loc_016A3A
 	dc.l	loc_016DFA
 	dc.l	loc_016F60
-	dc.l	loc_0170A8
+	dc.l	StepInit_GeonSword
 	dc.l	loc_017144
 	dc.l	loc_0172A0
 	dc.l	loc_017422
 	dc.l	loc_0174D4
-	dc.l	loc_017538
+	dc.l	StepInit_GeonFire
 	dc.l	loc_017656
 	dc.l	loc_01778C
 	dc.l	loc_017972
@@ -66859,7 +66869,8 @@ dat_0420DC:
 	dc.l	loc_0152F6
 	dc.l	loc_0135B6
 	dc.l	loc_013C68
-dat_042258:
+| StepRunTable [C] run routine of each action step
+StepRunTable:
 	dc.l	loc_0153A2
 	dc.l	loc_015470
 	dc.l	loc_015644
@@ -66867,7 +66878,7 @@ dat_042258:
 	dc.l	loc_0159C8
 	dc.l	loc_015B2E
 	dc.l	loc_015CC4
-	dc.l	loc_016162
+	dc.l	StepRun_Charge
 	dc.l	loc_016312
 	dc.l	loc_016398
 	dc.l	loc_01642C
@@ -70041,7 +70052,8 @@ dat_04BA28:
 	dc.b	0x00,0x4E,0x00,0x00,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C
 	dc.b	0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C
 	dc.b	0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C,0x00,0x3C
-dat_04C4B4:
+| PlayerActionLists [C] address of the action list of each monster (3 lists)
+PlayerActionLists:
 	dc.b	0x00,0x04,0xC4,0xC4,0x00,0x04,0xC5,0x5A,0x00,0x04,0xC5,0xF0,0x00,0x04,0xC4,0xC4
 	dc.b	0x00,0x01,0x00,0x02,0x00,0x03,0x00,0x04,0x00,0x05,0x00,0x06,0x00,0x07,0x00,0x46
 	dc.b	0x00,0x12,0x00,0x12,0x00,0x08,0x00,0x09,0x00,0x0D,0x00,0x0D,0x00,0x2A,0x00,0x2B
@@ -70072,7 +70084,8 @@ dat_04C4B4:
 	dc.b	0x00,0x37,0x00,0x38,0x00,0x39,0x00,0x3A,0x00,0x3E,0x00,0x3F,0x00,0x43,0x00,0x45
 	dc.b	0x00,0x47,0x00,0x49,0x00,0x4A,0x00,0x4B,0x00,0x4C,0x00,0x4D,0x00,0x4F,0x00,0x27
 	dc.b	0x00,0x04
-dat_04C686:
+| ActionSteps [C] steps of each action: 8 bytes, $FF = end
+ActionSteps:
 	dc.b	0x00,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0x01,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
 	dc.b	0x03,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0x06,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
 	dc.b	0x38,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0x07,0x02,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
