@@ -70,7 +70,7 @@ Clawhead_FollowGrip:
 	move.w	0xE(a3),0x20(a1)	| 0281AC
 	move.w	0x12(a3),0x24(a1)	| 0281B2
 	rts	| 0281B8
-| Boss_JumpSpeeds [I] takes speed and jump of boss a0 from the table $029BEC
+| Boss_JumpSpeeds [C] takes speed and jump of boss a0 from the table $029BEC
 Boss_JumpSpeeds:
 	moveq	#0x2,d0	| 0281BA
 	moveq	#0x0,d1	| 0281BC
@@ -118,7 +118,7 @@ Boss_LoadStats:
 	move.w	d0,0x5C(a1)	| 028252
 loc_028574:
 	rts	| 028256
-| Boss_LongArmOpen [I] Clawhead and Famardy: the boss gets the parts of its long arm
+| Boss_LongArmOpen [C] Clawhead and Famardy: the boss gets the parts of its long arm
 Boss_LongArmOpen:
 	moveq	#0x2,d0	| 028258
 	moveq	#0x0,d1	| 02825A
@@ -302,7 +302,7 @@ loc_028852:
 	moveq	#0x0,d0	| 028534
 loc_028854:
 	rts	| 028536
-| Boss_LongArmBack [I] Clawhead and Famardy: the long arm comes back
+| Boss_LongArmBack [C] Clawhead and Famardy: the long arm comes back
 Boss_LongArmBack:
 	tst.b	0x7B(a0)	| 028538
 	bne.w	loc_0288C4	| 02853C
@@ -389,7 +389,7 @@ loc_02896C:
 	moveq	#0x0,d0	| 02864E
 loc_02896E:
 	rts	| 028650
-| Boss_LongArmMove [I] moves sprites 1 to 7 of the long arm one after the other
+| Boss_LongArmMove [C] moves sprites 1 to 7 of the long arm one after the other
 Boss_LongArmMove:
 	btst.b	#0x7,0x7C(a0)	| 028652
 	bne.w	loc_028984	| 028658
@@ -537,7 +537,7 @@ loc_028B36:
 	moveq	#0x0,d0	| 028818
 loc_028B38:
 	rts	| 02881A
-| Boss_LongArmHold [I] the monster caught by the arm follows its end
+| Boss_LongArmHold [C] the monster caught by the arm follows its end
 Boss_LongArmHold:
 	move.b	0x7C(a0),d0	| 02881C
 	andi.b	#0x7F,d0	| 028820
@@ -551,7 +551,7 @@ Boss_LongArmHold:
 	move.l	0x24(a1),0x12(a2)	| 028842
 loc_028B66:
 	rts	| 028848
-| Boss_GripHurt [I] a throw of a boss hurts the monster it holds and places it
+| Boss_GripHurt [C] a throw of a boss hurts the monster it holds and places it
 Boss_GripHurt:
 	movea.l	0x38(a0),a3	| 02884A
 	jsr	(Hit_TakeEnergy).l	| 02884E
@@ -743,7 +743,7 @@ loc_028DD0:
 loc_028DF8:
 	movem.l	(a7)+,d0-d1	| 028ADA
 	rts	| 028ADE
-| Boss_BounceAfterHit [I] after a hit the boss goes back the other way
+| Boss_BounceAfterHit [C] after a hit the boss goes back the other way
 Boss_BounceAfterHit:
 	moveq	#0x2,d0	| 028AE0
 	moveq	#0x0,d1	| 028AE2
@@ -757,7 +757,7 @@ Boss_BounceAfterHit:
 	bclr.b	#0x0,0x22(a0)	| 028B0C
 loc_028E30:
 	rts	| 028B12
-| Boss_SoundReturn [I] sound of a boss that comes back, by type
+| Boss_SoundReturn [C] sound of a boss that comes back, by type
 Boss_SoundReturn:
 	moveq	#0x0,d0	| 028B14
 	move.b	0x2(a0),d0	| 028B16
@@ -1500,7 +1500,7 @@ loc_0298DA:
 	addq.b	#0x1,0x7A(a0)	| 0295D8
 	bra.w	loc_02996E	| 0295DC
 loc_0298FE:
-	jsr	(Boss_PictureReady).l	| 0295E0
+	jsr	(Boss_OnFirstFrame).l	| 0295E0
 	tst.w	d0	| 0295E6
 	bne.w	loc_02996E	| 0295E8
 	jsr	(Boss_StopAtWalls).l	| 0295EC
@@ -1816,7 +1816,7 @@ dat_029D2E:
 	dc.l	loc_029ABA
 	dc.l	loc_029AE2
 	dc.l	loc_029B7E
-| BossGripOffsets [I] 32 bytes per boss: x, height added to its position (code at $027AAA)
+| BossGripOffsets [C] 32 bytes per boss: x, height added to its position (code at $027AAA)
 | row [I]: x, height of the held monster: 8 pairs per boss
 BossGripOffsets:
 	dc.w	15,47,-16,15,23,15,0,31
@@ -2408,7 +2408,7 @@ loc_02AC5A:
 	moveq	#0x0,d0	| 02A93C
 loc_02AC5C:
 	rts	| 02A93E
-| Wing_InitPlace [I] flying enemies $27 and $28: start on the side away from the target
+| Wing_InitPlace [C] flying enemies $27 and $28: start on the side away from the target
 Wing_InitPlace:
 	movea.l	0x6A(a0),a3	| 02A940
 	jsr	(Obj_IsRightHalf,pc)	| 02A944
@@ -2512,7 +2512,7 @@ loc_02AD98:
 	move.b	#0x10,0x7D(a0)	| 02AAD0
 loc_02ADF4:
 	rts	| 02AAD6
-| Enemy_SpawnTyped [I] creates an object with type d6, energy d4 and behaviour d7 at object a0
+| Enemy_SpawnTyped [C] creates an object with type d6, energy d4 and behaviour d7 at object a0
 Enemy_SpawnTyped:
 	move.l	a1,-(a7)	| 02AAD8
 	move.b	#0x2,d0	| 02AADA
@@ -2545,7 +2545,7 @@ loc_02AE7C:
 	movea.l	a1,a2	| 02AB5E
 	movea.l	(a7)+,a1	| 02AB60
 	rts	| 02AB62
-| Enemy_SpawnChild [I] creates an object of the same type with behaviour d7 at object a0
+| Enemy_SpawnChild [C] creates an object of the same type with behaviour d7 at object a0
 Enemy_SpawnChild:
 	move.l	a1,-(a7)	| 02AB64
 	move.b	#0x2,d0	| 02AB66
@@ -3025,7 +3025,7 @@ loc_02B4C8:
 	dc.w	0x2E3C,0xFFFF,0xFFFF	| 02B1AA: move.l #$ffffffff, d7
 loc_02B4CE:
 	rts	| 02B1B0
-| Three_AllocShadow [I] enemy $4E: new sprite for the shadow of a part
+| Three_AllocShadow [C] enemy $4E: new sprite for the shadow of a part
 Three_AllocShadow:
 	moveq	#0x2,d0	| 02B1B2
 	jsr	(Sprite_Alloc).l	| 02B1B4
@@ -3084,7 +3084,7 @@ Three_PlaceShadow:
 	move.w	0xE(a0),0x20(a1)	| 02B25A
 	clr.w	0x24(a1)	| 02B260
 	rts	| 02B264
-| Enemy_MoveShadow [I] sprite 7 follows the object
+| Enemy_MoveShadow [C] sprite 7 follows the object
 Enemy_MoveShadow:
 	moveq	#0x2,d0	| 02B266
 	moveq	#0x7,d1	| 02B268
@@ -3379,7 +3379,7 @@ loc_02B964:
 loc_02B98E:
 	clr.b	0x51(a0)	| 02B670
 	rts	| 02B674
-| Bomber_Sound [I] sound of the plane by its direction
+| Bomber_Sound [C] sound of the plane by its direction
 Bomber_Sound:
 	tst.b	0x24(a0)	| 02B676
 	bne.w	loc_02B9A6	| 02B67A

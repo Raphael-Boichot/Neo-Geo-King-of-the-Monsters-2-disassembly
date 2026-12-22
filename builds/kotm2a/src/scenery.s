@@ -331,7 +331,7 @@ loc_01C064:
 	jsr	(Boss_React).l	| 01C060
 loc_01C074:
 	rts	| 01C066
-| Enemy_LandOrFall [I] end of a fall: over a hole the object falls further
+| Enemy_LandOrFall [C] end of a fall: over a hole the object falls further
 Enemy_LandOrFall:
 	tst.b	0x4E(a0)	| 01C068
 	bne.w	loc_01C084	| 01C06C
@@ -887,7 +887,7 @@ Behaviour_74_Init:
 Behaviour_74_Run:
 	move.b	#0xFF,0x50(a0)	| 01C78E
 	rts	| 01C794
-| BossHitReactions [I] bytes: behaviour of a boss after each kind of hit
+| BossHitReactions [C] bytes: behaviour of a boss after each kind of hit
 BossHitReactions:
 	dc.l	dat_01C7DC
 	dc.l	dat_01C844
@@ -896,7 +896,7 @@ BossHitReactions:
 	dc.l	dat_01C91C
 	dc.l	dat_01C924
 	dc.l	dat_01C934
-| BossHitReactions2 [I] as BossHitReactions, second set
+| BossHitReactions2 [C] as BossHitReactions, second set
 BossHitReactions2:
 	dc.l	dat_01CACC
 	dc.l	dat_01CAE6
@@ -1027,7 +1027,7 @@ loc_01CBA2:
 	moveq	#0x0,d0	| 01CB94
 loc_01CBA4:
 	rts	| 01CB96
-| Scenery_PlaceNear [I] creates the waiting scenery that comes near the screen
+| Scenery_PlaceNear [C] creates the waiting scenery that comes near the screen
 Scenery_PlaceNear:
 	move.w	(lCameraX-A5_BASE,a5),d4	| 01CB98
 	move.w	d4,d5	| 01CB9C
@@ -1305,7 +1305,7 @@ loc_01CF28:
 	move.b	#0xFF,0x51(a0)	| 01CF24
 loc_01CF38:
 	rts	| 01CF2A
-| BuildingSteps [I] 8 bytes per building type, copied to object +$28
+| BuildingSteps [C] 8 bytes per building type, copied to object +$28
 | row [C]: steps of each building type (object +$28)
 BuildingSteps:
 	dc.b	0x0B,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #30
@@ -3418,7 +3418,7 @@ loc_01EC8A:
 	movea.l	(a3,d0.w),a3	| 01EC40
 	jsr	(a3)	| 01EC44
 	rts	| 01EC46
-| Obj_SpawnLinked [I] spawns an object of type $2E tied to object a0
+| Obj_SpawnLinked [C] spawns an object of type $2E tied to object a0
 Obj_SpawnLinked:
 	moveq	#0x4,d0	| 01EC48
 	jsr	(Obj_Alloc).l	| 01EC4A
@@ -6432,7 +6432,7 @@ Entry_28_Run:
 	clr.b	0x4C(a0)	| 0215D0
 	move.b	#0xFF,0x4D(a0)	| 0215D4
 	rts	| 0215DA
-| Entry_HideCorner [I] way in: puts sprite 0 at the bottom right, out of the screen
+| Entry_HideCorner [C] way in: puts sprite 0 at the bottom right, out of the screen
 Entry_HideCorner:
 	jsr	(Obj_GetSpriteOrDie).l	| 0215DC
 	tst.w	d0	| 0215E2
@@ -7655,7 +7655,7 @@ Boss_A2_Run:
 	jsr	(Obj_GetSprite).l	| 0228B6
 	cmpi.w	#0x3,0x4(a1)	| 0228BC
 	beq.w	loc_0229F2	| 0228C2
-	jsr	(Boss_PictureReady).l	| 0228C6
+	jsr	(Boss_OnFirstFrame).l	| 0228C6
 	tst.b	d0	| 0228CC
 	bne.w	loc_022A04	| 0228CE
 	jsr	(Boss_StopAtWalls).l	| 0228D2
@@ -7706,7 +7706,7 @@ AquaSlug_B7_Run:
 	jsr	(Obj_GetSprite).l	| 02297E
 	cmpi.w	#0x3,0x4(a1)	| 022984
 	beq.w	loc_022ABA	| 02298A
-	jsr	(Boss_PictureReady).l	| 02298E
+	jsr	(Boss_OnFirstFrame).l	| 02298E
 	tst.b	d0	| 022994
 	bne.w	loc_022ACC	| 022996
 	jsr	(Boss_StopAtWalls).l	| 02299A
@@ -10937,7 +10937,7 @@ loc_0259E4:
 loc_025A16:
 	cmpi.b	#0x1,0x7A(a0)	| 02598A
 	bne.w	loc_025AA0	| 025990
-	jsr	(Boss_PictureReady).l	| 025994
+	jsr	(Boss_OnFirstFrame).l	| 025994
 	tst.b	d0	| 02599A
 	bne.w	loc_025ABC	| 02599C
 	jsr	(Boss_BounceAfterHit,pc)	| 0259A0
@@ -12682,7 +12682,7 @@ Beetle_F4_Run:
 	bra.w	loc_027458	| 02737C
 loc_02740C:
 	movea.l	0x38(a0),a2	| 027380
-	jsr	(Player_SetHurtPalette).l	| 027384
+	jsr	(Player_StartSlow).l	| 027384
 	exg	a0,a2	| 02738A
 	moveq	#0x0,d1	| 02738C
 	jsr	(Player_GetSprite).l	| 02738E

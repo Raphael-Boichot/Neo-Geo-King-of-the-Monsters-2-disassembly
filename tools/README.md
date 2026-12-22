@@ -26,6 +26,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_actions.lua` | `ACTLOG`, `ENELOG`: animations and enemy routines played during a run |
 | `mame_battle.lua` | bot that fights the battles to the end, with or without help |
 | `mame_force_action.lua` | shows chosen animations on their own monster (forced) |
+| `mame_force.lua` | starts from a save state, creates objects, changes registers, and logs which watched routines ran (forced) |
 | `mame_picture_view.lua` | shows any picture in the hidden sprite viewer (forced) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |

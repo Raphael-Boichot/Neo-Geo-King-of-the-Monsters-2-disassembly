@@ -48,6 +48,37 @@ The MAME `kotm2`, `kotm2a` and `kotm2p` sets, the system ROMs and track 1 of the
 - The system ROM writes patterns in the video RAM before frame 300: tile logs start after it (`TILE_FROM`).
 - An empty log is not a result: look at a snapshot of the run first.
 
+## Verifying routines by forcing them in MAME
+
+Same method as in Sengoku 2. For each routine tagged I:
+
+1. Look it up in the coverage logs. If it ran, read its code against its name, correct one or the other, tag it C.
+2. If it never ran, find in the code what reaches it: callers, then the branch that leads to the call, then the values that take the branch.
+3. If something does, force it from a save state with `tools/mame_force.lua` and tag it C with "forced" in the note.
+4. If nothing does (address searched in the ROM as a long and as a branch target), name it `<Owner>_Unused*`, note "nothing reaches it (ROM searched)".
+5. A table is checked by its reader: it is C when the reader ran and the values fit.
+
+Result on 2026-12-22: 80 names went from I to C. 63 routines had already run and 16 tables were checked by their readers (one of them only in a forced run). Reading the code again corrected 6 names and the notes
+of 6 more. One routine had to be forced. No routine is left that nothing reaches, apart from the known [dead code](docs/dead_code.md).
+
+**Running it:** `mame kotm2 … -debug -debugger none -state_directory DIR -autoboot_script tools/mame_force.lua`, with a save state taken in a boss battle. About 30 s for
+1,500 frames. The variables are listed at the top of the script.
+
+Recipes:
+
+- **Wall in a boss fight** (`Walker_GroundBehind`): `CREATE=06:06:100:80` makes a walker, and the breakpoint `bpset 307AC,temp0==0,{temp0=1;d0=1;g}` says once that a wall
+  stops it. It turns round. Take the state of battle 2, 3 or 7: in the states of battles 1 and 5, `bBossFight` is still 0 and the branch is not taken.
+- **A behaviour that expects a sprite** (`$69`): an object created directly in it is deleted at once, because it has no sprite. Create a walker (`06`), then change
+  its behaviour: `NEXT=16:69:7A=3`. The pictures are then those of the walker's type, so they say nothing about how the unused enemy looked.
+- **High ground** exists only in backgrounds 3 and 5. In battle 4, walkers at y `$50` to `$70` coming from the right meet its edge and turn round.
+
+Debugger traps:
+
+- Numbers are hexadecimal, `a0` is the register: write `0A0` for the number, and `0xB…` for a number that starts with B.
+- A second `bpset` on an address that has one is ignored: do not watch the address of a `FORCE` breakpoint.
+- Watch the first byte of an instruction. An address in the middle of one never fires, and "never ran" is then wrong.
+- "Never ran" from one state proves nothing: try the other battles first.
+
 ## Unreached tiles
 
 - **The picture tables are complete and regular**, so the unreached tiles are found from the program, not from MAME runs

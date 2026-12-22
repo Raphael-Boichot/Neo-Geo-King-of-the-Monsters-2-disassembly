@@ -249,7 +249,7 @@ loc_001B22:
 	jsr	(TextTask_Start).l	| 001B2E
 loc_001B34:
 	rts	| 001B34
-| GameStep_GameOverSetup [I] continue and game over (step 29)
+| GameStep_GameOverSetup [C] continue and game over (step 29)
 GameStep_GameOverSetup:
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 001B36
 	tst.b	(bVersusMode-A5_BASE,a5)	| 001B3C
@@ -296,7 +296,7 @@ loc_001BF8:
 	clr.w	(wSubStep-A5_BASE,a5)	| 001C04
 	clr.b	(bStepSetup-A5_BASE,a5)	| 001C08
 	rts	| 001C0C
-| GameStep_GameOverUpdate [I] continue and game over (step 29)
+| GameStep_GameOverUpdate [C] continue and game over (step 29)
 GameStep_GameOverUpdate:
 	move.w	(wSubStep-A5_BASE,a5),d0	| 001C0E
 	subq.w	#0x1,d0	| 001C12

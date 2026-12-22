@@ -277,7 +277,7 @@ VBlank_Handler:
 	lea.l	(REG_VRAMRW).l,a6	| 00079E
 	jsr	(Bg_CrushTiles).l	| 0007A4
 	jsr	(Bg_DrawPatches).l	| 0007AA
-	jsr	(Bg_UploadTiles).l	| 0007B0
+	jsr	(Bg_UploadPositions).l	| 0007B0
 	jsr	(Bg_UploadQueue).l	| 0007B6
 	jsr	(SpriteList_Draw).l	| 0007BC
 	jsr	(TextTask_Draw).l	| 0007C2
@@ -1068,7 +1068,7 @@ Mode09_Select:
 	jsr	(SpriteList_BuildVisible).l	| 00131E
 loc_00135E:
 	rts	| 001324
-| Select_Player1 [I] player 1 cursor of the monster select
+| Select_Player1 [C] player 1 cursor of the monster select
 Select_Player1:
 	tst.b	(bStateP1-A5_BASE,a5)	| 001326
 	beq.w	loc_0014D8	| 00132A

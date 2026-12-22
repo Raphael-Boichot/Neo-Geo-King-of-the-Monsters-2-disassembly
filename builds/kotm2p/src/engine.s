@@ -270,7 +270,7 @@ SpritePoolTable:
 	dc.w	0x0010,0x2DE4,0x0007,0x0010,0x31E4,0x0007,0x0010,0x35E4
 	dc.w	0x001F,0x0010,0x45E4,0x001F,0x0010,0x55E4,0x001F,0x0010
 	dc.w	0x55E4,0x001F,0x0010,0x55E4,0x001F,0x0010,0x55E4,0x001F
-| Math_AngleTo [I] angle from point (d2,d3) to point (d0,d1)
+| Math_AngleTo [C] angle from point (d2,d3) to point (d0,d1)
 Math_AngleTo:
 	sub.w	d2,d0	| 003D1C
 	sub.w	d3,d1	| 003D1E
@@ -1331,7 +1331,7 @@ Random_FromBios:
 	move.b	(a3,d1.w),d0	| 004938
 	movem.l	(a7)+,d1/a3	| 00493C
 	rts	| 004940
-| Player_GetSpriteForGrip [I] a3 = sprite 1 of the player that object a0 is tied to, when monster 2 does action $0A or $0B
+| Player_GetSpriteForGrip [C] a3 = sprite 1 of the player that object a0 is tied to, when monster 2 does action $0A or $0B
 Player_GetSpriteForGrip:
 	movem.l	d0-d1/a0-a1,-(a7)	| 004942
 	movea.l	0x38(a0),a0	| 004946
@@ -1547,7 +1547,7 @@ loc_004C74:
 	dbra	d7,loc_004C74	| 004BBC
 	jsr	(Bg_ShowColumns,pc)	| 004BC0
 	rts	| 004BC4
-| Bg_QueueTiles [I] queues a row or column of background tiles for direction wBgDirection
+| Bg_QueueTiles [C] queues a row or column of background tiles for direction wBgDirection, and marks the plane as visible or not
 Bg_QueueTiles:
 	lea.l	(dat_0052A8,pc),a3	| 004BC6
 	move.w	d0,d3	| 004BCA
@@ -1584,8 +1584,8 @@ loc_004CF4:
 	ori.b	#0xF,(bBgVisible-A5_BASE,a5)	| 004C2C
 loc_004CFA:
 	rts	| 004C32
-| Bg_UploadTiles [I] VBlank: writes the queued tiles to video memory
-Bg_UploadTiles:
+| Bg_UploadPositions [C] VBlank: writes the heights, y and x of the background columns to video memory, or clears them all
+Bg_UploadPositions:
 	tst.b	(bBgFullRedraw-A5_BASE,a5)	| 004C34
 	beq.w	loc_004D3E	| 004C38
 	bpl.w	loc_004D36	| 004C3C
@@ -2203,7 +2203,7 @@ loc_005472:
 loc_0054AC:
 	movem.l	(a7)+,d0-d5/a3	| 0053E4
 	rts	| 0053E8
-| Bg_QueueCrush [I] queues one ground tile for Bg_CrushTiles
+| Bg_QueueCrush [C] queues one ground tile for Bg_CrushTiles
 Bg_QueueCrush:
 	movem.l	d0-d4/a1,-(a7)	| 0053EA
 	move.w	d0,d3	| 0053EE
@@ -2335,7 +2335,7 @@ loc_00561E:
 	bra.b	loc_0055EA	| 005574
 loc_00563E:
 	rts	| 005576
-| Bg_Setup [I] selects background d0 and sets the camera to d1, d2
+| Bg_Setup [C] selects background d0 and sets the camera to d1, d2
 Bg_Setup:
 	movem.l	d0-d7/a0-a4,-(a7)	| 005578
 	move.w	d0,(wBackground-A5_BASE,a5)	| 00557C
@@ -3041,7 +3041,7 @@ loc_005FCE:
 dat_005FD0:
 	dc.l	0x00000000,0x00020000,0x00000000,0x00010000
 	dc.l	0x00020000,0x00000000,0x00040000,0x00020000
-| Boss_StartFight [I] the boss is there: the screen stops and bBossFight = $FF
+| Boss_StartFight [C] the boss is there: the scroll stops at wBossX and bBossFight = $FF
 Boss_StartFight:
 	cmpi.b	#0x0,(bBossFight-A5_BASE,a5)	| 005F28
 	ble.w	loc_006006	| 005F2E
@@ -3049,7 +3049,7 @@ Boss_StartFight:
 	move.b	#0xFF,(bBossFight-A5_BASE,a5)	| 005F38
 loc_006006:
 	rts	| 005F3E
-| Obj_HeavyLanding [I] a monster lands: sound, quake, crushed ground and dust
+| Obj_HeavyLanding [C] a monster lands: sound, quake, crushed ground and dust
 Obj_HeavyLanding:
 	movem.l	d0-d1/a1,-(a7)	| 005F40
 	move.w	0xA(a0),d0	| 005F44
@@ -3192,7 +3192,7 @@ tbl_0061E6:
 	dc.b	0x03,0x03,0x02,0x01,0x00,0xFF,0xFE,0xFD,0xFD,0xFE,0xFF,0x00,0x01,0x02,0x02,0x02
 	dc.b	0x02,0x01,0x00,0xFF,0xFF,0xFE,0xFE,0xFF,0xFF,0x00,0x01,0x01,0x02,0x01,0x01,0x00
 	dc.b	0xFF,0xFF,0x00,0xFF
-| SpriteList_Clear [I] empties the draw order list at $1065EA
+| SpriteList_Clear [C] empties the draw order list at $1065EA
 SpriteList_Clear:
 	move.b	#0xFF,(bDrawOrderEnd-A5_BASE,a5)	| 006152
 	clr.w	(wSpritesDrawn-A5_BASE,a5)	| 006158
@@ -3314,9 +3314,9 @@ loc_00636E:
 loc_006372:
 	move.w	d5,(wSpritesBuilt-A5_BASE,a5)	| 0062AA
 	clr.b	(bDrawOrderEnd-A5_BASE,a5)	| 0062AE
-	jsr	(SpriteList_Prepare,pc)	| 0062B2
+	jsr	(SpriteList_WriteTiles,pc)	| 0062B2
 	rts	| 0062B6
-| SpriteList_Build [I] sorts the active sprite blocks into the draw order list
+| SpriteList_Build [C] sorts the active sprite blocks into the draw order list
 SpriteList_Build:
 	moveq	#-0x1,d4	| 0062B8
 	move.b	d4,(bDrawOrderEnd-A5_BASE,a5)	| 0062BA
@@ -3388,10 +3388,10 @@ loc_006438:
 	dbra	d7,loc_0063E6	| 006374
 	move.w	d5,(wSpritesBuilt-A5_BASE,a5)	| 006378
 	clr.b	(bDrawOrderEnd-A5_BASE,a5)	| 00637C
-	jsr	(SpriteList_Prepare,pc)	| 006380
+	jsr	(SpriteList_WriteTiles,pc)	| 006380
 	rts	| 006384
-| SpriteList_Prepare [I] animates the 112 sprite blocks and marks the list ready
-SpriteList_Prepare:
+| SpriteList_WriteTiles [C] writes tiles and shape of the 112 sprite blocks to the bank not shown, then marks the list ready
+SpriteList_WriteTiles:
 	move.b	#0xFF,(bVideoBusy-A5_BASE,a5)	| 006386
 	tst.b	(bSpritesReady-A5_BASE,a5)	| 00638C
 	bne.w	loc_0064AE	| 006390
@@ -3421,7 +3421,7 @@ loc_00649A:
 loc_0064AE:
 	clr.b	(bVideoBusy-A5_BASE,a5)	| 0063E6
 	rts	| 0063EA
-| SpriteList_Draw [I] VBlank part of the sprite drawing
+| SpriteList_Draw [C] VBlank part of the sprite drawing
 SpriteList_Draw:
 	tst.b	(bSpritesReady-A5_BASE,a5)	| 0063EC
 	beq.w	loc_0064C8	| 0063F0

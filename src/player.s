@@ -337,7 +337,7 @@ loc_0115FE:
 	movea.l	(a3,d0.w),a3	| 011612
 	jsr	(a3)	| 011616
 	rts	| 011618
-| Player_ClampToScreen [I] keeps the player inside the screen
+| Player_ClampToScreen [C] keeps the player inside the screen
 Player_ClampToScreen:
 	tst.b	(bFreeze-A5_BASE,a5)	| 01161A
 	beq.w	loc_01179E	| 01161E
@@ -455,7 +455,7 @@ loc_011774:
 	move.w	d0,0x1C(a1)	| 01179A
 loc_01179E:
 	rts	| 01179E
-| Player_ScrollLimit [I] the bottom of the screen stops the player and locks the scroll
+| Player_ScrollLimit [C] the bottom of the screen stops the player and locks the scroll
 Player_ScrollLimit:
 	movem.l	d0-d1,-(a7)	| 0117A0
 	jsr	(Obj_SetGround).l	| 0117A4
@@ -670,7 +670,7 @@ loc_011A4A:
 	jsr	(Obj_FreeSprites).l	| 011A4A
 	move.l	(a7)+,d0	| 011A50
 	rts	| 011A52
-| Player_InitObject [I] links a new object to its owner and copies position and palette
+| Player_InitObject [C] links a new object to its owner and copies position and palette
 Player_InitObject:
 	move.b	0x1(a0),0x1(a1)	| 011A54
 	move.b	0x2(a0),0x2(a1)	| 011A5A
@@ -1827,8 +1827,8 @@ loc_012960:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012968
 loc_01296C:
 	rts	| 01296C
-| Player_SetHurtPalette [I] gives the player its hurt palette for 240 frames
-Player_SetHurtPalette:
+| Player_StartSlow [C] 240 frames of the slow state (+$5A), with its other colours
+Player_StartSlow:
 	movem.l	d0-d1/a1-a3,-(a7)	| 01296E
 	clr.w	0x58(a2)	| 012972
 	move.w	#0xF0,0x5A(a2)	| 012976
@@ -1848,8 +1848,8 @@ loc_01297C:
 	movem.l	(a7)+,d0-d1/a1-a3	| 0129A6
 loc_0129AA:
 	rts	| 0129AA
-| Player_SetNormalPalette [I] ends the hurt palette
-Player_SetNormalPalette:
+| Player_SetSlowPalette [C] other colours of the slow state, given back after an action that changed them
+Player_SetSlowPalette:
 	movem.l	d0-d1/a1-a3,-(a7)	| 0129AC
 	bra.b	loc_01297C	| 0129B0
 | Player_LavaDamage [C] 1 energy every 4 s on ground with bit 11 (lava)
@@ -2051,7 +2051,7 @@ Player_SoundByMonster:
 	jsr	(Sound_Request).l	| 012C48
 	move.l	(a7)+,d0	| 012C4E
 	rts	| 012C50
-| Player_HeldAction [I] action of a player held by Lavicus or of the end of a battle
+| Player_HeldAction [C] action of a player held by Lavicus or of the end of a battle
 Player_HeldAction:
 	movem.l	d1-d2,-(a7)	| 012C52
 	tst.b	0x57(a3)	| 012C56
@@ -4495,7 +4495,7 @@ loc_014F4E:
 	tst.w	0x5A(a0)	| 014F5A
 	beq.w	loc_014F6E	| 014F5E
 	movea.l	a0,a2	| 014F62
-	jsr	(Player_SetNormalPalette).l	| 014F64
+	jsr	(Player_SetSlowPalette).l	| 014F64
 	bra.w	loc_014F74	| 014F6A
 loc_014F6E:
 	jsr	(Player_SetPalette).l	| 014F6E
@@ -4836,7 +4836,7 @@ loc_015432:
 	move.w	0x5A(a0),0x74(a0)	| 01543E
 	move.w	#0x6,0x4(a1)	| 015444
 	movea.l	a0,a2	| 01544A
-	jsr	(Player_SetNormalPalette).l	| 01544C
+	jsr	(Player_SetSlowPalette).l	| 01544C
 	bra.w	loc_01546E	| 015452
 loc_015456:
 	clr.w	0x4(a1)	| 015456
@@ -5020,7 +5020,7 @@ Step_03_Init:
 	tst.w	0x5A(a0)	| 0156DE
 	beq.w	loc_0156F2	| 0156E2
 	movea.l	a0,a2	| 0156E6
-	jsr	(Player_SetNormalPalette).l	| 0156E8
+	jsr	(Player_SetSlowPalette).l	| 0156E8
 	bra.w	loc_0156FE	| 0156EE
 loc_0156F2:
 	jsr	(Player_SetPalette).l	| 0156F2
@@ -7954,7 +7954,7 @@ loc_0181BE:
 	dbra	d7,loc_0181A0	| 0181BE
 loc_0181C2:
 	rts	| 0181C2
-| Fire_InitSprite [I] sprite of the flame the player blows
+| Fire_InitSprite [C] sprite of the flame the player blows
 Fire_InitSprite:
 	move.b	0x1(a0),0x1(a1)	| 0181C4
 	move.b	0x2(a0),0x2(a1)	| 0181CA
@@ -11772,7 +11772,7 @@ loc_01BA9C:
 	subq.w	#0x1,0x70(a0)	| 01BA9C
 	bgt.w	loc_01BAB2	| 01BAA0
 	movea.l	a0,a2	| 01BAA4
-	jsr	(Player_SetHurtPalette).l	| 01BAA6
+	jsr	(Player_StartSlow).l	| 01BAA6
 	move.b	#0xF,0x26(a0)	| 01BAAC
 loc_01BAB2:
 	rts	| 01BAB2

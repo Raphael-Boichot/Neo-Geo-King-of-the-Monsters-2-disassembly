@@ -35,15 +35,15 @@ addr,name,tag,note
 001266,CheatCodeInputs,C,"button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end"
 001270,Mode08_SelectInit,C,screen seen after it: select
 00134A,Mode09_Select,C,"level select (AES), game type and monster select (seen in MAME)"
-001360,Select_Player1,I,player 1 cursor of the monster select
+001360,Select_Player1,C,player 1 cursor of the monster select
 001692,Mode04_DemoInit,C,screen seen after it: demo
 00174A,Mode05_Demo,C,attract demo: setup and update routines of step wStep
 001784,Mode0A_GameInit,C,screen seen after it: game
 001850,Mode0B_Game,C,"game: setup and update routines of step wStep, other tables in the versus game"
 0018A6,Step_Next,C,asks for the setup of the next step
 0018B2,Step_SetupDone,C,clears bStepSetup
-001B36,GameStep_GameOverSetup,I,continue and game over (step 29)
-001C0E,GameStep_GameOverUpdate,I,continue and game over (step 29)
+001B36,GameStep_GameOverSetup,C,continue and game over (step 29)
+001C0E,GameStep_GameOverUpdate,C,continue and game over (step 29)
 001EC8,GameStep_ResultSetup,C,result and bonus points after battles 1 to 6
 001F48,GameStep_ResultUpdate,C,result and bonus points
 0025EA,GameStep_ResultSetup7,C,after battle 7 (step 26)
@@ -99,7 +99,7 @@ addr,name,tag,note
 003D4A,Sprite_Alloc,C,"finds a free $80-byte sprite block in pool d0: a1 = block, d0 = index or -1"
 003D88,ObjPoolTable,C,address and count - 1 of each object pool
 003DB8,SpritePoolTable,C,address and count - 1 of each sprite pool
-003DE8,Math_AngleTo,I,"angle from point (d2,d3) to point (d0,d1)"
+003DE8,Math_AngleTo,C,"angle from point (d2,d3) to point (d0,d1)"
 003E7E,Math_Polar,C,angle d0 and distance d1 of a vector already short enough
 003E88,Math_PolarDiv2,C,as Math_Polar for a vector twice as long
 003E98,Math_PolarDiv4,C,as Math_Polar for a vector 4 times as long
@@ -135,15 +135,15 @@ addr,name,tag,note
 004968,Point_LostGround,C,"as Obj_LostGround for x d0, y d1, height d2; called by nobody"
 0049B4,Random_Byte,C,d0 = next byte of RandomTable
 0049D6,Random_FromBios,C,dead code: random word made with the table of the system ROM ($C04200)
-004A0A,Player_GetSpriteForGrip,I,"a3 = sprite 1 of the player that object a0 is tied to, when monster 2 does action $0A or $0B"
+004A0A,Player_GetSpriteForGrip,C,"a3 = sprite 1 of the player that object a0 is tied to, when monster 2 does action $0A or $0B"
 004A48,Video_SetAutoAnim,C,writes the auto-animation speed to REG_LSPCMODE
 004A68,Score_Add,C,"adds the BCD points at $1013CE to player d0, updates the high score"
 004ABE,Obj_AddEnergy,C,"adds d0 to the energy of a3, up to the maximum of its level"
 004AF4,Timer_Reset,C,"battle timer: by background in a stage, $12 for the last form of boss 9, else the BATTLE TIME setting"
 004B96,Music_PlayStage,C,requests the music of the stage or of the boss (docs/sound.md)
 004C26,Bg_DrawAll,C,redraws both backgrounds around the camera
-004C8E,Bg_QueueTiles,I,queues a row or column of background tiles for direction wBgDirection
-004CFC,Bg_UploadTiles,I,VBlank: writes the queued tiles to video memory
+004C8E,Bg_QueueTiles,C,"queues a row or column of background tiles for direction wBgDirection, and marks the plane as visible or not"
+004CFC,Bg_UploadPositions,C,"VBlank: writes the heights, y and x of the background columns to video memory, or clears them all"
 004DE6,Bg_UploadQueue,C,VBlank: up to 32 columns or rows of new background tiles
 004EF4,Bg_ShowColumns,C,shows the 21 columns of each plane that are on the screen
 005134,Bg_QueueColumn,C,adds a column or row of tiles to the queue tBgQueue
@@ -154,28 +154,28 @@ addr,name,tag,note
 005236,Bg_BlockAddress,C,"a4 = tiles of screen d3 at d1,d2"
 005270,Bg_MapAddress,C,"a3 = address in the background map of block d1,d2 of layer d0"
 005388,Bg_CrushGround,C,changes the ground tiles under object a0 and the parts joined to them
-0054B2,Bg_QueueCrush,I,queues one ground tile for Bg_CrushTiles
+0054B2,Bg_QueueCrush,C,queues one ground tile for Bg_CrushTiles
 00553E,Bg_CrushTiles,C,VBlank: ground tile + 1 and darker palette where a monster steps
 0055AA,Bg_QueuePatch,C,"asks for background part d2 at d0,d1"
 0055E4,Bg_DrawPatches,C,VBlank: writes the replaced background parts
-005640,Bg_Setup,I,"selects background d0 and sets the camera to d1, d2"
+005640,Bg_Setup,C,"selects background d0 and sets the camera to d1, d2"
 00583E,Bg_Restart,C,as Bg_Setup without the players and the music
 005906,Camera_Update,C,moves both cameras and queues the tiles that come on screen
 005B44,Camera_GetDirections,C,"d0 = scroll directions allowed on the screen at d1,d2, d0 = background 0 or 1"
 005B8C,Camera_Follow,C,"front camera: middle of the players and bosses, speed and limits"
 005EF8,Camera_FollowBack,C,back camera: follows the front one or moves by itself
-005FF0,Boss_StartFight,I,the boss is there: the screen stops and bBossFight = $FF
-006008,Obj_HeavyLanding,I,"a monster lands: sound, quake, crushed ground and dust"
+005FF0,Boss_StartFight,C,the boss is there: the scroll stops at wBossX and bBossFight = $FF
+006008,Obj_HeavyLanding,C,"a monster lands: sound, quake, crushed ground and dust"
 0060A8,Camera_QuakeStrong,C,starts the 24-frame quake
 0060CC,Obj_QuakeLanding,C,"starts the 51-frame quake, crushes the ground and throws four pieces"
 00612A,Camera_QuakeLong,C,starts the 51-frame quake
 00614E,Camera_QuakeStop,C,stops the quake and puts the camera back
 00616C,Camera_Quake,C,moves the camera along the quake table
-00621A,SpriteList_Clear,I,empties the draw order list at $1065EA
+00621A,SpriteList_Clear,C,empties the draw order list at $1065EA
 006238,SpriteList_BuildVisible,C,"as SpriteList_Build, blocks out of the screen left out, order by y then depth +$46"
-006380,SpriteList_Build,I,sorts the active sprite blocks into the draw order list
-00644E,SpriteList_Prepare,I,animates the 112 sprite blocks and marks the list ready
-0064B4,SpriteList_Draw,I,VBlank part of the sprite drawing
+006380,SpriteList_Build,C,sorts the active sprite blocks into the draw order list
+00644E,SpriteList_WriteTiles,C,"writes tiles and shape of the 112 sprite blocks to the bank not shown, then marks the list ready"
+0064B4,SpriteList_Draw,C,VBlank part of the sprite drawing
 0064CA,Sprite_WriteTiles,C,"tiles of one sprite block, mirrored or not, blank under the shrunk part"
 00662E,Sprite_WriteShape,C,"zoom, y, chain and x of one sprite block"
 006782,SpriteList_UploadY,C,"VBlank: writes the heights of the sprites, 0 for the rest"
@@ -195,7 +195,7 @@ addr,name,tag,note
 006F1C,Hit_BossSprites,C,tests the sprites of a boss against the scenery
 006F68,Hit_TestSprite,C,"tests sprite block a0 against the players, the enemies, the bosses and the scenery"
 007372,Hit_ClearFlags,C,clears the attack bits of a sprite that has hit
-00738E,Hit_TestSprites,I,does the attack box of sprite a0 touch the body box of sprite a1
+00738E,Hit_TestSprites,C,does the attack box of sprite a0 touch the body box of sprite a1
 00755E,Hit_TouchBoss,C,"contact of a player with an enemy or boss: grapple, or pushed back"
 0076BC,Hit_TouchScenery,C,contact with one scenery sprite
 0079B6,Hit_AllScenery,C,Hit_TouchScenery for the 32 scenery sprites
@@ -207,7 +207,7 @@ addr,name,tag,note
 007D14,Scenery_OverlapY,C,d5 = 1 or 2 when the boxes meet above or below
 007D54,Hit_ChooseReaction,C,what a player does after a hit
 007F90,Grapple_Start,C,"puts both monsters face to face: player actions 5 or 6, boss behaviours $B0 or $B1, sound $1571"
-008136,Grapple_Reverse,I,the held side becomes the holder
+008136,Grapple_Reverse,C,the held side becomes the holder
 0082B4,Hit_TellTarget,C,"writes the attacker and the kind of hit in the target: +$66, +$67, +$68"
 00830E,Hit_Damage,C,energy taken by a hit
 008478,Hit_TakeEnergy,C,removes the energy of a hit of a0 from a3 (table $05C752 for players)
@@ -488,8 +488,8 @@ addr,name,tag,note
 00DC36,Select_ClearData,C,empties the data of the choice screens
 00DC48,Select_StartHelp,C,starts text $05 or $19
 00DC66,Select_GlowStart,C,palette $5E glows
-00DC92,Select_LettersMove,I,moves 7 sprites of the end of the choice
-00DCB4,Select_LettersSpeed,I,"speeds of these sprites, left and right"
+00DC92,Select_LettersMove,C,moves 7 sprites of the end of the choice
+00DCB4,Select_LettersSpeed,C,"speeds of these sprites, left and right"
 00DCFA,Select_FreeMonster,C,frees the monster in the middle
 00DD20,Select_OthersToWait,C,the two monsters not chosen take their waiting picture
 00DD46,Select_CreditComes,C,a credit was added: changes the text of the second player
@@ -504,13 +504,13 @@ addr,name,tag,note
 00DE7A,Select_BothChosen,C,next step once every player has chosen
 00DEC2,Select_ReadPad,C,"choice of the monster: turn left, right or take it"
 00DF90,Select_SetChosenPicture,C,picture of the monster chosen
-00DFC2,Select_SetSidePicture,I,picture of the frame of the player
+00DFC2,Select_SetSidePicture,C,picture of the frame of the player
 00DFE2,Select_SetPicture,C,animation d1 for sprite a0
 00DFF2,Select_SkipTaken,C,a monster already taken is passed; end of the countdown takes the current one
 00E032,Select_TextSecond,C,text for a second player
-00E084,Select_GreySide,I,empty side: grey pictures
+00E084,Select_GreySide,C,empty side: grey pictures
 00E0D6,Select_GameTypeEnd,C,choice of the game: end of the countdown and start
-00E168,Select_AllowSecond,I,lets the second player start
+00E168,Select_AllowSecond,C,lets the second player start
 00E192,Select_TakeCredit,C,takes the credit of the second player
 00E1D4,Select_TurnUpdate,C,moves the three pictures while they turn
 00E22C,Select_ForceChoice,C,choice of the game: end of the countdown takes the current one
@@ -522,8 +522,8 @@ addr,name,tag,note
 00E38A,Select_TurnStart18,C,starts a turn in 18 frames
 00E3D2,Select_PlacePictures,C,places the pictures of the choice
 00E432,Select_InitPictures,C,sprites of the choice from table a4
-00E468,Select_OrderRight,I,order after a turn to the right
-00E48A,Select_OrderLeft,I,order after a turn to the left
+00E468,Select_OrderRight,C,order after a turn to the right
+00E48A,Select_OrderLeft,C,order after a turn to the left
 00E4AA,Select_CountdownStart,C,starts the countdown once there is a credit
 00E4F8,Select_StopTexts,C,removes the texts of the second player
 00E52E,Select_SecondStarts,C,the second player comes in during the choice
@@ -617,11 +617,11 @@ addr,name,tag,note
 00FBA4,EndA_FadeOut,C,good ending: palettes to black
 00FC92,EndA_CityBackground,C,good ending: ruined city at sunset
 00FCCE,EndA_WalkInit,C,good ending: the monsters that walk
-00FD98,EndA_SceneryInit,I,good ending: 8 pieces that pass by
+00FD98,EndA_SceneryInit,C,good ending: 8 pieces that pass by
 00FE2E,EndA_FrameInit,C,good ending: the two halves of the frame
 00FE84,EndA_WalkFadeIn,C,good ending: palettes of the walk from black
 00FEF0,EndA_WalkMove,C,good ending: one frame of the walk
-00FEFA,EndA_SceneryMove,I,good ending: moves what passes by
+00FEFA,EndA_SceneryMove,C,good ending: moves what passes by
 00FF36,EndA_WalkPlayers,C,good ending: moves the monsters
 00FF58,EndA_WalkText,C,"good ending: waits, then the text"
 00FF68,EndA_WalkTextStep,C,good ending: pages of the last text
@@ -629,8 +629,8 @@ addr,name,tag,note
 0100BA,Scene_Wait1A,C,d0 = -1 until the countdown bScene1A ends
 0100CE,Scene_Wait22,C,d0 = -1 until the countdown wScene22 ends
 0100E2,Scene_Wait24,C,d0 = -1 until the countdown wScene24 ends
-0100F6,GameStep_28_Setup,I,"step 28, after the ending"
-010144,GameStep_28_Update,I,"step 28, after the ending"
+0100F6,GameStep_28_Setup,C,"step 28, after the ending"
+010144,GameStep_28_Update,C,"step 28, after the ending"
 010160,Staff_Setup,C,credits: first setup
 01017C,Staff_Update,C,"credits, then the thanks screen"
 010192,Staff_ScrollUpdate,C,credits: a press of B leaves them
@@ -674,15 +674,15 @@ addr,name,tag,note
 01127C,Player_ChooseAction,C,"new action from the buttons, the scroll and the counters of the player"
 011558,ChargeButtonMask,C,"buttons that can be held for a special move at power level 0, 1, 2, 3"
 01155C,Player_RunAction,C,runs the current step of the player action
-01161A,Player_ClampToScreen,I,keeps the player inside the screen
-0117A0,Player_ScrollLimit,I,the bottom of the screen stops the player and locks the scroll
+01161A,Player_ClampToScreen,C,keeps the player inside the screen
+0117A0,Player_ScrollLimit,C,the bottom of the screen stops the player and locks the scroll
 0117E6,Player_SandPull,C,"battle 4: the three sand pits pull the player, action $18 in the middle"
 01196E,Player_AllocPool,C,new object of the pool of the player
 011984,Player_AllocSprite,C,Sprite_Alloc in the pool of player a0
 01199A,Player_AllocSpriteForced,C,"as Player_AllocSprite, frees the sprites of the player if the pool is full"
 011A24,Player_GetSprite,C,a1 = sprite d1 of player a0
 011A3A,Player_FreeSprites,C,frees the sprites of player a0
-011A54,Player_InitObject,I,links a new object to its owner and copies position and palette
+011A54,Player_InitObject,C,links a new object to its owner and copies position and palette
 011AAE,Player_InitSprite,C,"sprite a1 takes type, side and position of player a0"
 011B06,Player_CheckEnergy,C,action $32 (beaten) when the energy is 0
 011B26,Player_Die,C,"energy 0: next monster, continue text, or end of a versus battle"
@@ -719,15 +719,15 @@ addr,name,tag,note
 0128DC,StageCmd_16_WaitBossReady,C,stage command $16: waits until a boss has finished its way in
 01291E,StageCmd_17_LoadColumn,C,stage command $17: creates the enemies and scenery of the column
 012930,StageCmd_18_WaitTimer,C,stage command $18: waits until the battle timer stops
-01296E,Player_SetHurtPalette,I,gives the player its hurt palette for 240 frames
-0129AC,Player_SetNormalPalette,I,ends the hurt palette
+01296E,Player_StartSlow,C,"240 frames of the slow state (+$5A), with its other colours"
+0129AC,Player_SetSlowPalette,C,"other colours of the slow state, given back after an action that changed them"
 0129B2,Player_LavaDamage,C,1 energy every 4 s on ground with bit 11 (lava)
 012A58,Player_FallsInHole,C,over a hole: action $4A
 012A88,Player_ThrownInHole,C,a thrown player over a hole: action $31
 012AB8,Player_ChooseTarget,C,"which boss, or player in versus, is the target +$38"
 012C02,Player_SetPalette,C,palette by monster and power level
 012C38,Player_SoundByMonster,C,requests the sound of table a4 for the monster of player a0
-012C52,Player_HeldAction,I,action of a player held by Lavicus or of the end of a battle
+012C52,Player_HeldAction,C,action of a player held by Lavicus or of the end of a battle
 012CEA,Player_ResultPose,C,end of a battle: pose of the player
 012CF2,Player_PaletteFx,C,starts effect d0 on the palettes of both players
 012D56,Step_40_Init,C,player action step $40 of table $0420DC
@@ -851,7 +851,7 @@ addr,name,tag,note
 017F46,Step_1D_Run,C,player action step $1D of table $042258
 018012,Step_1E_Init,C,player action step $1E of table $0420DC
 01802E,Step_1E_Run,C,player action step $1E of table $042258
-0181C4,Fire_InitSprite,I,sprite of the flame the player blows
+0181C4,Fire_InitSprite,C,sprite of the flame the player blows
 018220,Step_1F_Init,C,player action step $1F of table $0420DC
 018240,Step_1F_Run,C,player action step $1F of table $042258
 01834C,Step_20_Init,C,player action step $20 of table $0420DC
@@ -924,7 +924,7 @@ addr,name,tag,note
 01BDC2,Enemy_SpawnWave,C,creates the enemies of the next step of the wave list
 01BF3C,Enemy_PoolUpdate,C,runs the 16 objects of pool 2 and lifts the waits when they are gone
 01BFBE,Enemy_Update,C,"one frame of an enemy or boss: way in, then sequences of behaviours"
-01C076,Enemy_LandOrFall,I,end of a fall: over a hole the object falls further
+01C076,Enemy_LandOrFall,C,end of a fall: over a hole the object falls further
 01C0F8,Enemy_StartEntry,C,way-in script +$4A and first sprites
 01C1DC,Enemy_NextSequence,C,draws the next sequence of behaviours
 01C1FE,Enemy_RunEntry,C,runs the way in +$52
@@ -940,13 +940,13 @@ addr,name,tag,note
 01C6AA,HiddenPortrait_Check,C,item $20 + 4 x background + monster when a player in action $33 is on the spot
 01C796,Behaviour_74_Init,C,"behaviour $74 of table $03D2DA, shared by 18 numbers, not seen in the logged runs"
 01C79C,Behaviour_74_Run,C,"behaviour $74 of table $03D6DA, shared by 17 numbers, not seen in the logged runs"
-01C7A4,BossHitReactions,I,bytes: behaviour of a boss after each kind of hit
-01C7C0,BossHitReactions2,I,"as BossHitReactions, second set"
+01C7A4,BossHitReactions,C,bytes: behaviour of a boss after each kind of hit
+01C7C0,BossHitReactions2,C,"as BossHitReactions, second set"
 01C99C,EnemyHitReactions,C,8 bytes per enemy type - $0A: behaviours once destroyed
 01CB34,Scenery_SpawnColumn,C,calls Scenery_QueueColumn
 01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
 01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
-01CBA6,Scenery_PlaceNear,I,creates the waiting scenery that comes near the screen
+01CBA6,Scenery_PlaceNear,C,creates the waiting scenery that comes near the screen
 01CCE0,Scenery_Update,C,creates and runs the scenery
 01CD0C,Scenery_UpdateOne,C,"one frame of a scenery object: set-up, then behaviours, or its destruction"
 01CD82,Scenery_StartSetup,C,set-up script +$4A and first sprite
@@ -956,7 +956,7 @@ addr,name,tag,note
 01CE60,Scenery_RunBehaviour,C,runs behaviour +$52
 01CE82,Scenery_PutAway,C,far from the screen: back in tSceneryWaiting
 01CF0A,Scenery_NextStep,C,next number of the script in +$52
-01CF3A,BuildingSteps,I,"8 bytes per building type, copied to object +$28"
+01CF3A,BuildingSteps,C,"8 bytes per building type, copied to object +$28"
 01D252,ScenerySetup_00_Init,C,setup script value $00 of table $01D0E2
 01D25C,ScenerySetup_03_Init,C,setup script value $03 of table $01D0E2
 01D26E,ScenerySetup_04_Init,C,setup script value $04 of table $01D0E2
@@ -1021,7 +1021,7 @@ addr,name,tag,note
 01EBA8,SceneryEvent_0D_Run,C,"scenery behaviour $0D, each frame"
 01EBDE,Fx_UpdateAll,C,runs the 16 effects
 01EC06,Fx_Update,C,runs one effect
-01ECA6,Obj_SpawnLinked,I,spawns an object of type $2E tied to object a0
+01ECA6,Obj_SpawnLinked,C,spawns an object of type $2E tied to object a0
 01ED0E,Obj_SpawnEffect,C,as Obj_SpawnLinked without a parent: at the corner of the screen
 01ED6E,Fx_InitSprite,C,same code as Player_InitSprite
 01EDC6,Fx_00_Init,C,"effect $00: nothing, removed at once"
@@ -1126,7 +1126,7 @@ addr,name,tag,note
 0215F2,Entry_27_Run,C,"way in $27 (each frame): as $23, variant 4; no enemy number uses it"
 021620,Entry_28_Init,C,"way in $28 (set-up): as $23, variant 5; no enemy number uses it"
 02163A,Entry_28_Run,C,"way in $28 (each frame): as $23, variant 5; no enemy number uses it"
-021668,Entry_HideCorner,I,"way in: puts sprite 0 at the bottom right, out of the screen"
+021668,Entry_HideCorner,C,"way in: puts sprite 0 at the bottom right, out of the screen"
 02169A,Entry_08_Init,C,way in $08 (set-up): boss falls from the top in the middle of the screen
 021760,Entry_08_Run,C,way in $08 (each frame): boss falls from the top in the middle of the screen
 0217DC,Entry_09_Init,C,way in $09 (set-up): Clawhead comes from the right through the rock (effect $0C)
@@ -1316,17 +1316,17 @@ addr,name,tag,note
 0282F2,Boss_Clone,C,"makes object a1 a copy of boss a0, with its own energy: Beetle Master and the heads of Eifflelyte"
 0283F2,Boss_FreeExtraSprites,C,frees the sprites that boss a0 only uses in some actions
 0284C0,Clawhead_FollowGrip,C,the sprite follows the monster that is held
-0284D8,Boss_JumpSpeeds,I,takes speed and jump of boss a0 from the table $029F0A
+0284D8,Boss_JumpSpeeds,C,takes speed and jump of boss a0 from the table $029F0A
 028528,Boss_LoadStats,C,"speed, energy and damage of a boss for the difficulty (BossStats)"
-028576,Boss_LongArmOpen,I,Clawhead and Famardy: the boss gets the parts of its long arm
-028856,Boss_LongArmBack,I,Clawhead and Famardy: the long arm comes back
-028970,Boss_LongArmMove,I,moves sprites 1 to 7 of the long arm one after the other
-028B3A,Boss_LongArmHold,I,the monster caught by the arm follows its end
-028B68,Boss_GripHurt,I,a throw of a boss hurts the monster it holds and places it
+028576,Boss_LongArmOpen,C,Clawhead and Famardy: the boss gets the parts of its long arm
+028856,Boss_LongArmBack,C,Clawhead and Famardy: the long arm comes back
+028970,Boss_LongArmMove,C,moves sprites 1 to 7 of the long arm one after the other
+028B3A,Boss_LongArmHold,C,the monster caught by the arm follows its end
+028B68,Boss_GripHurt,C,a throw of a boss hurts the monster it holds and places it
 028BEE,Boss_BlinkRed,C,every second frame the sprites use the red palette
 028CFA,Boss_NormalPalette,C,own palette back on the sprites of a boss
-028DFE,Boss_BounceAfterHit,I,after a hit the boss goes back the other way
-028E32,Boss_SoundReturn,I,"sound of a boss that comes back, by type"
+028DFE,Boss_BounceAfterHit,C,after a hit the boss goes back the other way
+028E32,Boss_SoundReturn,C,"sound of a boss that comes back, by type"
 028E4E,Boss_AnimDone5,C,as Boss_AnimDone for an animation played once (bit 5)
 028E84,Eifflelyte_SetPartSpeedDF,C,"vertical speed of the part, for behaviour $DF"
 028EB8,Boss_SoundExplosion,C,one of 4 explosion sounds
@@ -1339,7 +1339,7 @@ addr,name,tag,note
 029C3C,Boss_SoundBreak,C,two sounds of a boss that breaks up
 029C6E,Eifflelyte_SpawnParts2,C,creates 2 parts with behaviour $DF
 029CA4,Eifflelyte_SpawnParts4,C,creates 4 parts with behaviour $9F
-029D4A,BossGripOffsets,I,"32 bytes per boss: x, height added to its position (code at $027DEA)"
+029D4A,BossGripOffsets,C,"32 bytes per boss: x, height added to its position (code at $027DEA)"
 029F0A,BossStats,C,"128 bytes per boss, 16 per difficulty"
 02A28A,EifflelyteGrowthEnergy,C,"energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)"
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
@@ -1351,9 +1351,9 @@ addr,name,tag,note
 02AC00,Obj_Exists,C,d0 = 0 when object a3 is in the game
 02AC16,Obj_IsRightHalf,C,d0 = -1 when object a3 is right of the middle of the screen
 02AC3A,Obj_IsLowerHalf,C,d0 = -1 when object a3 is far down the screen
-02AC5E,Wing_InitPlace,I,flying enemies $27 and $28: start on the side away from the target
-02ADF6,Enemy_SpawnTyped,I,"creates an object with type d6, energy d4 and behaviour d7 at object a0"
-02AE82,Enemy_SpawnChild,I,creates an object of the same type with behaviour d7 at object a0
+02AC5E,Wing_InitPlace,C,flying enemies $27 and $28: start on the side away from the target
+02ADF6,Enemy_SpawnTyped,C,"creates an object with type d6, energy d4 and behaviour d7 at object a0"
+02AE82,Enemy_SpawnChild,C,creates an object of the same type with behaviour d7 at object a0
 02AF1E,Obj_GetSpriteOrDie,C,Obj_GetSprite slot 0 of pool 2; deletes the object when it has none
 02AF3A,Enemy_MoveSprite1,C,sprite 1 follows the object; the object is deleted if it has none
 02AF6E,Obj_Delete,C,frees the sprites and the object
@@ -1371,12 +1371,12 @@ addr,name,tag,note
 02B41C,Enemy_FlyUpBlink,C,"the enemy goes down out of sight, blinks for +$7A frames"
 02B46C,Enemy_AngleToTarget,C,direction and distance to the target +$6A
 02B498,Three_AllocPart,C,enemy $4E: new sprite for a part
-02B4D0,Three_AllocShadow,I,enemy $4E: new sprite for the shadow of a part
+02B4D0,Three_AllocShadow,C,enemy $4E: new sprite for the shadow of a part
 02B4FE,Three_PartAlive,C,enemy $4E: d0 = 0 when sprite d1 is not destroyed
 02B528,Sprite_FlipFromAngle,C,side of sprite a1 from angle d0
 02B546,Three_FromPart,C,enemy $4E: the object takes the place of the part
 02B56A,Three_PlaceShadow,C,enemy $4E: the shadow follows
-02B584,Enemy_MoveShadow,I,sprite 7 follows the object
+02B584,Enemy_MoveShadow,C,sprite 7 follows the object
 02B5AA,Bomber_ChooseTarget,C,enemies $02 to $05: choose the player on the far side
 02B654,Obj_Fall,C,height + speed; d0 = 0 when the ground is reached
 02B686,Enemy_BlinkWithItem,C,an enemy that carries an item (+$5A) blinks every 32 VBlanks
@@ -1388,7 +1388,7 @@ addr,name,tag,note
 02B758,Enemy_01_Init,C,behaviour $01 of table $03D2DA
 02B82E,Enemy_01_Run,C,behaviour $01 of table $03D6DA
 02B8D8,Enemy_02_Init,C,behaviour $02 of table $03D2DA
-02B994,Bomber_Sound,I,sound of the plane by its direction
+02B994,Bomber_Sound,C,sound of the plane by its direction
 02B9B4,Enemy_02_Run,C,behaviour $02 of table $03D6DA
 02B9BA,Enemy_03_Init,C,behaviour $03 of table $03D2DA
 02BA7C,Enemy_03_Run,C,behaviour $03 of table $03D6DA
@@ -1462,8 +1462,8 @@ addr,name,tag,note
 02FDE6,Player_IsThrowing,C,"d0 = -1 during player action $2B, $31, $32 or $3D"
 02FE1C,Enemy_23_Init,C,behaviour $23 of table $03D2DA
 02FEBC,Enemy_23_Run,C,behaviour $23 of table $03D6DA
-02FF04,ItemEffects,I,routine of each item
-03015C,ItemScores,I,points of each item
+02FF04,ItemEffects,C,routine of each item
+03015C,ItemScores,C,points of each item
 0303AC,Three_AngleToPlayer,C,enemy $4E: direction of the part to the player
 0303F8,Three_TargetP1,C,"enemy $4E: target player 1, or 2 if alone"
 030428,Three_TargetP2,C,"enemy $4E: target player 2, or 1 if alone"
@@ -1476,8 +1476,8 @@ addr,name,tag,note
 0306F2,Small26_DropWings,C,enemy $26: the two halves of its shell fly off
 030762,Walker_Run,C,"enemies $06 and $50: walk, stop at walls and high ground"
 03092A,Obj_OnScreenX,C,"d0 = 0 when the object is on the screen, left to right"
-030958,Walker_GroundAhead,I,d0 = 0 when the ground ahead is higher
-0309AE,Walker_GroundBehind,I,as Walker_GroundAhead for the other way
+030958,Walker_GroundAhead,C,d0 = -1 when the ground ahead is too high to step on
+0309AE,Walker_GroundBehind,C,"d0 = 0 when the ground 32 steps behind is higher, else -1; needs a boss fight and a wall, so it ran only when forced"
 030A08,Shooter_Init,C,enemies $39 and $52 to $57: set-up
 030A74,Runner3B_Init,C,enemy $3B: set-up
 030B26,Runner3B_Run,C,"enemy $3B: crosses the screen, stops near a player and shoots"
@@ -1494,9 +1494,9 @@ addr,name,tag,note
 030FA2,Item_FlyToPanel,C,a taken item flies to the panel at the top; d0 = -1 while it flies
 031018,Item_WhoTook,C,d7 = 0 or 1 for player 1 or 2
 031040,Enemy_DropItem,C,leaves item +$5A
-03105A,Item_SetPanelSpeed,I,speed of a taken item towards the panel of its player
+03105A,Item_SetPanelSpeed,C,speed of a taken item towards the panel of its player
 0310A8,Player_HasFullEnergy,C,d0 = -1 when the energy is full
-0310D4,Item_Spawn,I,"creates item d4 at x d7, y d6, height d5"
+0310D4,Item_Spawn,C,"creates item d4 at x d7, y d6, height d5"
 031178,Enemy_SpawnAt,C,"creates enemy of type d3 with behaviour d2 at x d7, y d6, height d5"
 031206,Obj_IsAboveScreen,C,d0 = 0 when the sprite is higher than the screen
 031232,Enemy_24_Init,C,behaviour $24 of table $03D2DA
@@ -1675,7 +1675,7 @@ addr,name,tag,note
 037F8E,Enemy_6E_Run,C,behaviour $6E of table $03D6DA
 0380C8,Behaviour_6F_Init,C,behaviour $6F of table $03D2DA
 0380E6,Behaviour_6F_Run,C,behaviour $6F of table $03D6DA
-0380F4,Behaviour69_Angles,I,"directions of behaviour $69, by its number +$7A"
+0380F4,Behaviour69_Angles,C,"directions of behaviour $69 (never used), by its number +$7A; read only in a forced run"
 0380FC,Boss_70_Init,C,behaviour $70 of table $03D2DA
 038118,Boss_70_Run,C,behaviour $70 of table $03D6DA
 038136,Frogger_71_Init,C,behaviour $71 of table $03D2DA
@@ -1747,9 +1747,9 @@ addr,name,tag,note
 03A31A,Sprite_InitFromObj,C,clears sprite block a1 and copies the position of object a0
 03A382,Boss_AnimDone,C,d0 = -1 when sprite 0 shows the last picture of its animation
 03A3C2,Boss_React,C,every +$70 frames: may answer to what the player does (BossReactions)
-03A490,Boss_BetweenPlayers,I,"the other player stands behind the boss, close"
+03A490,Boss_FindReaction,C,"what the boss can answer to: 0 = two players on both sides, close; else a number by the action of its target (table $03C21C), -1 = nothing"
 03A564,Boss_PickReaction,C,draws one of the reactions of BossReactionCounts
-03A5B2,Boss_FaceTarget,I,"turns towards the target +$38, with the turning animation"
+03A5B2,Boss_FaceTarget,C,"turns towards the target +$38, with the turning animation"
 03A64C,Boss_TargetSide,C,d1 = side of the target
 03A67E,Boss_FaceTargetNow,C,turns towards the target +$38 at once
 03A6B4,Boss_EndTurn,C,end of the turning picture
@@ -1760,20 +1760,20 @@ addr,name,tag,note
 03A8DA,Boss_SetRise,C,vertical speed d7 for sprites 0 to 2
 03A91A,Boss_AddGravity,C,subtracts +$1E from the vertical speed of sprites 0 to 2
 03A972,Boss_Rise,C,adds the vertical speed to the height of sprites 0 to 2
-03A9CA,Boss_SpawnShot,I,creates an object of side $28 with behaviour d7 at boss a0
+03A9CA,Boss_SpawnShot,C,creates an object of side $28 with behaviour d7 at boss a0
 03AA74,Boss_SetPicture,C,animation d7 on the sprites of boss a0
-03AB5A,Boss_ShowShadow,I,sprite 7 = picture $7F behind the boss
-03ABB4,Boss_ChaseTarget,I,"speed towards the target +$38, d7 = way to approach"
+03AB5A,Boss_ShowShadow,C,sprite 7 = picture $7F behind the boss
+03ABB4,Boss_ChaseTarget,C,"speed towards the target +$38, d7 = way to approach"
 03AE02,Boss_SetSpriteHeights,C,height of sprites 0 to 2 from +$7A and the height of the object
 03AE6C,Boss_MoveSprites,C,x and y of sprites 0 to 2 and 7 from the object
 03AEE6,Boss_SpeedToCentre,C,speed across the screen towards the opposite corner
 03AF28,Boss_SpeedToTarget,C,speed towards the target
 03AF5A,Boss_ChooseFarPoint,C,"point on the other side of the screen, kept in sprite 0"
-03AFAE,Boss_PictureReady,I,d0 = -1 when sprite 0 has no picture time left
+03AFAE,Boss_OnFirstFrame,C,d0 = -1 while sprite 0 shows the first frame of its picture: the boss does not move yet
 03AFCA,Boss_FallOffGround,C,dead code: a boss that walks off high ground drops
 03B032,Boss_SpawnHitFx,C,creates effect $01 where the boss hits
 03B0B2,Boss_HitFxOnce,C,"a blow of the boss has hit: sound and effect, once"
-03B0E8,Boss_CountBlows,I,after 3 blows the target falls
+03B0E8,Boss_CountBlows,C,after 3 blows the next one makes the target fall (sprite +$6D)
 03B104,Boss_HideShadowOverHole,C,sprite 7 hidden when the terrain has bit 10
 03B138,Boss_FallsInHole2,C,over a hole: behaviour $B7
 03B15C,Boss_TryWalk,C,moves; d0 = -1 when a wall stops it
@@ -1905,7 +1905,7 @@ addr,name,tag,note
 040892,GameUpdateTable,C,update routine of each game step
 04090A,VersusSetupTable,C,setup routines of the versus game
 04093A,VersusUpdateTable,C,update routines of the versus game
-040976,HiddenItemSpots,I,"x, y of the hidden item spot of each stage (4 words per stage)"
+040976,HiddenItemSpots,C,"x, y of the hidden item spot of each stage (4 words per stage)"
 0410C2,CardTitles,C,"title of the save, one per country"
 0410D2,DemoInputTable,C,recorded inputs of the demo
 0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
@@ -1917,15 +1917,15 @@ addr,name,tag,note
 0425B4,DoorEnemies,C,"4 bytes: behaviours of the enemies that a building lets out ($1E, $1F, $15), or always $4A"
 042960,PaletteSetTable,C,256 palette numbers per screen
 04360E,TextTaskTable,C,setup routine of each fix-layer task
-049CF8,EnemyLists,I,"same format as SceneryLists, for the enemies"
+049CF8,EnemyLists,C,"same format as SceneryLists, for the enemies"
 04ABAE,EnemyWaves,C,offsets of the 45 lists of waves
 04B9E8,EggEnemies,C,"8 bytes each: three enemy numbers let out by the egg $EC, $FFFF"
 04BA28,SceneryLists,C,"9 backgrounds: index address, data address"
 04C4B4,PlayerActionLists,C,address of the action list of each monster (3 lists)
 04C686,ActionSteps,C,"steps of each action: 8 bytes, $FF = end"
 04C946,StageScripts,C,script of each background 0 to 7 (docs/stage_scripts.md)
-04CE06,EnergyMaxByLevel,I,maximum energy per power level
-04CE0E,EnemyTypes,I,8 bytes each; byte 6 = item dropped
+04CE06,EnergyMaxByLevel,C,maximum energy per power level
+04CE0E,EnemyTypes,C,8 bytes each; byte 6 = item dropped
 04DA56,EnemyEntryScripts,C,8 behaviours each: how an enemy comes in
 04DBA6,EnemyMoveSets,C,"2 bytes each: set in the normal state, set while wrestling"
 04DC5A,BossMoves,C,64 bytes per set: 32 sequence numbers; 8 are open at a time
@@ -1934,17 +1934,17 @@ addr,name,tag,note
 04ED9A,EnemyGripMoves,C,"as EnemyMoves, while wrestling"
 04F6DA,BehaviourSequences,C,"393 sequences of 8 behaviours, 0 = end"
 050322,BossReactions,C,"512 bytes per set: sequence for each of 16 situations of the player, 16 choices"
-052322,BossReactionCounts,I,how many of the 16 choices are open
+052322,BossReactionCounts,C,how many of the 16 choices are open
 052A22,SceneryTypes,C,"85 types x 4: owner, picture, setup script, behaviour script"
 052B76,ScenerySetupScripts,C,8 bytes each; value - 3 = item dropped
-052C66,SceneryBehaviourScripts,I,8 bytes each; event run by the element
+052C66,SceneryBehaviourScripts,C,8 bytes each; event run by the element
 052CBC,SceneryBlastOffsets,C,where the explosion of a building is drawn
 052E64,SmallBlastOffsets,C,same for the two small types $30 and $31
 052E9E,SceneryDepths,C,depth of a building (sprite +$46)
 052EDC,BgMap1,C,number of the block of BgBlocks shown at each screen of the plane
-0536DC,BgCameraLine1,I,read by $005B4C to follow the player
+0536DC,BgCameraLine1,C,read by $005B4C to follow the player
 053ADC,BgMap2,C,same as BgMap1 for the second plane
-0542DC,BgCameraLine2,I,same as BgCameraLine1 for the second plane
+0542DC,BgCameraLine2,C,same as BgCameraLine1 for the second plane
 0546DC,HighGroundCanyon,C,copied to aHighGround when background 3 is loaded
 0548BC,HighGroundLava,C,copied to aHighGround when background 5 is loaded
 0549AC,FrameSizeIndex,C,width and height to size number
@@ -1957,7 +1957,7 @@ addr,name,tag,note
 0591F2,ScoreValues,C,points in BCD
 059272,PictureHitFlags,C,"2 bytes per picture: flags, damage; bit 7 of the damage = row of DamageByDifficulty"
 059ED2,PictureBoxes,C,two box numbers per picture
-05B792,HitBoxes,I,boxes of 12 bytes
+05B792,HitBoxes,C,boxes of 12 bytes
 05C752,PlayerDamage,C,one list per monster: damage by action
 05C792,DamageByDifficulty,C,damage at each of the 8 difficulties
 05C912,BgPatches,C,16 background parts replaced after an event

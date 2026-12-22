@@ -3121,7 +3121,7 @@ Select_GlowStart:
 	move.b	#0xFF,(bPalFxArg7-A5_BASE,a5)	| 00DAF8
 	jsr	(PalFx_Start).l	| 00DAFE
 	rts	| 00DB04
-| Select_LettersMove [I] moves 7 sprites of the end of the choice
+| Select_LettersMove [C] moves 7 sprites of the end of the choice
 Select_LettersMove:
 	lea.l	(sprPool1_6).l,a0	| 00DB06
 	moveq	#0x6,d7	| 00DB0C
@@ -3133,7 +3133,7 @@ loc_00DC9A:
 	adda.w	#0x80,a0	| 00DB1E
 	dbra	d7,loc_00DC9A	| 00DB22
 	rts	| 00DB26
-| Select_LettersSpeed [I] speeds of these sprites, left and right
+| Select_LettersSpeed [C] speeds of these sprites, left and right
 Select_LettersSpeed:
 	moveq	#-0x1,d2	| 00DB28
 	moveq	#0x1,d6	| 00DB2A
@@ -3362,7 +3362,7 @@ loc_00DFA4:
 | row [C]: bytes (read at $00DE26)
 tbl_00DFBE:
 	dc.b	0x42,0x41,0x43,0xFF
-| Select_SetSidePicture [I] picture of the frame of the player
+| Select_SetSidePicture [C] picture of the frame of the player
 Select_SetSidePicture:
 	lea.l	(sprPool2_1).l,a0	| 00DE36
 	moveq	#0x2B,d1	| 00DE3C
@@ -3423,7 +3423,7 @@ loc_00E07C:
 	jsr	(TextTask_Start).l	| 00DEF0
 loc_00E082:
 	rts	| 00DEF6
-| Select_GreySide [I] empty side: grey pictures
+| Select_GreySide [C] empty side: grey pictures
 Select_GreySide:
 	tst.b	(bScene15-A5_BASE,a5)	| 00DEF8
 	bne.w	loc_00E0D4	| 00DEFC
@@ -3480,7 +3480,7 @@ loc_00E134:
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00DFD6
 loc_00E166:
 	rts	| 00DFDA
-| Select_AllowSecond [I] lets the second player start
+| Select_AllowSecond [C] lets the second player start
 Select_AllowSecond:
 	tst.b	(bScene00-A5_BASE,a5)	| 00DFDC
 	bne.w	loc_00E190	| 00DFE0
@@ -3718,7 +3718,7 @@ loc_00E43E:
 	move.w	(a4)+,0x4(a0)	| 00E2D2
 	dbra	d7,loc_00E43E	| 00E2D6
 	rts	| 00E2DA
-| Select_OrderRight [I] order after a turn to the right
+| Select_OrderRight [C] order after a turn to the right
 Select_OrderRight:
 	move.b	#0xFF,0x4(a2)	| 00E2DC
 	move.b	0x1(a2),d1	| 00E2E2
@@ -3727,7 +3727,7 @@ Select_OrderRight:
 	move.b	d1,0x2(a2)	| 00E2F2
 	lea.l	(dat_0415DC).l,a4	| 00E2F6
 	rts	| 00E2FC
-| Select_OrderLeft [I] order after a turn to the left
+| Select_OrderLeft [C] order after a turn to the left
 Select_OrderLeft:
 	clr.b	0x4(a2)	| 00E2FE
 	move.b	0x2(a2),d1	| 00E302
@@ -5531,7 +5531,7 @@ loc_00FD74:
 	jsr	(Sprite_Init,pc)	| 00FC06
 loc_00FD96:
 	rts	| 00FC0A
-| EndA_SceneryInit [I] good ending: 8 pieces that pass by
+| EndA_SceneryInit [C] good ending: 8 pieces that pass by
 EndA_SceneryInit:
 	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00FC0C
 	move.w	#0x1,d7	| 00FC10
@@ -5622,7 +5622,7 @@ EndA_WalkMove:
 	jsr	(EndA_SceneryMove,pc)	| 00FD64
 	jsr	(EndA_WalkPlayers,pc)	| 00FD68
 	rts	| 00FD6C
-| EndA_SceneryMove [I] good ending: moves what passes by
+| EndA_SceneryMove [C] good ending: moves what passes by
 EndA_SceneryMove:
 	lea.l	(sprPool0_2).l,a0	| 00FD6E
 	move.w	#0x7,d7	| 00FD74
@@ -5774,7 +5774,7 @@ Scene_Wait24:
 	moveq	#-0x1,d0	| 00FF66
 loc_0100F4:
 	rts	| 00FF68
-| GameStep_28_Setup [I] step 28, after the ending
+| GameStep_28_Setup [C] step 28, after the ending
 GameStep_28_Setup:
 	move.w	#0x7,d0	| 00FF6A
 	move.w	#0x0,d1	| 00FF6E
@@ -5791,7 +5791,7 @@ GameStep_28_Setup:
 	move.b	#0xFF,(bScene00-A5_BASE,a5)	| 00FFAC
 	clr.b	(bStepSetup-A5_BASE,a5)	| 00FFB2
 	rts	| 00FFB6
-| GameStep_28_Update [I] step 28, after the ending
+| GameStep_28_Update [C] step 28, after the ending
 GameStep_28_Update:
 	jsr	(Staff_Setup,pc)	| 00FFB8
 	jsr	(Staff_Update,pc)	| 00FFBC

@@ -42,13 +42,13 @@ data and tables do not run, so the last area has none.
 
 | ROM area | Addresses | C | I | ? | Total | Ran in MAME |
 |---|---|---|---|---|---|---|
-| Engine: main loop, game steps, objects, sprites, hits, palettes, texts, card | $000000-$00B2A3 | 254<!--f:tag_eng_c--> | 17<!--f:tag_eng_i--> | 0<!--f:tag_eng_q--> | 271<!--f:tag_eng_n--> | 222<!--f:tag_eng_r--> |
-| Screens: bonus rounds, story, choice screens, endings, texts | $00B2A4-$0111B5, $03C45C-$03D2D9 | 499<!--f:tag_scr_c--> | 11<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 510<!--f:tag_scr_n--> | 477<!--f:tag_scr_r--> |
-| Players | $0111B6-$01BBF9 | 244<!--f:tag_ply_c--> | 7<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 251<!--f:tag_ply_n--> | 239<!--f:tag_ply_r--> |
-| Waves, scenery and effects | $01BBFA-$0283F1 | 388<!--f:tag_sce_c--> | 7<!--f:tag_sce_i--> | 0<!--f:tag_sce_q--> | 395<!--f:tag_sce_n--> | 324<!--f:tag_sce_r--> |
-| Enemies, bosses and items | $0283F2-$03C45B | 443<!--f:tag_ene_c--> | 29<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 472<!--f:tag_ene_n--> | 405<!--f:tag_ene_r--> |
-| Tables and data | $03D2DA-$0FFFFF | 67<!--f:tag_dat_c--> | 10<!--f:tag_dat_i--> | 0<!--f:tag_dat_q--> | 77<!--f:tag_dat_n--> | 0<!--f:tag_dat_r--> |
-| **All** |  | 1,895<!--f:tag_all_c--> | 81<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
+| Engine: main loop, game steps, objects, sprites, hits, palettes, texts, card | $000000-$00B2A3 | 271<!--f:tag_eng_c--> | 0<!--f:tag_eng_i--> | 0<!--f:tag_eng_q--> | 271<!--f:tag_eng_n--> | 222<!--f:tag_eng_r--> |
+| Screens: bonus rounds, story, choice screens, endings, texts | $00B2A4-$0111B5, $03C45C-$03D2D9 | 510<!--f:tag_scr_c--> | 0<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 510<!--f:tag_scr_n--> | 477<!--f:tag_scr_r--> |
+| Players | $0111B6-$01BBF9 | 251<!--f:tag_ply_c--> | 0<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 251<!--f:tag_ply_n--> | 239<!--f:tag_ply_r--> |
+| Waves, scenery and effects | $01BBFA-$0283F1 | 395<!--f:tag_sce_c--> | 0<!--f:tag_sce_i--> | 0<!--f:tag_sce_q--> | 395<!--f:tag_sce_n--> | 324<!--f:tag_sce_r--> |
+| Enemies, bosses and items | $0283F2-$03C45B | 472<!--f:tag_ene_c--> | 0<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 472<!--f:tag_ene_n--> | 405<!--f:tag_ene_r--> |
+| Tables and data | $03D2DA-$0FFFFF | 76<!--f:tag_dat_c--> | 1<!--f:tag_dat_i--> | 0<!--f:tag_dat_q--> | 77<!--f:tag_dat_n--> | 0<!--f:tag_dat_r--> |
+| **All** |  | 1,975<!--f:tag_all_c--> | 1<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups

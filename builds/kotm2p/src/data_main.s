@@ -294,7 +294,7 @@ dat_04096A:
 | row [C]: bytes (read at $002EE6)
 dat_040972:
 	dc.b	0x01,0x03,0x06,0x03
-| HiddenItemSpots [I] x, y of the hidden item spot of each stage (4 words per stage)
+| HiddenItemSpots [C] x, y of the hidden item spot of each stage (4 words per stage)
 | row [C]: x, y of the hidden item of the stage, 0 = none
 HiddenItemSpots:
 	dc.w	0x0720,0x002A

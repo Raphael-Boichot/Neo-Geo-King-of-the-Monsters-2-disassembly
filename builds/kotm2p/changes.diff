@@ -966,7 +966,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	clr.w	(wStepTimer-A5_BASE,a5)
 -loc_01296C:
 -	rts
- Player_SetHurtPalette:
+ Player_StartSlow:
  	movem.l	d0-d1/a1-a3,-(a7)
 @@ -2390,5 +2357,5 @@
  	jsr	(Player_AllocSpriteForced).l
