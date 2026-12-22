@@ -16,11 +16,11 @@ I inferred, ? doubt) are defined in that repository's
 
 - [x] L0: `make source` + `make check` rebuild `039-p1.p1` and `039-p2.p2` byte for byte
 - [x] Static trace: 0<!--f:unresolved--> unresolved computed jumps out of 68<!--f:computed_jumps-->;
-      91<!--f:speculative--> speculative entries (code that follows a routine end but that nothing found so far
+      90<!--f:speculative--> speculative entries (code that follows a routine end but that nothing found so far
       refers to) and 399<!--f:raw_words--> instructions kept as raw words (GNU as encodes them differently)
 - [x] First MAME coverage: attract mode and two bot games
 - [x] Coverage of the 7 battles with each monster, the ending, two players, versus, game over, AES ([coverage](coverage/README.md))
-- [ ] Decide which speculative entries are really dead code
+- [x] Decide which speculative entries are really dead code: one was a table, the other 90 are dead ([docs/dead_code.md](docs/dead_code.md), `make dead-code`)
 
 ## Stage 2. Retail names, RAM map, editable tree (L3-L5)
 

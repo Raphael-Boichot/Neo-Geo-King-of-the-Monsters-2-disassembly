@@ -59,7 +59,7 @@ Much closer: the stage data are the same, one picture speed differs (`$054F94`),
 - `$00A7F2`: no "continue" text from game step `$1A` on.
 - `$01177C`: the limit of the player's walk after a battle follows the scroll instead of a fixed position.
 - `$004292` and `$01D678`: special cases for the hide-out (background 6) and Famardy.
-- `$0025E4`: when no player is left, the older revision skips `sub_002A98` for that step.
+- `$0025E4`: when no player is left, the older revision skips `Battle_Update` for that step.
 - `$001784` to `$001D98`: retail also clears `bBossFight` when a game starts, and freezes the action during the game over.
 - `Fx_0D_Init` (`$02048C`): retail sets the timer again.
 

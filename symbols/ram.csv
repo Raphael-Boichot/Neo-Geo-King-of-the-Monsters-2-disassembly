@@ -70,7 +70,7 @@ addr,name,tag,note
 10126C,bWaitForPlayer,C,$FF during a continue countdown with nobody playing: the next player to join restarts the stage music
 10126D,bSelectAgain,C,not 0: the select screens start at their step 4 (I: after a lost game)
 10126E,bAllowStart,C,"$FF: the start buttons work in the select screens (set by step 5, the player choice)"
-10126F,bFinalBoss,I,"$FF once the first form of the last boss is beaten, and with background 7"
+10126F,bFinalBoss,C,"$FF once the last boss and its parts are beaten in time, and with background 7; chooses the ending"
 101270,bScene00,C,"scratch of the intros, story, select and ending screens: setup flag of the scene"
 101271,bScene01,C,"scratch of the intros, story, select and ending screens: setup flag of its current part"
 101272,bScene02,C,"scratch of the intros, story, select and ending screens: step of the scene (word); 0 to $0E for the select screens"

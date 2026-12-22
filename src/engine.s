@@ -140,7 +140,8 @@ ToolSprite_SetTiles:
 	add.w	d0,d0	| 003C32
 	move.l	(a3,d0.w),0x18(a0)	| 003C34
 	rts	| 003C3A
-sub_003C3C:
+| Tool7_ShowTerrain [C] sprite viewer: writes the background tile, its palette and its terrain at point d0,d1
+Tool7_ShowTerrain:
 	movem.l	d2-d4/d7/a3,-(a7)	| 003C3C
 	move.w	#0xFFFF,d3	| 003C40
 	move.w	(lCameraX-A5_BASE,a5),d2	| 003C44
@@ -285,35 +286,35 @@ loc_003DFC:
 	bcc.w	loc_003E14	| 003E00
 	cmpi.w	#0x3F,d3	| 003E04
 	bcc.w	loc_003E14	| 003E08
-	bsr.w	sub_003E7E	| 003E0C
+	bsr.w	Math_Polar	| 003E0C
 	bra.w	loc_003E78	| 003E10
 loc_003E14:
 	cmpi.w	#0x7E,d2	| 003E14
 	bcc.w	loc_003E2C	| 003E18
 	cmpi.w	#0x7E,d3	| 003E1C
 	bcc.w	loc_003E2C	| 003E20
-	bsr.w	sub_003E88	| 003E24
+	bsr.w	Math_PolarDiv2	| 003E24
 	bra.w	loc_003E78	| 003E28
 loc_003E2C:
 	cmpi.w	#0xFC,d2	| 003E2C
 	bcc.w	loc_003E44	| 003E30
 	cmpi.w	#0xFC,d3	| 003E34
 	bcc.w	loc_003E44	| 003E38
-	bsr.w	sub_003E98	| 003E3C
+	bsr.w	Math_PolarDiv4	| 003E3C
 	bra.w	loc_003E78	| 003E40
 loc_003E44:
 	cmpi.w	#0x1F8,d2	| 003E44
 	bcc.w	loc_003E5C	| 003E48
 	cmpi.w	#0x1F8,d3	| 003E4C
 	bcc.w	loc_003E5C	| 003E50
-	bsr.w	sub_003EA8	| 003E54
+	bsr.w	Math_PolarDiv8	| 003E54
 	bra.w	loc_003E78	| 003E58
 loc_003E5C:
 	cmpi.w	#0x3F0,d2	| 003E5C
 	bcc.w	loc_003E74	| 003E60
 	cmpi.w	#0x3F0,d3	| 003E64
 	bcc.w	loc_003E74	| 003E68
-	bsr.w	sub_003EB8	| 003E6C
+	bsr.w	Math_PolarDiv16	| 003E6C
 	bra.w	loc_003E78	| 003E70
 loc_003E74:
 	moveq	#-0x1,d0	| 003E74
@@ -322,42 +323,48 @@ loc_003E78:
 	rts	| 003E78
 	sub.w	d2,d0	| 003E7A
 	sub.w	d3,d1	| 003E7C
-sub_003E7E:
-	bsr.w	sub_003EC4	| 003E7E
+| Math_Polar [C] angle d0 and distance d1 of a vector already short enough
+Math_Polar:
+	bsr.w	Math_PolarQuadrant	| 003E7E
 	rts	| 003E82
 	sub.w	d2,d0	| 003E84
 	sub.w	d3,d1	| 003E86
-sub_003E88:
+| Math_PolarDiv2 [C] as Math_Polar for a vector twice as long
+Math_PolarDiv2:
 	asr.w	#0x1,d0	| 003E88
 	asr.w	#0x1,d1	| 003E8A
-	bsr.w	sub_003EC4	| 003E8C
+	bsr.w	Math_PolarQuadrant	| 003E8C
 	lsl.w	#0x1,d1	| 003E90
 	rts	| 003E92
 	sub.w	d2,d0	| 003E94
 	sub.w	d3,d1	| 003E96
-sub_003E98:
+| Math_PolarDiv4 [C] as Math_Polar for a vector 4 times as long
+Math_PolarDiv4:
 	asr.w	#0x2,d0	| 003E98
 	asr.w	#0x2,d1	| 003E9A
-	bsr.w	sub_003EC4	| 003E9C
+	bsr.w	Math_PolarQuadrant	| 003E9C
 	lsl.w	#0x2,d1	| 003EA0
 	rts	| 003EA2
 	sub.w	d2,d0	| 003EA4
 	sub.w	d3,d1	| 003EA6
-sub_003EA8:
+| Math_PolarDiv8 [C] as Math_Polar for a vector 8 times as long
+Math_PolarDiv8:
 	asr.w	#0x3,d0	| 003EA8
 	asr.w	#0x3,d1	| 003EAA
-	bsr.w	sub_003EC4	| 003EAC
+	bsr.w	Math_PolarQuadrant	| 003EAC
 	lsl.w	#0x3,d1	| 003EB0
 	rts	| 003EB2
 	sub.w	d2,d0	| 003EB4
 	sub.w	d3,d1	| 003EB6
-sub_003EB8:
+| Math_PolarDiv16 [C] as Math_Polar for a vector 16 times as long
+Math_PolarDiv16:
 	asr.w	#0x4,d0	| 003EB8
 	asr.w	#0x4,d1	| 003EBA
-	bsr.w	sub_003EC4	| 003EBC
+	bsr.w	Math_PolarQuadrant	| 003EBC
 	lsl.w	#0x4,d1	| 003EC0
 	rts	| 003EC2
-sub_003EC4:
+| Math_PolarQuadrant [C] puts the angle of Math_PolarTable in its quadrant
+Math_PolarQuadrant:
 	tst.w	d1	| 003EC4
 	bpl.w	loc_003ED4	| 003EC6
 	tst.w	d0	| 003ECA
@@ -366,26 +373,27 @@ sub_003EC4:
 loc_003ED4:
 	tst.w	d0	| 003ED4
 	bmi.w	loc_003EE2	| 003ED6
-	bsr.w	sub_003F10	| 003EDA
+	bsr.w	Math_PolarTable	| 003EDA
 	bra.w	loc_003F0E	| 003EDE
 loc_003EE2:
-	bsr.w	sub_003F10	| 003EE2
+	bsr.w	Math_PolarTable	| 003EE2
 	subi.w	#0x40,d0	| 003EE6
 	neg.w	d0	| 003EEA
 	addi.w	#0x40,d0	| 003EEC
 	bra.w	loc_003F0E	| 003EF0
 loc_003EF4:
-	bsr.w	sub_003F10	| 003EF4
+	bsr.w	Math_PolarTable	| 003EF4
 	addi.w	#0x80,d0	| 003EF8
 	bra.w	loc_003F0E	| 003EFC
 loc_003F00:
-	bsr.w	sub_003F10	| 003F00
+	bsr.w	Math_PolarTable	| 003F00
 	subi.w	#0x40,d0	| 003F04
 	neg.w	d0	| 003F08
 	addi.w	#0xC0,d0	| 003F0A
 loc_003F0E:
 	rts	| 003F0E
-sub_003F10:
+| Math_PolarTable [C] angle and distance from two tables of 64 x 64 bytes
+Math_PolarTable:
 	move.l	a1,-(a7)	| 003F10
 	tst.w	d0	| 003F12
 	bpl.w	loc_003F1A	| 003F14
@@ -444,6 +452,8 @@ loc_003F9A:
 	asr.l	#0x4,d1	| 003F9C
 	movem.l	(a7)+,d2-d4/a0	| 003F9E
 	rts	| 003FA2
+| Math_Sine [C] dead code: sine of angle d0 from the table of the system ROM ($C04000)
+Math_Sine:
 	movem.l	d1/a0,-(a7)	| 003FA4
 	andi.l	#0xFF,d0	| 003FA8
 	move.w	d0,d1	| 003FAE
@@ -573,6 +583,8 @@ Obj_FreeSprite:
 loc_00411E:
 	movem.l	(a7)+,d0/a1	| 00411E
 	rts	| 004122
+| Obj_HideSprites [C] dead code: puts the 8 sprites of an object out of sight
+Obj_HideSprites:
 	movem.l	d1/d7/a1,-(a7)	| 004124
 	moveq	#0x0,d1	| 004128
 	moveq	#0x7,d7	| 00412A
@@ -659,6 +671,8 @@ loc_00420E:
 loc_004212:
 	move.l	(a7)+,d0	| 004212
 	rts	| 004214
+| Math_TurnToVertical [C] dead code: turns angle d0 by at most d1 towards the vertical
+Math_TurnToVertical:
 	move.l	d2,-(a7)	| 004216
 	move.b	d0,d2	| 004218
 	dc.w	0x0602,0xFFC0	| 00421A: addi.b #$c0, d2
@@ -712,7 +726,7 @@ loc_004286:
 	beq.w	loc_004312	| 0042AC
 loc_0042B0:
 	clr.b	(bFinalBoss-A5_BASE,a5)	| 0042B0
-	jsr	(sub_005FF0).l	| 0042B4
+	jsr	(Boss_StartFight).l	| 0042B4
 	tst.b	(bBossFight-A5_BASE,a5)	| 0042BA
 	bpl.w	loc_0042C6	| 0042BE
 	jsr	(Timer_Reset,pc)	| 0042C2
@@ -985,7 +999,8 @@ loc_004622:
 loc_004624:
 	movem.l	(a7)+,d1-d4	| 004624
 	rts	| 004628
-sub_00462A:
+| Obj_StopAtWalls [C] stops the speeds of a0 at walls and at the edges of the screen; d0 = 0 when free
+Obj_StopAtWalls:
 	movem.l	d1-d4,-(a7)	| 00462A
 	move.l	0xA(a0),d0	| 00462E
 	add.l	0x16(a0),d0	| 004632
@@ -1299,6 +1314,8 @@ Random_Byte:
 	move.b	(a3,d0.w),d0	| 0049CE
 	movea.l	(a7)+,a3	| 0049D2
 	rts	| 0049D4
+| Random_FromBios [C] dead code: random word made with the table of the system ROM ($C04200)
+Random_FromBios:
 	movem.l	d1/a3,-(a7)	| 0049D6
 	move.w	(wFrameCount-A5_BASE,a5),d0	| 0049DA
 	andi.w	#0x103,d0	| 0049DE
@@ -1313,7 +1330,8 @@ Random_Byte:
 	move.b	(a3,d1.w),d0	| 004A00
 	movem.l	(a7)+,d1/a3	| 004A04
 	rts	| 004A08
-sub_004A0A:
+| Player_GetSpriteForGrip [I] a3 = sprite 1 of the player that object a0 is tied to, when monster 2 does action $0A or $0B
+Player_GetSpriteForGrip:
 	movem.l	d0-d1/a0-a1,-(a7)	| 004A0A
 	movea.l	0x38(a0),a0	| 004A0E
 	moveq	#0x0,d1	| 004A12
@@ -1573,10 +1591,10 @@ Bg_UploadTiles:
 	move.w	#0x1,0x2(a6)	| 004D08
 	move.w	#0x8401,-0x2(a6)	| 004D0E
 	move.w	#0xA000,d0	| 004D14
-	jsr	(sub_0069CE).l	| 004D18
+	jsr	(Vram_FillA).l	| 004D18
 	move.w	#0x8201,-0x2(a6)	| 004D1E
 	moveq	#0x0,d0	| 004D24
-	jsr	(sub_0069CE).l	| 004D26
+	jsr	(Vram_FillA).l	| 004D26
 	andi.b	#0xF,(bBgFullRedraw-A5_BASE,a5)	| 004D2C
 	bra.w	loc_004DE4	| 004D32
 loc_004D36:
@@ -1775,15 +1793,15 @@ loc_004F7A:
 	addi.w	#0x100,d2	| 004F7A
 	jsr	(Bg_ScreenNumber,pc)	| 004F7E
 	jsr	(Bg_BlockAddress,pc)	| 004F82
-	jsr	(sub_005270,pc)	| 004F86
+	jsr	(Bg_MapAddress,pc)	| 004F86
 	moveq	#0x1,d7	| 004F8A
-	jsr	(sub_005134,pc)	| 004F8C
-	jsr	(sub_0051A8,pc)	| 004F90
+	jsr	(Bg_QueueColumn,pc)	| 004F8C
+	jsr	(Bg_CopyColumn,pc)	| 004F90
 	addi.w	#0x140,d1	| 004F94
 	jsr	(Bg_ScreenNumber,pc)	| 004F98
 	jsr	(Bg_BlockAddress,pc)	| 004F9C
-	jsr	(sub_005270,pc)	| 004FA0
-	jsr	(sub_0051A8,pc)	| 004FA4
+	jsr	(Bg_MapAddress,pc)	| 004FA0
+	jsr	(Bg_CopyColumn,pc)	| 004FA4
 	rts	| 004FA8
 loc_004FAA:
 	cmpi.w	#0x0,d2	| 004FAA
@@ -1791,15 +1809,15 @@ loc_004FAA:
 	subi.w	#0x10,d2	| 004FB2
 	jsr	(Bg_ScreenNumber,pc)	| 004FB6
 	jsr	(Bg_BlockAddress,pc)	| 004FBA
-	jsr	(sub_005270,pc)	| 004FBE
+	jsr	(Bg_MapAddress,pc)	| 004FBE
 	moveq	#0x1,d7	| 004FC2
-	jsr	(sub_005134,pc)	| 004FC4
-	jsr	(sub_0051A8,pc)	| 004FC8
+	jsr	(Bg_QueueColumn,pc)	| 004FC4
+	jsr	(Bg_CopyColumn,pc)	| 004FC8
 	addi.w	#0x140,d1	| 004FCC
 	jsr	(Bg_ScreenNumber,pc)	| 004FD0
 	jsr	(Bg_BlockAddress,pc)	| 004FD4
-	jsr	(sub_005270,pc)	| 004FD8
-	jsr	(sub_0051A8,pc)	| 004FDC
+	jsr	(Bg_MapAddress,pc)	| 004FD8
+	jsr	(Bg_CopyColumn,pc)	| 004FDC
 loc_004FE0:
 	rts	| 004FE0
 loc_004FE2:
@@ -1809,15 +1827,15 @@ loc_004FE2:
 	subi.w	#0xA0,d1	| 004FEE
 	jsr	(Bg_ScreenNumber,pc)	| 004FF2
 	jsr	(Bg_BlockAddress,pc)	| 004FF6
-	jsr	(sub_005270,pc)	| 004FFA
+	jsr	(Bg_MapAddress,pc)	| 004FFA
 	moveq	#0x0,d7	| 004FFE
-	jsr	(sub_005134,pc)	| 005000
-	jsr	(sub_0051DE,pc)	| 005004
+	jsr	(Bg_QueueColumn,pc)	| 005000
+	jsr	(Bg_CopyRow,pc)	| 005004
 	addi.w	#0x100,d2	| 005008
 	jsr	(Bg_ScreenNumber,pc)	| 00500C
 	jsr	(Bg_BlockAddress,pc)	| 005010
-	jsr	(sub_005270,pc)	| 005014
-	jsr	(sub_0051DE,pc)	| 005018
+	jsr	(Bg_MapAddress,pc)	| 005014
+	jsr	(Bg_CopyRow,pc)	| 005018
 loc_00501C:
 	rts	| 00501C
 loc_00501E:
@@ -1825,29 +1843,29 @@ loc_00501E:
 	addi.w	#0x1E0,d1	| 005022
 	jsr	(Bg_ScreenNumber,pc)	| 005026
 	jsr	(Bg_BlockAddress,pc)	| 00502A
-	jsr	(sub_005270,pc)	| 00502E
+	jsr	(Bg_MapAddress,pc)	| 00502E
 	moveq	#0x0,d7	| 005032
-	jsr	(sub_005134,pc)	| 005034
-	jsr	(sub_0051DE,pc)	| 005038
+	jsr	(Bg_QueueColumn,pc)	| 005034
+	jsr	(Bg_CopyRow,pc)	| 005038
 	addi.w	#0x100,d2	| 00503C
 	jsr	(Bg_ScreenNumber,pc)	| 005040
 	jsr	(Bg_BlockAddress,pc)	| 005044
-	jsr	(sub_005270,pc)	| 005048
-	jsr	(sub_0051DE,pc)	| 00504C
+	jsr	(Bg_MapAddress,pc)	| 005048
+	jsr	(Bg_CopyRow,pc)	| 00504C
 	rts	| 005050
 loc_005052:
 	addi.w	#0x100,d2	| 005052
 	jsr	(Bg_ScreenNumber,pc)	| 005056
 	jsr	(Bg_BlockAddress,pc)	| 00505A
-	jsr	(sub_005270,pc)	| 00505E
+	jsr	(Bg_MapAddress,pc)	| 00505E
 	move.w	#0x81,d7	| 005062
-	jsr	(sub_005134,pc)	| 005066
-	jsr	(sub_0051A8,pc)	| 00506A
+	jsr	(Bg_QueueColumn,pc)	| 005066
+	jsr	(Bg_CopyColumn,pc)	| 00506A
 	addi.w	#0x140,d1	| 00506E
 	jsr	(Bg_ScreenNumber,pc)	| 005072
 	jsr	(Bg_BlockAddress,pc)	| 005076
-	jsr	(sub_005270,pc)	| 00507A
-	jsr	(sub_005188,pc)	| 00507E
+	jsr	(Bg_MapAddress,pc)	| 00507A
+	jsr	(Bg_CopyBlock,pc)	| 00507E
 	rts	| 005082
 loc_005084:
 	cmpi.w	#0x0,d2	| 005084
@@ -1855,15 +1873,15 @@ loc_005084:
 	subi.w	#0x10,d2	| 00508C
 	jsr	(Bg_ScreenNumber,pc)	| 005090
 	jsr	(Bg_BlockAddress,pc)	| 005094
-	jsr	(sub_005270,pc)	| 005098
+	jsr	(Bg_MapAddress,pc)	| 005098
 	move.w	#0x81,d7	| 00509C
-	jsr	(sub_005134,pc)	| 0050A0
-	jsr	(sub_0051A8,pc)	| 0050A4
+	jsr	(Bg_QueueColumn,pc)	| 0050A0
+	jsr	(Bg_CopyColumn,pc)	| 0050A4
 	addi.w	#0x140,d1	| 0050A8
 	jsr	(Bg_ScreenNumber,pc)	| 0050AC
 	jsr	(Bg_BlockAddress,pc)	| 0050B0
-	jsr	(sub_005270,pc)	| 0050B4
-	jsr	(sub_005188,pc)	| 0050B8
+	jsr	(Bg_MapAddress,pc)	| 0050B4
+	jsr	(Bg_CopyBlock,pc)	| 0050B8
 loc_0050BC:
 	rts	| 0050BC
 loc_0050BE:
@@ -1873,15 +1891,15 @@ loc_0050BE:
 	subi.w	#0x10,d1	| 0050CA
 	jsr	(Bg_ScreenNumber,pc)	| 0050CE
 	jsr	(Bg_BlockAddress,pc)	| 0050D2
-	jsr	(sub_005270,pc)	| 0050D6
+	jsr	(Bg_MapAddress,pc)	| 0050D6
 	move.w	#0x80,d7	| 0050DA
-	jsr	(sub_005134,pc)	| 0050DE
-	jsr	(sub_0051DE,pc)	| 0050E2
+	jsr	(Bg_QueueColumn,pc)	| 0050DE
+	jsr	(Bg_CopyRow,pc)	| 0050E2
 	addi.w	#0x100,d2	| 0050E6
 	jsr	(Bg_ScreenNumber,pc)	| 0050EA
 	jsr	(Bg_BlockAddress,pc)	| 0050EE
-	jsr	(sub_005270,pc)	| 0050F2
-	jsr	(sub_0051DE,pc)	| 0050F6
+	jsr	(Bg_MapAddress,pc)	| 0050F2
+	jsr	(Bg_CopyRow,pc)	| 0050F6
 loc_0050FA:
 	rts	| 0050FA
 loc_0050FC:
@@ -1889,19 +1907,20 @@ loc_0050FC:
 	addi.w	#0x140,d1	| 005100
 	jsr	(Bg_ScreenNumber,pc)	| 005104
 	jsr	(Bg_BlockAddress,pc)	| 005108
-	jsr	(sub_005270,pc)	| 00510C
+	jsr	(Bg_MapAddress,pc)	| 00510C
 	move.w	#0x80,d7	| 005110
-	jsr	(sub_005134,pc)	| 005114
-	jsr	(sub_0051DE,pc)	| 005118
+	jsr	(Bg_QueueColumn,pc)	| 005114
+	jsr	(Bg_CopyRow,pc)	| 005118
 	addi.w	#0x100,d2	| 00511C
 	jsr	(Bg_ScreenNumber,pc)	| 005120
 	jsr	(Bg_BlockAddress,pc)	| 005124
-	jsr	(sub_005270,pc)	| 005128
-	jsr	(sub_0051DE,pc)	| 00512C
+	jsr	(Bg_MapAddress,pc)	| 005128
+	jsr	(Bg_CopyRow,pc)	| 00512C
 	rts	| 005130
 loc_005132:
 	rts	| 005132
-sub_005134:
+| Bg_QueueColumn [C] adds a column or row of tiles to the queue tBgQueue
+Bg_QueueColumn:
 	movem.l	d0-d2/a2-a4,-(a7)	| 005134
 	moveq	#0x21,d3	| 005138
 	move.w	#0x3F0,d4	| 00513A
@@ -1929,7 +1948,8 @@ loc_00514A:
 	andi.w	#0x7F,(wBgQueueRead-A5_BASE,a5)	| 00517C
 	movem.l	(a7)+,d0-d2/a2-a4	| 005182
 	rts	| 005186
-sub_005188:
+| Bg_CopyBlock [C] copies one block of 16 x 16 to the background buffer
+Bg_CopyBlock:
 	lea.l	(dat_00533C,pc),a2	| 005188
 	move.w	d0,d3	| 00518C
 	add.w	d3,d3	| 00518E
@@ -1941,7 +1961,8 @@ sub_005188:
 	move.l	(a4),(a3)	| 00519E
 	ori.b	#0xF,(bBgRedraw-A5_BASE,a5)	| 0051A0
 	rts	| 0051A6
-sub_0051A8:
+| Bg_CopyColumn [C] copies a column of 20 blocks to the background buffer
+Bg_CopyColumn:
 	lea.l	(dat_00533C,pc),a2	| 0051A8
 	move.w	d0,d3	| 0051AC
 	add.w	d3,d3	| 0051AE
@@ -1962,7 +1983,8 @@ loc_0051D2:
 	dbra	d7,loc_0051C0	| 0051D2
 	ori.b	#0xF,(bBgRedraw-A5_BASE,a5)	| 0051D6
 	rts	| 0051DC
-sub_0051DE:
+| Bg_CopyRow [C] copies a row of 16 blocks to the background buffer
+Bg_CopyRow:
 	moveq	#0xF,d7	| 0051DE
 loc_0051E0:
 	move.l	(a4),(a3)+	| 0051E0
@@ -2016,7 +2038,8 @@ Bg_BlockAddress:
 	adda.w	d3,a4	| 005268
 	movem.l	(a7)+,d0-d2	| 00526A
 	rts	| 00526E
-sub_005270:
+| Bg_MapAddress [C] a3 = address in the background map of block d1,d2 of layer d0
+Bg_MapAddress:
 	movem.l	d0-d2,-(a7)	| 005270
 	lea.l	(dat_005330,pc),a3	| 005274
 	add.w	d0,d0	| 005278
@@ -2425,8 +2448,8 @@ loc_00578C:
 	move.b	#0xFF,(bBgRedraw-A5_BASE,a5)	| 0057BA
 	jsr	(Bg_LoadHighGround).l	| 0057C0
 	jsr	(Video_SetAutoAnim).l	| 0057C6
-	jsr	(sub_01CB34).l	| 0057CC
-	jsr	(sub_01BBF4).l	| 0057D2
+	jsr	(Scenery_SpawnColumn).l	| 0057CC
+	jsr	(Enemy_SpawnColumnCall).l	| 0057D2
 	movem.l	(a7)+,d0-d7/a0-a4	| 0057D8
 	rts	| 0057DC
 | row [C]: player 1: x, y, byte, filler; player 2: the same; by stage
@@ -2557,8 +2580,8 @@ loc_0059B4:
 	blt.w	loc_0059FC	| 0059C6
 	move.w	d3,(wBgColumnX-A5_BASE,a5)	| 0059CA
 	movem.l	d0-d7/a0-a4,-(a7)	| 0059CE
-	jsr	(sub_01CB34).l	| 0059D2
-	jsr	(sub_01BBF4).l	| 0059D8
+	jsr	(Scenery_SpawnColumn).l	| 0059D2
+	jsr	(Enemy_SpawnColumnCall).l	| 0059D8
 	movem.l	(a7)+,d0-d7/a0-a4	| 0059DE
 	tst.b	(bBossFight-A5_BASE,a5)	| 0059E2
 	beq.w	loc_005A34	| 0059E6
@@ -3017,7 +3040,8 @@ loc_005FCE:
 dat_005FD0:
 	dc.l	0x00000000,0x00020000,0x00000000,0x00010000
 	dc.l	0x00020000,0x00000000,0x00040000,0x00020000
-sub_005FF0:
+| Boss_StartFight [I] the boss is there: the screen stops and bBossFight = $FF
+Boss_StartFight:
 	cmpi.b	#0x0,(bBossFight-A5_BASE,a5)	| 005FF0
 	ble.w	loc_006006	| 005FF6
 	move.w	(wBossX-A5_BASE,a5),(wScrollMinX-A5_BASE,a5)	| 005FFA
@@ -3400,8 +3424,8 @@ loc_0064AE:
 SpriteList_Draw:
 	tst.b	(bSpritesReady-A5_BASE,a5)	| 0064B4
 	beq.w	loc_0064C8	| 0064B8
-	jsr	(sub_006782,pc)	| 0064BC
-	jsr	(sub_0067CC,pc)	| 0064C0
+	jsr	(SpriteList_UploadY,pc)	| 0064BC
+	jsr	(SpriteList_ClearOther,pc)	| 0064C0
 	clr.b	(bSpritesReady-A5_BASE,a5)	| 0064C4
 loc_0064C8:
 	rts	| 0064C8
@@ -3644,7 +3668,8 @@ loc_00676A:
 	move.w	d5,-0x2(a6)	| 006778
 	move.w	d0,(0.w,a6)	| 00677C
 	rts	| 006780
-sub_006782:
+| SpriteList_UploadY [C] VBlank: writes the heights of the sprites, 0 for the rest
+SpriteList_UploadY:
 	move.w	(wSpritesDrawn-A5_BASE,a5),d0	| 006782
 	move.w	#0x8B,d7	| 006786
 	sub.w	d0,d7	| 00678A
@@ -3666,9 +3691,10 @@ loc_0067B2:
 	addi.w	#0x8201,d0	| 0067B8
 	move.w	d0,-0x2(a6)	| 0067BC
 	lea.l	(aSpriteY).l,a3	| 0067C0
-	jsr	(sub_006804,pc)	| 0067C6
+	jsr	(Vram_CopyWords,pc)	| 0067C6
 	rts	| 0067CA
-sub_0067CC:
+| SpriteList_ClearOther [C] empties the half of the sprite list that is not shown
+SpriteList_ClearOther:
 	move.w	#0x64,d1	| 0067CC
 	tst.b	(bEvenFrame-A5_BASE,a5)	| 0067D0
 	bne.w	loc_0067DC	| 0067D4
@@ -3680,12 +3706,13 @@ loc_0067DC:
 	move.w	#0x1,0x2(a6)	| 0067E6
 	move.w	d1,-0x2(a6)	| 0067EC
 	move.w	#0xA000,d0	| 0067F0
-	jsr	(sub_00691E,pc)	| 0067F4
+	jsr	(Vram_Fill140,pc)	| 0067F4
 	move.w	d2,-0x2(a6)	| 0067F8
 	moveq	#0x0,d0	| 0067FC
-	jsr	(sub_00691E,pc)	| 0067FE
+	jsr	(Vram_Fill140,pc)	| 0067FE
 	rts	| 006802
-sub_006804:
+| Vram_CopyWords [C] unrolled copy of words from a3 to the video RAM
+Vram_CopyWords:
 	move.w	(a3)+,(a6)	| 006804
 	move.w	(a3)+,(a6)	| 006806
 	move.w	(a3)+,(a6)	| 006808
@@ -3827,7 +3854,8 @@ sub_006804:
 	move.w	(a3)+,(a6)	| 006918
 	move.w	(a3)+,(a6)	| 00691A
 	rts	| 00691C
-sub_00691E:
+| Vram_Fill140 [C] unrolled: writes d0 to 140 words of video RAM
+Vram_Fill140:
 	move.w	d0,(0.w,a6)	| 00691E
 	move.w	d0,(0.w,a6)	| 006922
 	move.w	d0,(0.w,a6)	| 006926
@@ -3872,7 +3900,8 @@ sub_00691E:
 	move.w	d0,(0.w,a6)	| 0069C2
 	move.w	d0,(0.w,a6)	| 0069C6
 	move.w	d0,(0.w,a6)	| 0069CA
-sub_0069CE:
+| Vram_FillA [C] unrolled: writes d0 to a column of a background strip
+Vram_FillA:
 	move.w	d0,(0.w,a6)	| 0069CE
 	move.w	d0,(0.w,a6)	| 0069D2
 	move.w	d0,(0.w,a6)	| 0069D6
@@ -3935,7 +3964,8 @@ sub_0069CE:
 	move.w	d0,(0.w,a6)	| 006ABA
 	move.w	d0,(0.w,a6)	| 006ABE
 	move.w	d0,(0.w,a6)	| 006AC2
-sub_006AC6:
+| Vram_Fill40 [C] unrolled: writes d0 40 times
+Vram_Fill40:
 	move.w	d0,(0.w,a6)	| 006AC6
 	move.w	d0,(0.w,a6)	| 006ACA
 	move.w	d0,(0.w,a6)	| 006ACE
@@ -3956,7 +3986,8 @@ sub_006AC6:
 	move.w	d0,(0.w,a6)	| 006B0A
 	move.w	d0,(0.w,a6)	| 006B0E
 	move.w	d0,(0.w,a6)	| 006B12
-sub_006B16:
+| Vram_Fill20 [C] unrolled: writes d0 20 times
+Vram_Fill20:
 	move.w	d0,(0.w,a6)	| 006B16
 	move.w	d0,(0.w,a6)	| 006B1A
 	move.w	d0,(0.w,a6)	| 006B1E
@@ -4240,7 +4271,7 @@ loc_006EC6:
 	adda.w	d0,a0	| 006ED6
 	tst.b	(0.w,a0)	| 006ED8
 	beq.w	loc_006F0E	| 006EDC
-	jsr	(sub_006F68,pc)	| 006EE0
+	jsr	(Hit_TestSprite,pc)	| 006EE0
 	tst.b	0x55(a3)	| 006EE4
 	beq.w	loc_006EF4	| 006EE8
 	subq.b	#0x1,0x55(a3)	| 006EEC
@@ -4285,7 +4316,8 @@ loc_006F62:
 	dbra	d7,loc_006F3E	| 006F62
 loc_006F66:
 	rts	| 006F66
-sub_006F68:
+| Hit_TestSprite [C] tests sprite block a0 against the players, the enemies, the bosses and the scenery
+Hit_TestSprite:
 	movem.l	d0-d2/d7/a1-a4,-(a7)	| 006F68
 	btst.b	#0x0,0x4B(a0)	| 006F6C
 	beq.w	loc_006FE8	| 006F72
@@ -4319,7 +4351,7 @@ loc_006FD2:
 loc_006FDA:
 	btst.b	#0x4,0x4B(a0)	| 006FDA
 	bne.w	loc_006FE8	| 006FE0
-	jsr	(sub_007372,pc)	| 006FE4
+	jsr	(Hit_ClearFlags,pc)	| 006FE4
 loc_006FE8:
 	btst.b	#0x1,0x4B(a0)	| 006FE8
 	beq.w	loc_00704C	| 006FEE
@@ -4339,14 +4371,14 @@ loc_006FFC:
 	beq.w	loc_007036	| 007026
 	exg	a0,a1	| 00702A
 	jsr	(Hit_TestSprites,pc)	| 00702C
-	jsr	(sub_007372,pc)	| 007030
+	jsr	(Hit_ClearFlags,pc)	| 007030
 	exg	a0,a1	| 007034
 loc_007036:
 	lea.l	0x80(a1),a1	| 007036
 	dbra	d7,loc_006FFC	| 00703A
 	btst.b	#0x4,0x4B(a0)	| 00703E
 	bne.w	loc_00704C	| 007044
-	jsr	(sub_007372,pc)	| 007048
+	jsr	(Hit_ClearFlags,pc)	| 007048
 loc_00704C:
 	btst.b	#0x2,0x4B(a0)	| 00704C
 	beq.w	loc_007322	| 007052
@@ -4402,7 +4434,7 @@ loc_0070F4:
 	movea.l	0x7C(a0),a3	| 007114
 	bset.b	#0x4,0x22(a3)	| 007118
 loc_00711E:
-	jsr	(sub_007372,pc)	| 00711E
+	jsr	(Hit_ClearFlags,pc)	| 00711E
 	exg	a0,a1	| 007122
 loc_007124:
 	dbra	d7,loc_00707C	| 007124
@@ -4439,14 +4471,14 @@ loc_00717A:
 	movea.l	0x7C(a0),a3	| 00719A
 	bset.b	#0x4,0x22(a3)	| 00719E
 loc_0071A4:
-	jsr	(sub_007372,pc)	| 0071A4
+	jsr	(Hit_ClearFlags,pc)	| 0071A4
 	exg	a0,a1	| 0071A8
 loc_0071AA:
 	dbra	d7,loc_007134	| 0071AA
 loc_0071AE:
 	btst.b	#0x4,0x4B(a0)	| 0071AE
 	bne.w	loc_0071BC	| 0071B4
-	jsr	(sub_007372,pc)	| 0071B8
+	jsr	(Hit_ClearFlags,pc)	| 0071B8
 loc_0071BC:
 	movea.l	(lBossObject2-A5_BASE,a5),a2	| 0071BC
 	cmpa.l	#0xFFFFFFFF,a2	| 0071C0
@@ -4500,7 +4532,7 @@ loc_00725A:
 	movea.l	0x7C(a0),a3	| 00727A
 	bset.b	#0x4,0x22(a3)	| 00727E
 loc_007284:
-	jsr	(sub_007372,pc)	| 007284
+	jsr	(Hit_ClearFlags,pc)	| 007284
 	exg	a0,a1	| 007288
 loc_00728A:
 	dbra	d7,loc_0071E2	| 00728A
@@ -4537,14 +4569,14 @@ loc_0072E0:
 	movea.l	0x7C(a0),a3	| 007300
 	bset.b	#0x4,0x22(a3)	| 007304
 loc_00730A:
-	jsr	(sub_007372,pc)	| 00730A
+	jsr	(Hit_ClearFlags,pc)	| 00730A
 	exg	a0,a1	| 00730E
 loc_007310:
 	dbra	d7,loc_00729A	| 007310
 loc_007314:
 	btst.b	#0x4,0x4B(a0)	| 007314
 	bne.w	loc_007322	| 00731A
-	jsr	(sub_007372,pc)	| 00731E
+	jsr	(Hit_ClearFlags,pc)	| 00731E
 loc_007322:
 	btst.b	#0x3,0x4B(a0)	| 007322
 	beq.w	loc_007368	| 007328
@@ -4566,10 +4598,11 @@ loc_007360:
 	lea.l	0x80(a1),a1	| 007360
 	dbra	d7,loc_007336	| 007364
 loc_007368:
-	jsr	(sub_007372,pc)	| 007368
+	jsr	(Hit_ClearFlags,pc)	| 007368
 	movem.l	(a7)+,d0-d2/d7/a1-a4	| 00736C
 	rts	| 007370
-sub_007372:
+| Hit_ClearFlags [C] clears the attack bits of a sprite that has hit
+Hit_ClearFlags:
 	btst.b	#0x0,0x4C(a0)	| 007372
 	beq.w	loc_00738C	| 007378
 	btst.b	#0x5,0x4B(a0)	| 00737C

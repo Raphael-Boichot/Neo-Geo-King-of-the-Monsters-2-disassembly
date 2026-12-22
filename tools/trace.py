@@ -473,6 +473,8 @@ def trace(rom, hints):
             if not (last.mnemonic in STOPPERS or last.mnemonic.startswith('bra')):
                 continue
             a = BASE + off
+            if t.refs.get(a):
+                continue          # something loads this address: a table, or code found another way
             if speculative_ok(t, a, strict=True):
                 t.speculative.append((a, 'orphan'))
                 t.push(a)

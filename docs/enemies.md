@@ -44,7 +44,7 @@ After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, f
 
 The parts of Famardy (above, played by the bot; the energy of the bosses was lowered) are enemies of type $25 that the code makes itself, so no enemy
 number has this type. They use $DA, $DB and $77, which the first version of this page counted among the behaviours never used. The battle timer
-starts again, and the stage ends with the last part.
+starts again, and the stage ends with the last part. If the time runs out first, the game shows [another ending](endings.md).
 
 Clawhead, Aqua Slug and Lavicus do nothing of the kind.
 

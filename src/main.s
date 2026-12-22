@@ -105,7 +105,7 @@ loc_000548:
 	move.b	(BIOS_STATCHANGE-A5_BASE,a5),d0	| 000548
 	andi.b	#0xA,d0	| 00054C
 	beq.w	loc_0005E2	| 000550
-	jsr	(sub_0006A6,pc)	| 000554
+	jsr	(Pause_DrawRow,pc)	| 000554
 	move.b	(bPauseState-A5_BASE,a5),d0	| 000558
 	clr.b	(bPauseState-A5_BASE,a5)	| 00055C
 	andi.w	#0xF,d0	| 000560
@@ -208,7 +208,8 @@ tbl_000698:
 	dc.w	0x1C50,0x1C41,0x1C55,0x1C53,0x1C45,0x1C21
 loc_0006A4:
 	rts	| 0006A4
-sub_0006A6:
+| Pause_DrawRow [C] draws a block of fix-layer tiles of the pause screen (pause state 0 to 15)
+Pause_DrawRow:
 	move.b	(bPauseState-A5_BASE,a5),d0	| 0006A6
 	andi.w	#0xF,d0	| 0006AA
 	add.w	d0,d0	| 0006AE
@@ -412,21 +413,22 @@ Fix_ClearScreen:
 	move.w	#0x7020,-0x2(a6)	| 000968
 	move.w	#0xFF,d0	| 00096E
 	move.w	#0x4BF,d7	| 000972
-	jsr	(sub_0009AC,pc)	| 000976
+	jsr	(Fix_Fill,pc)	| 000976
 	move.w	#0xF020,d0	| 00097A
 	move.w	#0x1F,d7	| 00097E
-	jsr	(sub_0009AC,pc)	| 000982
+	jsr	(Fix_Fill,pc)	| 000982
 	move.w	#0x7000,-0x2(a6)	| 000986
 	move.w	#0x1F,d7	| 00098C
-	jsr	(sub_0009AC,pc)	| 000990
+	jsr	(Fix_Fill,pc)	| 000990
 	move.w	#0x20,0x2(a6)	| 000994
 	move.w	#0x25,d7	| 00099A
-	jsr	(sub_0009AC,pc)	| 00099E
+	jsr	(Fix_Fill,pc)	| 00099E
 	move.w	#0x703F,-0x2(a6)	| 0009A2
 	move.w	#0x25,d7	| 0009A8
-sub_0009AC:
+| Fix_Fill [C] writes tile d0 d7+1 times to the video RAM
+Fix_Fill:
 	move.w	d0,(a6)	| 0009AC
-	dbra	d7,sub_0009AC	| 0009AE
+	dbra	d7,Fix_Fill	| 0009AE
 	clr.b	(bVideoBusy-A5_BASE,a5)	| 0009B2
 	rts	| 0009B6
 | TextTask_ClearAll [C] empties the 16 fix-layer tasks
@@ -650,10 +652,10 @@ Player_SpawnWaiting:
 	move.b	#0x1,0x1(a0)	| 000CB6
 	tst.b	(bPlayersSpawn-A5_BASE,a5)	| 000CBC
 	beq.w	loc_000CCC	| 000CC0
-	jsr	(sub_000D18,pc)	| 000CC4
+	jsr	(Player_SpawnNew,pc)	| 000CC4
 	bra.w	loc_000CD0	| 000CC8
 loc_000CCC:
-	jsr	(sub_000F4C,pc)	| 000CCC
+	jsr	(Player_SpawnKeepAll,pc)	| 000CCC
 loc_000CD0:
 	clr.b	0x3F(a0)	| 000CD0
 	clr.b	0x57(a0)	| 000CD4
@@ -666,10 +668,10 @@ loc_000CD8:
 	move.b	#0x2,0x1(a0)	| 000CEE
 	tst.b	(bPlayersSpawn-A5_BASE,a5)	| 000CF4
 	beq.w	loc_000D04	| 000CF8
-	jsr	(sub_000D18,pc)	| 000CFC
+	jsr	(Player_SpawnNew,pc)	| 000CFC
 	bra.w	loc_000D08	| 000D00
 loc_000D04:
-	jsr	(sub_000F4C,pc)	| 000D04
+	jsr	(Player_SpawnKeepAll,pc)	| 000D04
 loc_000D08:
 	clr.b	0x3F(a0)	| 000D08
 	clr.b	0x57(a0)	| 000D0C
@@ -677,7 +679,8 @@ loc_000D10:
 	clr.b	(bPlayersSpawn-A5_BASE,a5)	| 000D10
 	movea.l	(a7)+,a0	| 000D14
 	rts	| 000D16
-sub_000D18:
+| Player_SpawnNew [C] new player: power level 1, full energy
+Player_SpawnNew:
 	jsr	(Obj_SpawnLinked).l	| 000D18
 	tst.w	d0	| 000D1E
 	bne.w	loc_000D2A	| 000D20
@@ -741,7 +744,7 @@ loc_000D48:
 	move.b	d0,0xDE(a0)	| 000E04
 	move.l	d0,0x12(a0)	| 000E08
 	move.l	d0,0x92(a0)	| 000E0C
-	jsr	(sub_012C02).l	| 000E10
+	jsr	(Player_SetPalette).l	| 000E10
 	move.b	0x3(a0),0x83(a0)	| 000E16
 	tst.b	(bFreeze-A5_BASE,a5)	| 000E1C
 	beq.w	loc_000E58	| 000E20
@@ -821,13 +824,15 @@ loc_000F28:
 	jsr	(Obj_SetGround).l	| 000F44
 loc_000F4A:
 	rts	| 000F4A
-sub_000F4C:
+| Player_SpawnKeepAll [C] player of the next stage: keeps energy and power
+Player_SpawnKeepAll:
 	jsr	(Obj_SpawnLinked).l	| 000F4C
 	tst.w	d0	| 000F52
 	bne.w	loc_000D48	| 000F54
 	move.w	#0x3,0x4(a1)	| 000F58
 	bra.w	loc_000D48	| 000F5E
-sub_000F62:
+| Player_SpawnKeepPower [C] player comes back: keeps the power level, full energy
+Player_SpawnKeepPower:
 	jsr	(Obj_SpawnLinked).l	| 000F62
 	tst.w	d0	| 000F68
 	bne.w	loc_000D2E	| 000F6A
@@ -900,7 +905,7 @@ Mode03_Intro:
 	tst.b	(bPaletteLoad-A5_BASE,a5)	| 001086
 	bne.w	loc_00109E	| 00108A
 	jsr	(Intro_CheatCode,pc)	| 00108E
-	jsr	(sub_00C944).l	| 001092
+	jsr	(Story_Update).l	| 001092
 	jsr	(SpriteList_Build).l	| 001098
 loc_00109E:
 	rts	| 00109E
@@ -967,7 +972,7 @@ loc_001184:
 Mode07_Title:
 	tst.b	(bPaletteLoad-A5_BASE,a5)	| 0011A0
 	bne.w	loc_0011B4	| 0011A4
-	jsr	(sub_00D592).l	| 0011A8
+	jsr	(Title_Update).l	| 0011A8
 	jsr	(SpriteList_Build).l	| 0011AE
 loc_0011B4:
 	rts	| 0011B4
@@ -1074,7 +1079,7 @@ Mode08_SelectInit:
 Mode09_Select:
 	tst.b	(bPaletteLoad-A5_BASE,a5)	| 00134A
 	bne.w	loc_00135E	| 00134E
-	jsr	(sub_00D6AC).l	| 001352
+	jsr	(Select_Update).l	| 001352
 	jsr	(SpriteList_BuildVisible).l	| 001358
 loc_00135E:
 	rts	| 00135E
@@ -1125,10 +1130,10 @@ loc_001406:
 	move.b	#0x1,0x1(a0)	| 00140A
 	btst.b	#0x0,(bStateP1-A5_BASE,a5)	| 001410
 	beq.w	loc_001424	| 001416
-	jsr	(sub_000D18).l	| 00141A
+	jsr	(Player_SpawnNew).l	| 00141A
 	bra.w	loc_00142A	| 001420
 loc_001424:
-	jsr	(sub_000F62).l	| 001424
+	jsr	(Player_SpawnKeepPower).l	| 001424
 loc_00142A:
 	move.b	#0xFF,(bStateP1-A5_BASE,a5)	| 00142A
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 001430
@@ -1219,10 +1224,10 @@ loc_00157E:
 	move.b	#0x2,0x1(a0)	| 001582
 	btst.b	#0x0,(bStateP2-A5_BASE,a5)	| 001588
 	beq.w	loc_00159C	| 00158E
-	jsr	(sub_000D18).l	| 001592
+	jsr	(Player_SpawnNew).l	| 001592
 	bra.w	loc_0015A2	| 001598
 loc_00159C:
-	jsr	(sub_000F62).l	| 00159C
+	jsr	(Player_SpawnKeepPower).l	| 00159C
 loc_0015A2:
 	move.b	#0xFF,(bStateP2-A5_BASE,a5)	| 0015A2
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 0015A8

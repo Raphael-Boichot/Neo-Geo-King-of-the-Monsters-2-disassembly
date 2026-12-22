@@ -249,7 +249,7 @@ GameStep_BonusSeaPlaySetup:
 	cmpi.b	#0xFF,(bStateP1-A5_BASE,a5)	| 00B622
 	bne.w	loc_00B674	| 00B628
 	lea.l	(objPlayer1-A5_BASE,a5),a0	| 00B62C
-	jsr	(sub_000F4C).l	| 00B630
+	jsr	(Player_SpawnKeepAll).l	| 00B630
 	clr.b	0x3F(a0)	| 00B636
 	clr.b	0x57(a0)	| 00B63A
 	moveq	#0x0,d0	| 00B63E
@@ -271,7 +271,7 @@ loc_00B674:
 	cmpi.b	#0xFF,(bStateP2-A5_BASE,a5)	| 00B674
 	bne.w	loc_00B6C6	| 00B67A
 	lea.l	(objPlayer2-A5_BASE,a5),a0	| 00B67E
-	jsr	(sub_000F4C).l	| 00B682
+	jsr	(Player_SpawnKeepAll).l	| 00B682
 	clr.b	0x3F(a0)	| 00B688
 	clr.b	0x57(a0)	| 00B68C
 	moveq	#0x0,d0	| 00B690
@@ -374,7 +374,7 @@ loc_00B7F6:
 loc_00B856:
 	tst.w	(bTextDone-A5_BASE,a5)	| 00B856
 	beq.w	loc_00B890	| 00B85A
-	jsr	(sub_01BBF4).l	| 00B85E
+	jsr	(Enemy_SpawnColumnCall).l	| 00B85E
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 00B864
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 00B86A
 loc_00B86E:
@@ -388,7 +388,7 @@ loc_00B86E:
 loc_00B890:
 	jsr	(Select_Player1).l	| 00B890
 loc_00B896:
-	jsr	(sub_002A98).l	| 00B896
+	jsr	(Battle_Update).l	| 00B896
 loc_00B89C:
 	rts	| 00B89C
 | GameStep_BonusRockPlaySetup [C] bonus round on the rock (step 7)
@@ -716,7 +716,7 @@ loc_00BD70:
 	jsr	(TextTask_Start).l	| 00BD90
 	move.b	#0xFF,(bJoinTextP2-A5_BASE,a5)	| 00BD96
 loc_00BD9C:
-	jsr	(sub_002A98).l	| 00BD9C
+	jsr	(Battle_Update).l	| 00BD9C
 loc_00BDA2:
 	rts	| 00BDA2
 | GameStep_BonusSeaEndSetup [C] bonus round under water (step 20)
@@ -856,12 +856,12 @@ loc_00BF82:
 	bgt.w	loc_00C016	| 00BF86
 	move.w	#0x1A,(wTextTask-A5_BASE,a5)	| 00BF8A
 	jsr	(TextTask_Start).l	| 00BF90
-	jsr	(sub_01BBF4).l	| 00BF96
+	jsr	(Enemy_SpawnColumnCall).l	| 00BF96
 	move.w	#0x10E,(wStepVar1-A5_BASE,a5)	| 00BF9C
 	bra.w	loc_00C012	| 00BFA2
 loc_00BFA6:
 	jsr	(Select_Player1).l	| 00BFA6
-	jsr	(sub_002A98).l	| 00BFAC
+	jsr	(Battle_Update).l	| 00BFAC
 	subq.w	#0x1,(wStepVar1-A5_BASE,a5)	| 00BFB2
 	bgt.w	loc_00C01C	| 00BFB6
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 00BFBA
@@ -967,11 +967,11 @@ loc_00C11E:
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 00C11E
 	move.w	#0x1A,(wTextTask-A5_BASE,a5)	| 00C124
 	jsr	(TextTask_Start).l	| 00C12A
-	jsr	(sub_01BBF4).l	| 00C130
+	jsr	(Enemy_SpawnColumnCall).l	| 00C130
 	move.w	#0x10E,(wStepVar0-A5_BASE,a5)	| 00C136
 	bra.w	loc_00C1A6	| 00C13C
 loc_00C140:
-	jsr	(sub_002A98).l	| 00C140
+	jsr	(Battle_Update).l	| 00C140
 	subq.w	#0x1,(wStepVar0-A5_BASE,a5)	| 00C146
 	bgt.w	loc_00C1AA	| 00C14A
 loc_00C14E:
@@ -1084,7 +1084,7 @@ loc_00C2B6:
 loc_00C2CE:
 	tst.b	(bScene02-A5_BASE,a5)	| 00C2CE
 	bne.w	loc_00C2DE	| 00C2D2
-	jsr	(sub_00C30A,pc)	| 00C2D6
+	jsr	(Intro_Next,pc)	| 00C2D6
 	bra.w	loc_00C2EE	| 00C2DA
 loc_00C2DE:
 	moveq	#0x0,d0	| 00C2DE
@@ -1101,7 +1101,8 @@ loc_00C2EE:
 tbl_00C302:
 	dc.l	loc_00C312
 	dc.l	loc_00C6C2
-sub_00C30A:
+| Intro_Next [C] screen before a battle: next step
+Intro_Next:
 	jsr	(Step_Next).l	| 00C30A
 	rts	| 00C310
 loc_00C312:
@@ -1113,10 +1114,11 @@ loc_00C312:
 	jsr	(Sound_Request).l	| 00C32A
 	clr.b	(bScene00-A5_BASE,a5)	| 00C330
 loc_00C334:
-	jsr	(sub_00C33E,pc)	| 00C334
-	jsr	(sub_00C368,pc)	| 00C338
+	jsr	(Intro_PartSetup,pc)	| 00C334
+	jsr	(Intro_PartUpdate,pc)	| 00C338
 	rts	| 00C33C
-sub_00C33E:
+| Intro_PartSetup [C] screen before a battle: set-up of part bScene04
+Intro_PartSetup:
 	tst.b	(bScene01-A5_BASE,a5)	| 00C33E
 	beq.w	loc_00C35A	| 00C342
 	moveq	#0x0,d0	| 00C346
@@ -1132,7 +1134,8 @@ tbl_00C35C:
 	dc.l	loc_00C386
 	dc.l	loc_00C512
 	dc.l	loc_00C63C
-sub_00C368:
+| Intro_PartUpdate [C] screen before a battle: update of part bScene04
+Intro_PartUpdate:
 	moveq	#0x0,d0	| 00C368
 	move.b	(bScene04-A5_BASE,a5),d0	| 00C36A
 	add.w	d0,d0	| 00C36E
@@ -1145,17 +1148,19 @@ tbl_00C37A:
 	dc.l	loc_00C5D2
 	dc.l	loc_00C66C
 loc_00C386:
-	jsr	(sub_00C39C,pc)	| 00C386
-	jsr	(sub_00C3AA,pc)	| 00C38A
+	jsr	(Intro_StartText,pc)	| 00C386
+	jsr	(Intro_GlobeInit,pc)	| 00C38A
 	clr.b	(bScene06-A5_BASE,a5)	| 00C38E
 	clr.b	(bScene05-A5_BASE,a5)	| 00C392
 	clr.b	(bScene08-A5_BASE,a5)	| 00C396
 	rts	| 00C39A
-sub_00C39C:
+| Intro_StartText [C] screen before a battle: starts text $04
+Intro_StartText:
 	move.w	#0x4,(wTextTask-A5_BASE,a5)	| 00C39C
 	jsr	(TextTask_Start).l	| 00C3A2
 	rts	| 00C3A8
-sub_00C3AA:
+| Intro_GlobeInit [C] screen before a battle: 8 pictures of the turning globe
+Intro_GlobeInit:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00C3AA
 	move.w	#0x7,d7	| 00C3AE
 	move.w	(wBackground-A5_BASE,a5),d0	| 00C3B2
@@ -1175,7 +1180,7 @@ loc_00C3BC:
 	move.w	d0,0x46(a0)	| 00C3DC
 	move.w	#0xAAC,0x20(a0)	| 00C3E0
 	move.w	#0xA0,0x1C(a0)	| 00C3E6
-	jsr	(sub_00C914,pc)	| 00C3EC
+	jsr	(Sprite_InitFull,pc)	| 00C3EC
 	lea.l	0x80(a0),a0	| 00C3F0
 	dbra	d7,loc_00C3BC	| 00C3F4
 	move.w	#0x46,0x4(a0)	| 00C3F8
@@ -1186,7 +1191,7 @@ loc_00C3BC:
 	move.w	#0x7F,0x46(a0)	| 00C40C
 	move.w	#0xAAC,0x20(a0)	| 00C412
 	move.w	#0xA0,0x1C(a0)	| 00C418
-	jsr	(sub_00C914,pc)	| 00C41E
+	jsr	(Sprite_InitFull,pc)	| 00C41E
 	rts	| 00C422
 | row [C]: words (read at $00C3B8)
 tbl_00C424:
@@ -1195,11 +1200,12 @@ tbl_00C424:
 tbl_00C432:
 	dc.w	0x0002,0x0003,0x0004,0x0005,0x0006,0x0007,0x0008,0x0009
 loc_00C442:
-	jsr	(sub_00C450,pc)	| 00C442
-	jsr	(sub_00C4BA,pc)	| 00C446
-	jsr	(sub_00C4D8,pc)	| 00C44A
+	jsr	(Intro_GlobeUpdate,pc)	| 00C442
+	jsr	(Intro_GlobeEnd,pc)	| 00C446
+	jsr	(Intro_GlobeSpeed,pc)	| 00C44A
 	rts	| 00C44E
-sub_00C450:
+| Intro_GlobeUpdate [C] screen before a battle: turns the globe
+Intro_GlobeUpdate:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00C450
 	move.w	#0x7,d7	| 00C454
 	moveq	#0x0,d1	| 00C458
@@ -1210,11 +1216,12 @@ sub_00C450:
 	lea.l	(dat_0411E4).l,a1	| 00C466
 loc_00C46C:
 	movea.l	a1,a2	| 00C46C
-	jsr	(sub_00C47C,pc)	| 00C46E
+	jsr	(Intro_GlobeOne,pc)	| 00C46E
 	lea.l	0x80(a0),a0	| 00C472
 	dbra	d7,loc_00C46C	| 00C476
 	rts	| 00C47A
-sub_00C47C:
+| Intro_GlobeOne [C] screen before a battle: place and size of one picture
+Intro_GlobeOne:
 	move.l	d1,d3	| 00C47C
 	add.w	d3,d3	| 00C47E
 	add.w	d3,d3	| 00C480
@@ -1233,7 +1240,8 @@ sub_00C47C:
 	addq.w	#0x1,d1	| 00C4B2
 	andi.w	#0x7,d1	| 00C4B4
 	rts	| 00C4B8
-sub_00C4BA:
+| Intro_GlobeEnd [C] screen before a battle: next part after two turns
+Intro_GlobeEnd:
 	tst.b	(bScene05-A5_BASE,a5)	| 00C4BA
 	bne.w	loc_00C4D6	| 00C4BE
 	cmpi.b	#0x2,(bScene08-A5_BASE,a5)	| 00C4C2
@@ -1242,7 +1250,8 @@ sub_00C4BA:
 	move.b	#0xFF,(bScene01-A5_BASE,a5)	| 00C4D0
 loc_00C4D6:
 	rts	| 00C4D6
-sub_00C4D8:
+| Intro_GlobeSpeed [C] screen before a battle: speed of the turn
+Intro_GlobeSpeed:
 	moveq	#0x0,d0	| 00C4D8
 	move.b	(bScene08-A5_BASE,a5),d0	| 00C4DA
 	add.w	d0,d0	| 00C4DE
@@ -1261,8 +1270,8 @@ loc_00C50A:
 tbl_00C50C:
 	dc.w	0x0200,0x0140,0x0030
 loc_00C512:
-	jsr	(sub_00C534,pc)	| 00C512
-	jsr	(sub_00C578,pc)	| 00C516
+	jsr	(Intro_FadeFromWhite,pc)	| 00C512
+	jsr	(Intro_MarkInit,pc)	| 00C516
 	clr.b	(bScene0F-A5_BASE,a5)	| 00C51A
 	move.w	#0x5A,d1	| 00C51E
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 00C522
@@ -1271,7 +1280,8 @@ loc_00C512:
 loc_00C52E:
 	move.w	d1,(bScene0A-A5_BASE,a5)	| 00C52E
 	rts	| 00C532
-sub_00C534:
+| Intro_FadeFromWhite [C] screen before a battle: palettes from white, two texts
+Intro_FadeFromWhite:
 	move.w	#0x5,(wPalFxType-A5_BASE,a5)	| 00C534
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 00C53A
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00C540
@@ -1284,9 +1294,10 @@ sub_00C534:
 	move.w	#0x6,(wTextTask-A5_BASE,a5)	| 00C56A
 	jsr	(TextTask_Start).l	| 00C570
 	rts	| 00C576
-sub_00C578:
+| Intro_MarkInit [C] screen before a battle: mark on the globe
+Intro_MarkInit:
 	lea.l	(sprPool1_1-A5_BASE,a5),a0	| 00C578
-	jsr	(sub_00C914,pc)	| 00C57C
+	jsr	(Sprite_InitFull,pc)	| 00C57C
 	moveq	#0x0,d0	| 00C580
 	move.l	d0,0x24(a0)	| 00C582
 	move.l	d0,0x1C(a0)	| 00C586
@@ -1306,10 +1317,10 @@ dat_00C5B6:
 	dc.w	0x0092,0x0ABC,0x0092,0x0AAC,0x0092,0x0ABC,0x0092,0x0ABC
 	dc.w	0x0092,0x0AB0,0x00A0,0x0A9C,0x00A0,0x0A9E
 loc_00C5D2:
-	jsr	(sub_00C610,pc)	| 00C5D2
+	jsr	(Intro_Wait,pc)	| 00C5D2
 	tst.w	d0	| 00C5D6
 	beq.w	loc_00C5EA	| 00C5D8
-	jsr	(sub_00C628,pc)	| 00C5DC
+	jsr	(Intro_MarkFree,pc)	| 00C5DC
 	addq.b	#0x1,(bScene04-A5_BASE,a5)	| 00C5E0
 	move.b	#0xFF,(bScene01-A5_BASE,a5)	| 00C5E4
 loc_00C5EA:
@@ -1324,7 +1335,8 @@ loc_00C5EA:
 	addq.b	#0x1,(bScene0F-A5_BASE,a5)	| 00C60A
 loc_00C60E:
 	rts	| 00C60E
-sub_00C610:
+| Intro_Wait [C] d0 = -1 once the countdown bScene0A is over
+Intro_Wait:
 	cmpi.w	#0x0,(bScene0A-A5_BASE,a5)	| 00C610
 	ble.w	loc_00C624	| 00C616
 	moveq	#0x0,d0	| 00C61A
@@ -1334,7 +1346,8 @@ loc_00C624:
 	moveq	#-0x1,d0	| 00C624
 loc_00C626:
 	rts	| 00C626
-sub_00C628:
+| Intro_MarkFree [C] screen before a battle: frees the mark
+Intro_MarkFree:
 	lea.l	(sprPool1_1).l,a0	| 00C628
 	clr.b	(0.w,a0)	| 00C62E
 	clr.b	0x48(a0)	| 00C632
@@ -1356,10 +1369,11 @@ loc_00C654:
 	clr.b	(bScene0E-A5_BASE,a5)	| 00C666
 	rts	| 00C66A
 loc_00C66C:
-	jsr	(sub_00C676,pc)	| 00C66C
-	jsr	(sub_00C6AC,pc)	| 00C670
+	jsr	(Intro_GlobeClose,pc)	| 00C66C
+	jsr	(Intro_GlobeCloseEnd,pc)	| 00C670
 	rts	| 00C674
-sub_00C676:
+| Intro_GlobeClose [C] screen before a battle: the globe closes
+Intro_GlobeClose:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00C676
 	move.w	#0x8,d7	| 00C67A
 loc_00C67E:
@@ -1376,7 +1390,8 @@ loc_00C6A2:
 	lea.l	0x80(a0),a0	| 00C6A2
 	dbra	d7,loc_00C67E	| 00C6A6
 	rts	| 00C6AA
-sub_00C6AC:
+| Intro_GlobeCloseEnd [C] screen before a battle: end once the 9 pictures are gone
+Intro_GlobeCloseEnd:
 	cmpi.b	#0x9,(bScene0E-A5_BASE,a5)	| 00C6AC
 	bne.w	loc_00C6C0	| 00C6B2
 	addq.b	#0x1,(bScene03-A5_BASE,a5)	| 00C6B6
@@ -1384,10 +1399,11 @@ sub_00C6AC:
 loc_00C6C0:
 	rts	| 00C6C0
 loc_00C6C2:
-	jsr	(sub_00C6CC,pc)	| 00C6C2
-	jsr	(sub_00C6EE,pc)	| 00C6C6
+	jsr	(IntroBoss_Setup,pc)	| 00C6C2
+	jsr	(IntroBoss_Part,pc)	| 00C6C6
 	rts	| 00C6CA
-sub_00C6CC:
+| IntroBoss_Setup [C] screen with the shadow of the boss: first setup
+IntroBoss_Setup:
 	tst.b	(bScene00-A5_BASE,a5)	| 00C6CC
 	beq.w	loc_00C6EC	| 00C6D0
 	clr.b	(bScene09-A5_BASE,a5)	| 00C6D4
@@ -1397,11 +1413,13 @@ sub_00C6CC:
 	clr.b	(bScene00-A5_BASE,a5)	| 00C6E8
 loc_00C6EC:
 	rts	| 00C6EC
-sub_00C6EE:
-	jsr	(sub_00C6F8,pc)	| 00C6EE
-	jsr	(sub_00C71E,pc)	| 00C6F2
+| IntroBoss_Part [C] screen with the shadow of the boss: set-up and update of a part
+IntroBoss_Part:
+	jsr	(IntroBoss_PartSetup,pc)	| 00C6EE
+	jsr	(IntroBoss_PartUpdate,pc)	| 00C6F2
 	rts	| 00C6F6
-sub_00C6F8:
+| IntroBoss_PartSetup [C] screen with the shadow of the boss: set-up of part bScene09
+IntroBoss_PartSetup:
 	tst.b	(bScene01-A5_BASE,a5)	| 00C6F8
 	beq.w	loc_00C714	| 00C6FC
 	moveq	#0x0,d0	| 00C700
@@ -1416,7 +1434,8 @@ loc_00C714:
 tbl_00C716:
 	dc.l	loc_00C738
 	dc.l	loc_00C836
-sub_00C71E:
+| IntroBoss_PartUpdate [C] screen with the shadow of the boss: update of part bScene09
+IntroBoss_PartUpdate:
 	moveq	#0x0,d0	| 00C71E
 	move.b	(bScene09-A5_BASE,a5),d0	| 00C720
 	add.w	d0,d0	| 00C724
@@ -1429,7 +1448,7 @@ tbl_00C730:
 	dc.l	loc_00C86A
 loc_00C738:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00C738
-	jsr	(sub_00C914,pc)	| 00C73C
+	jsr	(Sprite_InitFull,pc)	| 00C73C
 	moveq	#0x0,d0	| 00C740
 	move.l	d0,0x24(a0)	| 00C742
 	move.l	d0,0x1C(a0)	| 00C746
@@ -1446,7 +1465,7 @@ loc_00C776:
 	move.w	d1,0x42(a0)	| 00C776
 	move.w	#0x0,0x2A(a0)	| 00C77A
 	lea.l	0x80(a0),a0	| 00C780
-	jsr	(sub_00C914,pc)	| 00C784
+	jsr	(Sprite_InitFull,pc)	| 00C784
 	moveq	#0x0,d0	| 00C788
 	move.l	d0,0x24(a0)	| 00C78A
 	move.l	d0,0x1C(a0)	| 00C78E
@@ -1471,10 +1490,11 @@ loc_00C7CA:
 dat_00C7D6:
 	dc.w	0x0014,0x0013,0x0016,0x0012,0x0017,0x0015,0x0022
 loc_00C7E4:
-	jsr	(sub_00C7EE,pc)	| 00C7E4
-	jsr	(sub_00C820,pc)	| 00C7E8
+	jsr	(IntroBoss_Grow,pc)	| 00C7E4
+	jsr	(IntroBoss_GrowEnd,pc)	| 00C7E8
 	rts	| 00C7EC
-sub_00C7EE:
+| IntroBoss_Grow [C] screen with the shadow of the boss: the two pictures grow
+IntroBoss_Grow:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00C7EE
 	move.w	#0x1,d7	| 00C7F2
 loc_00C7F6:
@@ -1489,7 +1509,8 @@ loc_00C816:
 	lea.l	0x80(a0),a0	| 00C816
 	dbra	d7,loc_00C7F6	| 00C81A
 	rts	| 00C81E
-sub_00C820:
+| IntroBoss_GrowEnd [C] screen with the shadow of the boss: next part
+IntroBoss_GrowEnd:
 	cmpi.b	#0x2,(bScene0D-A5_BASE,a5)	| 00C820
 	bne.w	loc_00C834	| 00C826
 	addq.b	#0x1,(bScene09-A5_BASE,a5)	| 00C82A
@@ -1497,7 +1518,7 @@ sub_00C820:
 loc_00C834:
 	rts	| 00C834
 loc_00C836:
-	jsr	(sub_00C85C,pc)	| 00C836
+	jsr	(IntroBoss_StartText,pc)	| 00C836
 	move.w	#0x78,d1	| 00C83A
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 00C83E
 	beq.w	loc_00C84A	| 00C842
@@ -1507,17 +1528,18 @@ loc_00C84A:
 	move.w	#0x68,(wSoundCode-A5_BASE,a5)	| 00C84E
 	jsr	(Sound_Request).l	| 00C854
 	rts	| 00C85A
-sub_00C85C:
+| IntroBoss_StartText [C] screen with the shadow of the boss: starts text $07
+IntroBoss_StartText:
 	move.w	#0x7,(wTextTask-A5_BASE,a5)	| 00C85C
 	jsr	(TextTask_Start).l	| 00C862
 	rts	| 00C868
 loc_00C86A:
-	jsr	(sub_00C610,pc)	| 00C86A
+	jsr	(Intro_Wait,pc)	| 00C86A
 	tst.w	d0	| 00C86E
 	beq.w	loc_00C894	| 00C870
 	tst.b	(bScene0C-A5_BASE,a5)	| 00C874
 	beq.w	loc_00C890	| 00C878
-	jsr	(sub_00C896,pc)	| 00C87C
+	jsr	(IntroBoss_FadeOut,pc)	| 00C87C
 	move.w	#0xA80,(wSoundCode-A5_BASE,a5)	| 00C880
 	jsr	(Sound_Request).l	| 00C886
 	bra.w	loc_00C894	| 00C88C
@@ -1525,7 +1547,8 @@ loc_00C890:
 	clr.b	(bScene02-A5_BASE,a5)	| 00C890
 loc_00C894:
 	rts	| 00C894
-sub_00C896:
+| IntroBoss_FadeOut [C] screen with the shadow of the boss: palettes to black
+IntroBoss_FadeOut:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 00C896
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 00C89C
 	move.w	#0x2,(wPalFxSpeed-A5_BASE,a5)	| 00C8A2
@@ -1548,7 +1571,8 @@ sub_00C896:
 	move.w	#0x42,(bScene0A-A5_BASE,a5)	| 00C908
 	clr.b	(bScene0C-A5_BASE,a5)	| 00C90E
 	rts	| 00C912
-sub_00C914:
+| Sprite_InitFull [C] sprite block a0 at full size, animation from the start
+Sprite_InitFull:
 	move.b	#0x2F,0x2(a0)	| 00C914
 	clr.b	0x4A(a0)	| 00C91A
 	clr.b	0x44(a0)	| 00C91E
@@ -1559,17 +1583,19 @@ sub_00C914:
 	move.b	#0xFF,0x4D(a0)	| 00C936
 	move.b	#0xFF,(0.w,a0)	| 00C93C
 	rts	| 00C942
-sub_00C944:
+| Story_Update [C] one frame of the story: set-up and update of step bScene02
+Story_Update:
 	tst.b	(bScene04-A5_BASE,a5)	| 00C944
 	beq.w	loc_00C956	| 00C948
 	lea.l	(dat_041400).l,a3	| 00C94C
-	bsr.w	sub_00C968	| 00C952
+	bsr.w	Story_CallStep	| 00C952
 loc_00C956:
 	lea.l	(dat_041468).l,a3	| 00C956
-	bsr.w	sub_00C968	| 00C95C
+	bsr.w	Story_CallStep	| 00C95C
 	jsr	(Sprite_UpdateAll).l	| 00C960
 	rts	| 00C966
-sub_00C968:
+| Story_CallStep [C] calls routine bScene02 of table a3
+Story_CallStep:
 	moveq	#0x3F,d0	| 00C968
 	and.w	(bScene02-A5_BASE,a5),d0	| 00C96A
 	lsl.w	#0x2,d0	| 00C96E
@@ -1580,32 +1606,32 @@ sub_00C968:
 Story_00_Setup:
 	move.w	#0x23,(wSoundCode-A5_BASE,a5)	| 00C978
 	jsr	(Sound_Request).l	| 00C97E
-	jsr	(sub_00D036).l	| 00C984
+	jsr	(Story_BackgroundA).l	| 00C984
 	moveq	#0x1E,d0	| 00C98A
 	moveq	#0x4,d1	| 00C98C
-	jsr	(sub_00CFCA).l	| 00C98E
+	jsr	(Story_SetTime).l	| 00C98E
 	clr.b	(bScene04-A5_BASE,a5)	| 00C994
 	rts	| 00C998
 | Story_00_Update [C] story step $00 of table $041468
 Story_00_Update:
-	jsr	(sub_00CFDA).l	| 00C99A
+	jsr	(Story_WaitTime).l	| 00C99A
 	rts	| 00C9A0
 | Story_01_Setup [C] story step $01 of table $041400
 Story_01_Setup:
 	moveq	#0x1E,d0	| 00C9A2
 	moveq	#0xF,d1	| 00C9A4
-	jsr	(sub_00CFCA).l	| 00C9A6
-	jsr	(sub_00D116).l	| 00C9AC
+	jsr	(Story_SetTime).l	| 00C9A6
+	jsr	(Story_Sprite01).l	| 00C9AC
 	clr.b	(bScene04-A5_BASE,a5)	| 00C9B2
 	rts	| 00C9B6
 | Story_01_Update [C] story step $01 of table $041468
 Story_01_Update:
-	jsr	(sub_00CFDA).l	| 00C9B8
+	jsr	(Story_WaitTime).l	| 00C9B8
 	rts	| 00C9BE
 | Story_02_Setup [C] story step $02 of table $041400
 Story_02_Setup:
 	move.w	#0x2,(wPalFxSpeed-A5_BASE,a5)	| 00C9C0
-	jsr	(sub_00D2F2).l	| 00C9C6
+	jsr	(PalFadeOut_61).l	| 00C9C6
 	rts	| 00C9CC
 | Story_02_Update [C] story step $02 of table $041468
 Story_02_Update:
@@ -1620,16 +1646,16 @@ loc_00C9F2:
 	rts	| 00C9F2
 | Story_03_Setup [C] story step $03 of table $041400
 Story_03_Setup:
-	jsr	(sub_00D046).l	| 00C9F4
-	jsr	(sub_00D292).l	| 00C9FA
-	jsr	(sub_00D060).l	| 00CA00
+	jsr	(Story_BackgroundC).l	| 00C9F4
+	jsr	(Story_FreeSprite0).l	| 00C9FA
+	jsr	(Story_EarthLeft).l	| 00CA00
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CA06
-	jsr	(sub_00D326).l	| 00CA0C
-	jsr	(sub_00D344).l	| 00CA12
+	jsr	(PalFadeIn_6E).l	| 00CA0C
+	jsr	(PalFadeIn_62).l	| 00CA12
 	rts	| 00CA18
 | Story_03_Update [C] story step $03 of table $041468
 Story_03_Update:
-	jsr	(sub_00CFDA).l	| 00CA1A
+	jsr	(Story_WaitTime).l	| 00CA1A
 	rts	| 00CA20
 | Story_04_Setup [C] story step $04 of table $041400
 Story_04_Setup:
@@ -1640,7 +1666,7 @@ Story_04_Setup:
 	rts	| 00CA36
 | Story_04_Update [C] story step $04 of table $041468
 Story_04_Update:
-	jsr	(sub_00D01E).l	| 00CA38
+	jsr	(Story_EarthMove).l	| 00CA38
 	moveq	#0x8,d0	| 00CA3E
 	moveq	#0x13,d1	| 00CA40
 	move.b	(bLanguage-A5_BASE,a5),d2	| 00CA42
@@ -1650,7 +1676,7 @@ Story_04_Update:
 	bne.w	loc_00CA56	| 00CA50
 	moveq	#0x6,d0	| 00CA54
 loc_00CA56:
-	jsr	(sub_00CF70).l	| 00CA56
+	jsr	(Story_TextPages).l	| 00CA56
 	rts	| 00CA5C
 | Story_05_Setup [C] story step $05 of table $041400
 Story_05_Setup:
@@ -1660,32 +1686,32 @@ Story_05_Setup:
 	bne.w	loc_00CA6E	| 00CA68
 	moveq	#0x5A,d0	| 00CA6C
 loc_00CA6E:
-	jsr	(sub_00CFCA).l	| 00CA6E
+	jsr	(Story_SetTime).l	| 00CA6E
 	clr.b	(bScene04-A5_BASE,a5)	| 00CA74
 	rts	| 00CA78
 | Story_05_Update [C] story step $05 of table $041468
 Story_05_Update:
-	jsr	(sub_00D01E).l	| 00CA7A
-	jsr	(sub_00CFDA).l	| 00CA80
+	jsr	(Story_EarthMove).l	| 00CA7A
+	jsr	(Story_WaitTime).l	| 00CA80
 	rts	| 00CA86
 | Story_06_Setup [C] story step $06 of table $041400
 Story_06_Setup:
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CA88
-	jsr	(sub_00D338).l	| 00CA8E
-	jsr	(sub_00D356).l	| 00CA94
-	jsr	(sub_00D3C6).l	| 00CA9A
+	jsr	(PalToWhite_6E).l	| 00CA8E
+	jsr	(PalToWhite_62).l	| 00CA94
+	jsr	(PalToWhite_60).l	| 00CA9A
 	rts	| 00CAA0
 | Story_06_Update [C] story step $06 of table $041468
 Story_06_Update:
-	jsr	(sub_00D01E).l	| 00CAA2
-	jsr	(sub_00CFDA).l	| 00CAA8
+	jsr	(Story_EarthMove).l	| 00CAA2
+	jsr	(Story_WaitTime).l	| 00CAA8
 	rts	| 00CAAE
 | Story_07_Setup [C] story step $07 of table $041400
 Story_07_Setup:
 	move.w	#0xA80,(wSoundCode-A5_BASE,a5)	| 00CAB0
 	jsr	(Sound_Request).l	| 00CAB6
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CABC
-	jsr	(sub_00D2EC).l	| 00CAC2
+	jsr	(PalToWhite_08).l	| 00CAC2
 	clr.b	(bScene04-A5_BASE,a5)	| 00CAC8
 	move.w	#0x3F,(bScene06-A5_BASE,a5)	| 00CACC
 	rts	| 00CAD2
@@ -1693,7 +1719,7 @@ Story_07_Setup:
 Story_07_Update:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CAD4
 	bne.w	loc_00CAF2	| 00CAD8
-	jsr	(sub_00D29A).l	| 00CADC
+	jsr	(Story_FreeSprite1).l	| 00CADC
 	jsr	(Fix_ClearScreen).l	| 00CAE2
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CAE8
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CAEE
@@ -1722,18 +1748,18 @@ Story_09_Update:
 	rts	| 00CB28
 | Story_0A_Setup [C] story step $0A of table $041400
 Story_0A_Setup:
-	jsr	(sub_00D43C).l	| 00CB2A
-	jsr	(sub_00D046).l	| 00CB30
-	jsr	(sub_00D068).l	| 00CB36
+	jsr	(Story_ShowPalettes).l	| 00CB2A
+	jsr	(Story_BackgroundC).l	| 00CB30
+	jsr	(Story_EarthByLanguage).l	| 00CB36
 	moveq	#0x1E,d0	| 00CB3C
 	moveq	#0x0,d1	| 00CB3E
-	jsr	(sub_00CFCA).l	| 00CB40
+	jsr	(Story_SetTime).l	| 00CB40
 	clr.b	(bScene04-A5_BASE,a5)	| 00CB46
 	rts	| 00CB4A
 | Story_0A_Update [C] story step $0A of table $041468
 Story_0A_Update:
-	jsr	(sub_00D01E).l	| 00CB4C
-	jsr	(sub_00CFDA).l	| 00CB52
+	jsr	(Story_EarthMove).l	| 00CB4C
+	jsr	(Story_WaitTime).l	| 00CB52
 	rts	| 00CB58
 | Story_0B_Setup [C] story step $0B of table $041400
 Story_0B_Setup:
@@ -1746,12 +1772,12 @@ loc_00CB68:
 	move.b	#0xFF,(bTextDone-A5_BASE,a5)	| 00CB6C
 	moveq	#0x21,d0	| 00CB72
 	moveq	#0x17,d1	| 00CB74
-	jsr	(sub_00CFCA).l	| 00CB76
+	jsr	(Story_SetTime).l	| 00CB76
 	clr.b	(bScene04-A5_BASE,a5)	| 00CB7C
 	rts	| 00CB80
 | Story_0B_Update [C] story step $0B of table $041468
 Story_0B_Update:
-	jsr	(sub_00D01E).l	| 00CB82
+	jsr	(Story_EarthMove).l	| 00CB82
 	moveq	#0xE,d0	| 00CB88
 	moveq	#0x13,d1	| 00CB8A
 	move.b	(bLanguage-A5_BASE,a5),d2	| 00CB8C
@@ -1762,20 +1788,20 @@ Story_0B_Update:
 	bne.w	loc_00CBA2	| 00CB9C
 	moveq	#0xC,d0	| 00CBA0
 loc_00CBA2:
-	jsr	(sub_00CF70).l	| 00CBA2
+	jsr	(Story_TextPages).l	| 00CBA2
 	rts	| 00CBA8
 | Story_0C_Setup [C] story step $0C of table $041400
 Story_0C_Setup:
 	moveq	#0x78,d0	| 00CBAA
 	moveq	#0x23,d1	| 00CBAC
 	moveq	#0x3C,d2	| 00CBAE
-	jsr	(sub_00CFC0).l	| 00CBB0
+	jsr	(Story_SetTimeLanguage).l	| 00CBB0
 	clr.b	(bScene04-A5_BASE,a5)	| 00CBB6
 	rts	| 00CBBA
 | Story_0C_Update [C] story step $0C of table $041468
 Story_0C_Update:
-	jsr	(sub_00D01E).l	| 00CBBC
-	jsr	(sub_00CFDA).l	| 00CBC2
+	jsr	(Story_EarthMove).l	| 00CBBC
+	jsr	(Story_WaitTime).l	| 00CBC2
 	rts	| 00CBC8
 | Story_0D_Setup [C] story step $0D of table $041400
 Story_0D_Setup:
@@ -1784,12 +1810,12 @@ Story_0D_Setup:
 	move.w	#0xF0,(wSoundCode-A5_BASE,a5)	| 00CBD6
 	jsr	(Sound_Request).l	| 00CBDC
 	jsr	(Fix_ClearScreen).l	| 00CBE2
-	jsr	(sub_00D13E).l	| 00CBE8
+	jsr	(Story_ShipInit).l	| 00CBE8
 	clr.b	(bScene04-A5_BASE,a5)	| 00CBEE
 	rts	| 00CBF2
 | Story_0D_Update [C] story step $0D of table $041468
 Story_0D_Update:
-	jsr	(sub_00D48C).l	| 00CBF4
+	jsr	(Story_ShipUpdate).l	| 00CBF4
 	rts	| 00CBFA
 | Story_0E_Setup [C] story step $0E of table $041400
 Story_0E_Setup:
@@ -1801,15 +1827,15 @@ Story_0E_Update:
 	jsr	(Sprite_AnimRunning).l	| 00CC06
 	tst.w	d0	| 00CC0C
 	bne.w	loc_00CC22	| 00CC0E
-	jsr	(sub_00D2A2).l	| 00CC12
+	jsr	(Story_FreeSprite2).l	| 00CC12
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CC18
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CC1E
 loc_00CC22:
 	rts	| 00CC22
 | Story_0F_Setup [C] story step $0F of table $041400
 Story_0F_Setup:
-	jsr	(sub_00CF42).l	| 00CC24
-	jsr	(sub_00D0BA).l	| 00CC2A
+	jsr	(Story_Sound7A).l	| 00CC24
+	jsr	(Story_Sprite19).l	| 00CC2A
 	clr.b	(bScene04-A5_BASE,a5)	| 00CC30
 	rts	| 00CC34
 | Story_0F_Update [C] story step $0F of table $041468
@@ -1832,17 +1858,17 @@ loc_00CC68:
 | Story_10_Setup [C] story step $10 of table $041400
 Story_10_Setup:
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CC6A
-	jsr	(sub_00D300).l	| 00CC70
+	jsr	(PalToWhite_AD).l	| 00CC70
 	moveq	#0x3A,d0	| 00CC76
 	moveq	#0x30,d1	| 00CC78
-	jsr	(sub_00CFCA).l	| 00CC7A
+	jsr	(Story_SetTime).l	| 00CC7A
 	rts	| 00CC80
 | Story_10_Update [C] story step $10 of table $041468
 Story_10_Update:
 	cmpi.w	#0x20,(bScene06-A5_BASE,a5)	| 00CC82
 	bne.w	loc_00CC98	| 00CC88
-	jsr	(sub_00D338).l	| 00CC8C
-	jsr	(sub_00D356).l	| 00CC92
+	jsr	(PalToWhite_6E).l	| 00CC8C
+	jsr	(PalToWhite_62).l	| 00CC92
 loc_00CC98:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CC98
 	bne.w	loc_00CCAA	| 00CC9C
@@ -1853,30 +1879,30 @@ loc_00CCAA:
 | Story_11_Setup [C] story step $11 of table $041400
 Story_11_Setup:
 	move.w	#0x1,(wPaletteSet-A5_BASE,a5)	| 00CCAC
-	jsr	(sub_00D320).l	| 00CCB2
-	jsr	(sub_00D33E).l	| 00CCB8
-	jsr	(sub_00CF36).l	| 00CCBE
+	jsr	(PalShow_6E).l	| 00CCB2
+	jsr	(PalShow_62).l	| 00CCB8
+	jsr	(Story_Sound7C).l	| 00CCBE
 	move.w	#0x21,(bScene06-A5_BASE,a5)	| 00CCC4
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CCCA
-	jsr	(sub_00D31A).l	| 00CCD0
-	jsr	(sub_00D190).l	| 00CCD6
+	jsr	(PalFromWhite_6B).l	| 00CCD0
+	jsr	(Story_Sprite18).l	| 00CCD6
 	rts	| 00CCDC
 | Story_11_Update [C] story step $11 of table $041468
 Story_11_Update:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CCDE
 	bne.w	loc_00CCF6	| 00CCE2
-	jsr	(sub_00D2BC).l	| 00CCE6
+	jsr	(PalShow_01).l	| 00CCE6
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CCEC
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CCF2
 loc_00CCF6:
 	rts	| 00CCF6
 | Story_12_Setup [C] story step $12 of table $041400
 Story_12_Setup:
-	jsr	(sub_00D0EE).l	| 00CCF8
-	jsr	(sub_00D566).l	| 00CCFE
+	jsr	(Story_Sprite27).l	| 00CCF8
+	jsr	(Title_GlowStart).l	| 00CCFE
 	move.w	#0x2,(wPalFxSpeed-A5_BASE,a5)	| 00CD04
-	jsr	(sub_00D37A).l	| 00CD0A
-	jsr	(sub_00D3B8).l	| 00CD10
+	jsr	(PalFromWhite_06).l	| 00CD0A
+	jsr	(PalFromWhite_61).l	| 00CD10
 	move.w	#0x1,(bScene06-A5_BASE,a5)	| 00CD16
 	clr.b	(bScene04-A5_BASE,a5)	| 00CD1C
 	rts	| 00CD20
@@ -1900,7 +1926,7 @@ Story_13_Setup:
 Story_13_Update:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CD54
 	bne.w	loc_00CD6C	| 00CD58
-	jsr	(sub_00D368).l	| 00CD5C
+	jsr	(PalShow_06).l	| 00CD5C
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CD62
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CD68
 loc_00CD6C:
@@ -1910,18 +1936,18 @@ Story_14_Setup:
 	move.l	#0x743435FC,-0x2(a6)	| 00CD6E
 	move.l	#0x745435FD,-0x2(a6)	| 00CD76
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CD7E
-	jsr	(sub_00D392).l	| 00CD84
-	jsr	(sub_00D3AA).l	| 00CD8A
-	jsr	(sub_00D2CE).l	| 00CD90
-	jsr	(sub_00D1A6).l	| 00CD96
+	jsr	(PalFromWhite_03).l	| 00CD84
+	jsr	(PalFromWhite_05).l	| 00CD8A
+	jsr	(PalFromWhite_01).l	| 00CD90
+	jsr	(Title_ChooseText).l	| 00CD96
 	rts	| 00CD9C
 | Story_14_Update [C] story step $14 of table $041468
 Story_14_Update:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CD9E
 	bne.w	loc_00CDC2	| 00CDA2
-	jsr	(sub_00D380).l	| 00CDA6
-	jsr	(sub_00D2BC).l	| 00CDAC
-	jsr	(sub_00D398).l	| 00CDB2
+	jsr	(PalShow_03).l	| 00CDA6
+	jsr	(PalShow_01).l	| 00CDAC
+	jsr	(PalShow_05).l	| 00CDB2
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CDB8
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CDBE
 loc_00CDC2:
@@ -1931,16 +1957,16 @@ Story_15_Setup:
 	move.w	#0x12C,(bScene06-A5_BASE,a5)	| 00CDC4
 	tst.b	(bScene00-A5_BASE,a5)	| 00CDCA
 	bne.w	loc_00CDDC	| 00CDCE
-	jsr	(sub_00D20E).l	| 00CDD2
+	jsr	(Title_TextNoCredit).l	| 00CDD2
 	bra.w	loc_00CDFA	| 00CDD8
 loc_00CDDC:
-	jsr	(sub_00D1F8).l	| 00CDDC
+	jsr	(Title_CreditCheck).l	| 00CDDC
 	tst.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00CDE2
 	bne.w	loc_00CDF4	| 00CDE6
-	jsr	(sub_00D256).l	| 00CDEA
+	jsr	(Title_TextCreditP2).l	| 00CDEA
 	bra.w	loc_00CDFA	| 00CDF0
 loc_00CDF4:
-	jsr	(sub_00D242).l	| 00CDF4
+	jsr	(Title_TextCreditP1).l	| 00CDF4
 loc_00CDFA:
 	clr.b	(bScene05-A5_BASE,a5)	| 00CDFA
 	clr.b	(bScene04-A5_BASE,a5)	| 00CDFE
@@ -1951,12 +1977,12 @@ Story_15_Update:
 	beq.w	loc_00CE3A	| 00CE08
 	tst.b	(bScene05-A5_BASE,a5)	| 00CE0C
 	bne.w	loc_00CE3A	| 00CE10
-	jsr	(sub_00D1F8).l	| 00CE14
+	jsr	(Title_CreditCheck).l	| 00CE14
 	tst.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00CE1A
 	beq.w	loc_00CE3A	| 00CE1E
 	move.w	#0x8,(wTextTask-A5_BASE,a5)	| 00CE22
 	jsr	(TextTask_Stop).l	| 00CE28
-	jsr	(sub_00D242).l	| 00CE2E
+	jsr	(Title_TextCreditP1).l	| 00CE2E
 	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 00CE34
 loc_00CE3A:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CE3A
@@ -1970,22 +1996,22 @@ loc_00CE58:
 | Story_16_Setup [C] story step $16 of table $041400
 Story_16_Setup:
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CE5A
-	jsr	(sub_00D2C8).l	| 00CE60
-	jsr	(sub_00D314).l	| 00CE66
-	jsr	(sub_00D32C).l	| 00CE6C
-	jsr	(sub_00D34A).l	| 00CE72
-	jsr	(sub_00D38C).l	| 00CE78
-	jsr	(sub_00D374).l	| 00CE7E
-	jsr	(sub_00D3A4).l	| 00CE84
-	jsr	(sub_00D3B0).l	| 00CE8A
+	jsr	(PalFadeOut_01).l	| 00CE60
+	jsr	(PalFadeOut_6B).l	| 00CE66
+	jsr	(PalFadeOut_6E).l	| 00CE6C
+	jsr	(PalFadeOut_62).l	| 00CE72
+	jsr	(PalFadeOut_03).l	| 00CE78
+	jsr	(PalFadeOut_06).l	| 00CE7E
+	jsr	(PalFadeOut_05).l	| 00CE84
+	jsr	(PalFadeOut_61b).l	| 00CE8A
 	rts	| 00CE90
 | Story_16_Update [C] story step $16 of table $041468
 Story_16_Update:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CE92
 	bne.w	loc_00CEBC	| 00CE96
-	jsr	(sub_00D29A).l	| 00CE9A
-	jsr	(sub_00D292).l	| 00CEA0
-	jsr	(sub_00D2AA).l	| 00CEA6
+	jsr	(Story_FreeSprite1).l	| 00CE9A
+	jsr	(Story_FreeSprite0).l	| 00CEA0
+	jsr	(Story_FreeSprite3).l	| 00CEA6
 	jsr	(Fix_ClearScreen).l	| 00CEAC
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CEB2
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CEB8
@@ -1993,18 +2019,18 @@ loc_00CEBC:
 	rts	| 00CEBC
 | Story_17_Setup [C] story step $17 of table $041400
 Story_17_Setup:
-	jsr	(sub_00D03E).l	| 00CEBE
+	jsr	(Story_BackgroundB).l	| 00CEBE
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CEC4
-	jsr	(sub_00D35C).l	| 00CECA
+	jsr	(PalFadeIn_60).l	| 00CECA
 	rts	| 00CED0
 | Story_17_Update [C] story step $17 of table $041468
 Story_17_Update:
-	jsr	(sub_00CFDA).l	| 00CED2
+	jsr	(Story_WaitTime).l	| 00CED2
 	rts	| 00CED8
 | Story_18_Setup [C] story step $18 of table $041400
 Story_18_Setup:
-	jsr	(sub_00D2BC).l	| 00CEDA
-	jsr	(sub_00D3D2).l	| 00CEE0
+	jsr	(PalShow_01).l	| 00CEDA
+	jsr	(PalShow_01c).l	| 00CEE0
 	move.w	#0x1D,(wTextTask-A5_BASE,a5)	| 00CEE6
 	jsr	(TextTask_Start).l	| 00CEEC
 	move.w	#0x67,(wTextTask-A5_BASE,a5)	| 00CEF2
@@ -2014,13 +2040,13 @@ Story_18_Setup:
 	rts	| 00CF08
 | Story_18_Update [C] story step $18 of table $041468
 Story_18_Update:
-	jsr	(sub_00CFDA).l	| 00CF0A
+	jsr	(Story_WaitTime).l	| 00CF0A
 	rts	| 00CF10
 | Story_19_Setup [C] story step $19 of table $041400
 Story_19_Setup:
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CF12
-	jsr	(sub_00D2C8).l	| 00CF18
-	jsr	(sub_00D362).l	| 00CF1E
+	jsr	(PalFadeOut_01).l	| 00CF18
+	jsr	(PalFadeOut_60).l	| 00CF1E
 	rts	| 00CF24
 | Story_19_Update [C] story step $19 of table $041468
 Story_19_Update:
@@ -2029,11 +2055,13 @@ Story_19_Update:
 	move.w	#0x0,(wScreenMode-A5_BASE,a5)	| 00CF2E
 loc_00CF34:
 	rts	| 00CF34
-sub_00CF36:
+| Story_Sound7C [C] sounds $7C and $7D
+Story_Sound7C:
 	move.w	#0x1A7C,d0	| 00CF36
 	move.w	#0x1A7D,d1	| 00CF3A
 	bra.w	loc_00CF4A	| 00CF3E
-sub_00CF42:
+| Story_Sound7A [C] sounds $7A and $7B
+Story_Sound7A:
 	move.w	#0x1A7A,d0	| 00CF42
 	move.w	#0x1A7B,d1	| 00CF46
 loc_00CF4A:
@@ -2045,7 +2073,8 @@ loc_00CF4A:
 	move.w	d1,(wSoundCode-A5_BASE,a5)	| 00CF64
 	jsr	(Sound_Request).l	| 00CF68
 	rts	| 00CF6E
-sub_00CF70:
+| Story_TextPages [C] story: next page of the text until page d0
+Story_TextPages:
 	cmp.b	(bScene1E-A5_BASE,a5),d0	| 00CF70
 	beq.w	loc_00CFAC	| 00CF74
 	tst.b	(bTextDone-A5_BASE,a5)	| 00CF78
@@ -2055,7 +2084,7 @@ sub_00CF70:
 	btst.b	#0x0,(bScene1E-A5_BASE,a5)	| 00CF88
 	bne.w	loc_00CF9E	| 00CF8E
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00CF92
-	jsr	(sub_00D2E0).l	| 00CF98
+	jsr	(PalFromWhite_01b).l	| 00CF98
 loc_00CF9E:
 	move.w	d1,(wTextTask-A5_BASE,a5)	| 00CF9E
 	jsr	(TextTask_Start).l	| 00CFA2
@@ -2067,28 +2096,33 @@ loc_00CFAC:
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CFBA
 loc_00CFBE:
 	rts	| 00CFBE
-sub_00CFC0:
+| Story_SetTimeLanguage [C] story: length of the step by language and by 50 or 60 Hz
+Story_SetTimeLanguage:
 	tst.b	(bLanguage-A5_BASE,a5)	| 00CFC0
 	beq.w	loc_00CFD4	| 00CFC4
 	exg	d2,d0	| 00CFC8
-sub_00CFCA:
+| Story_SetTime [C] story: length of the step at 50 or 60 Hz
+Story_SetTime:
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 00CFCA
 	beq.w	loc_00CFD4	| 00CFCE
 	exg	d1,d0	| 00CFD2
 loc_00CFD4:
 	move.w	d0,(bScene06-A5_BASE,a5)	| 00CFD4
 	rts	| 00CFD8
-sub_00CFDA:
+| Story_WaitTime [C] story: next step at the end of the countdown
+Story_WaitTime:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00CFDA
 	bpl.w	loc_00CFEC	| 00CFDE
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00CFE2
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00CFE8
 loc_00CFEC:
 	rts	| 00CFEC
-sub_00CFEE:
+| Story_SpriteFullSize [C] sprite block a0 at full size, then Story_SpriteInit
+Story_SpriteFullSize:
 	move.w	#0xFFFF,0x28(a0)	| 00CFEE
 	move.w	#0xFFFF,0x2A(a0)	| 00CFF4
-sub_00CFFA:
+| Story_SpriteInit [C] sprite block a0, animation from the start
+Story_SpriteInit:
 	move.b	#0x2F,0x2(a0)	| 00CFFA
 	clr.b	0x4A(a0)	| 00D000
 	clr.b	0x44(a0)	| 00D004
@@ -2097,20 +2131,24 @@ sub_00CFFA:
 	move.b	#0xFF,0x4D(a0)	| 00D010
 	move.b	#0xFF,(0.w,a0)	| 00D016
 	rts	| 00D01C
-sub_00D01E:
+| Story_EarthMove [C] story: moves the Earth to the right
+Story_EarthMove:
 	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00D01E
 	cmpi.w	#0x324,0x1C(a0)	| 00D022
 	bcc.w	loc_00D034	| 00D028
 	addi.l	#0x2000,0x1C(a0)	| 00D02C
 loc_00D034:
 	rts	| 00D034
-sub_00D036:
+| Story_BackgroundA [C] story background at x 0
+Story_BackgroundA:
 	move.w	#0x0,d1	| 00D036
 	bra.w	loc_00D052	| 00D03A
-sub_00D03E:
+| Story_BackgroundB [C] story background at x $140
+Story_BackgroundB:
 	move.w	#0x140,d1	| 00D03E
 	bra.w	loc_00D052	| 00D042
-sub_00D046:
+| Story_BackgroundC [C] story background at x $280, the Earth
+Story_BackgroundC:
 	move.w	#0x280,d1	| 00D046
 	bra.w	loc_00D052	| 00D04A
 	move.w	#0x3C0,d1	| 00D04E
@@ -2119,10 +2157,12 @@ loc_00D052:
 	move.w	#0xA08,d2	| 00D054
 	jsr	(Bg_Restart).l	| 00D058
 	rts	| 00D05E
-sub_00D060:
+| Story_EarthLeft [C] story: the Earth at x $280
+Story_EarthLeft:
 	move.w	#0x280,d0	| 00D060
 	bra.w	loc_00D090	| 00D064
-sub_00D068:
+| Story_EarthByLanguage [C] story: the Earth at a place that follows the language
+Story_EarthByLanguage:
 	moveq	#0x3,d0	| 00D068
 	and.b	(bLanguage-A5_BASE,a5),d0	| 00D06A
 	beq.w	loc_00D07C	| 00D06E
@@ -2134,21 +2174,23 @@ loc_00D07C:
 	add.w	d0,d0	| 00D082
 	move.w	(a0,d0.w),d0	| 00D084
 	bra.w	loc_00D090	| 00D088
-sub_00D08C:
+| Story_Earth [C] story: the Earth at x $320
+Story_Earth:
 	move.w	#0x320,d0	| 00D08C
 loc_00D090:
 	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00D090
 	clr.w	0x1E(a0)	| 00D094
 	move.w	d0,0x1C(a0)	| 00D098
-	jsr	(sub_00CFEE).l	| 00D09C
+	jsr	(Story_SpriteFullSize).l	| 00D09C
 	clr.l	0x24(a0)	| 00D0A2
 	move.w	#0x1450,0x20(a0)	| 00D0A6
 	move.w	#0xFA,0x46(a0)	| 00D0AC
 	move.w	#0x35,0x4(a0)	| 00D0B2
 	rts	| 00D0B8
-sub_00D0BA:
+| Story_Sprite19 [C] story: sprite with animation $19
+Story_Sprite19:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00D0BA
-	jsr	(sub_00CFFA).l	| 00D0BE
+	jsr	(Story_SpriteInit).l	| 00D0BE
 	clr.l	0x24(a0)	| 00D0C4
 	move.w	#0x0,0x28(a0)	| 00D0C8
 	move.w	#0x0,0x2A(a0)	| 00D0CE
@@ -2157,32 +2199,35 @@ sub_00D0BA:
 	move.w	#0xFD,0x46(a0)	| 00D0E0
 	move.w	#0x19,0x4(a0)	| 00D0E6
 	rts	| 00D0EC
-sub_00D0EE:
+| Story_Sprite27 [C] story: sprite with animation $27
+Story_Sprite27:
 	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 00D0EE
-	jsr	(sub_00CFEE).l	| 00D0F2
+	jsr	(Story_SpriteFullSize).l	| 00D0F2
 	clr.l	0x24(a0)	| 00D0F8
 	move.w	#0x31E,0x1C(a0)	| 00D0FC
 	move.w	#0xA37,0x20(a0)	| 00D102
 	move.w	#0xFE,0x46(a0)	| 00D108
 	move.w	#0x27,0x4(a0)	| 00D10E
 	rts	| 00D114
-sub_00D116:
+| Story_Sprite01 [C] story: sprite with animation $01
+Story_Sprite01:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00D116
-	jsr	(sub_00CFEE).l	| 00D11A
+	jsr	(Story_SpriteFullSize).l	| 00D11A
 	clr.l	0x24(a0)	| 00D120
 	move.w	#0xA0,0x1C(a0)	| 00D124
 	move.w	#0xA46,0x20(a0)	| 00D12A
 	move.w	#0xFF,0x46(a0)	| 00D130
 	move.w	#0x1,0x4(a0)	| 00D136
 	rts	| 00D13C
-sub_00D13E:
+| Story_ShipInit [C] story: bright ship that flies to the Earth, with its table of steps
+Story_ShipInit:
 	clr.b	(bScene05-A5_BASE,a5)	| 00D13E
 	move.b	#0x70,(bScene13-A5_BASE,a5)	| 00D142
 	move.w	#0x4D0,(bScene14-A5_BASE,a5)	| 00D148
 	lea.l	(dat_0414D0).l,a1	| 00D14E
 	move.l	a1,(bScene16-A5_BASE,a5)	| 00D154
 	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00D158
-	jsr	(sub_00CFFA).l	| 00D15C
+	jsr	(Story_SpriteInit).l	| 00D15C
 	clr.l	0x24(a0)	| 00D162
 	move.w	#0xFF00,0x28(a0)	| 00D166
 	move.w	#0xFF00,0x2A(a0)	| 00D16C
@@ -2191,220 +2236,274 @@ sub_00D13E:
 	move.w	#0xFE,0x46(a0)	| 00D182
 	move.w	#0x23,0x4(a0)	| 00D188
 	rts	| 00D18E
-sub_00D190:
+| Story_Sprite18 [C] story: sprite 0 takes animation $18
+Story_Sprite18:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00D190
 	move.w	#0x18,0x4(a0)	| 00D194
 	clr.w	0x16(a0)	| 00D19A
 	move.b	#0xFF,0x4D(a0)	| 00D19E
 	rts	| 00D1A4
-sub_00D1A6:
+| Title_ChooseText [C] title: texts by country and MVS or AES
+Title_ChooseText:
 	tst.b	(bScene00-A5_BASE,a5)	| 00D1A6
-	bne.w	sub_00D1C8	| 00D1AA
+	bne.w	Title_StartText	| 00D1AA
 	cmpi.b	#0x1,(bCountry-A5_BASE,a5)	| 00D1AE
 	bne.w	loc_00D1E0	| 00D1B4
-	jsr	(sub_00D274).l	| 00D1B8
+	jsr	(Title_TextMark1D).l	| 00D1B8
 	move.b	#0x2,(bScene1E-A5_BASE,a5)	| 00D1BE
 	bra.w	loc_00D1EA	| 00D1C4
-sub_00D1C8:
+| Title_StartText [C] title: name of the game by country
+Title_StartText:
 	tst.b	(bCountry-A5_BASE,a5)	| 00D1C8
 	beq.w	loc_00D1E0	| 00D1CC
-	jsr	(sub_00D27E).l	| 00D1D0
+	jsr	(Title_TextMark1E).l	| 00D1D0
 	move.b	#0x1,(bScene1E-A5_BASE,a5)	| 00D1D6
 	bra.w	loc_00D1EA	| 00D1DC
 loc_00D1E0:
-	jsr	(sub_00D26A).l	| 00D1E0
+	jsr	(Title_TextMark1C).l	| 00D1E0
 	clr.b	(bScene1E-A5_BASE,a5)	| 00D1E6
 loc_00D1EA:
 	move.w	#0x9,(wTextTask-A5_BASE,a5)	| 00D1EA
 	jsr	(TextTask_Start).l	| 00D1F0
 	rts	| 00D1F6
-sub_00D1F8:
+| Title_CreditCheck [C] asks the system ROM if there are credits
+Title_CreditCheck:
 	move.w	#0x101,(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00D1F8
 	movem.l	d0-d7/a0-a6,-(a7)	| 00D1FE
 	jsr	(CREDIT_CHECK).l	| 00D202
 	movem.l	(a7)+,d0-d7/a0-a6	| 00D208
 	rts	| 00D20C
-sub_00D20E:
+| Title_TextNoCredit [C] title without a credit
+Title_TextNoCredit:
 	cmpi.b	#0x1,(bCountry-A5_BASE,a5)	| 00D20E
 	bne.w	loc_00D228	| 00D214
-	jsr	(sub_00D274).l	| 00D218
+	jsr	(Title_TextMark1D).l	| 00D218
 	move.b	#0x19,(bScene1E-A5_BASE,a5)	| 00D21E
 	bra.w	loc_00D234	| 00D224
 loc_00D228:
-	jsr	(sub_00D26A).l	| 00D228
+	jsr	(Title_TextMark1C).l	| 00D228
 	move.b	#0x1A,(bScene1E-A5_BASE,a5)	| 00D22E
 loc_00D234:
 	move.w	#0x8,(wTextTask-A5_BASE,a5)	| 00D234
 	jsr	(TextTask_Start).l	| 00D23A
 	rts	| 00D240
-sub_00D242:
+| Title_TextCreditP1 [C] title with a credit: text $1A
+Title_TextCreditP1:
 	move.w	#0x8,(wTextTask-A5_BASE,a5)	| 00D242
 	move.b	#0x1A,(bScene1E-A5_BASE,a5)	| 00D248
 	jsr	(TextTask_Start).l	| 00D24E
 	rts	| 00D254
-sub_00D256:
+| Title_TextCreditP2 [C] title with a credit: text $1B
+Title_TextCreditP2:
 	move.w	#0x8,(wTextTask-A5_BASE,a5)	| 00D256
 	move.b	#0x1B,(bScene1E-A5_BASE,a5)	| 00D25C
 	jsr	(TextTask_Start).l	| 00D262
 	rts	| 00D268
-sub_00D26A:
+| Title_TextMark1C [C] title: small text $1C (Japan)
+Title_TextMark1C:
 	move.b	#0x1C,(bScene1E-A5_BASE,a5)	| 00D26A
 	bra.w	loc_00D284	| 00D270
-sub_00D274:
+| Title_TextMark1D [C] title: small text $1D (USA)
+Title_TextMark1D:
 	move.b	#0x1D,(bScene1E-A5_BASE,a5)	| 00D274
 	bra.w	loc_00D284	| 00D27A
-sub_00D27E:
+| Title_TextMark1E [C] title: small text $1E (Europe)
+Title_TextMark1E:
 	move.b	#0x1E,(bScene1E-A5_BASE,a5)	| 00D27E
 loc_00D284:
 	move.w	#0xA,(wTextTask-A5_BASE,a5)	| 00D284
 	jsr	(TextTask_Start).l	| 00D28A
 	rts	| 00D290
-sub_00D292:
+| Story_FreeSprite0 [C] story: frees sprite 0
+Story_FreeSprite0:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00D292
 	bra.w	loc_00D2AE	| 00D296
-sub_00D29A:
+| Story_FreeSprite1 [C] story: frees sprite 1
+Story_FreeSprite1:
 	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00D29A
 	bra.w	loc_00D2AE	| 00D29E
-sub_00D2A2:
+| Story_FreeSprite2 [C] story: frees sprite 2
+Story_FreeSprite2:
 	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00D2A2
 	bra.w	loc_00D2AE	| 00D2A6
-sub_00D2AA:
+| Story_FreeSprite3 [C] story: frees sprite 3
+Story_FreeSprite3:
 	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 00D2AA
 loc_00D2AE:
 	clr.b	(0.w,a0)	| 00D2AE
 	clr.b	0x48(a0)	| 00D2B2
 	clr.w	0x16(a0)	| 00D2B6
 	rts	| 00D2BA
-sub_00D2BC:
+| PalShow_01 [C] palette $01 at once
+PalShow_01:
 	moveq	#0x1,d6	| 00D2BC
 	bra.w	loc_00D3D8	| 00D2BE
 	moveq	#0x1,d6	| 00D2C2
 	bra.w	loc_00D3E2	| 00D2C4
-sub_00D2C8:
+| PalFadeOut_01 [C] palette $01 to black
+PalFadeOut_01:
 	moveq	#0x1,d6	| 00D2C8
 	bra.w	loc_00D3EC	| 00D2CA
-sub_00D2CE:
+| PalFromWhite_01 [C] palette $01 from white
+PalFromWhite_01:
 	moveq	#0x1,d6	| 00D2CE
 	bra.w	loc_00D3F6	| 00D2D0
 	moveq	#0x1,d6	| 00D2D4
 	bra.w	loc_00D400	| 00D2D6
-sub_00D2DA:
+| PalShow_01b [C] palette $01 at once
+PalShow_01b:
 	moveq	#0x1,d6	| 00D2DA
 	bra.w	loc_00D3D8	| 00D2DC
-sub_00D2E0:
+| PalFromWhite_01b [C] palette $01 from white
+PalFromWhite_01b:
 	moveq	#0x1,d6	| 00D2E0
 	bra.w	loc_00D3F6	| 00D2E2
-sub_00D2E6:
+| PalShow_08 [C] palette $08 at once
+PalShow_08:
 	moveq	#0x8,d6	| 00D2E6
 	bra.w	loc_00D3D8	| 00D2E8
-sub_00D2EC:
+| PalToWhite_08 [C] palette $08 to white
+PalToWhite_08:
 	moveq	#0x8,d6	| 00D2EC
 	bra.w	loc_00D400	| 00D2EE
-sub_00D2F2:
+| PalFadeOut_61 [C] palette $61 to black
+PalFadeOut_61:
 	moveq	#0x61,d6	| 00D2F2
 	bra.w	loc_00D3EC	| 00D2F4
-sub_00D2F8:
+| PalShow_AD [C] palette $AD at once
+PalShow_AD:
 	move.w	#0xAD,d6	| 00D2F8
 	bra.w	loc_00D3D8	| 00D2FC
-sub_00D300:
+| PalToWhite_AD [C] palette $AD to white
+PalToWhite_AD:
 	move.w	#0xAD,d6	| 00D300
 	bra.w	loc_00D400	| 00D304
-sub_00D308:
+| PalShow_6B [C] palette $6B at once
+PalShow_6B:
 	moveq	#0x6B,d6	| 00D308
 	bra.w	loc_00D3D8	| 00D30A
 	moveq	#0x6B,d6	| 00D30E
 	bra.w	loc_00D3E2	| 00D310
-sub_00D314:
+| PalFadeOut_6B [C] palette $6B to black
+PalFadeOut_6B:
 	moveq	#0x6B,d6	| 00D314
 	bra.w	loc_00D3EC	| 00D316
-sub_00D31A:
+| PalFromWhite_6B [C] palette $6B from white
+PalFromWhite_6B:
 	moveq	#0x6B,d6	| 00D31A
 	bra.w	loc_00D3F6	| 00D31C
-sub_00D320:
+| PalShow_6E [C] palette $6E at once
+PalShow_6E:
 	moveq	#0x6E,d6	| 00D320
 	bra.w	loc_00D3D8	| 00D322
-sub_00D326:
+| PalFadeIn_6E [C] palette $6E from black
+PalFadeIn_6E:
 	moveq	#0x6E,d6	| 00D326
 	bra.w	loc_00D3E2	| 00D328
-sub_00D32C:
+| PalFadeOut_6E [C] palette $6E to black
+PalFadeOut_6E:
 	moveq	#0x6E,d6	| 00D32C
 	bra.w	loc_00D3EC	| 00D32E
-sub_00D332:
+| PalFromWhite_6E [C] palette $6E from white
+PalFromWhite_6E:
 	moveq	#0x6E,d6	| 00D332
 	bra.w	loc_00D3F6	| 00D334
-sub_00D338:
+| PalToWhite_6E [C] palette $6E to white
+PalToWhite_6E:
 	moveq	#0x6E,d6	| 00D338
 	bra.w	loc_00D400	| 00D33A
-sub_00D33E:
+| PalShow_62 [C] palette $62 at once
+PalShow_62:
 	moveq	#0x62,d6	| 00D33E
 	bra.w	loc_00D3D8	| 00D340
-sub_00D344:
+| PalFadeIn_62 [C] palette $62 from black
+PalFadeIn_62:
 	moveq	#0x62,d6	| 00D344
 	bra.w	loc_00D3E2	| 00D346
-sub_00D34A:
+| PalFadeOut_62 [C] palette $62 to black
+PalFadeOut_62:
 	moveq	#0x62,d6	| 00D34A
 	bra.w	loc_00D3EC	| 00D34C
-sub_00D350:
+| PalFromWhite_62 [C] palette $62 from white
+PalFromWhite_62:
 	moveq	#0x62,d6	| 00D350
 	bra.w	loc_00D3F6	| 00D352
-sub_00D356:
+| PalToWhite_62 [C] palette $62 to white
+PalToWhite_62:
 	moveq	#0x62,d6	| 00D356
 	bra.w	loc_00D400	| 00D358
-sub_00D35C:
+| PalFadeIn_60 [C] palette $60 from black
+PalFadeIn_60:
 	moveq	#0x60,d6	| 00D35C
 	bra.w	loc_00D3E2	| 00D35E
-sub_00D362:
+| PalFadeOut_60 [C] palette $60 to black
+PalFadeOut_60:
 	moveq	#0x60,d6	| 00D362
 	bra.w	loc_00D3EC	| 00D364
-sub_00D368:
+| PalShow_06 [C] palette $06 at once
+PalShow_06:
 	moveq	#0x6,d6	| 00D368
 	bra.w	loc_00D3D8	| 00D36A
 	moveq	#0x6,d6	| 00D36E
 	bra.w	loc_00D3E2	| 00D370
-sub_00D374:
+| PalFadeOut_06 [C] palette $06 to black
+PalFadeOut_06:
 	moveq	#0x6,d6	| 00D374
 	bra.w	loc_00D3EC	| 00D376
-sub_00D37A:
+| PalFromWhite_06 [C] palette $06 from white
+PalFromWhite_06:
 	moveq	#0x6,d6	| 00D37A
 	bra.w	loc_00D3F6	| 00D37C
-sub_00D380:
+| PalShow_03 [C] palette $03 at once
+PalShow_03:
 	moveq	#0x3,d6	| 00D380
 	bra.w	loc_00D3D8	| 00D382
 	moveq	#0x3,d6	| 00D386
 	bra.w	loc_00D3E2	| 00D388
-sub_00D38C:
+| PalFadeOut_03 [C] palette $03 to black
+PalFadeOut_03:
 	moveq	#0x3,d6	| 00D38C
 	bra.w	loc_00D3EC	| 00D38E
-sub_00D392:
+| PalFromWhite_03 [C] palette $03 from white
+PalFromWhite_03:
 	moveq	#0x3,d6	| 00D392
 	bra.w	loc_00D3F6	| 00D394
-sub_00D398:
+| PalShow_05 [C] palette $05 at once
+PalShow_05:
 	moveq	#0x5,d6	| 00D398
 	bra.w	loc_00D3D8	| 00D39A
 	moveq	#0x5,d6	| 00D39E
 	bra.w	loc_00D3E2	| 00D3A0
-sub_00D3A4:
+| PalFadeOut_05 [C] palette $05 to black
+PalFadeOut_05:
 	moveq	#0x5,d6	| 00D3A4
 	bra.w	loc_00D3EC	| 00D3A6
-sub_00D3AA:
+| PalFromWhite_05 [C] palette $05 from white
+PalFromWhite_05:
 	moveq	#0x5,d6	| 00D3AA
 	bra.w	loc_00D3F6	| 00D3AC
-sub_00D3B0:
+| PalFadeOut_61b [C] palette $61 to black
+PalFadeOut_61b:
 	move.w	#0x61,d6	| 00D3B0
 	bra.w	loc_00D3EC	| 00D3B4
-sub_00D3B8:
+| PalFromWhite_61 [C] palette $61 from white
+PalFromWhite_61:
 	move.w	#0x61,d6	| 00D3B8
 	bra.w	loc_00D3F6	| 00D3BC
-sub_00D3C0:
+| PalShow_60 [C] palette $60 at once
+PalShow_60:
 	moveq	#0x60,d6	| 00D3C0
 	bra.w	loc_00D3D8	| 00D3C2
-sub_00D3C6:
+| PalToWhite_60 [C] palette $60 to white
+PalToWhite_60:
 	moveq	#0x60,d6	| 00D3C6
 	bra.w	loc_00D400	| 00D3C8
-sub_00D3CC:
+| PalShow_63 [C] palette $63 at once
+PalShow_63:
 	moveq	#0x63,d6	| 00D3CC
 	bra.w	loc_00D3D8	| 00D3CE
-sub_00D3D2:
+| PalShow_01c [C] palette $01 at once
+PalShow_01c:
 	moveq	#0x1,d6	| 00D3D2
 	bra.w	loc_00D3D8	| 00D3D4
 loc_00D3D8:
@@ -2424,13 +2523,14 @@ loc_00D400:
 loc_00D406:
 	tst.b	(bScene04-A5_BASE,a5)	| 00D406
 	beq.w	loc_00D414	| 00D40A
-	jsr	(sub_00D424).l	| 00D40E
+	jsr	(Story_TimeFromFade).l	| 00D40E
 loc_00D414:
 	clr.b	(wPalFxPalette-A5_BASE,a5)	| 00D414
 	move.b	d6,(bPalFxPalette-A5_BASE,a5)	| 00D418
 	jsr	(PalFx_Start).l	| 00D41C
 	rts	| 00D422
-sub_00D424:
+| Story_TimeFromFade [C] story: length of the step from the speed of the fade
+Story_TimeFromFade:
 	moveq	#0x3,d5	| 00D424
 	and.w	(wPalFxSpeed-A5_BASE,a5),d5	| 00D426
 	move.b	(tbl_00D438,pc,d5.w),d5	| 00D42A
@@ -2440,22 +2540,24 @@ sub_00D424:
 | row [C]: bytes (read at $00D42A)
 tbl_00D438:
 	dc.b	0x11,0x21,0x41,0x61
-sub_00D43C:
-	jsr	(sub_00D2BC).l	| 00D43C
-	jsr	(sub_00D2DA).l	| 00D442
-	jsr	(sub_00D2E6).l	| 00D448
-	jsr	(sub_00D33E).l	| 00D44E
-	jsr	(sub_00D320).l	| 00D454
-	jsr	(sub_00D3CC).l	| 00D45A
-	jsr	(sub_00D368).l	| 00D460
-	jsr	(sub_00D380).l	| 00D466
-	jsr	(sub_00D398).l	| 00D46C
-	jsr	(sub_00D3D2).l	| 00D472
-	jsr	(sub_00D3C0).l	| 00D478
-	jsr	(sub_00D2F8).l	| 00D47E
-	jsr	(sub_00D308).l	| 00D484
+| Story_ShowPalettes [C] story: 13 palettes at once
+Story_ShowPalettes:
+	jsr	(PalShow_01).l	| 00D43C
+	jsr	(PalShow_01b).l	| 00D442
+	jsr	(PalShow_08).l	| 00D448
+	jsr	(PalShow_62).l	| 00D44E
+	jsr	(PalShow_6E).l	| 00D454
+	jsr	(PalShow_63).l	| 00D45A
+	jsr	(PalShow_06).l	| 00D460
+	jsr	(PalShow_03).l	| 00D466
+	jsr	(PalShow_05).l	| 00D46C
+	jsr	(PalShow_01c).l	| 00D472
+	jsr	(PalShow_60).l	| 00D478
+	jsr	(PalShow_AD).l	| 00D47E
+	jsr	(PalShow_6B).l	| 00D484
 	rts	| 00D48A
-sub_00D48C:
+| Story_ShipUpdate [C] story: next step of the ship
+Story_ShipUpdate:
 	subq.b	#0x1,(bScene05-A5_BASE,a5)	| 00D48C
 	bpl.w	loc_00D4F6	| 00D490
 	movea.l	(bScene16-A5_BASE,a5),a1	| 00D494
@@ -2473,10 +2575,10 @@ sub_00D48C:
 loc_00D4BA:
 	move.b	(a1)+,d1	| 00D4BA
 	beq.w	loc_00D4DE	| 00D4BC
-	jsr	(sub_00D540).l	| 00D4C0
+	jsr	(Story_ShipFlash).l	| 00D4C0
 	bra.w	loc_00D4DE	| 00D4C6
 loc_00D4CA:
-	jsr	(sub_00D518).l	| 00D4CA
+	jsr	(Story_ShipArrives).l	| 00D4CA
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00D4D0
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00D4D6
 	bra.w	loc_00D516	| 00D4DA
@@ -2498,7 +2600,8 @@ loc_00D4F6:
 	sub.w	d1,0x2A(a0)	| 00D512
 loc_00D516:
 	rts	| 00D516
-sub_00D518:
+| Story_ShipArrives [C] story: the ship reaches the Earth
+Story_ShipArrives:
 	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00D518
 	move.w	#0x30,0x4(a0)	| 00D51C
 	clr.w	0x16(a0)	| 00D522
@@ -2507,7 +2610,8 @@ sub_00D518:
 	move.w	#0xFF00,0x28(a0)	| 00D532
 	move.w	#0xFF00,0x2A(a0)	| 00D538
 	rts	| 00D53E
-sub_00D540:
+| Story_ShipFlash [C] story: flash of palette $4A
+Story_ShipFlash:
 	move.w	#0x8,(wPalFxType-A5_BASE,a5)	| 00D540
 	move.w	#0x4A,(wPalFxPalette-A5_BASE,a5)	| 00D546
 	clr.w	(wPalFxSpeed-A5_BASE,a5)	| 00D54C
@@ -2516,7 +2620,8 @@ sub_00D540:
 	clr.b	(bPalFxArg7-A5_BASE,a5)	| 00D55A
 	jsr	(PalFx_Start).l	| 00D55E
 	rts	| 00D564
-sub_00D566:
+| Title_GlowStart [C] title: palette $6B glows
+Title_GlowStart:
 	move.w	#0x8,(wPalFxType-A5_BASE,a5)	| 00D566
 	move.w	#0x6B,(wPalFxPalette-A5_BASE,a5)	| 00D56C
 	move.w	#0x5,(wPalFxSpeed-A5_BASE,a5)	| 00D572
@@ -2525,7 +2630,8 @@ sub_00D566:
 	move.b	#0xFF,(bPalFxArg7-A5_BASE,a5)	| 00D584
 	jsr	(PalFx_Start).l	| 00D58A
 	rts	| 00D590
-sub_00D592:
+| Title_Update [C] one frame of the title: step bScene02
+Title_Update:
 	moveq	#0xF,d0	| 00D592
 	and.w	(bScene02-A5_BASE,a5),d0	| 00D594
 	add.w	d0,d0	| 00D598
@@ -2543,25 +2649,25 @@ loc_00D5B0:
 loc_00D5C4:
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00D5C4
 	move.w	#0x0,(wPalFxSpeed-A5_BASE,a5)	| 00D5CA
-	jsr	(sub_00D392).l	| 00D5D0
-	jsr	(sub_00D2CE).l	| 00D5D6
-	jsr	(sub_00D37A).l	| 00D5DC
-	jsr	(sub_00D3AA).l	| 00D5E2
-	jsr	(sub_00D332).l	| 00D5E8
-	jsr	(sub_00D350).l	| 00D5EE
-	jsr	(sub_00D3B8).l	| 00D5F4
-	jsr	(sub_00D31A).l	| 00D5FA
+	jsr	(PalFromWhite_03).l	| 00D5D0
+	jsr	(PalFromWhite_01).l	| 00D5D6
+	jsr	(PalFromWhite_06).l	| 00D5DC
+	jsr	(PalFromWhite_05).l	| 00D5E2
+	jsr	(PalFromWhite_6E).l	| 00D5E8
+	jsr	(PalFromWhite_62).l	| 00D5EE
+	jsr	(PalFromWhite_61).l	| 00D5F4
+	jsr	(PalFromWhite_6B).l	| 00D5FA
 	addi.w	#0x1,(bScene02-A5_BASE,a5)	| 00D600
 	rts	| 00D606
 loc_00D608:
-	jsr	(sub_00D046).l	| 00D608
-	jsr	(sub_00D116).l	| 00D60E
+	jsr	(Story_BackgroundC).l	| 00D608
+	jsr	(Story_Sprite01).l	| 00D60E
 	move.w	#0x31E,0x1C(a0)	| 00D614
 	move.w	#0xA5F,0x20(a0)	| 00D61A
 	move.w	#0x18,0x4(a0)	| 00D620
 	move.w	#0xFD,0x46(a0)	| 00D626
-	jsr	(sub_00D0EE).l	| 00D62C
-	jsr	(sub_00D08C).l	| 00D632
+	jsr	(Story_Sprite27).l	| 00D62C
+	jsr	(Story_Earth).l	| 00D632
 	addi.w	#0x1,(bScene02-A5_BASE,a5)	| 00D638
 	rts	| 00D63E
 loc_00D640:
@@ -2573,41 +2679,43 @@ loc_00D640:
 loc_00D65A:
 	move.l	#0x743435FC,-0x2(a6)	| 00D65A
 	move.l	#0x745435FD,-0x2(a6)	| 00D662
-	jsr	(sub_00D242).l	| 00D66A
+	jsr	(Title_TextCreditP1).l	| 00D66A
 	move.w	#0x0,(wTextTask-A5_BASE,a5)	| 00D670
 	jsr	(TextTask_Start).l	| 00D676
 	move.w	#0x1,(wTextTask-A5_BASE,a5)	| 00D67C
 	jsr	(TextTask_Start).l	| 00D682
-	jsr	(sub_00D1C8).l	| 00D688
+	jsr	(Title_StartText).l	| 00D688
 	addi.w	#0x1,(bScene02-A5_BASE,a5)	| 00D68E
 	rts	| 00D694
 loc_00D696:
 	subq.w	#0x1,(bScene06-A5_BASE,a5)	| 00D696
 	bpl.w	loc_00D6AA	| 00D69A
-	jsr	(sub_00D566).l	| 00D69E
+	jsr	(Title_GlowStart).l	| 00D69E
 	addi.w	#0x1,(bScene02-A5_BASE,a5)	| 00D6A4
 loc_00D6AA:
 	rts	| 00D6AA
-sub_00D6AC:
-	jsr	(sub_00DBC0).l	| 00D6AC
-	jsr	(sub_00DBAC).l	| 00D6B2
-	jsr	(sub_00DBD6).l	| 00D6B8
+| Select_Update [C] one frame of the choice screens: set-up and update of step bScene02
+Select_Update:
+	jsr	(Select_UseP1).l	| 00D6AC
+	jsr	(Select_CheckTwoPlayers).l	| 00D6B2
+	jsr	(Select_Countdown).l	| 00D6B8
 	tst.b	(bScene04-A5_BASE,a5)	| 00D6BE
 	beq.w	loc_00D6D6	| 00D6C2
 	lea.l	(dat_04176A).l,a3	| 00D6C6
 	move.w	(bScene02-A5_BASE,a5),d0	| 00D6CC
-	jsr	(sub_00D6FC).l	| 00D6D0
+	jsr	(Select_CallStep).l	| 00D6D0
 loc_00D6D6:
 	lea.l	(dat_0417A6).l,a3	| 00D6D6
 	move.w	(bScene02-A5_BASE,a5),d0	| 00D6DC
-	jsr	(sub_00D6FC).l	| 00D6E0
+	jsr	(Select_CallStep).l	| 00D6E0
 	tst.b	(bScene0C-A5_BASE,a5)	| 00D6E6
 	beq.w	loc_00D6F4	| 00D6EA
-	jsr	(sub_00E7D4).l	| 00D6EE
+	jsr	(Select_PanelAnim).l	| 00D6EE
 loc_00D6F4:
 	jsr	(Sprite_UpdateAll).l	| 00D6F4
 	rts	| 00D6FA
-sub_00D6FC:
+| Select_CallStep [C] calls routine d0 of table a3
+Select_CallStep:
 	andi.w	#0x1F,d0	| 00D6FC
 	add.w	d0,d0	| 00D700
 	add.w	d0,d0	| 00D702
@@ -2621,12 +2729,12 @@ Select_00_Setup:
 	move.w	#0x140,d1	| 00D714
 	move.w	#0xA08,d2	| 00D718
 	jsr	(Bg_Restart).l	| 00D71C
-	jsr	(sub_00DC36).l	| 00D722
+	jsr	(Select_ClearData).l	| 00D722
 	tst.b	(bSelectAgain-A5_BASE,a5)	| 00D728
 	beq.w	loc_00D758	| 00D72C
 	move.w	#0x34,(wSoundCode-A5_BASE,a5)	| 00D730
 	jsr	(Sound_Request).l	| 00D736
-	jsr	(sub_00E896).l	| 00D73C
+	jsr	(Select_PanelStart).l	| 00D73C
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00D742
 	move.w	#0x1,(bScene08-A5_BASE,a5)	| 00D748
 	move.b	#0x2,(bScene10-A5_BASE,a5)	| 00D74E
@@ -2649,7 +2757,7 @@ loc_00D786:
 | Select_01_Setup [C] step of the select screens $01 of table $04176A
 Select_01_Setup:
 	move.b	#0x3,(bScene12-A5_BASE,a5)	| 00D788
-	jsr	(sub_00E5CA).l	| 00D78E
+	jsr	(Select_DrawMenuBox).l	| 00D78E
 	clr.b	(bScene04-A5_BASE,a5)	| 00D794
 	rts	| 00D798
 | Select_01_Update [C] step of the select screens $01 of table $0417A6
@@ -2659,7 +2767,7 @@ Select_01_Update:
 	subq.b	#0x1,(bScene12-A5_BASE,a5)	| 00D7A2
 	bra.w	loc_00D7C2	| 00D7A6
 loc_00D7AA:
-	jsr	(sub_00E73A).l	| 00D7AA
+	jsr	(Select_LevelPad).l	| 00D7AA
 	tst.b	(bScene07-A5_BASE,a5)	| 00D7B0
 	beq.w	loc_00D7C2	| 00D7B4
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00D7B8
@@ -2668,8 +2776,8 @@ loc_00D7C2:
 	rts	| 00D7C2
 | Select_02_Setup [C] step of the select screens $02 of table $04176A
 Select_02_Setup:
-	jsr	(sub_00E896).l	| 00D7C4
-	jsr	(sub_00E6EC).l	| 00D7CA
+	jsr	(Select_PanelStart).l	| 00D7C4
+	jsr	(Select_FirstText).l	| 00D7CA
 	clr.b	(bScene04-A5_BASE,a5)	| 00D7D0
 	rts	| 00D7D4
 | Select_02_Update [C] step of the select screens $02 of table $0417A6
@@ -2680,9 +2788,9 @@ Select_02_Update:
 | Select_03_Setup [C] step of the select screens $03 of table $04176A
 Select_03_Setup:
 	move.w	#0x4,(bScene08-A5_BASE,a5)	| 00D7E2
-	jsr	(sub_00E8E8).l	| 00D7E8
+	jsr	(Select_FrameTexts).l	| 00D7E8
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00D7EE
-	jsr	(sub_00E3D2).l	| 00D7F4
+	jsr	(Select_PlacePictures).l	| 00D7F4
 	clr.b	(bScene04-A5_BASE,a5)	| 00D7FA
 	rts	| 00D7FE
 | Select_03_Update [C] step of the select screens $03 of table $0417A6
@@ -2691,22 +2799,22 @@ Select_03_Update:
 	beq.w	loc_00D80C	| 00D804
 	subq.w	#0x1,(bScene08-A5_BASE,a5)	| 00D808
 loc_00D80C:
-	jsr	(sub_00E2E8).l	| 00D80C
-	jsr	(sub_00E4AA).l	| 00D812
-	jsr	(sub_00E368).l	| 00D818
+	jsr	(Select_GameTypeMark).l	| 00D80C
+	jsr	(Select_CountdownStart).l	| 00D812
+	jsr	(Select_ReadPads).l	| 00D818
 	btst.b	#0x4,d0	| 00D81E
 	bne.w	loc_00D82E	| 00D822
 	tst.b	0x5(a2)	| 00D826
 	bne.w	loc_00D83A	| 00D82A
 loc_00D82E:
-	jsr	(sub_00E26A).l	| 00D82E
-	jsr	(sub_00E1D4).l	| 00D834
+	jsr	(Select_GameTypePad).l	| 00D82E
+	jsr	(Select_TurnUpdate).l	| 00D834
 loc_00D83A:
-	jsr	(sub_00E0D6).l	| 00D83A
+	jsr	(Select_GameTypeEnd).l	| 00D83A
 	rts	| 00D840
 | Select_04_Setup [C] step of the select screens $04 of table $04176A
 Select_04_Setup:
-	jsr	(sub_00DC66).l	| 00D842
+	jsr	(Select_GlowStart).l	| 00D842
 	move.w	#0x5A,(bScene08-A5_BASE,a5)	| 00D848
 	clr.b	(bScene04-A5_BASE,a5)	| 00D84E
 	rts	| 00D852
@@ -2714,8 +2822,8 @@ Select_04_Setup:
 Select_04_Update:
 	subq.w	#0x1,(bScene08-A5_BASE,a5)	| 00D854
 	bne.w	loc_00D872	| 00D858
-	jsr	(sub_00DE5C).l	| 00D85C
-	jsr	(sub_00E8E8).l	| 00D862
+	jsr	(Select_FreeSprites3).l	| 00D85C
+	jsr	(Select_FrameTexts).l	| 00D862
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00D868
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00D86E
 loc_00D872:
@@ -2724,15 +2832,15 @@ loc_00D872:
 Select_05_Setup:
 	bclr.b	#0x0,(bScene0F-A5_BASE,a5)	| 00D874
 	move.b	#0xFF,(bAllowStart-A5_BASE,a5)	| 00D87A
-	jsr	(sub_00E032).l	| 00D880
-	jsr	(sub_00E68C).l	| 00D886
+	jsr	(Select_TextSecond).l	| 00D880
+	jsr	(Select_TextByLanguage1).l	| 00D886
 	move.w	#0xA,(wTextTask-A5_BASE,a5)	| 00D88C
 	move.b	d5,(bScene1E-A5_BASE,a5)	| 00D892
 	jsr	(TextTask_Start).l	| 00D896
-	jsr	(sub_00E3D2).l	| 00D89C
-	jsr	(sub_00DBCA).l	| 00D8A2
-	jsr	(sub_00E3D2).l	| 00D8A8
-	jsr	(sub_00E084).l	| 00D8AE
+	jsr	(Select_PlacePictures).l	| 00D89C
+	jsr	(Select_UseP2).l	| 00D8A2
+	jsr	(Select_PlacePictures).l	| 00D8A8
+	jsr	(Select_GreySide).l	| 00D8AE
 	move.b	(bStateP1-A5_BASE,a5),(bScene13-A5_BASE,a5)	| 00D8B4
 	move.b	(bStateP2-A5_BASE,a5),(bScene14-A5_BASE,a5)	| 00D8BA
 	clr.b	(bScene04-A5_BASE,a5)	| 00D8C0
@@ -2746,23 +2854,23 @@ Select_05_Update:
 Select_06_Setup:
 	clr.b	(bScene04-A5_BASE,a5)	| 00D8D2
 	move.b	#0x10,(bScene0D-A5_BASE,a5)	| 00D8D6
-	jsr	(sub_00E6C0).l	| 00D8DC
+	jsr	(Select_CountdownText).l	| 00D8DC
 	rts	| 00D8E2
 | Select_06_Update [C] step of the select screens $06 of table $0417A6
 Select_06_Update:
-	jsr	(sub_00DD46).l	| 00D8E4
-	jsr	(sub_00E52E).l	| 00D8EA
-	jsr	(sub_00DBC0).l	| 00D8F0
+	jsr	(Select_CreditComes).l	| 00D8E4
+	jsr	(Select_SecondStarts).l	| 00D8EA
+	jsr	(Select_UseP1).l	| 00D8F0
 	move.b	(bStateP1-A5_BASE,a5),d1	| 00D8F6
-	jsr	(sub_00DC48).l	| 00D8FA
-	jsr	(sub_00DEC2).l	| 00D900
-	jsr	(sub_00E1D4).l	| 00D906
-	jsr	(sub_00DBCA).l	| 00D90C
+	jsr	(Select_StartHelp).l	| 00D8FA
+	jsr	(Select_ReadPad).l	| 00D900
+	jsr	(Select_TurnUpdate).l	| 00D906
+	jsr	(Select_UseP2).l	| 00D90C
 	move.b	(bStateP2-A5_BASE,a5),d1	| 00D912
-	jsr	(sub_00DC48).l	| 00D916
-	jsr	(sub_00DEC2).l	| 00D91C
-	jsr	(sub_00E1D4).l	| 00D922
-	jsr	(sub_00DE7A).l	| 00D928
+	jsr	(Select_StartHelp).l	| 00D916
+	jsr	(Select_ReadPad).l	| 00D91C
+	jsr	(Select_TurnUpdate).l	| 00D922
+	jsr	(Select_BothChosen).l	| 00D928
 	rts	| 00D92E
 | Select_07_Setup [C] step of the select screens $07 of table $04176A
 Select_07_Setup:
@@ -2792,11 +2900,11 @@ Select_08_Setup:
 	bne.w	loc_00D9AE	| 00D984
 	clr.b	(bScene06-A5_BASE,a5)	| 00D988
 	move.b	#0x5,(bScene0D-A5_BASE,a5)	| 00D98C
-	jsr	(sub_00E6C0).l	| 00D992
+	jsr	(Select_CountdownText).l	| 00D992
 	clr.b	(bScene0E-A5_BASE,a5)	| 00D998
 	bset.b	#0x2,(bScene0F-A5_BASE,a5)	| 00D99C
-	jsr	(sub_00DE50).l	| 00D9A2
-	jsr	(sub_00E590).l	| 00D9A8
+	jsr	(Select_FreeSprites8).l	| 00D9A2
+	jsr	(Select_DrawDifficultyBox).l	| 00D9A8
 loc_00D9AE:
 	clr.b	(bScene04-A5_BASE,a5)	| 00D9AE
 	rts	| 00D9B2
@@ -2816,7 +2924,7 @@ loc_00D9D8:
 Select_09_Setup:
 	move.w	#0xA80,(wSoundCode-A5_BASE,a5)	| 00D9DA
 	jsr	(Sound_Request).l	| 00D9E0
-	jsr	(sub_00DDF4).l	| 00D9E6
+	jsr	(Select_FadeOutMenu).l	| 00D9E6
 	move.w	#0x21,(bScene08-A5_BASE,a5)	| 00D9EC
 	clr.b	(bScene04-A5_BASE,a5)	| 00D9F2
 	rts	| 00D9F6
@@ -2830,24 +2938,24 @@ loc_00DA0A:
 	rts	| 00DA0A
 | Select_0A_Setup [C] step of the select screens $0A of table $04176A
 Select_0A_Setup:
-	jsr	(sub_00DC16).l	| 00DA0C
+	jsr	(Select_StopCountdown).l	| 00DA0C
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 00DA12
 	jsr	(TextTask_Start).l	| 00DA18
-	jsr	(sub_00DE44).l	| 00DA1E
+	jsr	(Select_FreeSprites12).l	| 00DA1E
 	clr.b	(bScene04-A5_BASE,a5)	| 00DA24
 	rts	| 00DA28
 | Select_0A_Update [C] step of the select screens $0A of table $0417A6
 Select_0A_Update:
-	jsr	(sub_00DD8A).l	| 00DA2A
+	jsr	(Select_StoreChoice).l	| 00DA2A
 	rts	| 00DA30
 | Select_0B_Setup [C] step of the select screens $0B of table $04176A
 Select_0B_Setup:
-	jsr	(sub_00DBC0).l	| 00DA32
-	jsr	(sub_00DD20).l	| 00DA38
-	jsr	(sub_00DBCA).l	| 00DA3E
-	jsr	(sub_00DD20).l	| 00DA44
-	jsr	(sub_00DC16).l	| 00DA4A
-	jsr	(sub_00DE00).l	| 00DA50
+	jsr	(Select_UseP1).l	| 00DA32
+	jsr	(Select_OthersToWait).l	| 00DA38
+	jsr	(Select_UseP2).l	| 00DA3E
+	jsr	(Select_OthersToWait).l	| 00DA44
+	jsr	(Select_StopCountdown).l	| 00DA4A
+	jsr	(Select_FadeOutMonsters).l	| 00DA50
 	clr.b	(bScene0C-A5_BASE,a5)	| 00DA56
 	move.w	#0x21,(bScene08-A5_BASE,a5)	| 00DA5A
 	clr.b	(bScene04-A5_BASE,a5)	| 00DA60
@@ -2856,7 +2964,7 @@ Select_0B_Setup:
 Select_0B_Update:
 	subq.w	#0x1,(bScene08-A5_BASE,a5)	| 00DA66
 	bne.w	loc_00DA7E	| 00DA6A
-	jsr	(sub_00DCFA).l	| 00DA6E
+	jsr	(Select_FreeMonster).l	| 00DA6E
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00DA74
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00DA7A
 loc_00DA7E:
@@ -2865,7 +2973,7 @@ loc_00DA7E:
 Select_0C_Setup:
 	move.w	#0x43,(wSoundCode-A5_BASE,a5)	| 00DA80
 	jsr	(Sound_Request).l	| 00DA86
-	jsr	(sub_00DCB4).l	| 00DA8C
+	jsr	(Select_LettersSpeed).l	| 00DA8C
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 00DA92
 	jsr	(TextTask_Start).l	| 00DA98
 	move.b	#0x14,(bScene16-A5_BASE,a5)	| 00DA9E
@@ -2873,7 +2981,7 @@ Select_0C_Setup:
 	rts	| 00DAA8
 | Select_0C_Update [C] step of the select screens $0C of table $0417A6
 Select_0C_Update:
-	jsr	(sub_00DC92).l	| 00DAAA
+	jsr	(Select_LettersMove).l	| 00DAAA
 	subq.b	#0x1,(bScene16-A5_BASE,a5)	| 00DAB0
 	bne.w	loc_00DAC2	| 00DAB4
 	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00DAB8
@@ -2920,7 +3028,7 @@ loc_00DB64:
 	rts	| 00DB64
 | Select_0E_Setup [C] step of the select screens $0E of table $04176A
 Select_0E_Setup:
-	jsr	(sub_00DE12).l	| 00DB66
+	jsr	(Select_FadeOutLast).l	| 00DB66
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 00DB6C
 	jsr	(PalFx_Start).l	| 00DB72
 	move.w	#0x2,(wPalFxPalette-A5_BASE,a5)	| 00DB78
@@ -2934,25 +3042,29 @@ Select_0E_Setup:
 Select_0E_Update:
 	subq.w	#0x1,(bScene08-A5_BASE,a5)	| 00DB9C
 	bne.w	loc_00DBAA	| 00DBA0
-	jsr	(sub_00DD8A).l	| 00DBA4
+	jsr	(Select_StoreChoice).l	| 00DBA4
 loc_00DBAA:
 	rts	| 00DBAA
-sub_00DBAC:
+| Select_CheckTwoPlayers [C] notes that both players are in
+Select_CheckTwoPlayers:
 	move.b	(bStateP1-A5_BASE,a5),d5	| 00DBAC
 	and.b	(bStateP2-A5_BASE,a5),d5	| 00DBB0
 	beq.w	loc_00DBBE	| 00DBB4
 	move.b	#0xFF,(bScene15-A5_BASE,a5)	| 00DBB8
 loc_00DBBE:
 	rts	| 00DBBE
-sub_00DBC0:
+| Select_UseP1 [C] a2 = data of player 1
+Select_UseP1:
 	lea.l	(bScene20-A5_BASE,a5),a2	| 00DBC0
 	clr.b	(bScene05-A5_BASE,a5)	| 00DBC4
 	rts	| 00DBC8
-sub_00DBCA:
+| Select_UseP2 [C] a2 = data of player 2
+Select_UseP2:
 	lea.l	(bScene30-A5_BASE,a5),a2	| 00DBCA
 	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 00DBCE
 	rts	| 00DBD4
-sub_00DBD6:
+| Select_Countdown [C] choice screens: countdown of the MVS
+Select_Countdown:
 	tst.b	(bScene00-A5_BASE,a5)	| 00DBD6
 	beq.w	loc_00DC14	| 00DBDA
 	tst.b	(bScene06-A5_BASE,a5)	| 00DBDE
@@ -2967,24 +3079,27 @@ sub_00DBD6:
 	move.b	d1,(bScene0D-A5_BASE,a5)	| 00DC00
 	bpl.w	loc_00DC14	| 00DC04
 	move.b	#0xFF,(bScene06-A5_BASE,a5)	| 00DC08
-	jsr	(sub_00DC16).l	| 00DC0E
+	jsr	(Select_StopCountdown).l	| 00DC0E
 loc_00DC14:
 	rts	| 00DC14
-sub_00DC16:
+| Select_StopCountdown [C] removes the countdown
+Select_StopCountdown:
 	move.w	#0xE,(wTextTask-A5_BASE,a5)	| 00DC16
 	jsr	(TextTask_Stop).l	| 00DC1C
 	move.w	#0xC,(wTextTask-A5_BASE,a5)	| 00DC22
 	move.b	#0x5,(bScene1E-A5_BASE,a5)	| 00DC28
 	jsr	(TextTask_Start).l	| 00DC2E
 	rts	| 00DC34
-sub_00DC36:
+| Select_ClearData [C] empties the data of the choice screens
+Select_ClearData:
 	lea.l	(bScene07-A5_BASE,a5),a0	| 00DC36
 	move.w	#0xF8,d7	| 00DC3A
 loc_00DC3E:
 	move.b	#0x0,(a0)+	| 00DC3E
 	dbra	d7,loc_00DC3E	| 00DC42
 	rts	| 00DC46
-sub_00DC48:
+| Select_StartHelp [C] starts text $05 or $19
+Select_StartHelp:
 	tst.b	0x3(a2)	| 00DC48
 	bne.w	loc_00DC58	| 00DC4C
 	moveq	#0x5,d0	| 00DC50
@@ -2996,7 +3111,8 @@ loc_00DC5A:
 	move.w	d0,(wTextTask-A5_BASE,a5)	| 00DC5A
 	jsr	(TextTask_Start).l	| 00DC5E
 	rts	| 00DC64
-sub_00DC66:
+| Select_GlowStart [C] palette $5E glows
+Select_GlowStart:
 	move.w	#0x8,(wPalFxType-A5_BASE,a5)	| 00DC66
 	move.w	#0x5E,(wPalFxPalette-A5_BASE,a5)	| 00DC6C
 	move.w	#0x3,(wPalFxSpeed-A5_BASE,a5)	| 00DC72
@@ -3005,7 +3121,8 @@ sub_00DC66:
 	move.b	#0xFF,(bPalFxArg7-A5_BASE,a5)	| 00DC84
 	jsr	(PalFx_Start).l	| 00DC8A
 	rts	| 00DC90
-sub_00DC92:
+| Select_LettersMove [I] moves 7 sprites of the end of the choice
+Select_LettersMove:
 	lea.l	(sprPool1_6).l,a0	| 00DC92
 	moveq	#0x6,d7	| 00DC98
 loc_00DC9A:
@@ -3016,7 +3133,8 @@ loc_00DC9A:
 	adda.w	#0x80,a0	| 00DCAA
 	dbra	d7,loc_00DC9A	| 00DCAE
 	rts	| 00DCB2
-sub_00DCB4:
+| Select_LettersSpeed [I] speeds of these sprites, left and right
+Select_LettersSpeed:
 	moveq	#-0x1,d2	| 00DCB4
 	moveq	#0x1,d6	| 00DCB6
 	lea.l	(sprPool1_6).l,a0	| 00DCB8
@@ -3036,7 +3154,8 @@ loc_00DCCC:
 	move.l	#0x40000,d1	| 00DCEE
 	dbra	d6,loc_00DCCA	| 00DCF4
 	rts	| 00DCF8
-sub_00DCFA:
+| Select_FreeMonster [C] frees the monster in the middle
+Select_FreeMonster:
 	lea.l	(sprPool2_1).l,a0	| 00DCFA
 	clr.b	(0.w,a0)	| 00DD00
 	clr.b	0x48(a0)	| 00DD04
@@ -3046,22 +3165,24 @@ sub_00DCFA:
 	clr.b	0x48(a0)	| 00DD16
 	clr.w	0x16(a0)	| 00DD1A
 	rts	| 00DD1E
-sub_00DD20:
+| Select_OthersToWait [C] the two monsters not chosen take their waiting picture
+Select_OthersToWait:
 	not.b	(bScene05-A5_BASE,a5)	| 00DD20
 	move.b	0x7(a2),d5	| 00DD24
 	move.b	0x1(a2),0x7(a2)	| 00DD28
-	jsr	(sub_00DF90).l	| 00DD2E
+	jsr	(Select_SetChosenPicture).l	| 00DD2E
 	move.b	0x2(a2),0x7(a2)	| 00DD34
-	jsr	(sub_00DF90).l	| 00DD3A
+	jsr	(Select_SetChosenPicture).l	| 00DD3A
 	move.b	d5,0x7(a2)	| 00DD40
 	rts	| 00DD44
-sub_00DD46:
+| Select_CreditComes [C] a credit was added: changes the text of the second player
+Select_CreditComes:
 	btst.b	#0x4,(bScene0F-A5_BASE,a5)	| 00DD46
 	beq.w	loc_00DD88	| 00DD4C
-	jsr	(sub_00E622).l	| 00DD50
+	jsr	(Select_CreditCheck).l	| 00DD50
 	tst.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00DD56
 	beq.w	loc_00DD88	| 00DD5A
-	jsr	(sub_00E4F8).l	| 00DD5E
+	jsr	(Select_StopTexts).l	| 00DD5E
 	move.w	#0x10,(wTextTask-A5_BASE,a5)	| 00DD64
 	clr.b	(bScene1E-A5_BASE,a5)	| 00DD6A
 	tst.b	(bStateP1-A5_BASE,a5)	| 00DD6E
@@ -3072,7 +3193,8 @@ loc_00DD7C:
 	bclr.b	#0x4,(bScene0F-A5_BASE,a5)	| 00DD82
 loc_00DD88:
 	rts	| 00DD88
-sub_00DD8A:
+| Select_StoreChoice [C] stores the choices and starts the game
+Select_StoreChoice:
 	moveq	#0x0,d0	| 00DD8A
 	clr.l	(bScene02-A5_BASE,a5)	| 00DD8C
 	clr.l	(bScene06-A5_BASE,a5)	| 00DD90
@@ -3080,7 +3202,7 @@ sub_00DD8A:
 	move.b	(bScene10-A5_BASE,a5),d0	| 00DD9A
 	add.w	d0,d0	| 00DD9E
 	move.w	(a0,d0.w),(bScene02-A5_BASE,a5)	| 00DDA0
-	jsr	(sub_00DDDC).l	| 00DDA6
+	jsr	(Select_FixGameType).l	| 00DDA6
 	move.b	(bScene27-A5_BASE,a5),d0	| 00DDAC
 	add.w	d0,d0	| 00DDB0
 	move.w	(a0,d0.w),(bScene04-A5_BASE,a5)	| 00DDB2
@@ -3092,7 +3214,8 @@ sub_00DD8A:
 	clr.b	(bScene0C-A5_BASE,a5)	| 00DDD0
 	move.w	#0xA,(wScreenMode-A5_BASE,a5)	| 00DDD4
 	rts	| 00DDDA
-sub_00DDDC:
+| Select_FixGameType [C] two players present: game type 1
+Select_FixGameType:
 	tst.w	(bScene02-A5_BASE,a5)	| 00DDDC
 	bne.w	loc_00DDF2	| 00DDE0
 	tst.b	(bScene15-A5_BASE,a5)	| 00DDE4
@@ -3100,16 +3223,19 @@ sub_00DDDC:
 	move.w	#0x1,(bScene02-A5_BASE,a5)	| 00DDEC
 loc_00DDF2:
 	rts	| 00DDF2
-sub_00DDF4:
+| Select_FadeOutMenu [C] choice of the game: palettes to black
+Select_FadeOutMenu:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 00DDF4
 	moveq	#0xB,d7	| 00DDFA
 	bra.w	loc_00DE24	| 00DDFC
-sub_00DE00:
+| Select_FadeOutMonsters [C] choice of the monster: palettes to black
+Select_FadeOutMonsters:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 00DE00
 	moveq	#0x7,d7	| 00DE06
 	lea.l	(dat_041642).l,a0	| 00DE08
 	bra.w	loc_00DE2A	| 00DE0E
-sub_00DE12:
+| Select_FadeOutLast [C] last screen: palettes to black
+Select_FadeOutLast:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 00DE12
 	moveq	#0x2,d7	| 00DE18
 	lea.l	(dat_04163E).l,a0	| 00DE1A
@@ -3124,15 +3250,18 @@ loc_00DE34:
 	jsr	(PalFx_Start).l	| 00DE38
 	dbra	d7,loc_00DE34	| 00DE3E
 	rts	| 00DE42
-sub_00DE44:
+| Select_FreeSprites12 [C] frees 12 sprites
+Select_FreeSprites12:
 	lea.l	(sprPool1_2).l,a0	| 00DE44
 	moveq	#0xB,d7	| 00DE4A
 	bra.w	loc_00DE64	| 00DE4C
-sub_00DE50:
+| Select_FreeSprites8 [C] frees 8 sprites
+Select_FreeSprites8:
 	lea.l	(sprPool1_6).l,a0	| 00DE50
 	moveq	#0x7,d7	| 00DE56
 	bra.w	loc_00DE64	| 00DE58
-sub_00DE5C:
+| Select_FreeSprites3 [C] frees 3 sprites
+Select_FreeSprites3:
 	lea.l	(sprPool1_6).l,a0	| 00DE5C
 	moveq	#0x2,d7	| 00DE62
 loc_00DE64:
@@ -3142,7 +3271,8 @@ loc_00DE64:
 	adda.w	#0x80,a0	| 00DE70
 	dbra	d7,loc_00DE64	| 00DE74
 	rts	| 00DE78
-sub_00DE7A:
+| Select_BothChosen [C] next step once every player has chosen
+Select_BothChosen:
 	tst.b	(bStateP1-A5_BASE,a5)	| 00DE7A
 	beq.w	loc_00DE8A	| 00DE7E
 	tst.b	(bScene27-A5_BASE,a5)	| 00DE82
@@ -3153,8 +3283,8 @@ loc_00DE8A:
 	tst.b	(bScene37-A5_BASE,a5)	| 00DE92
 	beq.w	loc_00DEC0	| 00DE96
 loc_00DE9A:
-	jsr	(sub_00E4F8).l	| 00DE9A
-	jsr	(sub_00DC16).l	| 00DEA0
+	jsr	(Select_StopTexts).l	| 00DE9A
+	jsr	(Select_StopCountdown).l	| 00DEA0
 	move.w	#0x5,(wTextTask-A5_BASE,a5)	| 00DEA6
 	jsr	(TextTask_Stop).l	| 00DEAC
 	clr.b	(bAllowStart-A5_BASE,a5)	| 00DEB2
@@ -3162,7 +3292,8 @@ loc_00DE9A:
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00DEBC
 loc_00DEC0:
 	rts	| 00DEC0
-sub_00DEC2:
+| Select_ReadPad [C] choice of the monster: turn left, right or take it
+Select_ReadPad:
 	tst.b	d1	| 00DEC2
 	beq.w	loc_00DF8E	| 00DEC4
 	tst.b	0x7(a2)	| 00DEC8
@@ -3175,7 +3306,7 @@ loc_00DEE0:
 	move.w	#0x1C,d0	| 00DEE0
 	and.w	d1,d0	| 00DEE4
 	move.w	#0x60,d2	| 00DEE6
-	jsr	(sub_00DFF2).l	| 00DEEA
+	jsr	(Select_SkipTaken).l	| 00DEEA
 	tst.b	d0	| 00DEF0
 	beq.w	loc_00DF8E	| 00DEF2
 	tst.b	0x3(a2)	| 00DEF6
@@ -3194,8 +3325,8 @@ loc_00DEE0:
 loc_00DF38:
 	jsr	(Sound_Request).l	| 00DF38
 	move.b	(0.w,a2),0x7(a2)	| 00DF3E
-	jsr	(sub_00DF90).l	| 00DF44
-	jsr	(sub_00DFC2).l	| 00DF4A
+	jsr	(Select_SetChosenPicture).l	| 00DF44
+	jsr	(Select_SetSidePicture).l	| 00DF4A
 	bra.w	loc_00DF8E	| 00DF50
 loc_00DF54:
 	move.w	d2,(wSoundCode-A5_BASE,a5)	| 00DF54
@@ -3203,16 +3334,17 @@ loc_00DF54:
 	btst.b	#0x2,d0	| 00DF5E
 	beq.w	loc_00DF7C	| 00DF62
 	lea.l	(dat_0415FA).l,a4	| 00DF66
-	jsr	(sub_00E384).l	| 00DF6C
-	jsr	(sub_00E48A).l	| 00DF72
+	jsr	(Select_TurnStart14).l	| 00DF6C
+	jsr	(Select_OrderLeft).l	| 00DF72
 	bra.w	loc_00DF8E	| 00DF78
 loc_00DF7C:
 	lea.l	(dat_041618).l,a4	| 00DF7C
-	jsr	(sub_00E384).l	| 00DF82
-	jsr	(sub_00E468).l	| 00DF88
+	jsr	(Select_TurnStart14).l	| 00DF82
+	jsr	(Select_OrderRight).l	| 00DF88
 loc_00DF8E:
 	rts	| 00DF8E
-sub_00DF90:
+| Select_SetChosenPicture [C] picture of the monster chosen
+Select_SetChosenPicture:
 	lea.l	(sprPool2_2).l,a0	| 00DF90
 	tst.b	(bScene05-A5_BASE,a5)	| 00DF96
 	beq.w	loc_00DFA4	| 00DF9A
@@ -3225,12 +3357,13 @@ loc_00DFA4:
 	lsl.w	#0x7,d2	| 00DFAE
 	adda.w	d2,a0	| 00DFB0
 	move.b	(tbl_00DFBE,pc,d1.w),d1	| 00DFB2
-	jsr	(sub_00DFE2).l	| 00DFB6
+	jsr	(Select_SetPicture).l	| 00DFB6
 	rts	| 00DFBC
 | row [C]: bytes (read at $00DFB2)
 tbl_00DFBE:
 	dc.b	0x42,0x41,0x43,0xFF
-sub_00DFC2:
+| Select_SetSidePicture [I] picture of the frame of the player
+Select_SetSidePicture:
 	lea.l	(sprPool2_1).l,a0	| 00DFC2
 	moveq	#0x2B,d1	| 00DFC8
 	tst.b	(bScene05-A5_BASE,a5)	| 00DFCA
@@ -3238,14 +3371,16 @@ sub_00DFC2:
 	lea.l	(sprPool2_5).l,a0	| 00DFD2
 	moveq	#0x2C,d1	| 00DFD8
 loc_00DFDA:
-	jsr	(sub_00DFE2).l	| 00DFDA
+	jsr	(Select_SetPicture).l	| 00DFDA
 	rts	| 00DFE0
-sub_00DFE2:
+| Select_SetPicture [C] animation d1 for sprite a0
+Select_SetPicture:
 	move.w	d1,0x4(a0)	| 00DFE2
 	clr.w	0x16(a0)	| 00DFE6
 	move.b	#0xFF,0x4D(a0)	| 00DFEA
 	rts	| 00DFF0
-sub_00DFF2:
+| Select_SkipTaken [C] a monster already taken is passed; end of the countdown takes the current one
+Select_SkipTaken:
 	move.b	(bScene27-A5_BASE,a5),d1	| 00DFF2
 	or.b	(bScene37-A5_BASE,a5),d1	| 00DFF6
 	beq.w	loc_00E01C	| 00DFFA
@@ -3266,14 +3401,15 @@ loc_00E01C:
 	move.w	#0x10,d0	| 00E02C
 loc_00E030:
 	rts	| 00E030
-sub_00E032:
+| Select_TextSecond [C] text for a second player
+Select_TextSecond:
 	tst.b	(bScene15-A5_BASE,a5)	| 00E032
 	bne.w	loc_00E082	| 00E036
-	jsr	(sub_00E4F8).l	| 00E03A
+	jsr	(Select_StopTexts).l	| 00E03A
 	move.w	#0x10,(wTextTask-A5_BASE,a5)	| 00E040
 	tst.b	(bScene00).l	| 00E046
 	beq.w	loc_00E06A	| 00E04C
-	jsr	(sub_00E622).l	| 00E050
+	jsr	(Select_CreditCheck).l	| 00E050
 	tst.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00E056
 	bne.w	loc_00E06A	| 00E05A
 	move.w	#0xF,(wTextTask-A5_BASE,a5)	| 00E05E
@@ -3287,7 +3423,8 @@ loc_00E07C:
 	jsr	(TextTask_Start).l	| 00E07C
 loc_00E082:
 	rts	| 00E082
-sub_00E084:
+| Select_GreySide [I] empty side: grey pictures
+Select_GreySide:
 	tst.b	(bScene15-A5_BASE,a5)	| 00E084
 	bne.w	loc_00E0D4	| 00E088
 	tst.b	(bStateP1-A5_BASE,a5)	| 00E08C
@@ -3306,20 +3443,21 @@ loc_00E0B6:
 	move.w	#0x2A,0x180(a0)	| 00E0CE
 loc_00E0D4:
 	rts	| 00E0D4
-sub_00E0D6:
+| Select_GameTypeEnd [C] choice of the game: end of the countdown and start
+Select_GameTypeEnd:
 	tst.b	(bScene00-A5_BASE,a5)	| 00E0D6
 	beq.w	loc_00E114	| 00E0DA
 	tst.b	(bScene06-A5_BASE,a5)	| 00E0DE
 	bpl.w	loc_00E114	| 00E0E2
 	tst.b	0x3(a2)	| 00E0E6
 	bne.w	loc_00E114	| 00E0EA
-	jsr	(sub_00E22C).l	| 00E0EE
+	jsr	(Select_ForceChoice).l	| 00E0EE
 	btst.b	#0x4,d0	| 00E0F4
 	beq.w	loc_00E114	| 00E0F8
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 00E0FC
 	jsr	(Sound_Request).l	| 00E102
 	move.b	(0.w,a2),(bScene10-A5_BASE,a5)	| 00E108
-	jsr	(sub_00E2E8).l	| 00E10E
+	jsr	(Select_GameTypeMark).l	| 00E10E
 loc_00E114:
 	tst.b	(bScene10-A5_BASE,a5)	| 00E114
 	beq.w	loc_00E166	| 00E118
@@ -3327,10 +3465,10 @@ loc_00E114:
 	beq.w	loc_00E134	| 00E120
 	cmpi.b	#0x1,(0.w,a2)	| 00E124
 	beq.w	loc_00E134	| 00E12A
-	jsr	(sub_00E192).l	| 00E12E
+	jsr	(Select_TakeCredit).l	| 00E12E
 loc_00E134:
-	jsr	(sub_00DC16).l	| 00E134
-	jsr	(sub_00E168).l	| 00E13A
+	jsr	(Select_StopCountdown).l	| 00E134
+	jsr	(Select_AllowSecond).l	| 00E13A
 	clr.b	(0.w,a2)	| 00E140
 	clr.b	0x1(a2)	| 00E144
 	clr.b	0x2(a2)	| 00E148
@@ -3342,7 +3480,8 @@ loc_00E134:
 	addq.w	#0x1,(bScene02-A5_BASE,a5)	| 00E162
 loc_00E166:
 	rts	| 00E166
-sub_00E168:
+| Select_AllowSecond [I] lets the second player start
+Select_AllowSecond:
 	tst.b	(bScene00-A5_BASE,a5)	| 00E168
 	bne.w	loc_00E190	| 00E16C
 	cmpi.b	#0x1,(bScene10-A5_BASE,a5)	| 00E170
@@ -3356,7 +3495,8 @@ loc_00E18C:
 	bset.b	d0,(bStartFlags-A5_BASE,a5)	| 00E18C
 loc_00E190:
 	rts	| 00E190
-sub_00E192:
+| Select_TakeCredit [C] takes the credit of the second player
+Select_TakeCredit:
 	tst.b	(bScene15-A5_BASE,a5)	| 00E192
 	bne.w	loc_00E1D2	| 00E196
 	moveq	#0x0,d0	| 00E19A
@@ -3375,7 +3515,8 @@ loc_00E1B2:
 	movem.l	(a7)+,d0-d7/a0-a6	| 00E1CE
 loc_00E1D2:
 	rts	| 00E1D2
-sub_00E1D4:
+| Select_TurnUpdate [C] moves the three pictures while they turn
+Select_TurnUpdate:
 	tst.b	0x3(a2)	| 00E1D4
 	beq.w	loc_00E22A	| 00E1D8
 	subq.b	#0x1,0x6(a2)	| 00E1DC
@@ -3401,7 +3542,8 @@ loc_00E202:
 	dbra	d7,loc_00E202	| 00E226
 loc_00E22A:
 	rts	| 00E22A
-sub_00E22C:
+| Select_ForceChoice [C] choice of the game: end of the countdown takes the current one
+Select_ForceChoice:
 	tst.b	(bScene15-A5_BASE,a5)	| 00E22C
 	beq.w	loc_00E254	| 00E230
 	cmpi.b	#0x1,(0.w,a2)	| 00E234
@@ -3420,11 +3562,12 @@ loc_00E254:
 	move.b	#0x10,d0	| 00E264
 loc_00E268:
 	rts	| 00E268
-sub_00E26A:
+| Select_GameTypePad [C] choice of the game: turn left, right or take it
+Select_GameTypePad:
 	tst.b	0x3(a2)	| 00E26A
 	bne.w	loc_00E2E6	| 00E26E
-	jsr	(sub_00E368).l	| 00E272
-	jsr	(sub_00E22C).l	| 00E278
+	jsr	(Select_ReadPads).l	| 00E272
+	jsr	(Select_ForceChoice).l	| 00E278
 	btst.b	#0x4,d0	| 00E27E
 	beq.w	loc_00E29C	| 00E282
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 00E286
@@ -3439,18 +3582,19 @@ loc_00E29C:
 	btst.b	#0x2,d0	| 00E2B0
 	bne.w	loc_00E2CE	| 00E2B4
 	lea.l	(dat_0415DC).l,a4	| 00E2B8
-	jsr	(sub_00E38A).l	| 00E2BE
-	jsr	(sub_00E468).l	| 00E2C4
+	jsr	(Select_TurnStart18).l	| 00E2BE
+	jsr	(Select_OrderRight).l	| 00E2C4
 	bra.w	loc_00E2E0	| 00E2CA
 loc_00E2CE:
 	lea.l	(dat_0415BE).l,a4	| 00E2CE
-	jsr	(sub_00E38A).l	| 00E2D4
-	jsr	(sub_00E48A).l	| 00E2DA
+	jsr	(Select_TurnStart18).l	| 00E2D4
+	jsr	(Select_OrderLeft).l	| 00E2DA
 loc_00E2E0:
-	jsr	(sub_00E330).l	| 00E2E0
+	jsr	(Select_GameTypePictures).l	| 00E2E0
 loc_00E2E6:
 	rts	| 00E2E6
-sub_00E2E8:
+| Select_GameTypeMark [C] marks the game type chosen
+Select_GameTypeMark:
 	tst.b	0x3(a2)	| 00E2E8
 	bne.w	loc_00E32A	| 00E2EC
 	tst.b	(bScene15-A5_BASE,a5)	| 00E2F0
@@ -3474,7 +3618,8 @@ loc_00E32A:
 | row [C]: bytes (read at $00E31A)
 tbl_00E32C:
 	dc.b	0x24,0x26,0x25,0xFF
-sub_00E330:
+| Select_GameTypePictures [C] pictures of the three game types
+Select_GameTypePictures:
 	moveq	#0x2,d7	| 00E330
 	lea.l	(sprPool1_6).l,a0	| 00E332
 	lea.l	(dat_041636).l,a1	| 00E338
@@ -3489,7 +3634,8 @@ loc_00E34C:
 	adda.w	#0x80,a0	| 00E35E
 	dbra	d7,loc_00E34C	| 00E362
 	rts	| 00E366
-sub_00E368:
+| Select_ReadPads [C] d0 = new presses of the players that are in
+Select_ReadPads:
 	moveq	#0x0,d0	| 00E368
 	tst.b	(bStateP1-A5_BASE,a5)	| 00E36A
 	beq.w	loc_00E376	| 00E36E
@@ -3500,10 +3646,12 @@ loc_00E376:
 	or.w	(wPadChangeP2-A5_BASE,a5),d0	| 00E37E
 loc_00E382:
 	rts	| 00E382
-sub_00E384:
+| Select_TurnStart14 [C] starts a turn in 14 frames
+Select_TurnStart14:
 	moveq	#0xE,d7	| 00E384
 	bra.w	loc_00E38C	| 00E386
-sub_00E38A:
+| Select_TurnStart18 [C] starts a turn in 18 frames
+Select_TurnStart18:
 	moveq	#0x12,d7	| 00E38A
 loc_00E38C:
 	move.b	d7,0x6(a2)	| 00E38C
@@ -3527,7 +3675,8 @@ loc_00E3AA:
 	dbra	d7,loc_00E3AA	| 00E3C6
 	move.b	#0xFF,0x3(a2)	| 00E3CA
 	rts	| 00E3D0
-sub_00E3D2:
+| Select_PlacePictures [C] places the pictures of the choice
+Select_PlacePictures:
 	lea.l	(dat_0416CA).l,a4	| 00E3D2
 	tst.b	(bScene05-A5_BASE,a5)	| 00E3D8
 	beq.w	loc_00E3E6	| 00E3DC
@@ -3549,16 +3698,17 @@ loc_00E412:
 	move.b	#0x1,0x1(a2)	| 00E41E
 	move.b	#0x2,0x2(a2)	| 00E424
 loc_00E42A:
-	jsr	(sub_00E432).l	| 00E42A
+	jsr	(Select_InitPictures).l	| 00E42A
 	rts	| 00E430
-sub_00E432:
+| Select_InitPictures [C] sprites of the choice from table a4
+Select_InitPictures:
 	moveq	#0x2,d7	| 00E432
 	tst.b	(bAllowStart-A5_BASE,a5)	| 00E434
 	beq.w	loc_00E43E	| 00E438
 	moveq	#0x3,d7	| 00E43C
 loc_00E43E:
 	movea.l	(a4)+,a0	| 00E43E
-	jsr	(sub_00CFFA).l	| 00E440
+	jsr	(Story_SpriteInit).l	| 00E440
 	clr.l	0x24(a0)	| 00E446
 	move.w	(a4)+,0x28(a0)	| 00E44A
 	move.w	(a4)+,0x2A(a0)	| 00E44E
@@ -3568,7 +3718,8 @@ loc_00E43E:
 	move.w	(a4)+,0x4(a0)	| 00E45E
 	dbra	d7,loc_00E43E	| 00E462
 	rts	| 00E466
-sub_00E468:
+| Select_OrderRight [I] order after a turn to the right
+Select_OrderRight:
 	move.b	#0xFF,0x4(a2)	| 00E468
 	move.b	0x1(a2),d1	| 00E46E
 	move.b	(0.w,a2),0x1(a2)	| 00E472
@@ -3576,7 +3727,8 @@ sub_00E468:
 	move.b	d1,0x2(a2)	| 00E47E
 	lea.l	(dat_0415DC).l,a4	| 00E482
 	rts	| 00E488
-sub_00E48A:
+| Select_OrderLeft [I] order after a turn to the left
+Select_OrderLeft:
 	clr.b	0x4(a2)	| 00E48A
 	move.b	0x2(a2),d1	| 00E48E
 	move.b	(0.w,a2),0x2(a2)	| 00E492
@@ -3584,26 +3736,28 @@ sub_00E48A:
 	move.b	d1,0x1(a2)	| 00E49E
 	lea.l	(dat_0415BE).l,a4	| 00E4A2
 	rts	| 00E4A8
-sub_00E4AA:
+| Select_CountdownStart [C] starts the countdown once there is a credit
+Select_CountdownStart:
 	btst.b	#0x0,(bScene0F-A5_BASE,a5)	| 00E4AA
 	bne.w	loc_00E4F6	| 00E4B0
 	tst.b	(bScene00-A5_BASE,a5)	| 00E4B4
 	beq.w	loc_00E4CA	| 00E4B8
-	jsr	(sub_00E622).l	| 00E4BC
+	jsr	(Select_CreditCheck).l	| 00E4BC
 	tst.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00E4C2
 	beq.w	loc_00E4F6	| 00E4C6
 loc_00E4CA:
 	clr.b	0x5(a2)	| 00E4CA
 	bset.b	#0x0,(bScene0F-A5_BASE,a5)	| 00E4CE
 	move.b	#0x10,(bScene0D-A5_BASE,a5)	| 00E4D4
-	jsr	(sub_00E6C0).l	| 00E4DA
-	jsr	(sub_00E68C).l	| 00E4E0
+	jsr	(Select_CountdownText).l	| 00E4DA
+	jsr	(Select_TextByLanguage1).l	| 00E4E0
 	move.b	d5,(bScene1E-A5_BASE,a5)	| 00E4E6
 	move.w	#0xA,(wTextTask-A5_BASE,a5)	| 00E4EA
 	jsr	(TextTask_Start).l	| 00E4F0
 loc_00E4F6:
 	rts	| 00E4F6
-sub_00E4F8:
+| Select_StopTexts [C] removes the texts of the second player
+Select_StopTexts:
 	move.w	#0xF,(wTextTask-A5_BASE,a5)	| 00E4F8
 	jsr	(TextTask_Stop).l	| 00E4FE
 	move.w	#0x10,(wTextTask-A5_BASE,a5)	| 00E504
@@ -3614,7 +3768,8 @@ sub_00E4F8:
 	move.b	#0x7,(bScene1E-A5_BASE,a5)	| 00E520
 	jsr	(TextTask_Start).l	| 00E526
 	rts	| 00E52C
-sub_00E52E:
+| Select_SecondStarts [C] the second player comes in during the choice
+Select_SecondStarts:
 	move.b	(bScene13-A5_BASE,a5),d0	| 00E52E
 	and.b	(bScene14-A5_BASE,a5),d0	| 00E532
 	bne.w	loc_00E58E	| 00E536
@@ -3623,13 +3778,13 @@ sub_00E52E:
 	tst.b	(bScene15-A5_BASE,a5)	| 00E542
 	beq.w	loc_00E58E	| 00E546
 	move.b	#0x10,(bScene0D-A5_BASE,a5)	| 00E54A
-	jsr	(sub_00E6C0).l	| 00E550
-	jsr	(sub_00E4F8).l	| 00E556
-	jsr	(sub_00DBC0).l	| 00E55C
+	jsr	(Select_CountdownText).l	| 00E550
+	jsr	(Select_StopTexts).l	| 00E556
+	jsr	(Select_UseP1).l	| 00E55C
 	lea.l	(dat_0416CA).l,a4	| 00E562
 	tst.b	(bScene13-A5_BASE,a5)	| 00E568
 	beq.w	loc_00E57C	| 00E56C
-	jsr	(sub_00DBCA).l	| 00E570
+	jsr	(Select_UseP2).l	| 00E570
 	lea.l	(dat_04171A).l,a4	| 00E576
 loc_00E57C:
 	move.b	#0xFF,(bScene13-A5_BASE,a5)	| 00E57C
@@ -3637,7 +3792,8 @@ loc_00E57C:
 	jsr	(loc_00E3FC).l	| 00E588
 loc_00E58E:
 	rts	| 00E58E
-sub_00E590:
+| Select_DrawDifficultyBox [C] AES: frame of the choice of the level
+Select_DrawDifficultyBox:
 	clr.w	(bScene08-A5_BASE,a5)	| 00E590
 	move.w	#0x12,(wTextTask-A5_BASE,a5)	| 00E594
 loc_00E59A:
@@ -3649,9 +3805,10 @@ loc_00E59A:
 	moveq	#0x6,d7	| 00E5B4
 	move.l	#0x71923384,d0	| 00E5B6
 	move.l	#0x73723380,d1	| 00E5BC
-	jsr	(sub_00E60C).l	| 00E5C2
+	jsr	(Select_DrawBoxLines).l	| 00E5C2
 	rts	| 00E5C8
-sub_00E5CA:
+| Select_DrawMenuBox [C] AES: frame of the first menu
+Select_DrawMenuBox:
 	tst.b	(bScene00-A5_BASE,a5)	| 00E5CA
 	bne.w	loc_00E60A	| 00E5CE
 	move.l	#0x720F137C,-0x2(a6)	| 00E5D2
@@ -3665,10 +3822,11 @@ loc_00E5E4:
 	move.l	#0x718B3384,d0	| 00E5F6
 	move.l	#0x736B3380,d1	| 00E5FC
 	moveq	#0x8,d7	| 00E602
-	jsr	(sub_00E60C).l	| 00E604
+	jsr	(Select_DrawBoxLines).l	| 00E604
 loc_00E60A:
 	rts	| 00E60A
-sub_00E60C:
+| Select_DrawBoxLines [C] draws two lines of the frame
+Select_DrawBoxLines:
 	moveq	#0x1,d2	| 00E60C
 	swap	d2	| 00E60E
 loc_00E610:
@@ -3678,7 +3836,8 @@ loc_00E610:
 	add.l	d2,d1	| 00E61A
 	dbra	d7,loc_00E610	| 00E61C
 	rts	| 00E620
-sub_00E622:
+| Select_CreditCheck [C] asks the system ROM if the second player has a credit
+Select_CreditCheck:
 	clr.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00E622
 	tst.b	(bScene00-A5_BASE,a5)	| 00E626
 	beq.w	loc_00E65A	| 00E62A
@@ -3695,12 +3854,13 @@ loc_00E648:
 	movem.l	(a7)+,d0-d7/a0-a6	| 00E656
 loc_00E65A:
 	rts	| 00E65A
-sub_00E65C:
+| Select_PanelInit [C] control panel over the choice: joystick and buttons
+Select_PanelInit:
 	lea.l	(sprPool1_2-A5_BASE,a5),a0	| 00E65C
 	lea.l	(dat_04159E).l,a1	| 00E660
 	moveq	#0x3,d7	| 00E666
 loc_00E668:
-	jsr	(sub_00CFEE).l	| 00E668
+	jsr	(Story_SpriteFullSize).l	| 00E668
 	clr.l	0x24(a0)	| 00E66E
 	move.w	(a1)+,0x1C(a0)	| 00E672
 	move.w	(a1)+,0x20(a0)	| 00E676
@@ -3709,7 +3869,8 @@ loc_00E668:
 	adda.w	#0x80,a0	| 00E682
 	dbra	d7,loc_00E668	| 00E686
 	rts	| 00E68A
-sub_00E68C:
+| Select_TextByLanguage1 [C] number of the first text by language
+Select_TextByLanguage1:
 	moveq	#0x12,d5	| 00E68C
 	tst.b	(bLanguage-A5_BASE,a5)	| 00E68E
 	beq.w	loc_00E6A4	| 00E692
@@ -3719,7 +3880,8 @@ sub_00E68C:
 	moveq	#0x2D,d5	| 00E6A2
 loc_00E6A4:
 	rts	| 00E6A4
-sub_00E6A6:
+| Select_TextByLanguage2 [C] number of the second text by language
+Select_TextByLanguage2:
 	moveq	#0x11,d5	| 00E6A6
 	tst.b	(bLanguage-A5_BASE,a5)	| 00E6A8
 	beq.w	loc_00E6BE	| 00E6AC
@@ -3729,10 +3891,11 @@ sub_00E6A6:
 	moveq	#0x2C,d5	| 00E6BC
 loc_00E6BE:
 	rts	| 00E6BE
-sub_00E6C0:
+| Select_CountdownText [C] starts the countdown texts
+Select_CountdownText:
 	tst.b	(bScene00-A5_BASE,a5)	| 00E6C0
 	beq.w	loc_00E6EA	| 00E6C4
-	jsr	(sub_00DC16).l	| 00E6C8
+	jsr	(Select_StopCountdown).l	| 00E6C8
 	clr.b	(bScene06-A5_BASE,a5)	| 00E6CE
 	move.w	#0xD,(wTextTask-A5_BASE,a5)	| 00E6D2
 	jsr	(TextTask_Start).l	| 00E6D8
@@ -3740,27 +3903,29 @@ sub_00E6C0:
 	jsr	(TextTask_Start).l	| 00E6E4
 loc_00E6EA:
 	rts	| 00E6EA
-sub_00E6EC:
-	jsr	(sub_00E68C).l	| 00E6EC
+| Select_FirstText [C] first text of the choice
+Select_FirstText:
+	jsr	(Select_TextByLanguage1).l	| 00E6EC
 	tst.b	(bScene00-A5_BASE,a5)	| 00E6F2
 	beq.w	loc_00E738	| 00E6F6
 	move.b	#0x10,(bScene0D-A5_BASE,a5)	| 00E6FA
-	jsr	(sub_00E6C0).l	| 00E700
+	jsr	(Select_CountdownText).l	| 00E700
 	tst.b	(bScene15-A5_BASE,a5)	| 00E706
 	bne.w	loc_00E728	| 00E70A
-	jsr	(sub_00E622).l	| 00E70E
+	jsr	(Select_CreditCheck).l	| 00E70E
 	tst.w	(BIOS_CREDIT_DEC1-A5_BASE,a5)	| 00E714
 	bne.w	loc_00E738	| 00E718
 	move.b	#0xFF,0x5(a2)	| 00E71C
-	jsr	(sub_00E6A6).l	| 00E722
+	jsr	(Select_TextByLanguage2).l	| 00E722
 loc_00E728:
 	move.w	#0xA,(wTextTask-A5_BASE,a5)	| 00E728
 	move.b	d5,(bScene1E-A5_BASE,a5)	| 00E72E
 	jsr	(TextTask_Start).l	| 00E732
 loc_00E738:
 	rts	| 00E738
-sub_00E73A:
-	jsr	(sub_00E368).l	| 00E73A
+| Select_LevelPad [C] AES: choice of the level
+Select_LevelPad:
+	jsr	(Select_ReadPads).l	| 00E73A
 	btst.b	#0x4,d0	| 00E740
 	beq.w	loc_00E76A	| 00E744
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 00E748
@@ -3770,7 +3935,7 @@ sub_00E73A:
 	jsr	(TextTask_Start).l	| 00E760
 	bra.w	loc_00E7D2	| 00E766
 loc_00E76A:
-	jsr	(sub_00E368).l	| 00E76A
+	jsr	(Select_ReadPads).l	| 00E76A
 	andi.b	#0x3,d0	| 00E770
 	beq.w	loc_00E7D2	| 00E774
 	move.w	#0x60,(wSoundCode-A5_BASE,a5)	| 00E778
@@ -3795,7 +3960,8 @@ loc_00E790:
 	move.l	d1,-0x2(a6)	| 00E7CE
 loc_00E7D2:
 	rts	| 00E7D2
-sub_00E7D4:
+| Select_PanelAnim [C] control panel: shows the moves one after the other
+Select_PanelAnim:
 	tst.w	(bScene0A-A5_BASE,a5)	| 00E7D4
 	beq.w	loc_00E7FA	| 00E7D8
 	lea.l	(sprPool1_5-A5_BASE,a5),a1	| 00E7DC
@@ -3808,7 +3974,7 @@ loc_00E7E2:
 	dbra	d7,loc_00E7E2	| 00E7F2
 	bra.w	loc_00E894	| 00E7F6
 loc_00E7FA:
-	jsr	(sub_00E8B0).l	| 00E7FA
+	jsr	(Select_PanelTexts).l	| 00E7FA
 	lea.l	(sprPool1_2-A5_BASE,a5),a1	| 00E800
 	moveq	#0x3,d7	| 00E804
 	move.w	(bScene0A-A5_BASE,a5),d1	| 00E806
@@ -3851,13 +4017,15 @@ loc_00E882:
 	addq.w	#0x1,(bScene0A-A5_BASE,a5)	| 00E890
 loc_00E894:
 	rts	| 00E894
-sub_00E896:
+| Select_PanelStart [C] text and sprites of the control panel
+Select_PanelStart:
 	move.w	#0xA,(wTextTask-A5_BASE,a5)	| 00E896
 	move.b	#0x1F,(bScene1E-A5_BASE,a5)	| 00E89C
 	jsr	(TextTask_Start).l	| 00E8A2
-	jsr	(sub_00E65C).l	| 00E8A8
+	jsr	(Select_PanelInit).l	| 00E8A8
 	rts	| 00E8AE
-sub_00E8B0:
+| Select_PanelTexts [C] 4 texts of the control panel
+Select_PanelTexts:
 	move.w	#0xA,(wTextTask-A5_BASE,a5)	| 00E8B0
 	move.b	#0x20,(bScene1E-A5_BASE,a5)	| 00E8B6
 	jsr	(TextTask_Start).l	| 00E8BC
@@ -3868,7 +4036,8 @@ sub_00E8B0:
 	move.b	#0x2F,(bScene1E-A5_BASE,a5)	| 00E8DA
 	jsr	(TextTask_Start).l	| 00E8E0
 	rts	| 00E8E6
-sub_00E8E8:
+| Select_FrameTexts [C] 4 texts of the frame
+Select_FrameTexts:
 	move.w	#0xC,(wTextTask-A5_BASE,a5)	| 00E8E8
 	move.b	#0x1,(bScene1E-A5_BASE,a5)	| 00E8EE
 	jsr	(TextTask_Start).l	| 00E8F4
@@ -3886,7 +4055,7 @@ Card_AskContinue:
 	tst.b	(bScene06-A5_BASE,a5)	| 00E928
 	bmi.w	loc_00E940	| 00E92C
 loc_00E930:
-	jsr	(sub_00E368).l	| 00E930
+	jsr	(Select_ReadPads).l	| 00E930
 	move.w	d0,d1	| 00E936
 	andi.w	#0x10,d0	| 00E938
 	beq.w	loc_00E956	| 00E93C
@@ -3920,6 +4089,8 @@ loc_00E990:
 	move.l	d2,-0x2(a6)	| 00E9A6
 loc_00E9AA:
 	rts	| 00E9AA
+| Pads_BothPlayers [C] dead code: d0 = buttons held by the players in the game
+Pads_BothPlayers:
 	moveq	#0x0,d0	| 00E9AC
 	tst.b	(bStateP1-A5_BASE,a5)	| 00E9AE
 	beq.w	loc_00E9BA	| 00E9B2
@@ -3950,14 +4121,15 @@ GameStep_EndingSetup:
 | GameStep_EndingUpdate [C] ending (step 27)
 GameStep_EndingUpdate:
 	addq.l	#0x1,(lScene4C-A5_BASE,a5)	| 00EA16
-	jsr	(sub_00EA52,pc)	| 00EA1A
-	jsr	(sub_00EA70,pc)	| 00EA1E
-	jsr	(sub_00EA3A,pc)	| 00EA22
+	jsr	(Ending_Setup,pc)	| 00EA1A
+	jsr	(Ending_Choose,pc)	| 00EA1E
+	jsr	(Ending_Quake,pc)	| 00EA22
 	jsr	(Camera_Update).l	| 00EA26
 	jsr	(Sprite_UpdateAll).l	| 00EA2C
 	jsr	(SpriteList_Build).l	| 00EA32
 	rts	| 00EA38
-sub_00EA3A:
+| Ending_Quake [C] the screen shakes during the volcano
+Ending_Quake:
 	tst.b	(bScene0E-A5_BASE,a5)	| 00EA3A
 	beq.w	loc_00EA50	| 00EA3E
 	tst.b	(bQuake-A5_BASE,a5)	| 00EA42
@@ -3965,7 +4137,8 @@ sub_00EA3A:
 	jsr	(Camera_QuakeStrong).l	| 00EA4A
 loc_00EA50:
 	rts	| 00EA50
-sub_00EA52:
+| Ending_Setup [C] which ending: good if bFinalBoss is set
+Ending_Setup:
 	tst.b	(bScene0A-A5_BASE,a5)	| 00EA52
 	beq.w	loc_00EA6E	| 00EA56
 	move.b	(bFinalBoss-A5_BASE,a5),(bScene0D-A5_BASE,a5)	| 00EA5A
@@ -3974,20 +4147,23 @@ sub_00EA52:
 	clr.b	(bScene0A-A5_BASE,a5)	| 00EA6A
 loc_00EA6E:
 	rts	| 00EA6E
-sub_00EA70:
+| Ending_Choose [C] good ending, or the other one when bFinalBoss is 0
+Ending_Choose:
 	tst.b	(bScene0D-A5_BASE,a5)	| 00EA70
 	bne.w	loc_00EA80	| 00EA74
-	jsr	(sub_00EA86,pc)	| 00EA78
+	jsr	(EndB_Update,pc)	| 00EA78
 	bra.w	loc_00EA84	| 00EA7C
 loc_00EA80:
-	jsr	(sub_00EFE6,pc)	| 00EA80
+	jsr	(EndA_Update,pc)	| 00EA80
 loc_00EA84:
 	rts	| 00EA84
-sub_00EA86:
-	jsr	(sub_00EA90,pc)	| 00EA86
-	jsr	(sub_00EAD0,pc)	| 00EA8A
+| EndB_Update [C] bad ending (time over against Famardy in parts)
+EndB_Update:
+	jsr	(EndB_Reset,pc)	| 00EA86
+	jsr	(EndB_Part,pc)	| 00EA8A
 	rts	| 00EA8E
-sub_00EA90:
+| EndB_Reset [C] bad ending: first part
+EndB_Reset:
 	tst.b	(bScene0B-A5_BASE,a5)	| 00EA90
 	beq.w	loc_00EACE	| 00EA94
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 00EA98
@@ -4002,11 +4178,13 @@ sub_00EA90:
 	clr.b	(bScene0B-A5_BASE,a5)	| 00EACA
 loc_00EACE:
 	rts	| 00EACE
-sub_00EAD0:
-	jsr	(sub_00EADA,pc)	| 00EAD0
-	jsr	(sub_00EB20,pc)	| 00EAD4
+| EndB_Part [C] bad ending: set-up and update of a part
+EndB_Part:
+	jsr	(EndB_PartSetup,pc)	| 00EAD0
+	jsr	(EndB_PartUpdate,pc)	| 00EAD4
 	rts	| 00EAD8
-sub_00EADA:
+| EndB_PartSetup [C] bad ending: set-up of part bScene18
+EndB_PartSetup:
 	tst.b	(bScene0C-A5_BASE,a5)	| 00EADA
 	beq.w	loc_00EAF6	| 00EADE
 	moveq	#0x0,d0	| 00EAE2
@@ -4029,7 +4207,8 @@ tbl_00EAF8:
 	dc.l	Ending_07_Setup
 	dc.l	Ending_08_Setup
 	dc.l	Ending_09_Setup
-sub_00EB20:
+| EndB_PartUpdate [C] bad ending: update of part bScene18
+EndB_PartUpdate:
 	addq.l	#0x1,(lScene4C-A5_BASE,a5)	| 00EB20
 	moveq	#0x0,d0	| 00EB24
 	move.b	(bScene18-A5_BASE,a5),d0	| 00EB26
@@ -4049,12 +4228,12 @@ tbl_00EB36:
 	dc.l	Ending_07_Update
 	dc.l	Ending_08_Update
 	dc.l	Ending_09_Update
-| Ending_00_Setup [C] ending step $00 of table $00EAF8
+| Ending_00_Setup [C] bad ending step $00 of table $00EAF8
 Ending_00_Setup:
-	jsr	(sub_00EBA8,pc)	| 00EB5E
-	jsr	(sub_00EBB0,pc)	| 00EB62
-	jsr	(sub_00EBB8,pc)	| 00EB66
-	jsr	(sub_00EC10,pc)	| 00EB6A
+	jsr	(EndB_Background,pc)	| 00EB5E
+	jsr	(EndB_Earth,pc)	| 00EB62
+	jsr	(EndB_FrameInit,pc)	| 00EB66
+	jsr	(EndB_FadeIn,pc)	| 00EB6A
 	move.w	#0x41,d1	| 00EB6E
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 00EB72
 	beq.w	loc_00EB7E	| 00EB76
@@ -4069,13 +4248,16 @@ loc_00EB7E:
 	jsr	(Sound_Request).l	| 00EB9C
 	clr.l	(lScene4C-A5_BASE,a5)	| 00EBA2
 	rts	| 00EBA6
-sub_00EBA8:
-	jsr	(sub_00D046).l	| 00EBA8
+| EndB_Background [C] bad ending: background of the Earth
+EndB_Background:
+	jsr	(Story_BackgroundC).l	| 00EBA8
 	rts	| 00EBAE
-sub_00EBB0:
-	jsr	(sub_00D08C).l	| 00EBB0
+| EndB_Earth [C] bad ending: the Earth
+EndB_Earth:
+	jsr	(Story_Earth).l	| 00EBB0
 	rts	| 00EBB6
-sub_00EBB8:
+| EndB_FrameInit [C] bad ending: the two halves of the frame
+EndB_FrameInit:
 	lea.l	(sprPool0_2).l,a0	| 00EBB8
 	move.w	#0x1,d7	| 00EBBE
 	move.w	#0x5A,d1	| 00EBC2
@@ -4099,23 +4281,25 @@ loc_00EBCA:
 	lea.l	0x80(a0),a0	| 00EC06
 	dbra	d7,loc_00EBCA	| 00EC0A
 	rts	| 00EC0E
-sub_00EC10:
+| EndB_FadeIn [C] bad ending: palettes from black
+EndB_FadeIn:
 	clr.b	(bScene04-A5_BASE,a5)	| 00EC10
-	jsr	(sub_00D344).l	| 00EC14
-	jsr	(sub_00D326).l	| 00EC1A
+	jsr	(PalFadeIn_62).l	| 00EC14
+	jsr	(PalFadeIn_6E).l	| 00EC1A
 	rts	| 00EC20
-| Ending_00_Update [C] ending step $00 of table $00EB36
+| Ending_00_Update [C] bad ending step $00 of table $00EB36
 Ending_00_Update:
-	jsr	(sub_0100BA,pc)	| 00EC22
+	jsr	(Scene_Wait1A,pc)	| 00EC22
 	tst.b	d0	| 00EC26
 	bne.w	loc_00EC30	| 00EC28
-	jsr	(sub_00EC32,pc)	| 00EC2C
+	jsr	(EndB_TextStep,pc)	| 00EC2C
 loc_00EC30:
 	rts	| 00EC30
-sub_00EC32:
+| EndB_TextStep [C] bad ending: pages of the text
+EndB_TextStep:
 	cmpi.b	#0x4,(bScene1E-A5_BASE,a5)	| 00EC32
 	bne.w	loc_00EC46	| 00EC38
-	jsr	(sub_00ED20).l	| 00EC3C
+	jsr	(EndB_TextEnd).l	| 00EC3C
 	bra.w	loc_00EC68	| 00EC42
 loc_00EC46:
 	lea.l	(loc_00EC6A).l,a0	| 00EC46
@@ -4175,18 +4359,19 @@ loc_00ECF0:
 	jsr	(PalFx_Start).l	| 00ED14
 	clr.b	(bScene1C-A5_BASE,a5)	| 00ED1A
 	rts	| 00ED1E
-sub_00ED20:
+| EndB_TextEnd [C] bad ending: fade out, next part
+EndB_TextEnd:
 	tst.b	(bScene1F-A5_BASE,a5)	| 00ED20
 	bne.w	loc_00ED46	| 00ED24
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 00ED28
 	jsr	(TextTask_Start).l	| 00ED2E
-	jsr	(sub_00ED76,pc)	| 00ED34
+	jsr	(EndB_FreeSprites,pc)	| 00ED34
 	addq.b	#0x1,(bScene18-A5_BASE,a5)	| 00ED38
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00ED3C
 	bra.w	loc_00ED74	| 00ED42
 loc_00ED46:
-	jsr	(sub_00D34A).l	| 00ED46
-	jsr	(sub_00D32C).l	| 00ED4C
+	jsr	(PalFadeOut_62).l	| 00ED46
+	jsr	(PalFadeOut_6E).l	| 00ED4C
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 00ED52
 	move.w	#0x8,(wPalFxPalette-A5_BASE,a5)	| 00ED58
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00ED5E
@@ -4195,7 +4380,8 @@ loc_00ED46:
 	clr.b	(bScene1F-A5_BASE,a5)	| 00ED70
 loc_00ED74:
 	rts	| 00ED74
-sub_00ED76:
+| EndB_FreeSprites [C] bad ending: frees 3 sprites
+EndB_FreeSprites:
 	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00ED76
 	moveq	#0x2,d7	| 00ED7A
 loc_00ED7C:
@@ -4205,32 +4391,32 @@ loc_00ED7C:
 	lea.l	0x80(a0),a0	| 00ED88
 	dbra	d7,loc_00ED7C	| 00ED8C
 	rts	| 00ED90
-| Ending_01_Setup [C] ending step $01 of table $00EAF8
+| Ending_01_Setup [C] bad ending step $01 of table $00EAF8
 Ending_01_Setup:
-	jsr	(sub_010F90).l	| 00ED92
+	jsr	(NameEntry_Start).l	| 00ED92
 	rts	| 00ED98
-| Ending_01_Update [C] ending step $01 of table $00EB36
+| Ending_01_Update [C] bad ending step $01 of table $00EB36
 Ending_01_Update:
 	addq.b	#0x1,(bScene18-A5_BASE,a5)	| 00ED9A
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00ED9E
 	rts	| 00EDA4
-| Ending_02_Setup [C] ending step $02 of table $00EAF8
+| Ending_02_Setup [C] bad ending step $02 of table $00EAF8
 Ending_02_Setup:
 	clr.b	(bScene1F-A5_BASE,a5)	| 00EDA6
 	clr.w	(bScene1A-A5_BASE,a5)	| 00EDAA
 	move.b	(bStateP1-A5_BASE,a5),d0	| 00EDAE
 	or.b	(bStateP2-A5_BASE,a5),d0	| 00EDB2
 	beq.w	loc_00EDCC	| 00EDB6
-	jsr	(sub_00D03E).l	| 00EDBA
+	jsr	(Story_BackgroundB).l	| 00EDBA
 	move.b	#0xFF,(bScene1F-A5_BASE,a5)	| 00EDC0
 	move.w	#0x2,(bScene1A-A5_BASE,a5)	| 00EDC6
 loc_00EDCC:
 	rts	| 00EDCC
-| Ending_02_Update [C] ending step $02 of table $00EB36
+| Ending_02_Update [C] bad ending step $02 of table $00EB36
 Ending_02_Update:
 	jsr	(Ending_06_Update,pc)	| 00EDCE
 	rts	| 00EDD2
-| Ending_03_Setup [C] ending step $03 of table $00EAF8
+| Ending_03_Setup [C] bad ending step $03 of table $00EAF8
 Ending_03_Setup:
 	move.b	(bStateP1-A5_BASE,a5),d0	| 00EDD4
 	or.b	(bStateP2-A5_BASE,a5),d0	| 00EDD8
@@ -4252,7 +4438,7 @@ loc_00EE12:
 	jsr	(TextTask_Start).l	| 00EE20
 loc_00EE26:
 	rts	| 00EE26
-| Ending_03_Update [C] ending step $03 of table $00EB36
+| Ending_03_Update [C] bad ending step $03 of table $00EB36
 Ending_03_Update:
 	move.b	(bStateP1-A5_BASE,a5),d0	| 00EE28
 	or.b	(bStateP2-A5_BASE,a5),d0	| 00EE2C
@@ -4261,7 +4447,7 @@ Ending_03_Update:
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00EE38
 loc_00EE3E:
 	rts	| 00EE3E
-| Ending_04_Setup [C] ending step $04 of table $00EAF8
+| Ending_04_Setup [C] bad ending step $04 of table $00EAF8
 Ending_04_Setup:
 	clr.w	(bScene1A-A5_BASE,a5)	| 00EE40
 	tst.b	(bScene1F-A5_BASE,a5)	| 00EE44
@@ -4275,11 +4461,11 @@ Ending_04_Setup:
 	move.w	#0x21,(bScene1A-A5_BASE,a5)	| 00EE70
 loc_00EE76:
 	rts	| 00EE76
-| Ending_04_Update [C] ending step $04 of table $00EB36
+| Ending_04_Update [C] bad ending step $04 of table $00EB36
 Ending_04_Update:
 	jsr	(Ending_06_Update,pc)	| 00EE78
 	rts	| 00EE7C
-| Ending_05_Setup [C] ending step $05 of table $00EAF8
+| Ending_05_Setup [C] bad ending step $05 of table $00EAF8
 Ending_05_Setup:
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 00EE7E
 	jsr	(TextTask_Start).l	| 00EE84
@@ -4311,11 +4497,11 @@ loc_00EEC8:
 	jsr	(Sound_Request).l	| 00EF10
 	move.w	#0x2,(bScene1A-A5_BASE,a5)	| 00EF16
 	rts	| 00EF1C
-| Ending_05_Update [C] ending step $05 of table $00EB36
+| Ending_05_Update [C] bad ending step $05 of table $00EB36
 Ending_05_Update:
 	jsr	(Ending_06_Update,pc)	| 00EF1E
 	rts	| 00EF22
-| Ending_06_Setup [C] ending step $06 of table $00EAF8
+| Ending_06_Setup [C] bad ending step $06 of table $00EAF8
 Ending_06_Setup:
 	move.w	#0x23,(wTextTask-A5_BASE,a5)	| 00EF24
 	jsr	(TextTask_Start).l	| 00EF2A
@@ -4326,16 +4512,16 @@ Ending_06_Setup:
 loc_00EF40:
 	move.w	d1,(bScene1A-A5_BASE,a5)	| 00EF40
 	rts	| 00EF44
-| Ending_06_Update [C] ending step $06 of table $00EB36
+| Ending_06_Update [C] bad ending step $06 of table $00EB36
 Ending_06_Update:
-	jsr	(sub_0100BA,pc)	| 00EF46
+	jsr	(Scene_Wait1A,pc)	| 00EF46
 	tst.b	d0	| 00EF4A
 	bne.w	loc_00EF5A	| 00EF4C
 	addq.b	#0x1,(bScene18-A5_BASE,a5)	| 00EF50
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00EF54
 loc_00EF5A:
 	rts	| 00EF5A
-| Ending_07_Setup [C] ending step $07 of table $00EAF8
+| Ending_07_Setup [C] bad ending step $07 of table $00EAF8
 Ending_07_Setup:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 00EF5C
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 00EF62
@@ -4347,19 +4533,19 @@ Ending_07_Setup:
 	jsr	(Sound_Request).l	| 00EF86
 	move.w	#0x21,(bScene1A-A5_BASE,a5)	| 00EF8C
 	rts	| 00EF92
-| Ending_07_Update [C] ending step $07 of table $00EB36
+| Ending_07_Update [C] bad ending step $07 of table $00EB36
 Ending_07_Update:
 	jsr	(Ending_06_Update,pc)	| 00EF94
 	rts	| 00EF98
-| Ending_08_Setup [C] ending step $08 of table $00EAF8
+| Ending_08_Setup [C] bad ending step $08 of table $00EAF8
 Ending_08_Setup:
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 00EF9A
 	jsr	(TextTask_Start).l	| 00EFA0
-	jsr	(sub_00D03E).l	| 00EFA6
+	jsr	(Story_BackgroundB).l	| 00EFA6
 	clr.b	(bScene04-A5_BASE,a5)	| 00EFAC
 	jsr	(Story_18_Setup).l	| 00EFB0
 	rts	| 00EFB6
-| Ending_08_Update [C] ending step $08 of table $00EB36
+| Ending_08_Update [C] bad ending step $08 of table $00EB36
 Ending_08_Update:
 	tst.b	(bScene04-A5_BASE,a5)	| 00EFB8
 	bne.w	loc_00EFCA	| 00EFBC
@@ -4370,19 +4556,21 @@ loc_00EFCA:
 	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00EFCE
 loc_00EFD4:
 	rts	| 00EFD4
-| Ending_09_Setup [C] ending step $09 of table $00EAF8
+| Ending_09_Setup [C] bad ending step $09 of table $00EAF8
 Ending_09_Setup:
 	jsr	(Story_19_Setup).l	| 00EFD6
 	rts	| 00EFDC
-| Ending_09_Update [C] ending step $09 of table $00EB36
+| Ending_09_Update [C] bad ending step $09 of table $00EB36
 Ending_09_Update:
 	jsr	(Story_19_Update).l	| 00EFDE
 	rts	| 00EFE4
-sub_00EFE6:
-	jsr	(sub_00EFF0,pc)	| 00EFE6
-	jsr	(sub_00F008,pc)	| 00EFEA
+| EndA_Update [C] good ending
+EndA_Update:
+	jsr	(EndA_Reset,pc)	| 00EFE6
+	jsr	(EndA_Part,pc)	| 00EFEA
 	rts	| 00EFEE
-sub_00EFF0:
+| EndA_Reset [C] good ending: first part
+EndA_Reset:
 	tst.b	(bScene0B-A5_BASE,a5)	| 00EFF0
 	beq.w	loc_00F006	| 00EFF4
 	clr.b	(bScene19-A5_BASE,a5)	| 00EFF8
@@ -4390,11 +4578,13 @@ sub_00EFF0:
 	clr.b	(bScene0B-A5_BASE,a5)	| 00F002
 loc_00F006:
 	rts	| 00F006
-sub_00F008:
-	jsr	(sub_00F012,pc)	| 00F008
-	jsr	(sub_00F04A,pc)	| 00F00C
+| EndA_Part [C] good ending: set-up and update of a part
+EndA_Part:
+	jsr	(EndA_PartSetup,pc)	| 00F008
+	jsr	(EndA_PartUpdate,pc)	| 00F00C
 	rts	| 00F010
-sub_00F012:
+| EndA_PartSetup [C] good ending: set-up of part bScene19
+EndA_PartSetup:
 	tst.b	(bScene0C-A5_BASE,a5)	| 00F012
 	beq.w	loc_00F02C	| 00F016
 	move.b	(bScene19-A5_BASE,a5),d0	| 00F01A
@@ -4413,7 +4603,8 @@ tbl_00F02E:
 	dc.l	loc_00F9A6
 	dc.l	loc_00FA38
 	dc.l	loc_00FC2A
-sub_00F04A:
+| EndA_PartUpdate [C] good ending: update of part bScene19
+EndA_PartUpdate:
 	moveq	#0x0,d0	| 00F04A
 	move.b	(bScene19-A5_BASE,a5),d0	| 00F04C
 	add.w	d0,d0	| 00F050
@@ -4434,11 +4625,12 @@ loc_00F078:
 	move.w	#0x500,d1	| 00F07C
 	move.w	#0xA00,d2	| 00F080
 	jsr	(Bg_Restart).l	| 00F084
-	jsr	(sub_00F09A,pc)	| 00F08A
-	jsr	(sub_00F148,pc)	| 00F08E
+	jsr	(EndA_VolcanoInit,pc)	| 00F08A
+	jsr	(EndA_FadeIn,pc)	| 00F08E
 	move.w	#0x41,(bScene1A-A5_BASE,a5)	| 00F092
 	rts	| 00F098
-sub_00F09A:
+| EndA_VolcanoInit [C] good ending: column of smoke of the volcano
+EndA_VolcanoInit:
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 00F09A
 	move.b	#0x2F,0x2(a0)	| 00F09E
 	move.w	#0x44,0x4(a0)	| 00F0A4

@@ -14,6 +14,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_bot.lua` | `BOT=1`: seeded random player, `P2=1` for two players |
 | `mame_watchmode.lua` | fast run: logs changes of RAM words (`WORDS`, default the screen mode) with a snapshot |
 | `merge_shots.py` | merges full-size MAME frames for the docs |
+| `dead_code.py` | `make dead-code`: code that nothing reaches |
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
 | `stage_scripts.py` | `make stage-scripts`: scripts of the scenes between the fights |
 | `enemies.py` | `make enemies`: behaviours, bosses, enemy types, placed enemies and waves ([docs/enemy_table.md](../docs/enemy_table.md)) |

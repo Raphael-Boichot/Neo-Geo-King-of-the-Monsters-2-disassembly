@@ -45,7 +45,7 @@ Mode0A_GameInit:
 	move.b	#0xFF,(bStepSetup-A5_BASE,a5)	| 001830
 	move.b	#0xFF,(bPlayersSpawn-A5_BASE,a5)	| 001836
 	clr.b	(bPlayersStarted-A5_BASE,a5)	| 00183C
-	jsr	(sub_002EE8,pc)	| 001840
+	jsr	(Game_SetupPlayers,pc)	| 001840
 	addq.w	#0x1,(wScreenMode-A5_BASE,a5)	| 001844
 	bset.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 001848
 	rts	| 00184E
@@ -162,7 +162,7 @@ loc_001974:
 	lea.l	(objPlayer1-A5_BASE,a5),a0	| 0019D2
 	move.b	d7,0x2(a0)	| 0019D6
 	move.b	#0x1,0x1(a0)	| 0019DA
-	jsr	(sub_000D18).l	| 0019E0
+	jsr	(Player_SpawnNew).l	| 0019E0
 	clr.b	0x3F(a0)	| 0019E6
 	clr.b	0x57(a0)	| 0019EA
 	clr.b	0x5E(a0)	| 0019EE
@@ -176,7 +176,7 @@ loc_001974:
 	move.b	0x1(a1,d1.w),d0	| 001A0A
 	ext.w	d0	| 001A0E
 	add.w	d0,0xE(a0)	| 001A10
-	jsr	(sub_002DF2,pc)	| 001A14
+	jsr	(Battle_StartPalettes,pc)	| 001A14
 	move.w	#0x258,(wStepVar0-A5_BASE,a5)	| 001A18
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 001A1E
 	beq.w	loc_001A30	| 001A22
@@ -230,7 +230,7 @@ loc_001ADE:
 	jsr	(TextTask_Start).l	| 001AE0
 	move.w	#0xFFFF,(wStepTimer-A5_BASE,a5)	| 001AE6
 loc_001AF0:
-	jsr	(sub_002A98,pc)	| 001AEC
+	jsr	(Battle_Update,pc)	| 001AEC
 	move.w	(wVBlankCount-A5_BASE,a5),d0	| 001AF0
 	cmp.w	(wStepVar0-A5_BASE,a5),d0	| 001AF4
 	blt.w	loc_001B34	| 001AF8
@@ -506,13 +506,13 @@ GameStep_ResultUpdate:
 	beq.w	loc_001F5C	| 001F3E
 	lea.l	(objPlayer1-A5_BASE,a5),a3	| 001F42
 	moveq	#0x42,d0	| 001F46
-	jsr	(sub_012CEA).l	| 001F48
+	jsr	(Player_ResultPose).l	| 001F48
 loc_001F5C:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 001F4E
 	beq.w	loc_001F70	| 001F52
 	lea.l	(objPlayer2-A5_BASE,a5),a3	| 001F56
 	moveq	#0x42,d0	| 001F5A
-	jsr	(sub_012CEA).l	| 001F5C
+	jsr	(Player_ResultPose).l	| 001F5C
 loc_001F70:
 	move.w	(wSubStep-A5_BASE,a5),d0	| 001F62
 	subq.w	#0x1,d0	| 001F66
@@ -626,7 +626,7 @@ loc_002106:
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 0020F8
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 0020FC
 	beq.w	loc_002116	| 002100
-	jsr	(sub_002A98,pc)	| 002104
+	jsr	(Battle_Update,pc)	| 002104
 loc_002116:
 	rts	| 002108
 loc_002118:
@@ -643,13 +643,13 @@ loc_00212C:
 	beq.w	loc_002146	| 002128
 	lea.l	(objPlayer1-A5_BASE,a5),a3	| 00212C
 	moveq	#0x42,d0	| 002130
-	jsr	(sub_012CEA).l	| 002132
+	jsr	(Player_ResultPose).l	| 002132
 loc_002146:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 002138
 	beq.w	loc_00215A	| 00213C
 	lea.l	(objPlayer2-A5_BASE,a5),a3	| 002140
 	moveq	#0x42,d0	| 002144
-	jsr	(sub_012CEA).l	| 002146
+	jsr	(Player_ResultPose).l	| 002146
 loc_00215A:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 00214C
 	beq.w	loc_00216C	| 002150
@@ -741,13 +741,13 @@ loc_0022BE:
 	beq.w	loc_0022D2	| 0022B4
 	lea.l	(objPlayer1-A5_BASE,a5),a3	| 0022B8
 	moveq	#0x42,d0	| 0022BC
-	jsr	(sub_012CEA).l	| 0022BE
+	jsr	(Player_ResultPose).l	| 0022BE
 loc_0022D2:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 0022C4
 	beq.w	loc_0022E6	| 0022C8
 	lea.l	(objPlayer2-A5_BASE,a5),a3	| 0022CC
 	moveq	#0x42,d0	| 0022D0
-	jsr	(sub_012CEA).l	| 0022D2
+	jsr	(Player_ResultPose).l	| 0022D2
 loc_0022E6:
 	move.w	(wSubStep-A5_BASE,a5),d0	| 0022D8
 	bmi.w	loc_002322	| 0022DC
@@ -948,7 +948,7 @@ loc_0025E4:
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 0025D6
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 0025DA
 	beq.w	loc_0025E8	| 0025DE
-	jsr	(sub_002A98,pc)	| 0025E2
+	jsr	(Battle_Update,pc)	| 0025E2
 loc_0025E8:
 	rts	| 0025E6
 | GameStep_ResultSetup7 [C] after battle 7 (step 26)
@@ -969,13 +969,13 @@ GameStep_ResultUpdate7:
 	beq.w	loc_002632	| 002620
 	lea.l	(objPlayer1-A5_BASE,a5),a3	| 002624
 	moveq	#0x0,d0	| 002628
-	jsr	(sub_012CEA).l	| 00262A
+	jsr	(Player_ResultPose).l	| 00262A
 loc_002632:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 002630
 	beq.w	loc_002646	| 002634
 	lea.l	(objPlayer2-A5_BASE,a5),a3	| 002638
 	moveq	#0x0,d0	| 00263C
-	jsr	(sub_012CEA).l	| 00263E
+	jsr	(Player_ResultPose).l	| 00263E
 loc_002646:
 	move.w	(wSubStep-A5_BASE,a5),d0	| 002644
 	subq.w	#0x1,d0	| 002648
@@ -1032,9 +1032,9 @@ loc_0026DA:
 	jsr	(PalFx_Stop).l	| 00271E
 	move.w	#0x4,d0	| 002724
 	moveq	#0x0,d1	| 002728
-	jsr	(sub_0027B2,pc)	| 00272A
+	jsr	(PalFx_StartList,pc)	| 00272A
 	move.w	#0x4,d0	| 00272E
-	jsr	(sub_012CF2).l	| 002732
+	jsr	(Player_PaletteFx).l	| 002732
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 002738
 	bra.w	loc_0027B0	| 00273C
 loc_002742:
@@ -1063,10 +1063,11 @@ loc_00279A:
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 00279E
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 0027A2
 	beq.w	loc_0027B0	| 0027A6
-	jsr	(sub_002A98,pc)	| 0027AA
+	jsr	(Battle_Update,pc)	| 0027AA
 loc_0027B0:
 	rts	| 0027AE
-sub_0027B2:
+| PalFx_StartList [C] starts effect d0 on each palette of list d1
+PalFx_StartList:
 	movem.l	d7/a3,-(a7)	| 0027B0
 	add.w	d1,d1	| 0027B4
 	add.w	d1,d1	| 0027B6
@@ -1241,12 +1242,13 @@ loc_002A86:
 	rts	| 002A84
 | GameStep_BattleUpdate [C] the same for the seven battles
 GameStep_BattleUpdate:
-	jsr	(sub_002B54,pc)	| 002A86
+	jsr	(Battle_IntroStep,pc)	| 002A86
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 002A8A
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 002A8E
 	beq.w	loc_002B52	| 002A92
-sub_002A98:
-	jsr	(sub_0111B6).l	| 002A96
+| Battle_Update [C] one frame of a battle: players, enemies, camera, scenery, effects, sprites, hits, waves; also the debug buttons
+Battle_Update:
+	jsr	(Players_Update).l	| 002A96
 	jsr	(Enemy_PoolUpdate).l	| 002A9C
 	jsr	(Camera_Update).l	| 002AA2
 	jsr	(Scenery_Update).l	| 002AA8
@@ -1289,7 +1291,8 @@ loc_002B3A:
 	jsr	(Step_Next,pc)	| 002B4C
 loc_002B52:
 	rts	| 002B50
-sub_002B54:
+| Battle_IntroStep [C] scene before a battle: step wSubStep of the background
+Battle_IntroStep:
 	movem.l	d0/a3,-(a7)	| 002B52
 	moveq	#0x7,d0	| 002B56
 	and.w	(wBackground-A5_BASE,a5),d0	| 002B58
@@ -1335,11 +1338,11 @@ tbl_002BC4:
 	dc.l	loc_002DDE
 loc_002BE8:
 	jsr	(Player_SpawnWaiting).l	| 002BE6
-	jsr	(sub_002E36,pc)	| 002BEC
+	jsr	(Battle_StartBackground,pc)	| 002BEC
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 002BF0
 	rts	| 002BF4
 loc_002BF8:
-	jsr	(sub_002DF2,pc)	| 002BF6
+	jsr	(Battle_StartPalettes,pc)	| 002BF6
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 002BFA
 	rts	| 002BFE
 loc_002C02:
@@ -1444,7 +1447,7 @@ loc_002DC4:
 	movem.l	(a7)+,d0-d1/a1	| 002DC2
 loc_002DC8:
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 002DC6
-	jsr	(sub_011EF6).l	| 002DCC
+	jsr	(StageScript_Reset).l	| 002DCC
 	jsr	(StageScript_Update).l	| 002DD2
 	addq.w	#0x1,(wSubStep-A5_BASE,a5)	| 002DD8
 loc_002DDE:
@@ -1452,7 +1455,8 @@ loc_002DDE:
 	jsr	(StageScript_Update).l	| 002DE2
 	jsr	(Stage_CountFrames).l	| 002DE8
 	rts	| 002DEE
-sub_002DF2:
+| Battle_StartPalettes [C] palette effects that a background always has
+Battle_StartPalettes:
 	movem.l	d0/d7/a3,-(a7)	| 002DF0
 	moveq	#0x7,d0	| 002DF4
 	and.w	(wBackground-A5_BASE,a5),d0	| 002DF6
@@ -1473,7 +1477,8 @@ loc_002E10:
 loc_002E30:
 	movem.l	(a7)+,d0/d7/a3	| 002E2E
 	rts	| 002E32
-sub_002E36:
+| Battle_StartBackground [C] background of the battle at its first place
+Battle_StartBackground:
 	movem.l	d0-d2/d7/a3,-(a7)	| 002E34
 	moveq	#0x7,d0	| 002E38
 	and.w	(wBackground-A5_BASE,a5),d0	| 002E3A
@@ -1486,6 +1491,8 @@ sub_002E36:
 	jsr	(Bg_Setup).l	| 002E52
 	movem.l	(a7)+,d0-d2/d7/a3	| 002E58
 	rts	| 002E5C
+| Text_StartFirst [C] dead code: starts fix-layer task $13 with number d0 and data a0 in a free slot
+Text_StartFirst:
 	movem.l	d7/a3,-(a7)	| 002E5E
 	lea.l	(tTextTasks-A5_BASE,a5),a3	| 002E62
 	moveq	#0xF,d7	| 002E66
@@ -1525,7 +1532,8 @@ loc_002ED8:
 	addq.w	#0x1,(wBossFrames-A5_BASE,a5)	| 002EE0
 loc_002EE6:
 	rts	| 002EE4
-sub_002EE8:
+| Game_SetupPlayers [C] monsters, battle, difficulty and credits of a new game
+Game_SetupPlayers:
 	clr.b	(bVersusMode-A5_BASE,a5)	| 002EE6
 	cmpi.w	#0x2,(bScene02-A5_BASE,a5)	| 002EEA
 	bne.w	loc_002EFC	| 002EF0
@@ -1609,10 +1617,10 @@ Credits_DrawAES:
 	lea.l	(bCreditsP1).l,a1	| 003026
 	move.w	#0x9F00,d1	| 00302C
 	move.w	#0x707C,-0x2(a0)	| 003030
-	bsr.w	sub_003092	| 003036
+	bsr.w	Credits_DrawOne	| 003036
 	addq.w	#0x1,a1	| 00303A
 	move.w	#0x73BC,-0x2(a0)	| 00303C
-	bra.w	sub_003092	| 003042
+	bra.w	Credits_DrawOne	| 003042
 loc_003048:
 	tst.b	(bSetCreditDisplay).l	| 003046
 	bne.w	loc_0030C4	| 00304C
@@ -1627,11 +1635,12 @@ loc_003072:
 	move.w	#0x707C,-0x2(a0)	| 003074
 	cmpi.b	#0x1,(bCountry).l	| 00307A
 	bne.b	loc_00308C	| 003082
-	bsr.w	sub_003092	| 003084
+	bsr.w	Credits_DrawOne	| 003084
 	addq.w	#0x1,a1	| 003088
 loc_00308C:
 	move.w	#0x73BC,-0x2(a0)	| 00308A
-sub_003092:
+| Credits_DrawOne [C] draws CREDIT and two digits
+Credits_DrawOne:
 	lea.l	(dat_0030C6,pc),a2	| 003090
 	move.b	(a1),d0	| 003094
 	cmpi.b	#0x2,d0	| 003096
@@ -1646,10 +1655,11 @@ loc_0030A2:
 	move.b	d0,d2	| 0030AA
 	lsr.b	#0x4,d2	| 0030AC
 	move.b	d2,d1	| 0030AE
-	bsr.w	sub_0030BC	| 0030B0
+	bsr.w	Credits_DrawDigit	| 0030B0
 	andi.b	#0xF,d0	| 0030B4
 	move.b	d0,d1	| 0030B8
-sub_0030BC:
+| Credits_DrawDigit [C] draws digit d1
+Credits_DrawDigit:
 	addi.b	#0x17,d1	| 0030BA
 	move.w	d1,(0.w,a0)	| 0030BE
 loc_0030C4:
@@ -1670,10 +1680,10 @@ loc_0030E8:
 	lea.l	(dat_040B24).l,a3	| 0030F2
 	move.l	#0x715A5000,d1	| 0030F8
 	move.w	#0x13,d7	| 0030FE
-	jsr	(sub_0031B8,pc)	| 003102
+	jsr	(Tool1_DrawText,pc)	| 003102
 	move.l	#0x715B5000,d1	| 003106
 	move.w	#0x13,d7	| 00310C
-	jsr	(sub_0031B8,pc)	| 003110
+	jsr	(Tool1_DrawText,pc)	| 003110
 loc_003116:
 	move.w	(wPadRepeatP1-A5_BASE,a5),d0	| 003114
 	andi.w	#0xF,d0	| 003118
@@ -1709,7 +1719,7 @@ loc_00317C:
 	adda.w	d1,a3	| 003186
 	move.l	#0x72DB5000,d1	| 003188
 	moveq	#0x7,d7	| 00318E
-	jsr	(sub_0031B8,pc)	| 003190
+	jsr	(Tool1_DrawText,pc)	| 003190
 loc_003196:
 	btst.b	#0x4,(bPadChangeP1-A5_BASE,a5)	| 003194
 	beq.w	loc_0031B6	| 00319A
@@ -1719,28 +1729,30 @@ loc_003196:
 	jsr	(Sound_Request).l	| 0031AE
 loc_0031B6:
 	rts	| 0031B4
-sub_0031B8:
+| Tool1_DrawText [C] sound test: draws the bytes of a3
+Tool1_DrawText:
 	move.b	(a3)+,d1	| 0031B6
 	move.l	d1,-0x2(a6)	| 0031B8
 	addi.l	#0x200000,d1	| 0031BC
-	dbra	d7,sub_0031B8	| 0031C2
+	dbra	d7,Tool1_DrawText	| 0031C2
 	rts	| 0031C6
 | Tool2_PaletteEditor [C] hidden palette editor (forced in MAME)
 Tool2_PaletteEditor:
 	tst.b	(bPauseState-A5_BASE,a5)	| 0031C8
 	bne.w	loc_0031DA	| 0031CC
-	jsr	(sub_00320A,pc)	| 0031D0
+	jsr	(PalEdit_Restore,pc)	| 0031D0
 	bra.w	loc_0031EA	| 0031D4
 loc_0031DA:
 	bpl.w	loc_0031E2	| 0031D8
-	jsr	(sub_00321E,pc)	| 0031DC
+	jsr	(PalEdit_Init,pc)	| 0031DC
 loc_0031E2:
-	jsr	(sub_00336E,pc)	| 0031E0
-	jsr	(sub_0033B0,pc)	| 0031E4
+	jsr	(PalEdit_ChooseField,pc)	| 0031E0
+	jsr	(PalEdit_ChangeField,pc)	| 0031E4
 loc_0031EA:
 	rts	| 0031E8
-sub_0031EC:
-	jsr	(sub_00334C,pc)	| 0031EA
+| PalEdit_ShowPalette [C] palette editor: copies the palette to the two rows of samples
+PalEdit_ShowPalette:
+	jsr	(PalEdit_PaletteAddress,pc)	| 0031EA
 	lea.l	(0x400042).l,a4	| 0031EE
 	moveq	#0x1,d7	| 0031F4
 loc_0031F8:
@@ -1751,7 +1763,8 @@ loc_0031FA:
 	lea.l	0x10(a4),a4	| 0031FE
 	dbra	d7,loc_0031F8	| 003202
 	rts	| 003206
-sub_00320A:
+| PalEdit_Restore [C] palette editor: puts the saved palettes back
+PalEdit_Restore:
 	lea.l	(aPalEditSaved-A5_BASE,a5),a3	| 003208
 	lea.l	(0x400000).l,a4	| 00320C
 	moveq	#0x1F,d7	| 003212
@@ -1759,19 +1772,21 @@ loc_003216:
 	move.l	(a3)+,(a4)+	| 003214
 	dbra	d7,loc_003216	| 003216
 	rts	| 00321A
-sub_00321E:
+| PalEdit_Init [C] palette editor: first screen
+PalEdit_Init:
 	clr.b	(bPalEditField-A5_BASE,a5)	| 00321C
 	clr.b	(bPalEditPalette-A5_BASE,a5)	| 003220
 	clr.b	(bPalEditColour-A5_BASE,a5)	| 003224
-	jsr	(sub_003248,pc)	| 003228
-	jsr	(sub_003268,pc)	| 00322C
+	jsr	(PalEdit_DrawTitle,pc)	| 003228
+	jsr	(PalEdit_Save,pc)	| 00322C
 	jsr	(PalEdit_ReadColour,pc)	| 003230
-	jsr	(sub_003410,pc)	| 003234
-	jsr	(sub_0031EC,pc)	| 003238
+	jsr	(PalEdit_DrawCursor,pc)	| 003234
+	jsr	(PalEdit_ShowPalette,pc)	| 003238
 	jsr	(PalEdit_DrawFields,pc)	| 00323C
-	jsr	(sub_00331C,pc)	| 003240
+	jsr	(PalEdit_DrawSamples,pc)	| 003240
 	rts	| 003244
-sub_003248:
+| PalEdit_DrawTitle [C] palette editor: draws the line of titles
+PalEdit_DrawTitle:
 	lea.l	(dat_040BAB).l,a3	| 003246
 	move.l	#0x70FD0000,d0	| 00324C
 	moveq	#0x1A,d7	| 003252
@@ -1781,7 +1796,8 @@ loc_003256:
 	addi.l	#0x200000,d0	| 00325A
 	dbra	d7,loc_003256	| 003260
 	rts	| 003264
-sub_003268:
+| PalEdit_Save [C] palette editor: saves palettes 0 to 3 and takes them for its own colours
+PalEdit_Save:
 	lea.l	(0x400000).l,a3	| 003266
 	lea.l	(aPalEditSaved-A5_BASE,a5),a4	| 00326C
 	moveq	#0x1F,d7	| 003270
@@ -1795,7 +1811,7 @@ loc_003274:
 	rts	| 003290
 | PalEdit_ReadColour [C] palette editor: splits the colour into red, green, blue
 PalEdit_ReadColour:
-	jsr	(sub_00333E,pc)	| 003292
+	jsr	(PalEdit_ColourAddress,pc)	| 003292
 	move.w	(a3),d0	| 003296
 	moveq	#0x0,d3	| 003298
 	move.w	d0,d1	| 00329A
@@ -1842,7 +1858,8 @@ loc_0032E6:
 	move.l	d0,-0x2(a6)	| 003310
 	dbra	d7,loc_0032DA	| 003314
 	rts	| 003318
-sub_00331C:
+| PalEdit_DrawSamples [C] palette editor: draws the row of 16 samples
+PalEdit_DrawSamples:
 	lea.l	(dat_040C00).l,a3	| 00331A
 	move.l	#0x717C0000,d0	| 003320
 	move.w	#0xF,d7	| 003326
@@ -1852,12 +1869,14 @@ loc_00332C:
 	addi.l	#0x200000,d0	| 003330
 	dbra	d7,loc_00332C	| 003336
 	rts	| 00333A
-sub_00333E:
+| PalEdit_ColourAddress [C] palette editor: a3 = address of the current colour
+PalEdit_ColourAddress:
 	moveq	#0x0,d2	| 00333C
 	move.b	(bPalEditColour-A5_BASE,a5),d2	| 00333E
 	add.b	d2,d2	| 003342
 	jmp	(loc_00334E).l	| 003344
-sub_00334C:
+| PalEdit_PaletteAddress [C] palette editor: a3 = address of the current palette
+PalEdit_PaletteAddress:
 	moveq	#0x0,d2	| 00334A
 loc_00334E:
 	lea.l	(0x400000).l,a3	| 00334C
@@ -1871,7 +1890,8 @@ loc_003366:
 	adda.w	d0,a3	| 003366
 	adda.w	d2,a3	| 003368
 	rts	| 00336A
-sub_00336E:
+| PalEdit_ChooseField [C] palette editor: left and right choose the field
+PalEdit_ChooseField:
 	move.w	(wPadRepeatP1-A5_BASE,a5),d0	| 00336C
 	or.w	(wPadRepeatP2-A5_BASE,a5),d0	| 003370
 	andi.b	#0xC,d0	| 003374
@@ -1893,7 +1913,8 @@ loc_0033A6:
 	jsr	(PalEdit_DrawFields,pc)	| 0033A8
 loc_0033AE:
 	rts	| 0033AC
-sub_0033B0:
+| PalEdit_ChangeField [C] palette editor: buttons change the value of the field
+PalEdit_ChangeField:
 	move.w	(wPadRepeatP1-A5_BASE,a5),d0	| 0033AE
 	or.w	(wPadRepeatP2-A5_BASE,a5),d0	| 0033B2
 	andi.b	#0xF0,d0	| 0033B6
@@ -1918,11 +1939,12 @@ loc_0033FC:
 	jsr	(PalEdit_WriteColour,pc)	| 0033FA
 	jsr	(PalEdit_DrawFields).l	| 0033FE
 loc_003406:
-	jsr	(sub_003410,pc)	| 003404
-	jsr	(sub_0031EC,pc)	| 003408
+	jsr	(PalEdit_DrawCursor,pc)	| 003404
+	jsr	(PalEdit_ShowPalette,pc)	| 003408
 loc_00340E:
 	rts	| 00340C
-sub_003410:
+| PalEdit_DrawCursor [C] palette editor: marks the current colour
+PalEdit_DrawCursor:
 	lea.l	(dat_040BC6).l,a3	| 00340E
 	move.l	#0x735B0000,d0	| 003414
 	moveq	#0x0,d1	| 00341A
@@ -1959,7 +1981,7 @@ PalEdit_WriteColour:
 	or.b	d3,d1	| 003462
 	lsr.w	#0x1,d0	| 003464
 	or.w	d0,d1	| 003466
-	jsr	(sub_00333E,pc)	| 003468
+	jsr	(PalEdit_ColourAddress,pc)	| 003468
 	move.b	(bPalEditPalette-A5_BASE,a5),d4	| 00346C
 	or.b	(bPalEditColour-A5_BASE,a5),d4	| 003470
 	beq.w	loc_00347C	| 003474
@@ -2118,50 +2140,50 @@ loc_003678:
 	jsr	(Bg_GetTerrain).l	| 00368E
 	move.w	d0,d1	| 003694
 	move.w	#0x7079,d0	| 003696
-	jsr	(sub_00378C,pc)	| 00369A
+	jsr	(Tool8_DrawHex,pc)	| 00369A
 	move.w	#0x707B,d0	| 00369E
 	moveq	#0x0,d1	| 0036A2
 	move.b	0x2(a0),d1	| 0036A4
-	jsr	(sub_00378C,pc)	| 0036A8
+	jsr	(Tool8_DrawHex,pc)	| 0036A8
 	move.w	#0x707C,d0	| 0036AC
 	move.w	0x4(a0),d1	| 0036B0
-	jsr	(sub_00378C,pc)	| 0036B4
+	jsr	(Tool8_DrawHex,pc)	| 0036B4
 	move.w	#0x711B,d0	| 0036B8
 	move.w	0x10(a0),d1	| 0036BC
-	jsr	(sub_00378C,pc)	| 0036C0
+	jsr	(Tool8_DrawHex,pc)	| 0036C0
 	move.w	#0x711C,d0	| 0036C4
 	move.w	0xC(a0),d1	| 0036C8
-	jsr	(sub_00378C,pc)	| 0036CC
+	jsr	(Tool8_DrawHex,pc)	| 0036CC
 	move.w	#0x71BB,d0	| 0036D0
 	move.w	0x16(a0),d1	| 0036D4
-	jsr	(sub_00378C,pc)	| 0036D8
+	jsr	(Tool8_DrawHex,pc)	| 0036D8
 	move.w	#0x71BC,d0	| 0036DC
 	move.w	0x6(a0),d1	| 0036E0
-	jsr	(sub_00378C,pc)	| 0036E4
+	jsr	(Tool8_DrawHex,pc)	| 0036E4
 	move.w	#0x725B,d0	| 0036E8
 	move.w	0x1C(a0),d1	| 0036EC
-	jsr	(sub_00378C,pc)	| 0036F0
+	jsr	(Tool8_DrawHex,pc)	| 0036F0
 	move.w	#0x725C,d0	| 0036F4
 	move.w	0x20(a0),d1	| 0036F8
-	jsr	(sub_00378C,pc)	| 0036FC
+	jsr	(Tool8_DrawHex,pc)	| 0036FC
 	move.w	#0x72FB,d0	| 003700
 	move.w	0x2C(a0),d1	| 003704
-	jsr	(sub_00378C,pc)	| 003708
+	jsr	(Tool8_DrawHex,pc)	| 003708
 	move.w	#0x72FC,d0	| 00370C
 	move.w	0x2E(a0),d1	| 003710
-	jsr	(sub_00378C,pc)	| 003714
+	jsr	(Tool8_DrawHex,pc)	| 003714
 	move.w	#0x739B,d0	| 003718
 	move.w	0x30(a0),d1	| 00371C
-	jsr	(sub_00378C,pc)	| 003720
+	jsr	(Tool8_DrawHex,pc)	| 003720
 	move.w	#0x739C,d0	| 003724
 	move.w	0x32(a0),d1	| 003728
-	jsr	(sub_00378C,pc)	| 00372C
+	jsr	(Tool8_DrawHex,pc)	| 00372C
 	move.w	#0x743B,d0	| 003730
 	move.w	0x28(a0),d1	| 003734
-	jsr	(sub_00378C,pc)	| 003738
+	jsr	(Tool8_DrawHex,pc)	| 003738
 	move.w	#0x743C,d0	| 00373C
 	move.w	0x2A(a0),d1	| 003740
-	jsr	(sub_00378C,pc)	| 003744
+	jsr	(Tool8_DrawHex,pc)	| 003744
 loc_00374A:
 	rts	| 003748
 | row [C]: x, y per direction of the stick (low bytes read as bytes on the way back)
@@ -2174,7 +2196,8 @@ dat_00374C:
 	dc.w	0x0001,0xFFFF,0x0000,0x0000
 	dc.w	0x0000,0x0000,0x0000,0x0000
 	dc.w	0x0000,0x0000,0x0000,0x0000
-sub_00378C:
+| Tool8_DrawHex [C] sprite viewer: draws d1 with 4 hexadecimal digits
+Tool8_DrawHex:
 	swap	d0	| 00378A
 	move.w	#0x1000,d0	| 00378C
 	moveq	#0x3,d7	| 003790
@@ -2315,7 +2338,7 @@ loc_003958:
 	movea.l	(a7)+,a0	| 003964
 	move.w	0x1C(a0),d0	| 003966
 	move.w	0x20(a0),d1	| 00396A
-	jsr	(sub_003C3C).l	| 00396E
+	jsr	(Tool7_ShowTerrain).l	| 00396E
 	move.w	#0x707B,d0	| 003974
 	move.w	0x4(a0),d1	| 003978
 	jsr	(Fix_PrintHex,pc)	| 00397C

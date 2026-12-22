@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: builds-source builds-check relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery stage-scripts enemies unused-tiles unused-pictures unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
+.PHONY: builds-source builds-check relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery stage-scripts dead-code enemies unused-tiles unused-pictures unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -125,6 +125,10 @@ rom-map: build/p1.bin
 
 scenery: build/p1.bin
 	$(PY) tools/scenery.py $< docs/scenery_table.md
+
+# code that nothing reaches
+dead-code: build/prom.mame
+	$(PY) tools/dead_code.py $< docs/dead_code.md
 
 stage-scripts: build/p1.bin
 	$(PY) tools/stage_scripts.py $< docs/stage_scripts.md

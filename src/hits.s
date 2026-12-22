@@ -637,7 +637,7 @@ loc_007BEA:
 	beq.w	loc_007C00	| 007BEE
 	cmpi.b	#0x64,0x2(a2)	| 007BF2
 	beq.w	loc_007C00	| 007BF8
-	jsr	(sub_007C14,pc)	| 007BFC
+	jsr	(Scenery_BlockOne,pc)	| 007BFC
 loc_007C00:
 	lea.l	0x80(a2),a2	| 007C00
 	dbra	d7,loc_007BEA	| 007C04
@@ -647,7 +647,8 @@ loc_007C0C:
 loc_007C0E:
 	movem.l	(a7)+,d0/d2-d7/a1-a3	| 007C0E
 	rts	| 007C12
-sub_007C14:
+| Scenery_BlockOne [C] directions that scenery sprite a2 closes for object a0
+Scenery_BlockOne:
 	tst.b	0x4B(a2)	| 007C14
 	bmi.w	loc_007C90	| 007C18
 	tst.b	0x4C(a2)	| 007C1C
@@ -662,14 +663,14 @@ sub_007C14:
 	ble.w	loc_007C48	| 007C40
 	add.w	0x12(a0),d0	| 007C44
 loc_007C48:
-	jsr	(sub_007D14,pc)	| 007C48
+	jsr	(Scenery_OverlapY,pc)	| 007C48
 	tst.w	d5	| 007C4C
 	beq.w	loc_007C90	| 007C4E
 	move.w	d5,d6	| 007C52
 	move.l	0xA(a0),d0	| 007C54
 	add.l	0x16(a0),d0	| 007C58
 	swap	d0	| 007C5C
-	jsr	(sub_007C92,pc)	| 007C5E
+	jsr	(Scenery_OverlapX,pc)	| 007C5E
 	tst.w	d5	| 007C62
 	beq.w	loc_007C90	| 007C64
 	or.w	d5,d6	| 007C68
@@ -678,18 +679,19 @@ loc_007C48:
 	moveq	#0x0,d0	| 007C72
 loc_007C74:
 	add.w	0xE(a0),d0	| 007C74
-	jsr	(sub_007D14,pc)	| 007C78
+	jsr	(Scenery_OverlapY,pc)	| 007C78
 	not.w	d5	| 007C7C
 	and.w	d5,d6	| 007C7E
 	move.w	0xA(a0),d0	| 007C80
-	jsr	(sub_007C92,pc)	| 007C84
+	jsr	(Scenery_OverlapX,pc)	| 007C84
 	not.w	d5	| 007C88
 	and.w	d5,d6	| 007C8A
 	not.w	d6	| 007C8C
 	and.w	d6,d1	| 007C8E
 loc_007C90:
 	rts	| 007C90
-sub_007C92:
+| Scenery_OverlapX [C] d5 = 4 or 8 when the boxes meet on the left or right
+Scenery_OverlapX:
 	moveq	#0x0,d5	| 007C92
 	move.w	0x1C(a2),d2	| 007C94
 	sub.w	d0,d2	| 007C98
@@ -738,7 +740,8 @@ loc_007D06:
 	move.w	#0x8,d5	| 007D0E
 loc_007D12:
 	rts	| 007D12
-sub_007D14:
+| Scenery_OverlapY [C] d5 = 1 or 2 when the boxes meet above or below
+Scenery_OverlapY:
 	moveq	#0x0,d5	| 007D14
 	move.w	0x24(a2),d2	| 007D16
 	bpl.w	loc_007D20	| 007D1A
@@ -782,7 +785,7 @@ Hit_ChooseReaction:
 	bclr.b	#0x7,0x4B(a1)	| 007D90
 	bclr.b	#0x1,0x4C(a1)	| 007D96
 	exg	a0,a4	| 007D9C
-	jsr	(sub_012AB8).l	| 007D9E
+	jsr	(Player_ChooseTarget).l	| 007D9E
 	exg	a0,a4	| 007DA4
 	bra.w	loc_007F8C	| 007DA6
 loc_007DAA:

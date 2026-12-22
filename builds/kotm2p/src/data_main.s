@@ -1002,19 +1002,19 @@ dat_04198C:
 	dc.l	tbl_041AA4
 	dc.l	tbl_041AC0
 tbl_0419A8:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_01079C
 	dc.l	loc_0107D8
 	dc.l	loc_010730
 	dc.l	loc_01078E
 tbl_0419BC:
 	dc.l	loc_010778
-	dc.l	sub_0107C2
-	dc.l	sub_0107EA
+	dc.l	Staff_ActWait
+	dc.l	Staff_ActWaitAnim
 	dc.l	loc_010778
 	dc.l	loc_010790
 tbl_0419D0:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_010806
 	dc.l	loc_010852
 	dc.l	loc_0108C2
@@ -1022,13 +1022,13 @@ tbl_0419D0:
 	dc.l	loc_01078E
 tbl_0419E8:
 	dc.l	loc_010778
-	dc.l	sub_010826
+	dc.l	Staff_ActWaitAnims
 	dc.l	loc_010888
 	dc.l	loc_0108E6
 	dc.l	loc_010778
 	dc.l	loc_010790
 tbl_041A00:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_0108EC
 	dc.l	loc_010904
 	dc.l	loc_01091C
@@ -1042,7 +1042,7 @@ tbl_041A18:
 	dc.l	loc_010778
 	dc.l	loc_010790
 tbl_041A30:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_0109B2
 	dc.l	loc_0109CA
 	dc.l	loc_010AC8
@@ -1056,7 +1056,7 @@ tbl_041A48:
 	dc.l	loc_010778
 	dc.l	loc_010790
 tbl_041A60:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_010AFC
 	dc.l	loc_010B4C
 	dc.l	loc_010B98
@@ -1070,7 +1070,7 @@ tbl_041A78:
 	dc.l	loc_010778
 	dc.l	loc_010790
 tbl_041A90:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_010BB6
 	dc.l	loc_010C64
 	dc.l	loc_010730
@@ -1082,7 +1082,7 @@ tbl_041AA4:
 	dc.l	loc_010778
 	dc.l	loc_010790
 tbl_041AB8:
-	dc.l	sub_01070C
+	dc.l	Staff_ActTime
 	dc.l	loc_01078E
 tbl_041AC0:
 	dc.l	loc_010778

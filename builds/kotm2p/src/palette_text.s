@@ -149,13 +149,13 @@ PalFx_02_Update:
 PalFx_03_Update:
 	tst.b	0x2(a2)	| 008720
 	bne.b	loc_0087F6	| 008724
-	jsr	(sub_008846,pc)	| 008726
-	jsr	(sub_008888,pc)	| 00872A
+	jsr	(PalFade_Init,pc)	| 008726
+	jsr	(PalFade_Split,pc)	| 00872A
 loc_0087F6:
 	move.b	0x4(a2),d0	| 00872E
 	and.b	0x7(a2),d0	| 008732
 	bne.b	loc_00883E	| 008736
-	jsr	(sub_0088EC,pc)	| 008738
+	jsr	(PalFade_Apply,pc)	| 008738
 	subq.b	#0x1,0x6(a2)	| 00873C
 	bne.b	loc_008836	| 008740
 	tst.b	0x5(a2)	| 008742
@@ -175,7 +175,8 @@ loc_008836:
 loc_00883E:
 	addi.b	#0x1,0x4(a2)	| 008776
 	rts	| 00877C
-sub_008846:
+| PalFade_Init [C] first step and level of a fade (types 3 to 6)
+PalFade_Init:
 	clr.b	0x4(a2)	| 00877E
 	move.b	#0x20,0x6(a2)	| 008782
 	lea.l	(dat_0410AE).l,a0	| 008788
@@ -192,7 +193,8 @@ loc_00886C:
 	add.w	d0,d0	| 0087B6
 	move.w	(a0,d0.w),0x2(a2)	| 0087B8
 	rts	| 0087BE
-sub_008888:
+| PalFade_Split [C] splits a palette in red, green and blue bytes
+PalFade_Split:
 	lea.l	(PaletteSetTable).l,a0	| 0087C0
 	move.w	(wPaletteSet-A5_BASE,a5),d0	| 0087C6
 	ror.w	#0x7,d0	| 0087CA
@@ -229,7 +231,8 @@ loc_0088B0:
 	dbra	d6,loc_0088B0	| 00881A
 	lea.l	-0x10(a4),a4	| 00881E
 	rts	| 008822
-sub_0088EC:
+| PalFade_Apply [C] colours of the palette at the current level: towards black (types 3, 4) or white (5, 6)
+PalFade_Apply:
 	moveq	#0x0,d3	| 008824
 	moveq	#0x0,d1	| 008826
 	move.b	0x3(a2),d1	| 008828
@@ -655,7 +658,7 @@ loc_008DC8:
 loc_008DDC:
 	tst.w	d1	| 008D14
 	bne.w	loc_008DE6	| 008D16
-	bsr.w	sub_008E8C	| 008D1A
+	bsr.w	Text_ClearRows	| 008D1A
 loc_008DE6:
 	tst.b	0x10(a0)	| 008D1E
 	beq.w	loc_008E26	| 008D22
@@ -713,7 +716,8 @@ loc_008E6E:
 	tst.b	0xD(a0)	| 008DB8
 	beq.w	loc_008EBE	| 008DBC
 	bra.w	loc_008DA2	| 008DC0
-sub_008E8C:
+| Text_ClearRows [C] empties the text buffer aTextRows
+Text_ClearRows:
 	move.w	#0x3,d7	| 008DC4
 	move.l	#0xFF00FF,d2	| 008DC8
 	lea.l	(aTextRows-A5_BASE,a5),a2	| 008DCE
@@ -791,7 +795,7 @@ loc_008F4A:
 	jsr	(Sound_Request).l	| 008E8E
 	bra.w	loc_008DB0	| 008E94
 loc_008F60:
-	bsr.w	sub_008E8C	| 008E98
+	bsr.w	Text_ClearRows	| 008E98
 	move.w	#0xFFFF,0x6(a0)	| 008E9C
 	move.b	#0x1,0xF(a0)	| 008EA2
 	bra.w	loc_008EBE	| 008EA8
@@ -807,7 +811,7 @@ loc_008F86:
 	bpl.w	loc_008F9A	| 008EC6
 	addq.w	#0x3,0x4(a0)	| 008ECA
 loc_008F96:
-	bsr.w	sub_008E8C	| 008ECE
+	bsr.w	Text_ClearRows	| 008ECE
 loc_008F9A:
 	moveq	#0x1F,d0	| 008ED2
 	and.b	(a3)+,d0	| 008ED4
@@ -1394,7 +1398,7 @@ loc_009774:
 	moveq	#0x3,d7	| 0096C4
 loc_00978E:
 	move.w	d1,-0x2(a6)	| 0096C6
-	jsr	(sub_006B16).l	| 0096CA
+	jsr	(Vram_Fill20).l	| 0096CA
 	addq.w	#0x1,d1	| 0096D0
 	dbra	d7,loc_00978E	| 0096D2
 	bclr.b	#0x4,0x4(a0)	| 0096D6
@@ -1579,7 +1583,7 @@ loc_0099CE:
 	moveq	#0x3,d7	| 00991E
 loc_0099E8:
 	move.w	d1,-0x2(a6)	| 009920
-	jsr	(sub_006B16).l	| 009924
+	jsr	(Vram_Fill20).l	| 009924
 	addq.w	#0x1,d1	| 00992A
 	dbra	d7,loc_0099E8	| 00992C
 	bclr.b	#0x4,0x4(a0)	| 009930
@@ -1948,7 +1952,7 @@ loc_009E98:
 	move.w	#0x20,0x2(a6)	| 009DDA
 	move.w	#0x7069,-0x2(a6)	| 009DE0
 	move.w	#0xFF,d0	| 009DE6
-	jsr	(sub_006AC6).l	| 009DEA
+	jsr	(Vram_Fill40).l	| 009DEA
 	bclr.b	#0x2,0x4(a0)	| 009DF0
 loc_009EBE:
 	btst.b	#0x0,0x4(a0)	| 009DF6
@@ -2007,7 +2011,7 @@ loc_009F6A:
 	move.w	#0x20,0x2(a6)	| 009EAC
 	move.w	#0x706A,-0x2(a6)	| 009EB2
 	move.w	#0xFF,d0	| 009EB8
-	jsr	(sub_006AC6).l	| 009EBC
+	jsr	(Vram_Fill40).l	| 009EBC
 	bclr.b	#0x3,0x4(a0)	| 009EC2
 loc_009F90:
 	btst.b	#0x1,0x4(a0)	| 009EC8
@@ -2146,7 +2150,7 @@ loc_00A160:
 	moveq	#0x0,d4	| 00A0A2
 	moveq	#0x1E,d3	| 00A0A4
 	moveq	#0x58,d2	| 00A0A6
-	jsr	(sub_031178).l	| 00A0A8
+	jsr	(Enemy_SpawnAt).l	| 00A0A8
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00A0AE
 	beq.w	loc_00A18A	| 00A0B2
 	move.w	#0x5D,(wTextTask-A5_BASE,a5)	| 00A0B6
@@ -2663,7 +2667,7 @@ TextDraw_0E:
 	move.w	#0x7064,d0	| 00A798
 	moveq	#0xD,d6	| 00A79C
 	moveq	#0x1,d7	| 00A79E
-	jsr	(sub_00A900,pc)	| 00A7A0
+	jsr	(Text_DrawBlock,pc)	| 00A7A0
 	bclr.b	#0x3,0x4(a0)	| 00A7A4
 loc_00A89C:
 	btst.b	#0x2,0x4(a0)	| 00A7AA
@@ -2672,7 +2676,7 @@ loc_00A89C:
 	move.w	#0x7066,d0	| 00A7BA
 	moveq	#0xD,d6	| 00A7BE
 	moveq	#0x1,d7	| 00A7C0
-	jsr	(sub_00A900,pc)	| 00A7C2
+	jsr	(Text_DrawBlock,pc)	| 00A7C2
 	bclr.b	#0x2,0x4(a0)	| 00A7C6
 loc_00A8BE:
 	btst.b	#0x1,0x4(a0)	| 00A7CC
@@ -2681,7 +2685,7 @@ loc_00A8BE:
 	move.w	#0x7066,d0	| 00A7DC
 	moveq	#0xD,d6	| 00A7E0
 	moveq	#0x1,d7	| 00A7E2
-	jsr	(sub_00A900,pc)	| 00A7E4
+	jsr	(Text_DrawBlock,pc)	| 00A7E4
 	bclr.b	#0x1,0x4(a0)	| 00A7E8
 loc_00A8E0:
 	btst.b	#0x0,0x4(a0)	| 00A7EE
@@ -2689,11 +2693,12 @@ loc_00A8E0:
 	moveq	#0x1A,d1	| 00A7F8
 	add.b	0x6(a0),d1	| 00A7FA
 	move.w	#0x7184,d0	| 00A7FE
-	jsr	(sub_00AE3E,pc)	| 00A802
+	jsr	(Text_DrawBigLetter,pc)	| 00A802
 	bclr.b	#0x0,0x4(a0)	| 00A806
 loc_00A8FE:
 	rts	| 00A80C
-sub_00A900:
+| Text_DrawBlock [C] writes a block of d6 x d7 tiles, on the side of player 1 or 2
+Text_DrawBlock:
 	cmpi.b	#0x1,0x5(a0)	| 00A80E
 	beq.w	loc_00A90E	| 00A814
 	addi.w	#0x280,d0	| 00A818
@@ -2724,7 +2729,7 @@ loc_00A956:
 	move.l	(lScoreP2-A5_BASE,a5),(lNewRankScore-A5_BASE,a5)	| 00A864
 	move.l	#0xC2D5D4C1,(lNewRankName-A5_BASE,a5)	| 00A86A
 loc_00A964:
-	jsr	(sub_00ACD2,pc)	| 00A872
+	jsr	(Ranking_Insert,pc)	| 00A872
 	cmpi.b	#0xA,d0	| 00A876
 	bhi.w	loc_00AC3E	| 00A87A
 	clr.b	0xA(a0)	| 00A87E
@@ -2909,7 +2914,8 @@ loc_00ACC6:
 	clr.b	(bStateP2-A5_BASE,a5)	| 00AB40
 loc_00ACD0:
 	rts	| 00AB44
-sub_00ACD2:
+| Ranking_Insert [C] moves the last score up to its place in the ranking
+Ranking_Insert:
 	movem.l	d1-d2/d7/a0,-(a7)	| 00AB46
 	lea.l	(tRankingLast-A5_BASE,a5),a0	| 00AB4A
 	moveq	#0xB,d0	| 00AB4E
@@ -2945,38 +2951,38 @@ TextDraw_0F:
 	move.w	#0x7064,d0	| 00ABCA
 	moveq	#0xD,d6	| 00ABCE
 	moveq	#0x3,d7	| 00ABD0
-	jsr	(sub_00A900,pc)	| 00ABD2
+	jsr	(Text_DrawBlock,pc)	| 00ABD2
 	move.w	#0x70E5,d0	| 00ABD6
 	move.b	0xD(a0),d1	| 00ABDA
-	jsr	(sub_00AE7C).l	| 00ABDE
+	jsr	(Text_DrawNumber).l	| 00ABDE
 	bclr.b	#0x7,0x4(a0)	| 00ABE4
 loc_00AD76:
 	btst.b	#0x6,0x4(a0)	| 00ABEA
 	beq.w	loc_00AD90	| 00ABF0
 	moveq	#0x2E,d1	| 00ABF4
 	move.w	#0x71C5,d0	| 00ABF6
-	jsr	(sub_00AE3E,pc)	| 00ABFA
+	jsr	(Text_DrawBigLetter,pc)	| 00ABFA
 	bclr.b	#0x6,0x4(a0)	| 00ABFE
 loc_00AD90:
 	btst.b	#0x5,0x4(a0)	| 00AC04
 	beq.w	loc_00ADAA	| 00AC0A
 	moveq	#0x2E,d1	| 00AC0E
 	move.w	#0x7185,d0	| 00AC10
-	jsr	(sub_00AE3E,pc)	| 00AC14
+	jsr	(Text_DrawBigLetter,pc)	| 00AC14
 	bclr.b	#0x5,0x4(a0)	| 00AC18
 loc_00ADAA:
 	btst.b	#0x4,0x4(a0)	| 00AC1E
 	beq.w	loc_00ADC4	| 00AC24
 	moveq	#0x2E,d1	| 00AC28
 	move.w	#0x7145,d0	| 00AC2A
-	jsr	(sub_00AE3E,pc)	| 00AC2E
+	jsr	(Text_DrawBigLetter,pc)	| 00AC2E
 	bclr.b	#0x4,0x4(a0)	| 00AC32
 loc_00ADC4:
 	btst.b	#0x3,0x4(a0)	| 00AC38
 	beq.w	loc_00ADE2	| 00AC3E
 	move.w	#0x70E7,d0	| 00AC42
 	move.b	0x6(a0),d1	| 00AC46
-	jsr	(sub_00AE7C).l	| 00AC4A
+	jsr	(Text_DrawNumber).l	| 00AC4A
 	bclr.b	#0x3,0x4(a0)	| 00AC50
 loc_00ADE2:
 	btst.b	#0x2,0x4(a0)	| 00AC56
@@ -2984,7 +2990,7 @@ loc_00ADE2:
 	moveq	#0x0,d1	| 00AC60
 	move.b	0xC(a0),d1	| 00AC62
 	move.w	#0x71C5,d0	| 00AC66
-	jsr	(sub_00AE3E,pc)	| 00AC6A
+	jsr	(Text_DrawBigLetter,pc)	| 00AC6A
 	bclr.b	#0x2,0x4(a0)	| 00AC6E
 loc_00AE00:
 	btst.b	#0x1,0x4(a0)	| 00AC74
@@ -2992,7 +2998,7 @@ loc_00AE00:
 	moveq	#0x0,d1	| 00AC7E
 	move.b	0xB(a0),d1	| 00AC80
 	move.w	#0x7185,d0	| 00AC84
-	jsr	(sub_00AE3E,pc)	| 00AC88
+	jsr	(Text_DrawBigLetter,pc)	| 00AC88
 	bclr.b	#0x1,0x4(a0)	| 00AC8C
 loc_00AE1E:
 	btst.b	#0x0,0x4(a0)	| 00AC92
@@ -3000,11 +3006,12 @@ loc_00AE1E:
 	moveq	#0x0,d1	| 00AC9C
 	move.b	0xA(a0),d1	| 00AC9E
 	move.w	#0x7145,d0	| 00ACA2
-	jsr	(sub_00AE3E,pc)	| 00ACA6
+	jsr	(Text_DrawBigLetter,pc)	| 00ACA6
 	bclr.b	#0x0,0x4(a0)	| 00ACAA
 loc_00AE3C:
 	rts	| 00ACB0
-sub_00AE3E:
+| Text_DrawBigLetter [C] initials entry: draws letter d1, two tiles high
+Text_DrawBigLetter:
 	cmpi.b	#0x1,0x5(a0)	| 00ACB2
 	beq.w	loc_00AE4C	| 00ACB8
 	addi.w	#0x280,d0	| 00ACBC
@@ -3025,7 +3032,8 @@ loc_00AE64:
 	addq.w	#0x1,d0	| 00ACE8
 	dbra	d7,loc_00AE64	| 00ACEA
 	rts	| 00ACEE
-sub_00AE7C:
+| Text_DrawNumber [C] draws d1 with two decimal digits
+Text_DrawNumber:
 	cmpi.b	#0x1,0x5(a0)	| 00ACF0
 	beq.w	loc_00AE8A	| 00ACF6
 	addi.w	#0x280,d0	| 00ACFA

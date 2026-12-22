@@ -110,7 +110,7 @@ def code_numbers(rom):
             m = re.search(r'(?:moveq|move\.[bw])\t#0x([0-9A-F]+),d2\b', line)
             if m:
                 d2 = int(m.group(1), 16)
-            if 'jsr\t(sub_031178)' in line and d2 is not None:
+            if 'jsr\t(Enemy_SpawnAt)' in line and d2 is not None:
                 out[d2].add(routine)
             m = re.search(r'#0x([0-9A-F]+),0x52\(a[0-3]\)', line)
             if m and not re.search(r'cmpi', line):

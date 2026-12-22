@@ -350,7 +350,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  loc_028574:
 --- src/engine.s
 +++ builds/kotm2p/src/engine.s
-@@ -679,11 +679,4 @@
+@@ -682,11 +682,4 @@
  	cmpi.b	#0x1,(bBossCount-A5_BASE,a5)
  	bne.w	loc_004312
 -	cmpi.w	#0x6,(wBackground-A5_BASE,a5)
@@ -361,8 +361,8 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	beq.w	loc_004312
 -loc_0042B0:
  	clr.b	(bFinalBoss-A5_BASE,a5)
- 	jsr	(sub_005FF0).l
-@@ -695,7 +688,15 @@
+ 	jsr	(Boss_StartFight).l
+@@ -698,7 +691,15 @@
  	bne.w	loc_0042DE
  	cmpi.b	#0x9,0x2(a1)
 -	beq.w	loc_004312
@@ -444,7 +444,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	move.b	(objPlayer1-A5_BASE,a5),d0
 -	or.b	(objPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_002116
- 	jsr	(sub_002A98,pc)
+ 	jsr	(Battle_Update,pc)
  loc_002116:
 @@ -1049,7 +1018,4 @@
  loc_00279A:
@@ -452,38 +452,38 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	move.b	(objPlayer1-A5_BASE,a5),d0
 -	or.b	(objPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_0027B0
- 	jsr	(sub_002A98,pc)
+ 	jsr	(Battle_Update,pc)
  loc_0027B0:
 --- src/items_bosses.s
 +++ builds/kotm2p/src/items_bosses.s
 @@ -348,5 +348,4 @@
  	moveq	#0x0,d1
- 	jsr	(sub_02B546).l
--	jsr	(sub_0305F4).l
+ 	jsr	(Three_FromPart).l
+-	jsr	(Three_Animate).l
  	moveq	#0x1,d1
- 	jsr	(sub_02B56A).l
+ 	jsr	(Three_PlaceShadow).l
 @@ -368,5 +367,4 @@
  	moveq	#0x2,d1
- 	jsr	(sub_02B546).l
--	jsr	(sub_0305F4).l
+ 	jsr	(Three_FromPart).l
+-	jsr	(Three_Animate).l
  	moveq	#0x3,d1
- 	jsr	(sub_02B56A).l
+ 	jsr	(Three_PlaceShadow).l
 @@ -388,5 +386,4 @@
  	moveq	#0x4,d1
- 	jsr	(sub_02B546).l
--	jsr	(sub_0305F4).l
+ 	jsr	(Three_FromPart).l
+-	jsr	(Three_Animate).l
  	moveq	#0x5,d1
- 	jsr	(sub_02B56A).l
+ 	jsr	(Three_PlaceShadow).l
 @@ -408,5 +405,4 @@
  	moveq	#0x6,d1
- 	jsr	(sub_02B546).l
--	jsr	(sub_0305F4).l
+ 	jsr	(Three_FromPart).l
+-	jsr	(Three_Animate).l
  	moveq	#0x7,d1
- 	jsr	(sub_02B56A).l
+ 	jsr	(Three_PlaceShadow).l
 @@ -417,19 +413,4 @@
  loc_0305F2:
  	rts
--sub_0305F4:
+-Three_Animate:
 -	tst.b	0x7F(a0)
 -	bne.w	loc_03060A
 -	cmpi.w	#0xFF00,0x7C(a0)
@@ -498,16 +498,16 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	move.b	#0xFF,0x4D(a1)
 -loc_030622:
 -	rts
- sub_030624:
+ Three_MovePart:
  	moveq	#0x2,d0
-@@ -5006,5 +4987,5 @@
+@@ -5008,5 +4989,5 @@
  	clr.l	0x74(a0)
  	clr.w	0x78(a0)
 -	move.w	#0x2,0x7A(a0)
 +	move.w	#0x5,0x7A(a0)
  	move.w	#0x10,0x7C(a0)
  	move.w	#0x20,0x7E(a0)
-@@ -5332,10 +5313,7 @@
+@@ -5334,10 +5315,7 @@
  loc_035218:
  	clr.b	0x7F(a0)
 -	cmpi.w	#0xFF00,0x7C(a0)
@@ -517,24 +517,24 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	bcc.w	loc_035236
 -	move.w	#0xFF00,0x7C(a0)
 -loc_035236:
- 	jsr	(sub_0304AA).l
+ 	jsr	(Three_UpdateParts).l
  	move.b	0x7B(a0),d0
-@@ -5562,7 +5540,4 @@
+@@ -5564,7 +5542,4 @@
  	beq.w	loc_03560C
  	subi.w	#0x800,0x7C(a0)
 -	bcc.w	loc_0355F2
 -	clr.w	0x7C(a0)
 -loc_0355F2:
- 	jsr	(sub_0304AA).l
+ 	jsr	(Three_UpdateParts).l
  	move.b	0x7B(a0),d0
-@@ -6655,4 +6630,6 @@
+@@ -6657,4 +6632,6 @@
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6687,12 +6664,11 @@
+@@ -6689,12 +6666,11 @@
  	tst.w	d0
  	bne.w	loc_0366F0
 -	tst.w	0x3C(a3)
@@ -542,21 +542,21 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	moveq	#0x8,d0
  	jsr	(Obj_AddEnergy).l
 -loc_0366CC:
- 	jsr	(sub_0369EE).l
+ 	jsr	(Player_IsPicking).l
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6708,4 +6684,6 @@
+@@ -6710,4 +6686,6 @@
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6721,12 +6699,11 @@
+@@ -6723,12 +6701,11 @@
  	tst.w	d0
  	bne.b	loc_0366F0
 -	tst.w	0x3C(a3)
@@ -564,14 +564,14 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	moveq	#0x18,d0
  	jsr	(Obj_AddEnergy).l
 -loc_036754:
- 	jsr	(sub_0369EE).l
+ 	jsr	(Player_IsPicking).l
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6742,12 +6719,11 @@
+@@ -6744,12 +6721,11 @@
  	tst.w	d0
  	bne.w	loc_0366F0
 -	tst.w	0x3C(a3)
@@ -579,14 +579,14 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	moveq	#0x28,d0
  	jsr	(Obj_AddEnergy).l
 -loc_0367A4:
- 	jsr	(sub_0369EE).l
+ 	jsr	(Player_IsPicking).l
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6763,12 +6739,11 @@
+@@ -6765,12 +6741,11 @@
  	tst.w	d0
  	bne.w	loc_0366F0
 -	tst.w	0x3C(a3)
@@ -594,41 +594,41 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	moveq	#0x40,d0
  	jsr	(Obj_AddEnergy).l
 -loc_0367F4:
- 	jsr	(sub_0369EE).l
+ 	jsr	(Player_IsPicking).l
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6792,4 +6767,6 @@
+@@ -6794,4 +6769,6 @@
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6826,4 +6803,6 @@
+@@ -6828,4 +6805,6 @@
  	tst.w	d0
  	bne.w	loc_036A30
 +	cmpi.w	#0x42,0x4(a3)
 +	bne.w	loc_036A30
  	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)
  	beq.w	loc_03665A
-@@ -6905,6 +6884,4 @@
+@@ -6907,6 +6886,4 @@
  	cmpi.b	#0x3C,d0
  	beq.w	loc_036A28
 -	cmpi.b	#0x42,d0
 -	bne.w	loc_036A28
  	moveq	#0x0,d0
  	bra.w	loc_036A2E
-@@ -7720,5 +7697,4 @@
+@@ -7722,5 +7699,4 @@
  	clr.l	0x24(a1)
  	clr.l	0x1E(a0)
 -	clr.l	0x3C(a1)
  	tst.w	0x7A(a0)
  	beq.w	loc_0376DE
-@@ -7726,10 +7702,7 @@
+@@ -7728,10 +7704,7 @@
  	move.w	#0x30,0x24(a1)
  	move.w	#0x30,0x1E(a0)
 -	move.w	#0x30,0x38(a1)
@@ -640,23 +640,23 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 +	clr.l	0x3C(a1)
  	move.b	#0x18,0x25(a0)
  	clr.b	0x24(a0)
-@@ -7741,5 +7714,4 @@
+@@ -7743,5 +7716,4 @@
  loc_037702:
  	jsr	(Obj_SetVelocity).l
 -	move.w	#0x78,0x7E(a0)
  	tst.w	0x7A(a0)
  	beq.w	loc_03774A
-@@ -7748,9 +7720,4 @@
+@@ -7750,9 +7722,4 @@
  	bne.w	loc_037744
  	move.w	#0x7E,0x4(a1)
 -	move.w	0x7A(a0),d0
--	lea.l	(loc_0380F4).l,a4
+-	lea.l	(Behaviour69_Angles).l,a4
 -	move.b	(a4,d0.w),d0
 -	move.b	d0,0x24(a0)
 -	jsr	(Obj_SetVelocity).l
  	bra.w	loc_03774A
  loc_037744:
-@@ -7763,67 +7730,10 @@
+@@ -7765,67 +7732,10 @@
  	tst.w	d0
  	bne.w	loc_037858
 -	tst.w	0x7E(a0)
@@ -673,7 +673,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	beq.w	loc_03779A
 -	tst.w	0x7E(a0)
 -	beq.w	loc_03779A
--	jsr	(sub_0377B2).l
+-	jsr	(Behaviour69_Bounce).l
 -	bra.w	loc_0377A0
 -loc_03779A:
  	jsr	(Obj_Move).l
@@ -682,7 +682,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	beq.w	loc_037858
  	jsr	(Enemy_MoveSprite1).l
  	bra.w	loc_037858
--sub_0377B2:
+-Behaviour69_Bounce:
 -	jsr	(Obj_GetSpriteOrDie).l
 -	btst.b	#0x0,0x71(a0)
 -	bne.w	loc_037808
@@ -724,24 +724,21 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -loc_037852:
  	jsr	(Obj_Delete).l
  loc_037858:
-@@ -8383,9 +8293,4 @@
+@@ -8385,6 +8295,4 @@
  	move.b	#0xFF,0x51(a0)
  	rts
--loc_0380F4:
--	or.l	d0,d0
--	moveq	#0x60,d0
--	addq.w	#0x8,d0
--	or.l	d0,d0
+-Behaviour69_Angles:
+-	dc.b	0x80,0x80,0x70,0x60,0x50,0x40,0x80,0x80
  Boss_70_Init:
  	jsr	(Boss_MoveSprites).l
-@@ -11191,6 +11096,4 @@
+@@ -11190,6 +11098,4 @@
  	lea.l	(BossPartDepths,pc),a2
  loc_03AAB6:
 -	tst.b	0x30(a0)
 -	bmi.w	loc_03AADC
  	moveq	#0x2,d0
  	moveq	#0x0,d1
-@@ -11200,5 +11103,4 @@
+@@ -11199,5 +11105,4 @@
  	clr.b	0x6D(a1)
  	move.w	(0.w,a2),0x46(a1)
 -loc_03AADC:
@@ -873,7 +870,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 +++ builds/kotm2p/src/player.s
 @@ -2436,7 +2436,5 @@
  	clr.w	0x5A(a0)
- 	jsr	(sub_012C02,pc)
+ 	jsr	(Player_SetPalette,pc)
 -	cmpi.w	#0x32,0x4(a0)
 -	beq.w	loc_0113E2
 -	moveq	#0x6,d7
@@ -969,7 +966,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
 -	clr.w	(wStepTimer-A5_BASE,a5)
 -loc_01296C:
 -	rts
- sub_01296E:
+ Player_SetHurtPalette:
  	movem.l	d0-d1/a1-a3,-(a7)
 @@ -4679,5 +4646,5 @@
  	jsr	(Player_AllocSpriteForced).l
@@ -1106,7 +1103,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	subq.w	#0x1,0x70(a0)
  	bgt.w	loc_01D706
 @@ -4311,35 +4288,14 @@
- 	jsr	(sub_012CEA).l
+ 	jsr	(Player_ResultPose).l
  loc_01FA48:
 -	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)
 -	beq.w	loc_01FC1A
@@ -1149,7 +1146,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	jsr	(PalFx_Start).l
 -	move.w	#0x4,d0
 -	clr.w	(wPalFxSpeed-A5_BASE,a5)
--	jsr	(sub_012CF2).l
+-	jsr	(Player_PaletteFx).l
  	move.w	#0x20,0x72(a0)
  	addq.w	#0x1,0x70(a0)
 @@ -4371,7 +4324,4 @@
@@ -1157,13 +1154,13 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	jsr	(PalFx_Start).l
 -	move.w	#0x3,d0
 -	clr.w	(wPalFxSpeed-A5_BASE,a5)
--	jsr	(sub_012CF2).l
+-	jsr	(Player_PaletteFx).l
  	move.w	(wBackground-A5_BASE,a5),d0
  	move.w	#0x3C0,d1
 @@ -5017,6 +4967,4 @@
  Fx_0D_Init:
  	clr.w	0x7E(a0)
--	jsr	(sub_005FF0).l
+-	jsr	(Boss_StartFight).l
 -	jsr	(Timer_Reset).l
  	move.w	#0x41,(wTextTask-A5_BASE,a5)
  	jsr	(TextTask_Start).l
@@ -1246,7 +1243,7 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	clr.b	0x4C(a0)
  	move.b	#0xFF,0x4D(a0)
 @@ -6075,5 +6004,5 @@
- 	jsr	(sub_021668).l
+ 	jsr	(Entry_HideCorner).l
  	move.w	#0x313,0xA(a0)
 -	move.w	#0x4E,0xE(a0)
 +	move.w	#0x4F,0xE(a0)
@@ -1278,20 +1275,20 @@ Retail program (-) to prototype (+), without comments: made by tools/port.py fro
  	bgt.w	loc_0281B8
 +	cmpi.w	#0x0,0x5C(a0)
 +	bgt.w	loc_0281B8
-+	jsr	(sub_029BCA,pc)
++	jsr	(Boss_AskBlowUp,pc)
  	cmpi.b	#0x6,0x2(a0)
  	bne.w	loc_02819E
 -	tst.b	0x6F(a0)
 -	bne.w	loc_0281B8
 -	tst.b	0x59(a0)
 -	beq.w	loc_02819E
--	jsr	(sub_029BCA,pc)
+-	jsr	(Boss_AskBlowUp,pc)
 -	dc.w	0x117C,0xFFFF,0x0053
  	move.b	#0xFB,0x52(a0)
  	dc.w	0x117C,0xFFFF,0x0051
  	bra.w	loc_0281CE
  loc_02819E:
--	jsr	(sub_029BCA,pc)
+-	jsr	(Boss_AskBlowUp,pc)
 -	dc.w	0x117C,0xFFFF,0x0053
  	move.b	#0xFE,0x52(a0)
  	dc.w	0x117C,0xFFFF,0x0051

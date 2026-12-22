@@ -90,7 +90,7 @@ loc_01BD12:
 	clr.b	0x50(a1)	| 01BD40
 	move.b	#0xFF,(0.w,a1)	| 01BD44
 	jsr	(Boss_Register).l	| 01BD4A
-	jsr	(sub_028528).l	| 01BD50
+	jsr	(Boss_LoadStats).l	| 01BD50
 	bra.w	loc_01BC58	| 01BD56
 loc_01BD5A:
 	dc.w	0x1B7C,0xFFFF,0xEF07	| 01BD5A: move.b #$ff, -$10f9(a5)
@@ -199,7 +199,7 @@ loc_01BE9C:
 	clr.b	0x50(a1)	| 01BECA
 	move.b	#0xFF,(0.w,a1)	| 01BECE
 	jsr	(Boss_Register).l	| 01BED4
-	jsr	(sub_028528).l	| 01BEDA
+	jsr	(Boss_LoadStats).l	| 01BEDA
 	bra.w	loc_01BDE2	| 01BEE0
 loc_01BEE4:
 	dc.w	0x1B7C,0xFFFF,0xEF07	| 01BEE4: move.b #$ff, -$10f9(a5)
@@ -761,7 +761,7 @@ loc_01C5E4:
 loc_01C600:
 	cmpi.b	#0x2D,0x2(a0)	| 01C600
 	beq.w	loc_01C610	| 01C606
-	jsr	(sub_01C62E).l	| 01C60A
+	jsr	(Enemy_MarkSprites).l	| 01C60A
 loc_01C610:
 	lea.l	0x80(a0),a0	| 01C610
 	dbra	d7,loc_01C5E4	| 01C614
@@ -773,7 +773,8 @@ loc_01C626:
 	movea.l	(a7)+,a0	| 01C62A
 loc_01C62C:
 	rts	| 01C62C
-sub_01C62E:
+| Enemy_MarkSprites [C] sets the "destroyed" bits of the 8 sprites
+Enemy_MarkSprites:
 	bset.b	#0x0,0x22(a0)	| 01C62E
 	move.w	#0x7,d6	| 01C634
 	lea.l	0x30(a0),a2	| 01C638
@@ -981,7 +982,8 @@ dat_01CB1A:
 	dc.w	0x003C
 	dc.w	0x003C,0x003C,0x003C,0x003C,0x003C,0x003C,0x003C,0x003C
 	dc.w	0x003C,0x003C,0x003C,0x003C
-sub_01CB34:
+| Scenery_SpawnColumn [C] calls Scenery_QueueColumn
+Scenery_SpawnColumn:
 	jsr	(Scenery_QueueColumn,pc)	| 01CB34
 	rts	| 01CB38
 | Scenery_QueueColumn [C] puts the scenery of the current stage column in tSceneryWaiting
@@ -1782,14 +1784,14 @@ ScenerySetup_02_Run:
 	jsr	(Obj_GetSprite).l	| 01D5E0
 	tst.w	d0	| 01D5E6
 	bne.w	loc_01D5F0	| 01D5E8
-	jsr	(sub_01D622,pc)	| 01D5EC
+	jsr	(Scenery_SetLowBox,pc)	| 01D5EC
 loc_01D5F0:
 	moveq	#0x3,d0	| 01D5F0
 	moveq	#0x2,d1	| 01D5F2
 	jsr	(Obj_GetSprite).l	| 01D5F4
 	tst.w	d0	| 01D5FA
 	bne.w	loc_01D604	| 01D5FC
-	jsr	(sub_01D622,pc)	| 01D600
+	jsr	(Scenery_SetLowBox,pc)	| 01D600
 loc_01D604:
 	move.b	#0x1,0x74(a0)	| 01D604
 	move.b	#0x2,0x75(a0)	| 01D60A
@@ -1797,7 +1799,8 @@ loc_01D604:
 	clr.b	0x4C(a0)	| 01D616
 	dc.w	0x117C,0xFFFF,0x004D	| 01D61A: move.b #$ff, $4d(a0)
 	rts	| 01D620
-sub_01D622:
+| Scenery_SetLowBox [C] gives sprite a1 a wide box close to the ground
+Scenery_SetLowBox:
 	move.w	#0x20,0x5A(a1)	| 01D622
 	move.w	#0x4F,0x5C(a1)	| 01D628
 	move.w	#0xFFC8,0x5E(a1)	| 01D62E
@@ -2205,7 +2208,7 @@ loc_01DB4A:
 	jsr	(Obj_GetSprite).l	| 01DBAC
 	tst.w	d0	| 01DBB2
 	bne.w	loc_01DCD4	| 01DBB4
-	jsr	(sub_01D622,pc)	| 01DBB8
+	jsr	(Scenery_SetLowBox,pc)	| 01DBB8
 	moveq	#0x0,d2	| 01DBBC
 	subq.b	#0x1,0x75(a0)	| 01DBBE
 	bne.w	loc_01DCB8	| 01DBC2
@@ -2271,7 +2274,7 @@ loc_01DC42:
 	jsr	(Obj_GetSprite).l	| 01DC9C
 	tst.w	d0	| 01DCA2
 	bne.w	loc_01DCD4	| 01DCA4
-	jsr	(sub_01D622,pc)	| 01DCA8
+	jsr	(Scenery_SetLowBox,pc)	| 01DCA8
 	moveq	#0x2,d2	| 01DCAC
 	subq.b	#0x1,0x75(a0)	| 01DCAE
 	bne.w	loc_01DCB8	| 01DCB2
@@ -4426,7 +4429,7 @@ loc_01FA0C:
 	move.l	a0,0x38(a3)	| 01FA18
 	bclr.b	#0x7,0x22(a3)	| 01FA1C
 	moveq	#0x40,d0	| 01FA22
-	jsr	(sub_012CEA).l	| 01FA24
+	jsr	(Player_ResultPose).l	| 01FA24
 loc_01FA2A:
 	lea.l	(objPlayer2-A5_BASE,a5),a3	| 01FA2A
 	tst.b	(0.w,a3)	| 01FA2E
@@ -4434,7 +4437,7 @@ loc_01FA2A:
 	move.l	a0,0x38(a3)	| 01FA36
 	bclr.b	#0x7,0x22(a3)	| 01FA3A
 	moveq	#0x40,d0	| 01FA40
-	jsr	(sub_012CEA).l	| 01FA42
+	jsr	(Player_ResultPose).l	| 01FA42
 loc_01FA48:
 	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 01FA48
 	beq.w	loc_01FC1A	| 01FA4E
@@ -4485,7 +4488,7 @@ loc_01FABC:
 	jsr	(PalFx_Start).l	| 01FB14
 	move.w	#0x4,d0	| 01FB1A
 	clr.w	(wPalFxSpeed-A5_BASE,a5)	| 01FB1E
-	jsr	(sub_012CF2).l	| 01FB22
+	jsr	(Player_PaletteFx).l	| 01FB22
 	move.w	#0x20,0x72(a0)	| 01FB28
 	addq.w	#0x1,0x70(a0)	| 01FB2E
 	bra.w	loc_01FC1A	| 01FB32
@@ -4498,7 +4501,7 @@ loc_01FB36:
 	jsr	(PalFx_Start).l	| 01FB4E
 	move.w	#0x3,d0	| 01FB54
 	clr.w	(wPalFxSpeed-A5_BASE,a5)	| 01FB58
-	jsr	(sub_012CF2).l	| 01FB5C
+	jsr	(Player_PaletteFx).l	| 01FB5C
 	move.w	(wBackground-A5_BASE,a5),d0	| 01FB62
 	move.w	#0x3C0,d1	| 01FB66
 	move.w	#0x200,d2	| 01FB6A
@@ -5151,7 +5154,7 @@ loc_02048A:
 | Fx_0D_Init [C] effect $0D: the rock of Aqua Slug breaks up
 Fx_0D_Init:
 	clr.w	0x7E(a0)	| 02048C
-	jsr	(sub_005FF0).l	| 020490
+	jsr	(Boss_StartFight).l	| 020490
 	jsr	(Timer_Reset).l	| 020496
 	move.w	#0x41,(wTextTask-A5_BASE,a5)	| 02049C
 	jsr	(TextTask_Start).l	| 0204A2
@@ -5323,7 +5326,7 @@ Fx_0E_Run:
 	moveq	#0x0,d4	| 020712
 	moveq	#0x1E,d3	| 020714
 	moveq	#0x22,d2	| 020716
-	jsr	(sub_031178).l	| 020718
+	jsr	(Enemy_SpawnAt).l	| 020718
 	move.w	#0x4B0,0x76(a0)	| 02071E
 loc_020724:
 	move.w	(wBgColumnX-A5_BASE,a5),d0	| 020724
@@ -6006,7 +6009,7 @@ Entry_00_Run:
 	rts	| 02109C
 | Entry_01_Init [C] way in $01 (set-up): ready at once, variables cleared
 Entry_01_Init:
-	jsr	(sub_021668,pc)	| 02109E
+	jsr	(Entry_HideCorner,pc)	| 02109E
 	clr.l	0x70(a0)	| 0210A2
 	clr.l	0x74(a0)	| 0210A6
 	clr.l	0x78(a0)	| 0210AA
@@ -6210,7 +6213,7 @@ Entry_15_Run:
 	rts	| 021316
 | Entry_16_Init [C] way in $16 (set-up): ready, variables cleared, +$76 = $FFFF
 Entry_16_Init:
-	jsr	(sub_021668).l	| 021318
+	jsr	(Entry_HideCorner).l	| 021318
 	clr.l	0x70(a0)	| 02131E
 	clr.w	0x74(a0)	| 021322
 	move.w	#0xFFFF,0x76(a0)	| 021326
@@ -6225,7 +6228,7 @@ Entry_16_Run:
 	rts	| 021344
 | Entry_19_Init [C] way in $19 (set-up): ready at 691,46
 Entry_19_Init:
-	jsr	(sub_021668).l	| 021346
+	jsr	(Entry_HideCorner).l	| 021346
 	move.w	#0x2B3,0xA(a0)	| 02134C
 	move.w	#0x2E,0xE(a0)	| 021352
 	clr.b	0x51(a0)	| 021358
@@ -6237,7 +6240,7 @@ Entry_19_Run:
 	rts	| 021368
 | Entry_1A_Init [C] way in $1A (set-up): ready at 723,94
 Entry_1A_Init:
-	jsr	(sub_021668).l	| 02136A
+	jsr	(Entry_HideCorner).l	| 02136A
 	move.w	#0x2D3,0xA(a0)	| 021370
 	move.w	#0x5E,0xE(a0)	| 021376
 	clr.b	0x51(a0)	| 02137C
@@ -6249,7 +6252,7 @@ Entry_1A_Run:
 	rts	| 02138C
 | Entry_1B_Init [C] way in $1B (set-up): ready at 756,31
 Entry_1B_Init:
-	jsr	(sub_021668).l	| 02138E
+	jsr	(Entry_HideCorner).l	| 02138E
 	move.w	#0x2F4,0xA(a0)	| 021394
 	move.w	#0x1F,0xE(a0)	| 02139A
 	clr.b	0x51(a0)	| 0213A0
@@ -6261,7 +6264,7 @@ Entry_1B_Run:
 	rts	| 0213B0
 | Entry_1C_Init [C] way in $1C (set-up): ready at 787,78
 Entry_1C_Init:
-	jsr	(sub_021668).l	| 0213B2
+	jsr	(Entry_HideCorner).l	| 0213B2
 	move.w	#0x313,0xA(a0)	| 0213B8
 	move.w	#0x4E,0xE(a0)	| 0213BE
 	clr.b	0x51(a0)	| 0213C4
@@ -6273,7 +6276,7 @@ Entry_1C_Run:
 	rts	| 0213D4
 | Entry_1D_Init [C] way in $1D (set-up): ready at 851,63
 Entry_1D_Init:
-	jsr	(sub_021668).l	| 0213D6
+	jsr	(Entry_HideCorner).l	| 0213D6
 	move.w	#0x353,0xA(a0)	| 0213DC
 	move.w	#0x3F,0xE(a0)	| 0213E2
 	clr.b	0x51(a0)	| 0213E8
@@ -6285,7 +6288,7 @@ Entry_1D_Run:
 	rts	| 0213F8
 | Entry_1E_Init [C] way in $1E (set-up): ready at 883,95
 Entry_1E_Init:
-	jsr	(sub_021668).l	| 0213FA
+	jsr	(Entry_HideCorner).l	| 0213FA
 	move.w	#0x373,0xA(a0)	| 021400
 	move.w	#0x5F,0xE(a0)	| 021406
 	clr.b	0x51(a0)	| 02140C
@@ -6297,7 +6300,7 @@ Entry_1E_Run:
 	rts	| 02141C
 | Entry_1F_Init [C] way in $1F (set-up): ready at 900,15
 Entry_1F_Init:
-	jsr	(sub_021668).l	| 02141E
+	jsr	(Entry_HideCorner).l	| 02141E
 	move.w	#0x384,0xA(a0)	| 021424
 	move.w	#0xF,0xE(a0)	| 02142A
 	clr.b	0x51(a0)	| 021430
@@ -6309,7 +6312,7 @@ Entry_1F_Run:
 	rts	| 021440
 | Entry_21_Init [C] way in $21 (set-up): ready on each player; its enemy number is placed nowhere
 Entry_21_Init:
-	jsr	(sub_021668,pc)	| 021442
+	jsr	(Entry_HideCorner,pc)	| 021442
 	clr.l	0x70(a0)	| 021446
 	clr.l	0x74(a0)	| 02144A
 	clr.l	0x78(a0)	| 02144E
@@ -6473,7 +6476,8 @@ Entry_28_Run:
 	clr.b	0x4C(a0)	| 02165C
 	move.b	#0xFF,0x4D(a0)	| 021660
 	rts	| 021666
-sub_021668:
+| Entry_HideCorner [I] way in: puts sprite 0 at the bottom right, out of the screen
+Entry_HideCorner:
 	jsr	(Obj_GetSpriteOrDie).l	| 021668
 	tst.w	d0	| 02166E
 	bne.w	loc_021698	| 021670
@@ -6496,7 +6500,7 @@ Entry_08_Init:
 	addi.w	#0x40,d0	| 0216AA
 	move.w	d0,0xE(a0)	| 0216AE
 	jsr	(Obj_SetGround).l	| 0216B2
-	jsr	(sub_03A854).l	| 0216B8
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 0216B8
 	moveq	#0x2,d0	| 0216BE
 	moveq	#0x0,d1	| 0216C0
 	jsr	(Obj_GetSprite).l	| 0216C2
@@ -6527,7 +6531,7 @@ loc_021704:
 	move.w	#0x34,0x4(a1)	| 02172A
 loc_021730:
 	move.l	#0xFFFA0000,d7	| 021730
-	jsr	(sub_03A8DA).l	| 021736
+	jsr	(Boss_SetRise).l	| 021736
 	jsr	(Boss_ShowShadow).l	| 02173C
 	move.w	#0x1A6C,(wSoundCode-A5_BASE,a5)	| 021742
 	jsr	(Sound_Request).l	| 021748
@@ -6537,7 +6541,7 @@ loc_021730:
 	rts	| 02175E
 | Entry_08_Run [C] way in $08 (each frame): boss falls from the top in the middle of the screen
 Entry_08_Run:
-	jsr	(sub_03A972).l	| 021760
+	jsr	(Boss_Rise).l	| 021760
 	moveq	#0x2,d0	| 021766
 	moveq	#0x0,d1	| 021768
 	jsr	(Obj_GetSprite).l	| 02176A
@@ -6549,7 +6553,7 @@ Entry_08_Run:
 	bge.w	loc_02179A	| 021786
 	move.l	0x3C(a1),d7	| 02178A
 	addi.l	#0x10000,d7	| 02178E
-	jsr	(sub_03A8DA).l	| 021794
+	jsr	(Boss_SetRise).l	| 021794
 loc_02179A:
 	move.w	0x12(a0),d0	| 02179A
 	add.w	0x7A(a1),d0	| 02179E
@@ -6662,7 +6666,7 @@ loc_02192C:
 	jsr	(Boss_AnimDone).l	| 021936
 	tst.w	d0	| 02193C
 	beq.w	loc_021A3C	| 02193E
-	jsr	(sub_022528,pc)	| 021942
+	jsr	(Entry_0A_Place,pc)	| 021942
 	jsr	(Boss_FaceTargetNow).l	| 021946
 	jsr	(Boss_FlipSprites).l	| 02194C
 	move.w	#0x3F,d7	| 021952
@@ -7121,7 +7125,7 @@ loc_02201A:
 	move.w	#0x77,0x4(a1)	| 022050
 	move.b	#0xFF,0x4D(a1)	| 022056
 	addi.w	#0x40,0x20(a1)	| 02205C
-	jsr	(sub_005FF0).l	| 022062
+	jsr	(Boss_StartFight).l	| 022062
 	jsr	(Timer_Reset).l	| 022068
 	move.w	#0x60,(wTextTask-A5_BASE,a5)	| 02206E
 	jsr	(TextTask_Start).l	| 022074
@@ -7206,7 +7210,7 @@ loc_02218A:
 	addq.b	#0x1,0x7A(a0)	| 0221C0
 	bra.w	loc_0221E0	| 0221C4
 loc_0221C8:
-	jsr	(sub_01CB34).l	| 0221C8
+	jsr	(Scenery_SpawnColumn).l	| 0221C8
 	jsr	(Boss_FreeExtraSprites).l	| 0221CE
 	jsr	(Boss_Cry).l	| 0221D4
 	dc.w	0x117C,0xFFFF,0x0050	| 0221DA: move.b #$ff, $50(a0)
@@ -7448,7 +7452,8 @@ Boss_Cry:
 	move.w	(a3,d0.w),(wSoundCode-A5_BASE,a5)	| 02251A
 	jsr	(Sound_Request).l	| 022520
 	rts	| 022526
-sub_022528:
+| Entry_0A_Place [C] way in $0A: places the boss relative to the camera, step +$7B
+Entry_0A_Place:
 	lea.l	(dat_0225F2,pc),a3	| 022528
 	moveq	#0x0,d0	| 02252C
 	move.b	0x7B(a0),d0	| 02252E
@@ -7504,7 +7509,7 @@ Behaviour_A0_Init:
 Behaviour_A0_Run:
 	tst.b	0x7A(a0)	| 022634
 	bne.w	loc_022658	| 022638
-	jsr	(sub_028E4E).l	| 02263C
+	jsr	(Boss_AnimDone5).l	| 02263C
 	tst.b	d0	| 022642
 	beq.w	loc_022658	| 022644
 	move.w	#0x1A88,(wSoundCode-A5_BASE,a5)	| 022648
@@ -7621,7 +7626,7 @@ loc_0227E8:
 loc_022820:
 	cmpi.b	#0x2,0x7A(a0)	| 022820
 	bne.w	loc_022846	| 022826
-	jsr	(sub_028E4E).l	| 02282A
+	jsr	(Boss_AnimDone5).l	| 02282A
 	tst.b	d0	| 022830
 	beq.w	loc_022846	| 022832
 	move.w	#0x1A88,(wSoundCode-A5_BASE,a5)	| 022836
@@ -7669,7 +7674,7 @@ Boss_A3_Init:
 	move.w	#0x2,d7	| 0228DE
 	jsr	(Boss_SetPicture).l	| 0228E2
 	jsr	(Boss_ShowShadow).l	| 0228E8
-	jsr	(sub_03AEE6).l	| 0228EE
+	jsr	(Boss_SpeedToCentre).l	| 0228EE
 	clr.b	0x51(a0)	| 0228F4
 	rts	| 0228F8
 | AquaSlug_B7_Init [C] behaviour $B7 of table $03D2DA
@@ -7683,7 +7688,7 @@ AquaSlug_B7_Init:
 	move.w	#0x2,d7	| 02291E
 	jsr	(Boss_SetPicture).l	| 022922
 	jsr	(Boss_ShowShadow).l	| 022928
-	jsr	(sub_03AEE6).l	| 02292E
+	jsr	(Boss_SpeedToCentre).l	| 02292E
 	clr.l	0x1A(a0)	| 022934
 	clr.b	0x51(a0)	| 022938
 	rts	| 02293C
@@ -7694,10 +7699,10 @@ Boss_A2_Run:
 	jsr	(Obj_GetSprite).l	| 022942
 	cmpi.w	#0x3,0x4(a1)	| 022948
 	beq.w	loc_0229F2	| 02294E
-	jsr	(sub_03AFAE).l	| 022952
+	jsr	(Boss_PictureReady).l	| 022952
 	tst.b	d0	| 022958
 	bne.w	loc_022A04	| 02295A
-	jsr	(sub_03B1AE).l	| 02295E
+	jsr	(Boss_StopAtWalls).l	| 02295E
 	jsr	(Boss_HideShadowOverHole).l	| 022964
 	jsr	(Obj_SetGround).l	| 02296A
 	moveq	#0x2,d0	| 022970
@@ -7729,7 +7734,7 @@ loc_0229C8:
 	moveq	#0x7,d1	| 0229DA
 	jsr	(Obj_FreeSprite).l	| 0229DC
 	jsr	(Obj_HeavyLanding).l	| 0229E2
-	jsr	(sub_03B138).l	| 0229E8
+	jsr	(Boss_FallsInHole2).l	| 0229E8
 	bra.w	loc_022A04	| 0229EE
 loc_0229F2:
 	jsr	(Boss_AnimDone).l	| 0229F2
@@ -7745,10 +7750,10 @@ AquaSlug_B7_Run:
 	jsr	(Obj_GetSprite).l	| 022A0A
 	cmpi.w	#0x3,0x4(a1)	| 022A10
 	beq.w	loc_022ABA	| 022A16
-	jsr	(sub_03AFAE).l	| 022A1A
+	jsr	(Boss_PictureReady).l	| 022A1A
 	tst.b	d0	| 022A20
 	bne.w	loc_022ACC	| 022A22
-	jsr	(sub_03B1AE).l	| 022A26
+	jsr	(Boss_StopAtWalls).l	| 022A26
 	jsr	(Boss_HideShadowOverHole).l	| 022A2C
 	jsr	(Obj_SetGround).l	| 022A32
 	moveq	#0x2,d0	| 022A38
@@ -7780,7 +7785,7 @@ loc_022A90:
 	moveq	#0x7,d1	| 022AA2
 	jsr	(Obj_FreeSprite).l	| 022AA4
 	jsr	(Obj_HeavyLanding).l	| 022AAA
-	jsr	(sub_03B138).l	| 022AB0
+	jsr	(Boss_FallsInHole2).l	| 022AB0
 	bra.w	loc_022ACC	| 022AB6
 loc_022ABA:
 	jsr	(Boss_AnimDone).l	| 022ABA
@@ -7942,7 +7947,7 @@ Boss_AA_Init:
 	addq.b	#0x1,0x60(a0)	| 022CC0
 	addq.b	#0x1,0x5F(a0)	| 022CC4
 	andi.b	#0x7,0x5F(a0)	| 022CC8
-	jsr	(sub_028E32).l	| 022CCE
+	jsr	(Boss_SoundReturn).l	| 022CCE
 	clr.b	0x7A(a0)	| 022CD4
 	clr.b	0x51(a0)	| 022CD8
 	rts	| 022CDC
@@ -7950,7 +7955,7 @@ Boss_AA_Init:
 Boss_AA_Run:
 	cmpi.b	#0x2,0x7A(a0)	| 022CDE
 	bgt.w	loc_022DCC	| 022CE4
-	jsr	(sub_03B1AE).l	| 022CE8
+	jsr	(Boss_StopAtWalls).l	| 022CE8
 	jsr	(Boss_HideShadowOverHole).l	| 022CEE
 	jsr	(Obj_SetGround).l	| 022CF4
 	moveq	#0x2,d0	| 022CFA
@@ -7970,7 +7975,7 @@ Boss_AA_Run:
 	blt.w	loc_022DDE	| 022D32
 	tst.b	0x7A(a0)	| 022D36
 	bne.w	loc_022D82	| 022D3A
-	jsr	(sub_02813C).l	| 022D3E
+	jsr	(Boss_FallsInHole).l	| 022D3E
 	move.l	#0x30000,0x3C(a1)	| 022D44
 	move.l	#0x4000,0x1E(a0)	| 022D4C
 	move.l	0x12(a0),0x24(a1)	| 022D54
@@ -8028,7 +8033,7 @@ Behaviour_AB_Init:
 	addq.b	#0x1,0x60(a0)	| 022E2C
 	addq.b	#0x1,0x5F(a0)	| 022E30
 	andi.b	#0x7,0x5F(a0)	| 022E34
-	jsr	(sub_028E32).l	| 022E3A
+	jsr	(Boss_SoundReturn).l	| 022E3A
 	clr.b	0x7A(a0)	| 022E40
 	clr.b	0x51(a0)	| 022E44
 	rts	| 022E48
@@ -8036,7 +8041,7 @@ Behaviour_AB_Init:
 Behaviour_AB_Run:
 	cmpi.b	#0x2,0x7A(a0)	| 022E4A
 	bgt.w	loc_022F38	| 022E50
-	jsr	(sub_03B1AE).l	| 022E54
+	jsr	(Boss_StopAtWalls).l	| 022E54
 	jsr	(Boss_HideShadowOverHole).l	| 022E5A
 	jsr	(Obj_SetGround).l	| 022E60
 	moveq	#0x2,d0	| 022E66
@@ -8056,7 +8061,7 @@ Behaviour_AB_Run:
 	blt.w	loc_022F4A	| 022E9E
 	tst.b	0x7A(a0)	| 022EA2
 	bne.w	loc_022EEE	| 022EA6
-	jsr	(sub_02813C).l	| 022EAA
+	jsr	(Boss_FallsInHole).l	| 022EAA
 	move.l	#0x30000,0x3C(a1)	| 022EB0
 	move.l	#0x4000,0x1E(a0)	| 022EB8
 	move.l	0x12(a0),0x24(a1)	| 022EC0
@@ -8110,7 +8115,7 @@ Boss_AC_Init:
 	addq.b	#0x1,0x60(a0)	| 022F86
 	addq.b	#0x1,0x5F(a0)	| 022F8A
 	andi.b	#0x7,0x5F(a0)	| 022F8E
-	jsr	(sub_028E32).l	| 022F94
+	jsr	(Boss_SoundReturn).l	| 022F94
 	clr.b	0x7A(a0)	| 022F9A
 	clr.b	0x51(a0)	| 022F9E
 	rts	| 022FA2
@@ -8135,7 +8140,7 @@ Boss_AC_Run:
 	blt.w	loc_023092	| 022FE6
 	tst.b	0x7A(a0)	| 022FEA
 	bne.w	loc_023036	| 022FEE
-	jsr	(sub_02813C).l	| 022FF2
+	jsr	(Boss_FallsInHole).l	| 022FF2
 	move.l	#0x30000,0x3C(a1)	| 022FF8
 	move.l	#0x4000,0x1E(a0)	| 023000
 	move.l	0x12(a0),0x24(a1)	| 023008
@@ -8248,7 +8253,7 @@ Behaviour_AF_Init:
 	addq.b	#0x1,0x60(a0)	| 0231A2
 	addq.b	#0x1,0x5F(a0)	| 0231A6
 	andi.b	#0x7,0x5F(a0)	| 0231AA
-	jsr	(sub_028E32).l	| 0231B0
+	jsr	(Boss_SoundReturn).l	| 0231B0
 	clr.b	0x7A(a0)	| 0231B6
 	clr.b	0x51(a0)	| 0231BA
 	rts	| 0231BE
@@ -8256,7 +8261,7 @@ Behaviour_AF_Init:
 Behaviour_AF_Run:
 	cmpi.b	#0x2,0x7A(a0)	| 0231C0
 	bgt.w	loc_0232AE	| 0231C6
-	jsr	(sub_03B1AE).l	| 0231CA
+	jsr	(Boss_StopAtWalls).l	| 0231CA
 	jsr	(Boss_HideShadowOverHole).l	| 0231D0
 	jsr	(Obj_SetGround).l	| 0231D6
 	moveq	#0x2,d0	| 0231DC
@@ -8276,7 +8281,7 @@ Behaviour_AF_Run:
 	blt.w	loc_0232C0	| 023214
 	tst.b	0x7A(a0)	| 023218
 	bne.w	loc_023264	| 02321C
-	jsr	(sub_02813C).l	| 023220
+	jsr	(Boss_FallsInHole).l	| 023220
 	move.l	#0x30000,0x3C(a1)	| 023226
 	move.l	#0x4000,0x1E(a0)	| 02322E
 	move.l	0x12(a0),0x24(a1)	| 023236
@@ -8747,7 +8752,7 @@ Clawhead_C1_Run:
 	moveq	#0x2,d0	| 0238A2
 	moveq	#0x1,d1	| 0238A4
 	jsr	(Obj_GetSprite).l	| 0238A6
-	jsr	(sub_0284C0).l	| 0238AC
+	jsr	(Clawhead_FollowGrip).l	| 0238AC
 	tst.b	0x35(a0)	| 0238B2
 	bmi.w	loc_0238C8	| 0238B6
 	moveq	#0x2,d0	| 0238BA
@@ -8794,7 +8799,7 @@ loc_023950:
 	moveq	#0x2,d0	| 02395A
 	moveq	#0x1,d1	| 02395C
 	jsr	(Obj_GetSprite).l	| 02395E
-	jsr	(sub_03A64C).l	| 023964
+	jsr	(Boss_TargetSide).l	| 023964
 	move.b	d1,0x4A(a1)	| 02396A
 	tst.w	0x7E(a0)	| 02396E
 	beq.w	loc_02397E	| 023972
@@ -8811,9 +8816,9 @@ loc_023990:
 	moveq	#0x2,d0	| 02399A
 	moveq	#0x1,d1	| 02399C
 	jsr	(Obj_GetSprite).l	| 02399E
-	jsr	(sub_03A64C).l	| 0239A4
+	jsr	(Boss_TargetSide).l	| 0239A4
 	move.b	d1,0x4A(a1)	| 0239AA
-	jsr	(sub_029BA2).l	| 0239AE
+	jsr	(Sprite_LastPicture).l	| 0239AE
 	tst.b	d0	| 0239B4
 	beq.w	loc_023A88	| 0239B6
 	move.b	#0xE2,d7	| 0239BA
@@ -8838,7 +8843,7 @@ loc_023A04:
 	moveq	#0x2,d0	| 023A0E
 	moveq	#0x1,d1	| 023A10
 	jsr	(Obj_GetSprite).l	| 023A12
-	jsr	(sub_029BA2).l	| 023A18
+	jsr	(Sprite_LastPicture).l	| 023A18
 	tst.b	d0	| 023A1E
 	beq.w	loc_023A88	| 023A20
 	moveq	#0x2,d0	| 023A24
@@ -8937,8 +8942,8 @@ Clawhead_C3_Run:
 	moveq	#0x2,d0	| 023B7A
 	moveq	#0x7,d1	| 023B7C
 	jsr	(Obj_GetSprite).l	| 023B7E
-	jsr	(sub_03B0B2).l	| 023B84
-	jsr	(sub_028576,pc)	| 023B8A
+	jsr	(Boss_HitFxOnce).l	| 023B84
+	jsr	(Boss_LongArmOpen,pc)	| 023B8A
 	tst.b	d0	| 023B8E
 	beq.w	loc_023C0A	| 023B90
 	btst.b	#0x0,0x22(a0)	| 023B94
@@ -8961,7 +8966,7 @@ loc_023BC6:
 loc_023BD2:
 	cmpi.b	#0x2,0x7A(a0)	| 023BD2
 	bne.w	loc_023BF8	| 023BD8
-	jsr	(sub_028856,pc)	| 023BDC
+	jsr	(Boss_LongArmBack,pc)	| 023BDC
 	tst.b	d0	| 023BE0
 	beq.w	loc_023C0A	| 023BE2
 	move.w	#0x3D,d7	| 023BE6
@@ -9027,7 +9032,7 @@ loc_023C8A:
 	jsr	(Boss_SpawnShot).l	| 023CCA
 	move.w	#0x3C,0x7E(a0)	| 023CD0
 loc_023CD6:
-	jsr	(sub_029B8A).l	| 023CD6
+	jsr	(Boss_SpawnTrail).l	| 023CD6
 	bra.w	loc_023D2A	| 023CDC
 loc_023CE0:
 	cmpi.b	#0x2,0x7A(a0)	| 023CE0
@@ -9052,7 +9057,7 @@ loc_023D2A:
 	moveq	#0x2,d0	| 023D2A
 	moveq	#0x0,d1	| 023D2C
 	jsr	(Obj_GetSprite).l	| 023D2E
-	jsr	(sub_03B0B2).l	| 023D34
+	jsr	(Boss_HitFxOnce).l	| 023D34
 	rts	| 023D3A
 | AquaSlug_C5_Init [C] behaviour $C5 of table $03D2DA
 AquaSlug_C5_Init:
@@ -9074,7 +9079,7 @@ AquaSlug_C5_Run:
 	moveq	#0x2,d0	| 023D7C
 	moveq	#0x0,d1	| 023D7E
 	jsr	(Obj_GetSprite).l	| 023D80
-	jsr	(sub_03B0B2).l	| 023D86
+	jsr	(Boss_HitFxOnce).l	| 023D86
 	tst.b	0x7A(a0)	| 023D8C
 	bne.w	loc_023DB2	| 023D90
 	jsr	(Boss_AnimDone).l	| 023D94
@@ -9092,7 +9097,7 @@ loc_023DB2:
 	beq.w	loc_023EA0	| 023DC4
 	move.w	#0xE8,(wSoundCode-A5_BASE,a5)	| 023DC8
 	jsr	(Sound_Request).l	| 023DCE
-	jsr	(sub_029B8A).l	| 023DD4
+	jsr	(Boss_SpawnTrail).l	| 023DD4
 	subq.w	#0x2,0x10(a1)	| 023DDA
 	cmpi.w	#0x3,0x10(a1)	| 023DDE
 	bgt.w	loc_023EA0	| 023DE4
@@ -9149,7 +9154,7 @@ Lavicus_C6_Init:
 	move.w	#0x1B,d7	| 023EB4
 	jsr	(Boss_SetPicture).l	| 023EB8
 	move.l	#0x30000,d7	| 023EBE
-	jsr	(sub_03A8DA).l	| 023EC4
+	jsr	(Boss_SetRise).l	| 023EC4
 	move.b	#0x2,0x77(a0)	| 023ECA
 	clr.b	0x78(a0)	| 023ED0
 	clr.b	0x76(a0)	| 023ED4
@@ -9161,10 +9166,10 @@ Lavicus_C6_Run:
 	moveq	#0x2,d0	| 023EE2
 	moveq	#0x0,d1	| 023EE4
 	jsr	(Obj_GetSprite).l	| 023EE6
-	jsr	(sub_03B0B2).l	| 023EEC
+	jsr	(Boss_HitFxOnce).l	| 023EEC
 	tst.b	0x7A(a0)	| 023EF2
 	bne.w	loc_023F1E	| 023EF6
-	jsr	(sub_03A972).l	| 023EFA
+	jsr	(Boss_Rise).l	| 023EFA
 	move.w	0x24(a1),d0	| 023F00
 	sub.w	0x12(a0),d0	| 023F04
 	cmpi.w	#0x50,d0	| 023F08
@@ -9177,12 +9182,12 @@ loc_023F1E:
 	bne.w	loc_023F8C	| 023F24
 	tst.w	0x7E(a0)	| 023F28
 	beq.w	loc_023F3C	| 023F2C
-	jsr	(sub_028BEE,pc)	| 023F30
+	jsr	(Boss_BlinkRed,pc)	| 023F30
 	subq.w	#0x1,0x7E(a0)	| 023F34
 	bne.w	loc_024062	| 023F38
 loc_023F3C:
 	move.l	#0xFFF70000,d7	| 023F3C
-	jsr	(sub_03A8DA).l	| 023F42
+	jsr	(Boss_SetRise).l	| 023F42
 	move.l	#0xFFFF8000,0x1E(a0)	| 023F48
 	movea.l	0x38(a0),a2	| 023F50
 	move.w	0xA(a2),d0	| 023F54
@@ -9201,9 +9206,9 @@ loc_023F3C:
 loc_023F8C:
 	cmpi.b	#0x2,0x7A(a0)	| 023F8C
 	bne.w	loc_024012	| 023F92
-	jsr	(sub_028BEE,pc)	| 023F96
-	jsr	(sub_03A972).l	| 023F9A
-	jsr	(sub_03A91A).l	| 023FA0
+	jsr	(Boss_BlinkRed,pc)	| 023F96
+	jsr	(Boss_Rise).l	| 023F9A
+	jsr	(Boss_AddGravity).l	| 023FA0
 	tst.w	0x3C(a1)	| 023FA6
 	bmi.w	loc_023FC0	| 023FAA
 	tst.b	0x7B(a0)	| 023FAE
@@ -9220,11 +9225,11 @@ loc_023FC0:
 loc_023FD8:
 	jsr	(Boss_FaceTargetNow).l	| 023FD8
 	jsr	(Boss_FlipSprites).l	| 023FDE
-	jsr	(sub_03B1AE).l	| 023FE4
+	jsr	(Boss_StopAtWalls).l	| 023FE4
 	tst.w	d0	| 023FEA
 	bne.w	loc_024000	| 023FEC
 	jsr	(Obj_SetGround).l	| 023FF0
-	jsr	(sub_03A854).l	| 023FF6
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 023FF6
 	bra.w	loc_024062	| 023FFC
 loc_024000:
 	jsr	(Boss_NormalPalette,pc)	| 024000
@@ -9240,11 +9245,11 @@ loc_024012:
 	bne.w	loc_024062	| 024028
 loc_02402C:
 	move.l	#0xFFFE0000,d7	| 02402C
-	jsr	(sub_03A8DA).l	| 024032
+	jsr	(Boss_SetRise).l	| 024032
 	addq.b	#0x1,0x7A(a0)	| 024038
 	bra.w	loc_024062	| 02403C
 loc_024040:
-	jsr	(sub_03A972).l	| 024040
+	jsr	(Boss_Rise).l	| 024040
 	move.w	0x12(a0),d0	| 024046
 	add.w	0x7A(a1),d0	| 02404A
 	cmp.w	0x24(a1),d0	| 02404E
@@ -9400,7 +9405,7 @@ loc_024290:
 	moveq	#0x2,d0	| 024290
 	moveq	#0x1,d1	| 024292
 	jsr	(Obj_GetSprite).l	| 024294
-	jsr	(sub_03B0B2).l	| 02429A
+	jsr	(Boss_HitFxOnce).l	| 02429A
 	move.l	0x38(a1),d0	| 0242A0
 	bmi.w	loc_0242B4	| 0242A4
 	tst.l	0x34(a1)	| 0242A8
@@ -9482,7 +9487,7 @@ Behaviour_C9_Run:
 	bgt.w	loc_0243C4	| 0243BA
 	move.w	#0x1,0x10(a1)	| 0243BE
 loc_0243C4:
-	jsr	(sub_029B8A).l	| 0243C4
+	jsr	(Boss_SpawnTrail).l	| 0243C4
 	bra.w	loc_024710	| 0243CA
 loc_0243CE:
 	tst.b	0x32(a0)	| 0243CE
@@ -9538,7 +9543,7 @@ loc_02448C:
 	movea.l	0x38(a0),a1	| 02448C
 	move.l	0xA(a1),0xA(a0)	| 024490
 	move.l	0xE(a1),0xE(a0)	| 024496
-	jsr	(sub_03A854).l	| 02449C
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 02449C
 	tst.b	0x32(a0)	| 0244A2
 	bmi.w	loc_0244B8	| 0244A6
 	moveq	#0x2,d0	| 0244AA
@@ -9968,7 +9973,7 @@ loc_024A88:
 	move.l	0x20(a2),0xE(a1)	| 024AE0
 	move.l	0x24(a2),0x12(a1)	| 024AE6
 	move.l	a3,0x38(a1)	| 024AEC
-	jsr	(sub_0282F2).l	| 024AF0
+	jsr	(Boss_Clone).l	| 024AF0
 	dc.w	0x157C,0xFFFF,0x0058	| 024AF6: move.b #$ff, $58(a2)
 	addq.w	#0x2,0x72(a2)	| 024AFC
 	moveq	#0x2,d0	| 024B00
@@ -10111,7 +10116,7 @@ loc_024CF0:
 	rts	| 024CF0
 | Behaviour_CE_Init [C] behaviour $CE of table $03D2DA
 Behaviour_CE_Init:
-	jsr	(sub_029BD2).l	| 024CF2
+	jsr	(Enemy_CountActive).l	| 024CF2
 	tst.b	d0	| 024CF8
 	beq.w	loc_024D08	| 024CFA
 	dc.w	0x117C,0xFFFF,0x0050	| 024CFE: move.b #$ff, $50(a0)
@@ -10134,7 +10139,7 @@ loc_024D48:
 	rts	| 024D48
 | Behaviour_CF_Init [C] behaviour $CF of table $03D2DA
 Behaviour_CF_Init:
-	jsr	(sub_029BD2).l	| 024D4A
+	jsr	(Enemy_CountActive).l	| 024D4A
 	tst.b	d0	| 024D50
 	beq.w	loc_024D60	| 024D52
 	dc.w	0x117C,0xFFFF,0x0050	| 024D56: move.b #$ff, $50(a0)
@@ -10323,7 +10328,7 @@ Behaviour_D3_Run:
 	move.w	(wFrameCount-A5_BASE,a5),d0	| 025008
 	andi.b	#0x4,d0	| 02500C
 	beq.w	loc_025364	| 025010
-	jsr	(sub_0282A8).l	| 025014
+	jsr	(Boss_HideSprites).l	| 025014
 	bra.w	loc_025364	| 02501A
 loc_02501E:
 	addq.b	#0x1,0x7A(a0)	| 02501E
@@ -10512,7 +10517,7 @@ loc_0252AA:
 	move.l	0x20(a2),0xE(a1)	| 0252FA
 	move.l	0x24(a2),0x12(a1)	| 025300
 	move.l	a1,-(a7)	| 025306
-	jsr	(sub_0282F2).l	| 025308
+	jsr	(Boss_Clone).l	| 025308
 	move.b	0x5E(a0),0x5E(a2)	| 02530E
 	dc.w	0x117C,0xFFFF,0x0059	| 025314: move.b #$ff, $59(a0)
 	dc.w	0x157C,0xFFFF,0x0059	| 02531A: move.b #$ff, $59(a2)
@@ -10569,9 +10574,9 @@ Eifflelyte_D4_Run:
 	move.l	0xE(a0),0x38(a1)	| 0253DE
 	clr.b	0x24(a0)	| 0253E4
 loc_0253E8:
-	jsr	(sub_03B1AE).l	| 0253E8
+	jsr	(Boss_StopAtWalls).l	| 0253E8
 	jsr	(Obj_SetGround).l	| 0253EE
-	jsr	(sub_03A854).l	| 0253F4
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 0253F4
 	bra.w	loc_025496	| 0253FA
 loc_0253FE:
 	move.b	0x24(a0),d7	| 0253FE
@@ -10600,7 +10605,7 @@ loc_025448:
 	add.l	0x38(a1),d1	| 025456
 	move.l	d0,0xA(a0)	| 02545A
 	move.l	d1,0xE(a0)	| 02545E
-	jsr	(sub_03A854).l	| 025462
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 025462
 	moveq	#0x2,d0	| 025468
 	moveq	#0x0,d1	| 02546A
 	jsr	(Obj_GetSprite).l	| 02546C
@@ -10620,7 +10625,7 @@ loc_025496:
 Frogger_D5_Init:
 	dc.w	0x117C,0xFFFF,0x0053	| 025498: move.b #$ff, $53(a0)
 	jsr	(Boss_MoveSprites).l	| 02549E
-	jsr	(sub_03AF5A).l	| 0254A4
+	jsr	(Boss_ChooseFarPoint).l	| 0254A4
 	move.w	#0x3E,d7	| 0254AA
 	jsr	(Boss_SetPicture).l	| 0254AE
 	clr.b	0x7A(a0)	| 0254B4
@@ -10757,7 +10762,7 @@ Lavicus_D7_Run:
 	beq.w	loc_0257D0	| 0256B4
 	move.w	#0x29,d0	| 0256B8
 	movea.l	0x38(a0),a3	| 0256BC
-	jsr	(sub_012C52).l	| 0256C0
+	jsr	(Player_HeldAction).l	| 0256C0
 	tst.w	d0	| 0256C6
 	bne.w	loc_0257FC	| 0256C8
 	addq.b	#0x1,0x7A(a0)	| 0256CC
@@ -10814,7 +10819,7 @@ loc_02579E:
 	jsr	(Boss_AnimDone).l	| 02579E
 	tst.b	d0	| 0257A4
 	bne.w	loc_0257C6	| 0257A6
-	jsr	(sub_028E4E).l	| 0257AA
+	jsr	(Boss_AnimDone5).l	| 0257AA
 	tst.b	d0	| 0257B0
 	beq.w	loc_0257FC	| 0257B2
 	move.w	#0x1A49,(wSoundCode-A5_BASE,a5)	| 0257B6
@@ -10822,7 +10827,7 @@ loc_02579E:
 	bra.w	loc_0257FC	| 0257C2
 loc_0257C6:
 	move.w	#0x1F,d7	| 0257C6
-	jsr	(sub_028B68).l	| 0257CA
+	jsr	(Boss_GripHurt).l	| 0257CA
 loc_0257D0:
 	move.w	#0x1547,(wSoundCode-A5_BASE,a5)	| 0257D0
 	jsr	(Sound_Request).l	| 0257D6
@@ -10874,7 +10879,7 @@ Eifflelyte_D8_Run:
 	move.w	(wFrameCount-A5_BASE,a5),d0	| 025896
 	andi.b	#0x4,d0	| 02589A
 	beq.w	loc_025920	| 02589E
-	jsr	(sub_0282A8,pc)	| 0258A2
+	jsr	(Boss_HideSprites,pc)	| 0258A2
 	bra.w	loc_025920	| 0258A6
 loc_0258AA:
 	addq.b	#0x1,0x7A(a0)	| 0258AA
@@ -10976,11 +10981,11 @@ loc_0259E4:
 loc_025A16:
 	cmpi.b	#0x1,0x7A(a0)	| 025A16
 	bne.w	loc_025AA0	| 025A1C
-	jsr	(sub_03AFAE).l	| 025A20
+	jsr	(Boss_PictureReady).l	| 025A20
 	tst.b	d0	| 025A26
 	bne.w	loc_025ABC	| 025A28
-	jsr	(sub_028DFE,pc)	| 025A2C
-	jsr	(sub_03B1AE).l	| 025A30
+	jsr	(Boss_BounceAfterHit,pc)	| 025A2C
+	jsr	(Boss_StopAtWalls).l	| 025A30
 	jsr	(Boss_HideShadowOverHole).l	| 025A36
 	jsr	(Obj_SetGround).l	| 025A3C
 	moveq	#0x2,d0	| 025A42
@@ -11253,7 +11258,7 @@ Eifflelyte_DF_Run:
 	cmp.w	0x12(a0),d0	| 025DEA
 	bgt.w	loc_025DFE	| 025DEE
 	moveq	#0x0,d0	| 025DF2
-	jsr	(sub_028E84).l	| 025DF4
+	jsr	(Eifflelyte_SetPartSpeedDF).l	| 025DF4
 	addq.b	#0x1,0x7A(a0)	| 025DFA
 loc_025DFE:
 	tst.b	0x7A(a0)	| 025DFE
@@ -11291,7 +11296,7 @@ loc_025E2A:
 	cmp.w	0x12(a0),d0	| 025E78
 	bgt.w	loc_025E8C	| 025E7C
 	moveq	#0x1,d0	| 025E80
-	jsr	(sub_028E84).l	| 025E82
+	jsr	(Eifflelyte_SetPartSpeedDF).l	| 025E82
 	addq.b	#0x1,0x7B(a0)	| 025E88
 loc_025E8C:
 	tst.b	0x7B(a0)	| 025E8C
@@ -11329,7 +11334,7 @@ loc_025EB8:
 	cmp.w	0x12(a0),d0	| 025F06
 	bgt.w	loc_025F1A	| 025F0A
 	moveq	#0x2,d0	| 025F0E
-	jsr	(sub_028E84).l	| 025F10
+	jsr	(Eifflelyte_SetPartSpeedDF).l	| 025F10
 	addq.b	#0x1,0x7C(a0)	| 025F16
 loc_025F1A:
 	tst.b	0x7C(a0)	| 025F1A
@@ -11580,7 +11585,7 @@ loc_0262AE:
 loc_0262C6:
 	move.b	d0,0x2A(a1)	| 0262C6
 loc_0262CA:
-	jsr	(sub_03B0B2).l	| 0262CA
+	jsr	(Boss_HitFxOnce).l	| 0262CA
 	move.l	0x16(a0),d0	| 0262D0
 	move.l	0x1A(a0),d1	| 0262D4
 	move.l	0xA(a0),d2	| 0262D8
@@ -12198,7 +12203,7 @@ Behaviour_EA_Run:
 	moveq	#0x2,d0	| 026C02
 	moveq	#0x0,d1	| 026C04
 	jsr	(Obj_GetSprite).l	| 026C06
-	jsr	(sub_03B0B2).l	| 026C0C
+	jsr	(Boss_HitFxOnce).l	| 026C0C
 	tst.b	0x7A(a0)	| 026C12
 	bne.w	loc_026C5A	| 026C16
 	move.l	0x16(a0),d0	| 026C1A
@@ -12328,7 +12333,7 @@ loc_026DEA:
 	jsr	(Obj_GetSprite).l	| 026DFC
 	move.w	#0x7E,0x4(a1)	| 026E02
 	move.b	#0xFF,0x4D(a1)	| 026E08
-	jsr	(sub_03A854).l	| 026E0E
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 026E0E
 	addq.b	#0x1,0x7A(a0)	| 026E14
 	bra.w	loc_026F32	| 026E18
 loc_026E1C:
@@ -12342,7 +12347,7 @@ loc_026E1C:
 	move.l	0x3C(a1),d0	| 026E3E
 	sub.l	0x1E(a0),d0	| 026E42
 	move.l	d0,0x3C(a1)	| 026E46
-	jsr	(sub_03A854).l	| 026E4A
+	jsr	(Boss_PlaceSpritesXYShadow).l	| 026E4A
 	move.w	0x12(a0),d0	| 026E50
 	add.w	0x7A(a1),d0	| 026E54
 	cmp.w	0x24(a1),d0	| 026E58
@@ -12369,7 +12374,7 @@ loc_026E96:
 loc_026EB0:
 	cmpi.b	#0x3,0x7A(a0)	| 026EB0
 	bne.w	loc_026EFA	| 026EB6
-	jsr	(sub_029BA2).l	| 026EBA
+	jsr	(Sprite_LastPicture).l	| 026EBA
 	tst.w	d0	| 026EC0
 	beq.w	loc_026F32	| 026EC2
 	move.w	(wVBlankCount-A5_BASE,a5),d0	| 026EC6
@@ -12380,7 +12385,7 @@ loc_026EB0:
 	addq.w	#0x4,d6	| 026EDA
 	btst.b	#0x0,0x4C(a1)	| 026EDC
 	bne.w	loc_026EEC	| 026EE2
-	jsr	(sub_030E5E).l	| 026EE6
+	jsr	(Egg_Hatch).l	| 026EE6
 loc_026EEC:
 	move.w	#0xB4,0x7E(a0)	| 026EEC
 	addq.b	#0x1,0x7A(a0)	| 026EF2
@@ -12434,7 +12439,7 @@ Behaviour_F0_Run:
 	jsr	(Boss_AnimDone).l	| 026FA4
 	tst.b	d0	| 026FAA
 	bne.w	loc_026FCC	| 026FAC
-	jsr	(sub_028E4E).l	| 026FB0
+	jsr	(Boss_AnimDone5).l	| 026FB0
 	tst.b	d0	| 026FB6
 	beq.w	loc_026FE4	| 026FB8
 	move.w	#0xC2,(wSoundCode-A5_BASE,a5)	| 026FBC
@@ -12442,7 +12447,7 @@ Behaviour_F0_Run:
 	bra.w	loc_026FE4	| 026FC8
 loc_026FCC:
 	move.w	#0x1F,d7	| 026FCC
-	jsr	(sub_028B68,pc)	| 026FD0
+	jsr	(Boss_GripHurt,pc)	| 026FD0
 	move.b	0x23(a0),d0	| 026FD4
 	not.b	d0	| 026FD8
 	move.b	d0,0x23(a3)	| 026FDA
@@ -12551,7 +12556,7 @@ loc_027176:
 	tst.b	d0	| 02717C
 	beq.w	loc_0271A4	| 02717E
 	move.w	#0x1F,d7	| 027182
-	jsr	(sub_028B68,pc)	| 027186
+	jsr	(Boss_GripHurt,pc)	| 027186
 	move.b	0x23(a0),d0	| 02718A
 	not.b	d0	| 02718E
 	move.b	d0,0x23(a3)	| 027190
@@ -12600,7 +12605,7 @@ AquaSlug_F2_Run:
 	move.w	(wFrameCount-A5_BASE,a5),d0	| 02722C
 	andi.b	#0x4,d0	| 027230
 	beq.w	loc_0272D6	| 027234
-	jsr	(sub_0282A8,pc)	| 027238
+	jsr	(Boss_HideSprites,pc)	| 027238
 	bra.w	loc_0272D6	| 02723C
 loc_027240:
 	exg	a2,a3	| 027240
@@ -12619,7 +12624,7 @@ loc_027268:
 	move.l	d0,0x16(a0)	| 027276
 	clr.l	0x1A(a0)	| 02727A
 	move.w	#0x25,d7	| 02727E
-	jsr	(sub_028B68,pc)	| 027282
+	jsr	(Boss_GripHurt,pc)	| 027282
 	move.w	#0x1A1E,(wSoundCode-A5_BASE,a5)	| 027286
 	jsr	(Sound_Request).l	| 02728C
 	move.w	#0x3C,0x7E(a0)	| 027292
@@ -12666,14 +12671,14 @@ Eifflelyte_F3_Run:
 	jsr	(Boss_AnimDone).l	| 027330
 	tst.b	d0	| 027336
 	bne.w	loc_027352	| 027338
-	jsr	(sub_028E4E).l	| 02733C
+	jsr	(Boss_AnimDone5).l	| 02733C
 	tst.b	d0	| 027342
 	beq.w	loc_027374	| 027344
 	jsr	(Obj_HeavyLanding).l	| 027348
 	bra.w	loc_027374	| 02734E
 loc_027352:
 	move.w	#0x1F,d7	| 027352
-	jsr	(sub_028B68,pc)	| 027356
+	jsr	(Boss_GripHurt,pc)	| 027356
 	move.w	#0x0,d7	| 02735A
 	jsr	(Boss_SetPicture).l	| 02735E
 	move.b	0x23(a0),d0	| 027364
@@ -12713,7 +12718,7 @@ Beetle_F4_Run:
 	jsr	(Boss_AnimDone).l	| 0273E4
 	tst.b	d0	| 0273EA
 	bne.w	loc_02740C	| 0273EC
-	jsr	(sub_028E4E).l	| 0273F0
+	jsr	(Boss_AnimDone5).l	| 0273F0
 	tst.b	d0	| 0273F6
 	beq.w	loc_027458	| 0273F8
 	move.w	#0x1828,(wSoundCode-A5_BASE,a5)	| 0273FC
@@ -12721,7 +12726,7 @@ Beetle_F4_Run:
 	bra.w	loc_027458	| 027408
 loc_02740C:
 	movea.l	0x38(a0),a2	| 02740C
-	jsr	(sub_01296E).l	| 027410
+	jsr	(Player_SetHurtPalette).l	| 027410
 	exg	a0,a2	| 027416
 	moveq	#0x0,d1	| 027418
 	jsr	(Player_GetSprite).l	| 02741A
@@ -12729,7 +12734,7 @@ loc_02740C:
 	move.w	#0x13,d7	| 027422
 	jsr	(Boss_SetPicture).l	| 027426
 	move.w	#0x1F,d7	| 02742C
-	jsr	(sub_028B68,pc)	| 027430
+	jsr	(Boss_GripHurt,pc)	| 027430
 	move.b	0x23(a0),d0	| 027434
 	not.b	d0	| 027438
 	move.b	d0,0x23(a3)	| 02743A
@@ -12866,7 +12871,7 @@ loc_02761C:
 	move.l	0x20(a3),0xE(a2)	| 027656
 	move.l	0x12(a2),0x24(a3)	| 02765C
 	move.w	#0x1B,d7	| 027662
-	jsr	(sub_028B68,pc)	| 027666
+	jsr	(Boss_GripHurt,pc)	| 027666
 	move.b	0x23(a0),d0	| 02766A
 	not.b	d0	| 02766E
 	move.b	d0,0x23(a3)	| 027670
@@ -12955,7 +12960,7 @@ loc_0277B2:
 | Behaviour_F7_Init [C] behaviour $F7 of table $03D2DA
 Behaviour_F7_Init:
 	jsr	(Boss_MoveSprites).l	| 0277B4
-	jsr	(sub_028BEE,pc)	| 0277BA
+	jsr	(Boss_BlinkRed,pc)	| 0277BA
 	jsr	(Boss_Stand).l	| 0277BE
 	tst.b	0x55(a0)	| 0277C4
 	bne.w	loc_0277F4	| 0277C8
@@ -12989,8 +12994,8 @@ loc_027832:
 Behaviour_F7_Run:
 	tst.b	0x7A(a0)	| 027834
 	bne.w	loc_027866	| 027838
-	jsr	(sub_028BEE,pc)	| 02783C
-	jsr	(sub_028576,pc)	| 027840
+	jsr	(Boss_BlinkRed,pc)	| 02783C
+	jsr	(Boss_LongArmOpen,pc)	| 027840
 	tst.b	d0	| 027844
 	beq.w	loc_027982	| 027846
 	clr.w	0x7E(a0)	| 02784A
@@ -13003,7 +13008,7 @@ loc_02785E:
 loc_027866:
 	cmpi.b	#0x1,0x7A(a0)	| 027866
 	bne.w	loc_0278DC	| 02786C
-	jsr	(sub_028BEE,pc)	| 027870
+	jsr	(Boss_BlinkRed,pc)	| 027870
 	movea.l	0x38(a0),a1	| 027874
 	cmpi.w	#0x1A,0x4(a1)	| 027878
 	bne.w	loc_0278CA	| 02787E
@@ -13031,9 +13036,9 @@ loc_0278DC:
 	cmpi.b	#0x2,0x7A(a0)	| 0278DC
 	bne.w	loc_027932	| 0278E2
 	jsr	(Boss_NormalPalette,pc)	| 0278E6
-	jsr	(sub_028856,pc)	| 0278EA
+	jsr	(Boss_LongArmBack,pc)	| 0278EA
 	move.l	d0,-(a7)	| 0278EE
-	jsr	(sub_028B3A,pc)	| 0278F0
+	jsr	(Boss_LongArmHold,pc)	| 0278F0
 	move.l	(a7)+,d0	| 0278F4
 	tst.b	d0	| 0278F6
 	beq.w	loc_027982	| 0278F8
@@ -13067,7 +13072,7 @@ loc_02795E:
 	movea.l	0x38(a0),a2	| 02796A
 	clr.w	0x3C(a2)	| 02796E
 	exg	a0,a2	| 027972
-	jsr	(sub_011B26).l	| 027974
+	jsr	(Player_Die).l	| 027974
 	exg	a0,a2	| 02797A
 loc_02797C:
 	jsr	(Enemy_LandOrFall).l	| 02797C
@@ -13077,7 +13082,7 @@ loc_027982:
 Behaviour_F8_Run:
 	tst.b	0x7A(a0)	| 027984
 	bne.w	loc_0279B2	| 027988
-	jsr	(sub_028576,pc)	| 02798C
+	jsr	(Boss_LongArmOpen,pc)	| 02798C
 	tst.b	d0	| 027990
 	beq.w	loc_027AE6	| 027992
 	clr.w	0x7E(a0)	| 027996
@@ -13114,9 +13119,9 @@ loc_027A06:
 loc_027A18:
 	cmpi.b	#0x2,0x7A(a0)	| 027A18
 	bne.w	loc_027A92	| 027A1E
-	jsr	(sub_028856,pc)	| 027A22
+	jsr	(Boss_LongArmBack,pc)	| 027A22
 	move.l	d0,-(a7)	| 027A26
-	jsr	(sub_028B3A,pc)	| 027A28
+	jsr	(Boss_LongArmHold,pc)	| 027A28
 	move.l	(a7)+,d0	| 027A2C
 	tst.b	d0	| 027A2E
 	beq.w	loc_027AE6	| 027A30
@@ -13325,7 +13330,7 @@ Boss_FE_Init:
 	bne.w	loc_027D50	| 027D3C
 	cmpi.b	#0x6,0x2(a0)	| 027D40
 	beq.w	loc_027D50	| 027D46
-	jsr	(sub_01BBF4).l	| 027D4A
+	jsr	(Enemy_SpawnColumnCall).l	| 027D4A
 loc_027D50:
 	clr.b	0x7A(a0)	| 027D50
 	clr.b	0x7B(a0)	| 027D54
@@ -13386,7 +13391,7 @@ loc_027DA2:
 	add.w	0x2(a3,d0.w),d1	| 027E14
 	move.w	d1,0x24(a2)	| 027E18
 	addq.b	#0x1,0x7C(a0)	| 027E1C
-	jsr	(sub_028EB8,pc)	| 027E20
+	jsr	(Boss_SoundExplosion,pc)	| 027E20
 	bra.w	loc_027F3A	| 027E24
 loc_027E28:
 	tst.b	0x35(a0)	| 027E28
@@ -13439,7 +13444,7 @@ loc_027E60:
 	add.w	0x2(a3,d0.w),d1	| 027ED2
 	move.w	d1,0x24(a2)	| 027ED6
 	addq.b	#0x1,0x7C(a0)	| 027EDA
-	jsr	(sub_028EB8,pc)	| 027EDE
+	jsr	(Boss_SoundExplosion,pc)	| 027EDE
 	bra.w	loc_027F3A	| 027EE2
 loc_027EE6:
 	move.b	0x35(a0),d0	| 027EE6
@@ -13478,7 +13483,7 @@ loc_027F6C:
 	move.w	(wFrameCount-A5_BASE,a5),d0	| 027F6C
 	andi.b	#0x4,d0	| 027F70
 	beq.w	loc_027FBE	| 027F74
-	jsr	(sub_0282A8,pc)	| 027F78
+	jsr	(Boss_HideSprites,pc)	| 027F78
 	bra.w	loc_027FBE	| 027F7C
 loc_027F80:
 	moveq	#0x0,d0	| 027F80
@@ -13579,7 +13584,7 @@ loc_0280C4:
 	moveq	#0x2,d0	| 0280C4
 	moveq	#0x0,d1	| 0280C6
 	jsr	(Obj_GetSprite).l	| 0280C8
-	jsr	(sub_028EDC).l	| 0280CE
+	jsr	(Boss_IsOffScreen).l	| 0280CE
 	tst.w	d0	| 0280D4
 	beq.w	loc_0280FA	| 0280D6
 	clr.w	0x56(a0)	| 0280DA
@@ -13608,7 +13613,8 @@ loc_02811A:
 	clr.w	0x74(a0)	| 028136
 loc_02813A:
 	rts	| 02813A
-sub_02813C:
+| Boss_FallsInHole [C] over a hole: behaviour $B2
+Boss_FallsInHole:
 	move.w	0xA(a0),d0	| 02813C
 	move.w	0xE(a0),d1	| 028140
 	jsr	(Bg_GetTerrain).l	| 028144
@@ -13628,13 +13634,13 @@ Boss_CheckEnergy:
 	bne.w	loc_0281B8	| 028178
 	tst.b	0x59(a0)	| 02817C
 	beq.w	loc_02819E	| 028180
-	jsr	(sub_029BCA,pc)	| 028184
+	jsr	(Boss_AskBlowUp,pc)	| 028184
 	dc.w	0x117C,0xFFFF,0x0053	| 028188: move.b #$ff, $53(a0)
 	move.b	#0xFB,0x52(a0)	| 02818E
 	dc.w	0x117C,0xFFFF,0x0051	| 028194: move.b #$ff, $51(a0)
 	bra.w	loc_0281CE	| 02819A
 loc_02819E:
-	jsr	(sub_029BCA,pc)	| 02819E
+	jsr	(Boss_AskBlowUp,pc)	| 02819E
 	dc.w	0x117C,0xFFFF,0x0053	| 0281A2: move.b #$ff, $53(a0)
 	move.b	#0xFE,0x52(a0)	| 0281A8
 	dc.w	0x117C,0xFFFF,0x0051	| 0281AE: move.b #$ff, $51(a0)
@@ -13714,7 +13720,8 @@ loc_0282A4:
 	rts	| 0282A4
 loc_0282A6:
 	rts	| 0282A6
-sub_0282A8:
+| Boss_HideSprites [C] does not draw sprites 0 to 2 this frame
+Boss_HideSprites:
 	tst.b	0x30(a0)	| 0282A8
 	bmi.w	loc_0282C0	| 0282AC
 	moveq	#0x2,d0	| 0282B0
@@ -13737,7 +13744,8 @@ loc_0282D8:
 	bset.b	#0x0,0x49(a1)	| 0282EA
 loc_0282F0:
 	rts	| 0282F0
-sub_0282F2:
+| Boss_Clone [C] makes object a1 a copy of boss a0, with its own energy: Beetle Master and the heads of Eifflelyte
+Boss_Clone:
 	move.l	a1,-(a7)	| 0282F2
 	moveq	#0x2,d0	| 0282F4
 	moveq	#0x0,d1	| 0282F6

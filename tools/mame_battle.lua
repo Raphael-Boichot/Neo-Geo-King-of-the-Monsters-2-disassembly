@@ -4,8 +4,10 @@
 -- POWER (0 to 2, written once at the start of the fight; default: left alone), HOLD=1 (mostly special moves: POWER is
 -- kept and the player is invincible, debug switch bit 1), DIE=1 (energy is not refilled), P2=1,
 -- WEAK=n (after n frames of a boss fight, its energy is set to 1, again every n frames, so that the bot can finish it: forced),
+-- TIMEOUT=1 (the battle timer is not put back: it can reach 0, with the player kept alive; the bot
+-- stops once the last boss is in parts),
 -- OUT (log of mode, background and enemy energy), ACTLOG and TILELOG as in mame_actions.lua and mame_tiles.lua.
--- RAM changes: energy refill, timer put back to 60 under 10 (not with DIE), WEAK, POWER and the skips before BG only. The battles that are fought are never cut short.
+-- RAM changes: energy refill, timer put back to 60 under 10 (not with DIE or TIMEOUT), WEAK, POWER and the skips before BG only. The battles that are fought are never cut short.
 dofile("tools/mame_run.lua")
 if os.getenv("TILELOG") then dofile("tools/mame_tiles.lua") end
 local s = manager.machine.devices[":maincpu"].spaces["program"]
@@ -77,7 +79,7 @@ FIGHT = emu.register_frame_done(function()
   if not arrived and since >= 300 and since % 60 == 0 and mode == 11 then
     s:write_u8(0x10126B, 0xFF); s:write_u8(0x10B1DF, 0xFF); return
   end
-  if not die and s:read_u8(0x1013D2) < 0x10 then s:write_u8(0x1013D2, 0x60) end
+  if not die and os.getenv("TIMEOUT") ~= "1" and s:read_u8(0x1013D2) < 0x10 then s:write_u8(0x1013D2, 0x60) end
   if not die then s:write_u16(P1 + 0x3C, 48); if two then s:write_u16(P2 + 0x3C, 48) end end
   if arrived and since > 300 and not fought then
     fought = true
@@ -94,6 +96,10 @@ FIGHT = emu.register_frame_done(function()
       s:write_u16(e + 0x3C, 1); o:write(f, " boss weakened\n"); o:flush()
     end
   else boss_since = 0 end
+  if os.getenv("TIMEOUT") == "1" and arrived and e >= 0x100000 and e < 0x10F000 and s:read_u8(e + 2) == 9 and s:read_u8(e + 0x59) ~= 0 then
+    for n, x in pairs(F) do if n:match("^P[12] ") then x:set_value(0) end end
+    return
+  end
   if hold then s:write_u8(0x100001, 2); if arrived and power >= 0 then s:write_u16(P1 + 8, power) end end
   drive(1, P1, f)
   if two then drive(2, P2, f) end

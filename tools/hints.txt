@@ -1,8 +1,8 @@
 ; tracer hints: entry ADDR, noreturn ADDR, longtable ADDR, longtable2 ADDR (pointers to routine tables), number ADDR,
 ; resolved ADDR (computed jump whose targets are known by reading the code) - one per line, ; reason
-longtable $041400 ; jsr (a3) at $00C974 (sub_00C968): a3 set by the caller at $00C94C, index -$6D8E(a5) & $3F (code read)
+longtable $041400 ; jsr (a3) at $00C974 (Story_CallStep): a3 set by the caller at $00C94C, index -$6D8E(a5) & $3F (code read)
 longtable $041468 ; same routine, second caller at $00C956 (code read)
-longtable $04176A 15 ; jsr (a3) at $00D708 (sub_00D6FC): a3 set by the caller at $00D6C6 (code read)
+longtable $04176A 15 ; jsr (a3) at $00D708 (Select_CallStep): a3 set by the caller at $00D6C6 (code read)
 longtable $0417A6 15 ; same routine, second caller at $00D6D6 (code read)
 resolved $00C974 ; targets are the tables $041400 and $041468
 resolved $00D708 ; targets are the tables $04176A and $0417A6

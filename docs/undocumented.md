@@ -14,6 +14,10 @@ The game then starts with 99 credits for each player instead of 3 and 4. A sound
 
 ![Level select, then 99 credits](screens/credits_99.png)
 
+## A bad ending (C, helped)
+
+Let the time run out while the last boss is in 15 parts, and the Earth is lost: "PEACE EXISTS AT LAST. THE END?" See [the two endings](endings.md).
+
 ## Hidden tools behind the pause (C, forced)
 
 On the AES, Select pauses the game. If `$100000` (`bToolSelect`) is not zero, its lowest set bit opens a tool instead. The game only clears that byte.
