@@ -11,8 +11,8 @@ but read from the program instead of from MAME runs: all tile lists of this game
 | of which in background blocks that no map uses | 7 |
 | of which in no list at all | 915 |
 
-Checked against three MAME runs of 11,000 to 12,000 frames (attract mode, one and two random players): 10,513 tiles were displayed and
-none of them is in the list. Not every stage was played in these runs.
+Checked against six MAME runs: attract mode, one and two random players, and the whole game with each monster (forced,
+`tools/mame_advance.lua`: every battle and bonus was opened, but only for about 35 seconds each). 17,863 tiles were displayed and none of them is in the list.
 
 ## What is there (by eye, I)
 

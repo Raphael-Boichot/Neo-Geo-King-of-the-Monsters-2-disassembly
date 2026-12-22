@@ -27,6 +27,7 @@ Each byte is code (237,010<!--f:bytes_code-->), data (657,384<!--f:bytes_data-->
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
 - [Unreached tiles](docs/unreached/README.md): 1,459 sprite tiles that nothing in the program shows, [in context](docs/unreached/unreached_in_context_1.png) and the [full list](docs/Unreached_tiles.png)
+- [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers
 - [Grapples](docs/grapples.md): how the winner is chosen

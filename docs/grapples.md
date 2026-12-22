@@ -9,12 +9,12 @@ mask, chosen by the frame counter.
 
 | Difficulty (1 to 8) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| Enemy type 3, 6, 7 | 28 | 26 | 24 | 24 | 23 | 22 | 17 | 12 |
-| Enemy type 4 | 30 | 26 | 24 | 24 | 23 | 22 | 17 | 12 |
-| Enemy type 5 | 24 | 23 | 23 | 23 | 22 | 17 | 12 | 12 |
-| Enemy type 8 | 24 | 24 | 23 | 23 | 22 | 17 | 12 | 12 |
+| Clawhead, Eifflelyte, Beetle Master (types 3, 6, 7) | 28 | 26 | 24 | 24 | 23 | 22 | 17 | 12 |
+| Huge Frogger (4) | 30 | 26 | 24 | 24 | 23 | 22 | 17 | 12 |
+| Aqua Slug (5) | 24 | 23 | 23 | 23 | 22 | 17 | 12 | 12 |
+| Lavicus (8) | 24 | 24 | 23 | 23 | 22 | 17 | 12 | 12 |
 
-Enemy types 9 and above always use 24 out of 32. The difficulty is set when the game starts and does not rise later (I).
+The boss names come from [screens.md](screens.md) (I). Enemy types 9 and above always use 24 out of 32. The difficulty is set when the game starts and does not rise later (I).
 
 ## The two counters
 

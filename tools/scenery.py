@@ -9,6 +9,7 @@ BACKGROUNDS, TYPES, SETUP, BEHAVIOUR = 0x04BA28, 0x052A22, 0x052B76, 0x052C66
 LAST_INDEX = 0x04C4B4  # PlayerActionLists follows the index of background 8
 ITEMS = {1: 'P', 2: 'power down', 3: 'energy +8', 4: 'energy +24', 5: 'energy +40', 6: '100', 7: '500',
          8: '1000', 9: 'item 9', 10: '1-up'}
+PLACES = {0: 'American city', 1: 'sea bed', 2: 'French city', 3: 'Grand Canyon', 4: 'desert', 5: 'lava zone', 6: 'hide-out', 7: 'versus game'}
 BEHAVIOURS = {0: '', 1: 'timed animation', 2: 'shoots during the boss', 3: 'shoots during the boss (longer)',
               4: 'three parts: items 7, 8, 7, changes the background', 5: 'periodic effect',
               6: 'appears with the boss', 7: 'countdown event'}
@@ -32,7 +33,8 @@ def main(src, out):
                     seen.add((kind, x, y))
                     rows.append((x, y, kind))
                 p += 6
-        lines += [f'## Background {bg}: {len(rows)} elements', '', '| x | y | Type | Picture | Item | Behaviour |',
+        place = PLACES.get(bg, 'attract mode')
+        lines += [f'## Background {bg} ({place}): {len(rows)} elements', '', '| x | y | Type | Picture | Item | Behaviour |',
                   '|---|---|---|---|---|---|']
         for x, y, kind in rows:
             _, picture, setup, behaviour = rom[TYPES + 4 * (kind & 0x7FFF):][:4]

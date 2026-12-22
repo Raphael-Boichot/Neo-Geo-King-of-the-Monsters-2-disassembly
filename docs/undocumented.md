@@ -21,10 +21,10 @@ On the AES, Select pauses the game. If `$100000` (`bToolSelect`) is not zero, it
 | Bit of `$100000` | Tool | Controls (code read) |
 |---|---|---|
 | 0 | sound test: "Sound Code" and "Sound Mode" (Normal, PCM A 18, PCM A 1A, PCM B 19, Stop 14, Stop 15, Fade Out) | directions change the code, B the mode, A plays |
-| 1 | palette editor ("PAL-00 CD-00 R-00 G-00 B-00") | not studied yet |
+| 1 | palette editor ("PAL-00 CD-00 R-00 G-00 B-00") | Left / Right choose the field (palette, colour, red, green, blue); A +1, B -1, C +16, D -16 |
 | 2 to 5 | empty (the routine is a bare `rts`) | |
 | 6 | sprite viewer: any picture number | A next, B previous, C +16 |
-| 7 | sprite viewer: frames of an existing sprite block | not studied yet |
+| 7 | sprite viewer by object type and action (two numbers, 0 to $7F) | A / B next and previous action, C / D animation speed; player 2: A / B type, C next of the 8 sprite blocks |
 
 The tools were opened by writing `bPauseState` directly; Select itself could not be reached on the MVS driver.
 They draw over the paused game:
@@ -50,7 +50,7 @@ in memory. The real spots were not reached in play.
 
 ## Hidden 1-ups (C, forced)
 
-In four backgrounds, a player who jumps straight up within 8 pixels of a spot (`HiddenItemSpots`, `$040976`) during the boss, with 24 energy
+In four backgrounds (American city, French city, desert, lava zone), a player who jumps straight up within 8 pixels of a spot (`HiddenItemSpots`, `$040976`) during the boss, with 24 energy
 or less, gets a 1-up, once.
 
 | Background | 0 | 2 | 4 | 5 |
