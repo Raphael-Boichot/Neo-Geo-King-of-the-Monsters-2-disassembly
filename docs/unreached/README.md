@@ -61,7 +61,7 @@ Some frames mix tiles of unrelated pictures (12:76, 43:5, 50:4, 58:2): their til
 
 ## Pictures that no action asks for (C)
 
-![Frames that no used picture shows](unused_pictures_1.png)
+![Frames that no used picture shows](unused/unused_pictures_1.png)
 
 *Read from the ROM. The label is the picture number, then its frames.*
 

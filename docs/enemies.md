@@ -4,49 +4,23 @@ Everything that an enemy does comes from tables. The full tables, generated from
 (`make enemies`): 238 behaviours, 393 enemy numbers, the enemies placed in each battle and the 45 lists of waves.
 Tags: C read in the code and seen in MAME, I only read in the code, ? doubt.
 
-## Never used
+## Placed enemies and waves
 
-Twenty-seven behaviours are complete in the program, but nothing in the retail game starts them (I: a search of all the tables and of every
-routine that writes a behaviour number; the same search finds a start for each of the behaviours logged in MAME).
+`EnemyLists` gives for each background, per column of 16 pixels, records of three words: enemy number, x, y (bit 15 of x: looks to the
+right). A number of $FFF6 or more is an order:
 
-![Eifflelyte's head leaves its body, then grows a new one](screens/unused_regrow.png)
+| Word | Order |
+|---|---|
+| $FFFF | end |
+| $FFFE / $FFFD | start / stop the waves |
+| $FFFC n | read the wave list n (`EnemyWaves`) |
+| $FFFB n | wait n frames |
+| $FFFA | hold the scrolling |
+| $FFF9 | wait until the enemies are gone, then free the scrolling |
+| $FFF8 | start the list again |
+| $FFF7 / $FFF6 | wait until the enemies / all objects are gone |
 
-- **$A0 and $A1: Eifflelyte takes its head off, and grows a new body** (pictures above, forced in MAME). In the retail game its head goes on alone only once
-  the body is destroyed, and never comes back. With $A0 the head leaves during the fight and the body shrinks away; with $A1 a small body
-  appears, grows and the head lands on it. The two swap the energy of the body and the energy of the head, so the boss would have fought in turns
-  in its two forms. $7C and $8E are two jumps of the same family.
-- $96 and $97: a third and a fourth series of blows of Huge Frogger.
-- $89, $8A, $8C, $94, $BC, $BD: other speeds or places for moves that the bosses have.
-- $35 and $36: two more paths for the floating enemies of battle 3. $3D and $59 to $5D: six enemies that wait about 5 seconds, then move.
-- $40, $52, $62, $69: other small enemies' moves.
-- $57: a one-eyed creature appears in the air above each player.
-- $EB: a mark that stays 5 seconds. $FD: a boss that loses its extra sprites.
-
-180 of the 393 enemy numbers are placed nowhere, and 14 of the 45 wave lists are called by nobody (I).
-
-## Bosses that split or change
-
-![Beetle Master and Eifflelyte split in two](screens/boss_splits.png)
-
-After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, forced here by lowering the energy or starting the behaviour):
-
-| Boss | When | What |
-|---|---|---|
-| Huge Frogger, first meeting in battle 1 | energy under 100 (I) | $FC: leaves with the text HURRY UP! |
-| small Eifflelyte, first meeting in battle 2 | energy 0 (it has 4) | $D8: shines white and grows; after three steps it has its 128 points |
-| Eifflelyte | energy 0 | $FE, then its head goes on alone with 32 points |
-| Eifflelyte's head | 4 or less, once | $D3: bursts and comes back as **two heads** |
-| Beetle Master | 48 or less, once | $CA: disappears and comes back as **two bosses**, each with an energy bar |
-
-| Famardy | energy 0 | $FE: turns white and breaks into **15 parts**, each with 1 point, that hop, fly about and must all be destroyed |
-
-![Famardy breaks into 15 parts](screens/famardy_parts.png)
-
-The parts of Famardy (above, played by the bot; the energy of the bosses was lowered) are enemies of type $25 that the code makes itself, so no enemy
-number has this type. They use $DA, $DB and $77, which the first version of this page counted among the behaviours never used. The battle timer
-starts again, and the stage ends with the last part. If the time runs out first, the game shows [another ending](endings.md).
-
-Clawhead, Aqua Slug and Lavicus do nothing of the kind.
+Buildings and eggs also let enemies out (`DoorEnemies`, `EggEnemies`).
 
 ## How a boss chooses
 
@@ -84,23 +58,49 @@ Labels `Entry_00_Init`, `Entry_00_Run` and so on up to `$28` (C, read in the cod
 Nine are never used: $11 and $21 belong to enemy numbers $05E and $07B, which are placed nowhere, and $14 and $23 to $28 to no enemy number at all. None of
 the nine ran in the logged battles. $21 would have put an enemy on each player at once; $23 to $28 are six variants of an enemy without a picture.
 
-## Placed enemies and waves
+## Bosses that split or change
 
-`EnemyLists` gives for each background, per column of 16 pixels, records of three words: enemy number, x, y (bit 15 of x: looks to the
-right). A number of $FFF6 or more is an order:
+![Beetle Master and Eifflelyte split in two](screens/boss_splits.png)
 
-| Word | Order |
-|---|---|
-| $FFFF | end |
-| $FFFE / $FFFD | start / stop the waves |
-| $FFFC n | read the wave list n (`EnemyWaves`) |
-| $FFFB n | wait n frames |
-| $FFFA | hold the scrolling |
-| $FFF9 | wait until the enemies are gone, then free the scrolling |
-| $FFF8 | start the list again |
-| $FFF7 / $FFF6 | wait until the enemies / all objects are gone |
+After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, forced here by lowering the energy or starting the behaviour):
 
-Buildings and eggs also let enemies out (`DoorEnemies`, `EggEnemies`).
+| Boss | When | What |
+|---|---|---|
+| Huge Frogger, first meeting in battle 1 | energy under 100 (I) | $FC: leaves with the text HURRY UP! |
+| small Eifflelyte, first meeting in battle 2 | energy 0 (it has 4) | $D8: shines white and grows; after three steps it has its 128 points |
+| Eifflelyte | energy 0 | $FE, then its head goes on alone with 32 points |
+| Eifflelyte's head | 4 or less, once | $D3: bursts and comes back as **two heads** |
+| Beetle Master | 48 or less, once | $CA: disappears and comes back as **two bosses**, each with an energy bar |
+
+| Famardy | energy 0 | $FE: turns white and breaks into **15 parts**, each with 1 point, that hop, fly about and must all be destroyed |
+
+![Famardy breaks into 15 parts](screens/famardy_parts.png)
+
+The parts of Famardy (above, played by the bot; the energy of the bosses was lowered) are enemies of type $25 that the code makes itself, so no enemy
+number has this type. They use $DA, $DB and $77, which the first version of this page counted among the behaviours never used. The battle timer
+starts again, and the stage ends with the last part. If the time runs out first, the game shows [another ending](endings.md).
+
+Clawhead, Aqua Slug and Lavicus do nothing of the kind.
+
+## Unused content
+
+Twenty-seven behaviours are complete in the program, but nothing in the retail game starts them (I: a search of all the tables and of every
+routine that writes a behaviour number; the same search finds a start for each of the behaviours logged in MAME).
+
+![Eifflelyte's head leaves its body, then grows a new one](screens/unused_regrow.png)
+
+- **$A0 and $A1: Eifflelyte takes its head off, and grows a new body** (pictures above, forced in MAME). In the retail game its head goes on alone only once
+  the body is destroyed, and never comes back. With $A0 the head leaves during the fight and the body shrinks away; with $A1 a small body
+  appears, grows and the head lands on it. The two swap the energy of the body and the energy of the head, so the boss would have fought in turns
+  in its two forms. $7C and $8E are two jumps of the same family.
+- $96 and $97: a third and a fourth series of blows of Huge Frogger.
+- $89, $8A, $8C, $94, $BC, $BD: other speeds or places for moves that the bosses have.
+- $35 and $36: two more paths for the floating enemies of battle 3. $3D and $59 to $5D: six enemies that wait about 5 seconds, then move.
+- $40, $52, $62, $69: other small enemies' moves.
+- $57: a one-eyed creature appears in the air above each player.
+- $EB: a mark that stays 5 seconds. $FD: a boss that loses its extra sprites.
+
+180 of the 393 enemy numbers are placed nowhere, and 14 of the 45 wave lists are called by nobody (I).
 
 ## How the behaviours were checked
 

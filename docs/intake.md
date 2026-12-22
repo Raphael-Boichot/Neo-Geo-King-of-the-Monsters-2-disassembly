@@ -1,9 +1,9 @@
-# Intake (2026-12-22)
+# Intake (Stage 0, 2026-12-22)
 
 SHA-1 of every input: `roms.sha1` (`make roms-check`); CD files: `ngcd/files.csv` (`make ngcd-files`).
 The cartridge checksums match MAME's `hash/neogeo.xml` (W).
 
-## Cartridge builds
+## MVS cartridge (MAME `kotm2`, `kotm2a`, `kotm2p`)
 
 | Build | Program | Rest |
 |---|---|---|
@@ -26,3 +26,5 @@ Track 1 only, MODE1/2352, 8,036 sectors, volume dates 1994.
 - `IPL.TXT` loads `039_P1.PRG` at `$000000` and `039_P2.PRG` at `$080000`. `039_P3.PRG` is not in that list; who loads it is not known yet (?).
 - The `.PRG` files are in 68000 order. About 58 % of the 16-byte blocks of `039_P1.PRG` are found in the retail program: a reworked build, not a patch (C for the count).
 - `039_S1.FIX` is `039-s1.s1` byte for byte (C).
+- Every sprite tile of the cartridge is on the CD: `make spr-map` finds all the 38,387 distinct tiles of the C ROMs in the `.SPR` files. 2,094 tiles are on
+  the CD only, in `039_C2.SPR` (1,027) and `039_C5.SPR` (1,067) (C; what they show was not looked at).

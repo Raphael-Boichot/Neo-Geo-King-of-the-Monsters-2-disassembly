@@ -85,4 +85,4 @@ Forced here on background 0: spot moved under the player, energy and boss flag w
 ## Moves of bosses and enemies that the game never starts
 
 Twenty-seven complete behaviours have no way to start, among them Eifflelyte taking its head off and growing a new body: see
-[enemies.md](enemies.md#never-used), with pictures (forced in MAME).
+[enemies.md](enemies.md#unused-content), with pictures (forced in MAME).

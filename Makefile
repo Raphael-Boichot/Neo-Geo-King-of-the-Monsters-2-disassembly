@@ -16,13 +16,18 @@ ngcd-files: roms/ngcd/track01.bin
 	$(PY) tools/ngcd_extract.py $< build/ngcd/files build/ngcd/files.csv
 	diff ngcd/files.csv build/ngcd/files.csv && echo "OK ngcd files"
 
+# which cartridge sprite tile every .SPR tile is (build/ngcd/spr_map.csv)
+spr-map: ngcd-files
+	$(PY) tools/spr_match.py match build/ngcd/spr_map.csv roms/mvs/039-c1.c1 roms/mvs/039-c2.c2 \
+		roms/mvs/039-c3.c3 roms/mvs/039-c4.c4 -- build/ngcd/files/*.SPR
+
 # ---------------------------------------------------------------- P ROMs (68000)
 AS := m68k-linux-gnu-as -m68000 --register-prefix-optional
 LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: builds-source builds-check relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery stage-scripts dead-code enemies unused-tiles unused-pictures unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
+.PHONY: builds-source builds-check relocate all roms-check ngcd-files spr-map check source stats missed ram-access consistency scenery stage-scripts dead-code enemies unused-tiles unused-pictures unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
