@@ -29,6 +29,9 @@ pip install capstone
 
 Never edit `src/` by hand: names go in `symbols/*.csv`, tracer corrections in `tools/hints.txt`, one reason per line.
 
+`symbols/data_layout.csv` says how each data table is read (bytes, words, signed numbers, lists, tile lists; format in `tools/layout.py`). The generator then
+writes one record per line, with its number, and the meaning of the fields above the table.
+
 ## Can the program be moved?
 
 `make relocate` puts 16 bytes in front of every source file, so code and data all change place. Run it in MAME with

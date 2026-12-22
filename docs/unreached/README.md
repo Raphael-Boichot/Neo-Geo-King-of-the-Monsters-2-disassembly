@@ -24,6 +24,40 @@ Japanese system ROM (`tools/mame_battle.lua`, [conditions](unused_animations.md)
 
 Some frames mix tiles of unrelated pictures (12:76, 43:5, 50:4, 58:2): their tiles were probably replaced after the list was made.
 
+## Pictures that no action asks for (C)
+
+![Frames that no used picture shows](unused_pictures_1.png)
+
+*Read from the ROM, not forced in MAME. The label is the picture number, then its frames.*
+
+A sprite can only show the pictures of the lists behind `SpriteActionTables`: `Sprite_SetAction` (`$006C9E`) is the only place that loads them. Of the 1,584 picture
+numbers, 73 have valid frames but are in none of these lists ([list](unused_pictures.csv), `make unused-pictures`). 59 of them only repeat frames that are used. The other 14
+hold 326 tiles that no used picture and no background shows; these tiles are not in the 1,459 above, since a picture refers to them.
+
+| Picture | What it shows (by eye, I) | Tiles of its own |
+|---|---|---:|
+| `$5FC` | a chain of explosions, 19 frames | 188 |
+| `$351` | a strip of water spray, 4 frames | 48 |
+| `$65` | a firework burst | 38 |
+| `$17F` | Lavicus bent forward, a pose between two used ones | 28 |
+| `$2B5` | a yellow flash in the shape of a star | 14 |
+| `$230` | a green splash | 4 |
+| `$248` to `$24A` | more frames of the enemy helicopter | 2 |
+| `$1E3` | Huge Frogger, almost the used picture `$1E2` | 0 |
+| `$10D`, `$10E`, `$266`, `$531` | mixed pieces: their tiles were replaced later | 4 |
+
+A picture that is in a list, but whose action never plays, is not counted here: see [animations never played](unused_animations.md).
+
+## 34 KB of an older build (C)
+
+`$0CD94C` to `$0D5FFF` of the program is read by nothing. The prototype holds the same bytes at the same place, so they are older than it:
+
+- `$0CE000`: the picture speeds and the picture lists by action, as at `$054D28`. Their addresses are written for `$2CE000`, so in that build the P2 data were at `$200000`;
+- before and after: 4,672 tiles of the tile lists, all still found `$BFC0` bytes lower in the current lists.
+
+19 pictures of the old lists are different: the monsters' actions `$34`, `$3C` and `$3D` had other pictures, and those of today's `$3C` and `$3D` were at `$6E` and `$6F`.
+One boss action (Famardy, `$26`) and one speed changed too. No picture of the old lists is missing from the current program.
+
 ## How the lists work (C)
 
 - `PictureTable` (`$086000`): 2,048 picture numbers, each the start of a list of frames at `PictureFrames` (`$0F5000`, offset x 16). A frame

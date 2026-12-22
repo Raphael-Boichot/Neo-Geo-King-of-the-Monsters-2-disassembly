@@ -11,16 +11,16 @@ dumps are in [docs/intake.md](docs/intake.md).
 | Level | Retail P ROMs (`039-p1.p1`, `039-p2.p2`) | Older revision, prototype | M1, S1, C, V ROMs | NGCD |
 |---|---|---|---|---|
 | L0 identical rebuild | done: `make check` gives both SHA-1s | not started | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
-| L1 every byte typed | partial: code, data, free split; [pointer tables](symbols/pointers.csv) typed; other data as bytes | not started | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
+| L1 every byte typed | partial: code, data, free split; [pointer tables](symbols/pointers.csv) typed; 95 % of the data written as [tables](symbols/data_layout.csv), text commands as bytes | not started | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 47,735<!--f:covered--> addresses run in 7<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (85.2<!--f:coverage_pct--> % of the traced instructions) | not started | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | partial: 1,355<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 94 names | not started |
+| L3 names | partial: 1,382<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 94 names | not started |
 | L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started | not started |
 | L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | not started | not started | not started |
 | L6 understanding | partial: hidden content, enemies and bosses | not started | partial: sound codes, music, unused samples and instruments | not started |
 
 Every address that ran in MAME was already in the static trace made without the MAME logs (2026-12-22).
 
-The retail program is 56,012<!--f:instructions--> instructions with 9,317<!--f:labels--> labels.
+The retail program is 56,012<!--f:instructions--> instructions with 9,322<!--f:labels--> labels.
 Each byte is code (237,146<!--f:bytes_code-->), data (657,472<!--f:bytes_data-->) or free `$FF` fill
 (153,958<!--f:bytes_free-->).
 

@@ -1198,7 +1198,7 @@ loc_008370:
 	and.b	0x2(a3),d1	| 008380
 	add.w	d1,d1	| 008384
 	add.w	d1,d1	| 008386
-	lea.l	(dat_05C752).l,a2	| 008388
+	lea.l	(PlayerDamage).l,a2	| 008388
 	movea.l	(a2,d1.w),a2	| 00838E
 	move.b	(a2,d0.w),d0	| 008392
 	sub.w	d0,0x3C(a4)	| 008396
@@ -1228,7 +1228,7 @@ loc_0083B2:
 	moveq	#0x7,d1	| 0083DC
 	and.b	(bDifficulty-A5_BASE,a5),d1	| 0083DE
 	add.w	d1,d0	| 0083E2
-	lea.l	(dat_05C792).l,a2	| 0083E4
+	lea.l	(DamageByDifficulty).l,a2	| 0083E4
 	move.b	(a2,d0.w),d1	| 0083EA
 loc_0083EE:
 	sub.w	d1,0x3C(a4)	| 0083EE
@@ -1305,7 +1305,7 @@ loc_0084D2:
 	and.b	0x2(a0),d1	| 0084E2
 	add.w	d1,d1	| 0084E6
 	add.w	d1,d1	| 0084E8
-	lea.l	(dat_05C752).l,a1	| 0084EA
+	lea.l	(PlayerDamage).l,a1	| 0084EA
 	movea.l	(a1,d1.w),a1	| 0084F0
 	move.b	(a1,d0.w),d0	| 0084F4
 	sub.w	d0,0x3C(a3)	| 0084F8
@@ -1338,7 +1338,7 @@ loc_008510:
 	moveq	#0x7,d1	| 00854A
 	and.b	(bDifficulty-A5_BASE,a5),d1	| 00854C
 	add.w	d1,d0	| 008550
-	lea.l	(dat_05C792).l,a1	| 008552
+	lea.l	(DamageByDifficulty).l,a1	| 008552
 	move.b	(a1,d0.w),d1	| 008558
 loc_00855C:
 	sub.w	d1,0x3C(a3)	| 00855C
@@ -1376,22 +1376,22 @@ loc_0085A0:
 	and.b	0x2(a0),d1	| 0085C8
 	add.w	d1,d1	| 0085CC
 	add.w	d1,d1	| 0085CE
-	lea.l	(dat_05914C).l,a1	| 0085D0
+	lea.l	(PlayerScoreRows).l,a1	| 0085D0
 	movea.l	(a1,d1.w),a1	| 0085D6
 	move.b	(a1,d0.w),d0	| 0085DA
 	add.w	d0,d0	| 0085DE
 	add.w	d0,d0	| 0085E0
-	lea.l	(dat_0591F2).l,a1	| 0085E2
+	lea.l	(ScoreValues).l,a1	| 0085E2
 	lea.l	0x4(a1,d0.w),a1	| 0085E8
 	bra.w	loc_00860E	| 0085EC
 loc_0085F0:
 	moveq	#0x7F,d0	| 0085F0
 	and.b	0x2(a1),d0	| 0085F2
-	lea.l	(dat_05918C).l,a1	| 0085F6
+	lea.l	(EnemyScoreRows).l,a1	| 0085F6
 	move.b	(a1,d0.w),d0	| 0085FC
 	add.w	d0,d0	| 008600
 	add.w	d0,d0	| 008602
-	lea.l	(dat_0591F2).l,a1	| 008604
+	lea.l	(ScoreValues).l,a1	| 008604
 	lea.l	0x4(a1,d0.w),a1	| 00860A
 loc_00860E:
 	lea.l	(lScoreP2-A5_BASE,a5),a2	| 00860E

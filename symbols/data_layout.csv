@@ -1,0 +1,72 @@
+start,end,row,index,tag,fields
+01CF3A,01D0E2,8b,1@30,C,steps of each building type (object +$28)
+029D4A,029F0A,8W,,I,"x, height of the held monster: 8 pairs per boss"
+029F0A,02A28A,2b 2l 3w,,C,"8 difficulty rows per boss: speed, flag, gravity, x speed, delay, energy, timer (I for the names)"
+03015C,0303AC,l,1,C,points of an item
+03B514,03BC14,8w,,C,pictures of the second and third parts of a boss by picture (64 pairs per boss)
+03BC1C,03C21C,8W,,C,depth of each part of a boss by picture (4 words)
+040C80,040D80,16b,,C,number of tiles to skip by height and position
+040D80,040F40,4l,,C,address of each sprite block
+0411E4,0413E4,4B,1,C,x and height of a sprite of the scene (I)
+0423D4,042594,16b,,C,first sequence by energy / 8
+0425E0,042698,8b,1,C,steps
+042960,042F60,8w,8,C,palette numbers
+042F60,043360,16b,,C,palette fade
+043360,043420,8w,,C,palette fade
+046076,0463F6,8w,,C,text tiles in pairs
+0463F6,046BF6,4w,1,C,text tiles in fours
+049CF8,04ABAE,lists 049CF8 13,,C,"enemy lists: type, x, y; words from $FFF6 are commands (docs/enemies.md)"
+04ABAE,04B9E8,lists 04ABAE 45,,C,"waves: type, x, y; words from $FFF6 are commands"
+04B9E8,04BA28,4w,1,C,"three enemies, $FFFF"
+04BA28,04C4B4,lists 04BA28 13,,C,"scenery lists: type, x, y"
+04C4C4,04C686,8w,,C,first step of each player action (row of ActionSteps)
+04C686,04C946,8b,1,C,steps of a player action
+04C966,04CE06,2w l,,I,"x to reach, time, value"
+04CE0E,04DA56,8b,1,C,"object type, entry script, move set, hit reactions ... byte 6 = item (docs/enemies.md)"
+04DA56,04DBA6,8b,1,C,behaviours
+04DBA6,04DC5A,2b,1,C,"normal set, set while wrestling"
+04DC5A,04E45A,16w,,C,sequence numbers
+04E45A,04F6DA,16w,,C,sequence numbers
+04F6DA,050322,8b,1,C,behaviours
+050322,052322,16w,,C,sequence numbers
+052322,052A22,16b,,C,choices
+052A22,052B76,4b,1,C,"object type, picture, setup script, behaviour script"
+052B76,052C66,8b,1,C,setup script
+052C66,052CA6,8b,1,C,behaviour script
+052CBC,052E64,8B,1@30,C,"x, height of the explosion by building type, 4 choices"
+052E64,052E9E,8B,,C,"x, height of the explosion, two small types"
+052E9E,052EDC,8B,8@30,C,depth of a building type
+052EDC,0536DC,8w,,C,"block numbers, 8 screens per row, 16 rows per background"
+0536DC,053ADC,8b,,C,"lowest camera line per screen (I), 16 rows per background"
+053ADC,0542DC,8w,,C,"block numbers of the second plane, as BgMap1"
+0542DC,0546DC,8b,,C,as BgCameraLine1
+0546DC,0549AC,4l,,C,one bit per 16 pixels: a monster falls there (I)
+0549AC,054AAC,16b,,C,"size number: row = width - 1, column = height - 1"
+054AAC,054B80,8w,8,C,bytes of a tile list by size number
+054D28,055358,16b,16,C,speed by picture
+0554EC,058ADC,8w,,C,"picture by action, 128 actions for a monster or boss, 24 for the others"
+058ADC,05910C,16b,16,C,one byte per picture
+05911C,05914C,16b,,C,by player action
+05915C,05918C,16b,,C,by player action
+05918C,0591F2,16b,16,C,row of ScoreValues by enemy
+0591F2,059272,4b,1,C,points (BCD)
+059272,059ED2,16b,8,C,"flags (sprite +$4B), damage"
+059ED2,05B792,8w,4,C,"two boxes of a picture: body, attack (I)"
+05B792,05C752,6W,1,C,box
+05C762,05C792,16b,,C,damage by player action
+05C792,05C912,8b,1,C,damage at each difficulty
+05C952,05CDA6,patches,,C,"rows - 1, columns - 1, then tiles; after each: rows - 1, shift, one long of holes per row"
+080000,084000,16w,1,C,16 colours
+084000,086000,8W,4,C,"x, y"
+086000,087000,8w,8,C,start in PictureFrames / 16
+087000,090000,8W,,C,"x, y of a frame, same place as in PictureFrames"
+090000,0CD94C,tiles,,C,"tile, palette and flags; one row = one column of the frame"
+0CD94C,0CE000,8l,,C,"tile, palette and flags"
+0CE000,0CE630,16b,,C,as PictureSpeeds
+0CE630,0CE7C4,4l,,C,addresses for a program with this data at $2CE000
+0CE7C4,0D1DB4,8w,,C,as the tables behind SpriteActionTables
+0D1DB4,0D6000,8l,,C,"tile, palette and flags"
+0D6000,0F2800,10l,,C,"tile, palette and flags; 16 rows of 20 tiles, two lines per row"
+0F2800,0F3000,8w,8,C,flags
+0F3000,0F5000,16b,16,C,terrain by tile number
+0F5000,100000,8w,,C,"two words per frame: flags and frame number, width - 1 and height - 1"

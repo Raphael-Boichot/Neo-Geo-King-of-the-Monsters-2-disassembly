@@ -1111,14 +1111,14 @@ sub_0047E8:
 	and.w	(wBackground-A5_BASE,a5),d0	| 0047EE
 	cmpi.w	#0x3,d0	| 0047F2
 	bne.w	loc_004808	| 0047F6
-	lea.l	(dat_0546DC).l,a3	| 0047FA
+	lea.l	(HoleMapCanyon).l,a3	| 0047FA
 	moveq	#0x3,d6	| 004800
 	moveq	#0x77,d7	| 004802
 	bra.w	loc_00481A	| 004804
 loc_004808:
 	cmpi.w	#0x5,d0	| 004808
 	bne.w	loc_004838	| 00480C
-	lea.l	(dat_0548BC).l,a3	| 004810
+	lea.l	(HoleMapLava).l,a3	| 004810
 	moveq	#0x21,d6	| 004816
 	moveq	#0x3B,d7	| 004818
 loc_00481A:
@@ -1148,7 +1148,7 @@ Bg_AddHole:
 	adda.w	d0,a3	| 00484E
 	add.w	d2,d2	| 004850
 	add.w	d2,d2	| 004852
-	lea.l	(dat_05C932).l,a4	| 004854
+	lea.l	(HolePatches).l,a4	| 004854
 	movea.l	(a4,d2.w),a4	| 00485A
 	move.w	(a4)+,d7	| 00485E
 	sub.w	(a4)+,d1	| 004860
@@ -2008,8 +2008,8 @@ sub_005270:
 	movem.l	(a7)+,d0-d2	| 00529A
 	rts	| 00529E
 dat_0052A0:
-	dc.l	dat_052EDC
-	dc.l	dat_053ADC
+	dc.l	BgMap1
+	dc.l	BgMap2
 dat_0052A8:
 	dc.l	tbl_0052B0
 	dc.l	tbl_0052F0
@@ -2655,8 +2655,8 @@ Camera_GetDirections:
 	movem.l	(a7)+,d3/a0	| 005B7E
 	rts	| 005B82
 tbl_005B84:
-	dc.l	dat_0536DC
-	dc.l	dat_0542DC
+	dc.l	BgCameraLine1
+	dc.l	BgCameraLine2
 | Camera_Follow [C] front camera: middle of the players and bosses, speed and limits
 Camera_Follow:
 	btst.b	#0x2,(bScroll-A5_BASE,a5)	| 005B8C
@@ -4050,7 +4050,7 @@ Sprite_SetAction:
 	andi.w	#0x80,d2	| 006CDE
 	move.b	d2,0x49(a0)	| 006CE2
 	add.w	d0,d0	| 006CE6
-	lea.l	(dat_059272).l,a3	| 006CE8
+	lea.l	(PictureHitFlags).l,a3	| 006CE8
 	move.b	(a3,d0.w),0x4B(a0)	| 006CEE
 	clr.b	0x4C(a0)	| 006CF4
 	add.w	d0,d0	| 006CF8

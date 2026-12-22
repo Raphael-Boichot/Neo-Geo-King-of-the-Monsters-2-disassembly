@@ -504,6 +504,7 @@ addr,name,tag,note
 01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
 01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
 01CBA6,Scenery_PlaceNear,I,creates the waiting scenery that comes near the screen
+01CF3A,BuildingSteps,I,"8 bytes per building type, copied to object +$28"
 01D252,ScenerySetup_00_Init,C,setup script value $00 of table $01D0E2
 01D25C,ScenerySetup_03_Init,C,setup script value $03 of table $01D0E2
 01D26E,ScenerySetup_04_Init,C,setup script value $04 of table $01D0E2
@@ -850,6 +851,8 @@ addr,name,tag,note
 0281D0,BossLowEnergy,C,"7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master"
 0283F2,Boss_FreeExtraSprites,C,frees the sprites that boss a0 only uses in some actions
 0284D8,Boss_JumpSpeeds,I,takes speed and jump of boss a0 from the table $029F0A
+029D4A,BossGripOffsets,I,"32 bytes per boss: x, height added to its position (code at $027DEA)"
+029F0A,BossStats,C,"128 bytes per boss, 16 per difficulty"
 02A28A,EifflelyteGrowthEnergy,C,"energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)"
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
 02AC16,Obj_IsRightHalf,C,d0 = -1 when object a3 is right of the middle of the screen
@@ -1190,6 +1193,8 @@ addr,name,tag,note
 03AE6C,Boss_MoveSprites,C,x and y of sprites 0 to 2 and 7 from the object
 03B104,Boss_HideShadowOverHole,C,sprite 7 hidden when the terrain has bit 10
 03B42C,Debug_DrawObject,C,bit 2 of $100001: shows fields of the current enemies in hex (forced in MAME)
+03B514,BossPartPictures,C,pictures of the parts that go with a picture of the body
+03BC1C,BossPartDepths,C,depth of each part of a boss (sprite +$46)
 03C45C,Text_62_Start,C,"wTextTask value $62 of table $04360E, shared by 11 numbers"
 03C45E,Text_03_Start,C,wTextTask value $03 of table $04360E
 03C482,Text_06_Start,C,wTextTask value $06 of table $04360E
@@ -1339,17 +1344,39 @@ addr,name,tag,note
 052A22,SceneryTypes,C,"85 types x 4: owner, picture, setup script, behaviour script"
 052B76,ScenerySetupScripts,C,8 bytes each; value - 3 = item dropped
 052C66,SceneryBehaviourScripts,I,8 bytes each; event run by the element
+052CBC,SceneryBlastOffsets,C,where the explosion of a building is drawn
+052E64,SmallBlastOffsets,C,same for the two small types $30 and $31
+052E9E,SceneryDepths,C,depth of a building (sprite +$46)
+052EDC,BgMap1,C,number of the block of BgBlocks shown at each screen of the plane
+0536DC,BgCameraLine1,I,read by $005B4C to follow the player
+053ADC,BgMap2,C,same as BgMap1 for the second plane
+0542DC,BgCameraLine2,I,same as BgCameraLine1 for the second plane
+0546DC,HoleMapCanyon,I,copied to aHoleMap when background 3 is loaded
+0548BC,HoleMapLava,I,copied to aHoleMap when background 5 is loaded
 0549AC,FrameSizeIndex,C,width and height to size number
 054AAC,FrameSizeBytes,C,bytes of one tile list per size number
 054B80,FrameSizeData,C,tile lists of each size number
 054D28,PictureSpeeds,C,frames between two frames of a picture; bit 7 flag
 055358,SpriteActionTables,C,table of picture numbers by action for each of 101 sprite types
+05914C,PlayerScoreRows,C,one list per monster: row of ScoreValues by action
+05918C,EnemyScoreRows,C,row of ScoreValues by enemy type
+0591F2,ScoreValues,C,points in BCD
+059272,PictureHitFlags,C,"2 bytes per picture: flags, damage; bit 7 of the damage = row of DamageByDifficulty"
 059ED2,PictureBoxes,C,two box numbers per picture
 05B792,HitBoxes,I,boxes of 12 bytes
+05C752,PlayerDamage,C,one list per monster: damage by action
+05C792,DamageByDifficulty,C,damage at each of the 8 difficulties
 05C912,BgPatches,C,16 background parts replaced after an event
+05C932,HolePatches,C,same parts as BgPatches: holes opened in aHoleMap
+080000,Palettes,C,512 palettes of 16 colours
 084000,PictureOrigins,C,x and y offset of each picture
 086000,PictureTable,C,2048 picture numbers: start of the frame list (x 16 from PictureFrames)
 087000,PictureOffsets,C,x and y offset of each frame
+0CD94C,OldTileLists1,C,left from an older build; nothing reads it (docs/unreached/README.md)
+0CE000,OldPictureSpeeds,C,older copy of PictureSpeeds; nothing reads it
+0CE630,OldSpriteActionTables,C,older copy of SpriteActionTables; nothing reads it
+0CE7C4,OldActionPictures,C,older copy of the picture lists by action; nothing reads it
+0D1DB4,OldTileLists2,C,left from an older build; nothing reads it
 0D6000,BgBlocks,C,background blocks of 20 x 16 tiles
 0F2800,BgTerrainFlags,C,flags of each terrain number
 0F3000,BgTerrain,C,terrain number of each background tile

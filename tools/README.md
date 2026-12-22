@@ -17,6 +17,8 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
 | `enemies.py` | `make enemies`: behaviours, bosses, enemy types, placed enemies and waves ([docs/enemy_table.md](../docs/enemy_table.md)) |
 | `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles that no list of the program refers to, and their sheets |
+| `unused_pictures.py` | `make unused-pictures`: pictures that no action asks for, and their frames |
+| `layout.py` | rows of the data tables for `gen_source.py`, from `symbols/data_layout.csv` |
 | `unused_actions.py` | `make unused-actions`: animations that no MAME run displayed |
 | `mame_actions.lua` | `ACTLOG`, `ENELOG`: animations and enemy routines played during a run |
 | `mame_battle.lua` | bot that fights the battles to the end, with or without help |

@@ -386,7 +386,7 @@ loc_00091A:
 	move.b	d0,(REG_PALBANK0).l	| 000934
 	move.w	(a0)+,d0	| 00093A
 	lsl.w	#0x5,d0	| 00093C
-	lea.l	(dat_080000).l,a2	| 00093E
+	lea.l	(Palettes).l,a2	| 00093E
 	adda.w	d0,a2	| 000944
 	move.l	(a2)+,(a1)+	| 000946
 	move.l	(a2)+,(a1)+	| 000948

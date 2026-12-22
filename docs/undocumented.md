@@ -39,6 +39,11 @@ The palette editor after some presses, and the viewer by type and action with th
 
 An edited save starts any battle, or the ending: see [memory card](memory_card.md).
 
+## Graphics that no action uses, and an older build in the ROM (C)
+
+14 pictures are in the program but no action asks for them: a chain of explosions, water spray, a pose of Lavicus and others. 34 KB of tables from an older build are
+also still in the P2 ROM. See [unreached graphics](unreached/README.md#pictures-that-no-action-asks-for-c).
+
 ## A text left in the sound ROM (C)
 
 The M1 ROM holds `ABCDEFGHOJKLMNOPQRSTU` (an O for the I) at `$FEDE`, where the sound processor cannot read it. There is no hidden tune: see [the music](music.md#is-there-hidden-music).

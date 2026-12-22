@@ -128,7 +128,7 @@ PalFx_02_Update:
 	move.w	d0,d1	| 0087BA
 	add.w	d0,d0	| 0087BC
 	move.w	(a1,d0.w),d0	| 0087BE
-	lea.l	(dat_080000).l,a1	| 0087C2
+	lea.l	(Palettes).l,a1	| 0087C2
 	lsl.w	#0x5,d0	| 0087C8
 	addq.w	#0x2,d0	| 0087CA
 	adda.w	d0,a1	| 0087CC
@@ -201,7 +201,7 @@ sub_008888:
 	move.b	0x1(a2),d0	| 008898
 	add.w	d0,d0	| 00889C
 	move.w	(a0,d0.w),d0	| 00889E
-	lea.l	(dat_080000).l,a0	| 0088A2
+	lea.l	(Palettes).l,a0	| 0088A2
 	lsl.w	#0x5,d0	| 0088A8
 	adda.w	d0,a0	| 0088AA
 	move.w	#0xF,d6	| 0088AC
@@ -317,7 +317,7 @@ PalFx_08_Update:
 	add.w	d0,d0	| 0089D8
 	move.w	(a1,d0.w),d0	| 0089DA
 	lsl.w	#0x5,d0	| 0089DE
-	lea.l	(dat_080000).l,a0	| 0089E0
+	lea.l	(Palettes).l,a0	| 0089E0
 	adda.w	d0,a0	| 0089E6
 	movea.l	a3,a1	| 0089E8
 	addq.w	#0x2,a0	| 0089EA

@@ -83,7 +83,8 @@ HAVE_ROM = os.path.exists(A.rom)
 SYMS = {}          # file -> {name: addr}
 LAYOUTS = {        # files with other columns: first address column, columns
     'symbols/modules.csv': ('start', ['start', 'file', 'description']),
-    'symbols/pointers.csv': ('start', ['start', 'count', 'step', 'reader', 'tag'])}
+    'symbols/pointers.csv': ('start', ['start', 'count', 'step', 'reader', 'tag']),
+    'symbols/data_layout.csv': ('start', ['start', 'end', 'row', 'index', 'tag', 'fields'])}
 for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv')):
     rows = list(csv.DictReader(open(path, newline='')))
     names, addrs, errs = {}, set(), []
@@ -114,6 +115,12 @@ for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv'))
                 if not (r['count'].isdigit() and r['step'].isdigit() and int(r['count']) > 0 and int(r['step']) >= 4):
                     errs.append(f'line {i}: count or step'); continue
                 last += int(r['step']) * (int(r['count']) - 1) + 3
+                if r['tag'] not in ('C', 'I'):
+                    errs.append(f'line {i}: tag')
+            elif 'end' in r:
+                if not re.fullmatch(r'[0-9A-F]{6}', r['end']) or int(r['end'], 16) <= last or not r['row'] or not r['fields']:
+                    errs.append(f'line {i}: end, row or fields'); continue
+                last = int(r['end'], 16) - 1
                 if r['tag'] not in ('C', 'I'):
                     errs.append(f'line {i}: tag')
             elif not os.path.exists('src/' + r['file']):

@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery enemies unused-tiles unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
+.PHONY: relocate all roms-check ngcd-files check source stats missed ram-access consistency scenery enemies unused-tiles unused-pictures unused-actions rom-map compare-builds m1-source m1-check music gfx-source gfx-check samples-source samples-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -68,6 +68,9 @@ relocate: build/p1.bin
 
 unused-tiles: build/p1.bin
 	$(PY) tools/unused_tiles.py $< docs/unreached
+
+unused-pictures: build/p1.bin
+	$(PY) tools/unused_pictures.py $< docs/unreached
 
 unused-actions: build/p1.bin
 	$(PY) tools/unused_actions.py $< docs/unreached/actions_seen.csv docs/unreached/unused_actions.csv

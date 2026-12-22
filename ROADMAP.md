@@ -33,7 +33,8 @@ I inferred, ? doubt) are defined in that repository's
 - [ ] Rest of the [object fields](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
 - [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
-- [ ] The other data typed by its reader (scenery, frames)
+- [x] Animation, picture, background, scenery and enemy data written as tables (`symbols/data_layout.csv`): 95 % of the data bytes
+- [ ] The last 5 %: text commands and small tables
 
 ## Stage 3. Other builds
 
