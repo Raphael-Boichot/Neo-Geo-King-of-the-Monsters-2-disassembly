@@ -20,7 +20,7 @@ On the AES, Select pauses the game. If `$100000` (`bToolSelect`) is not zero, it
 
 | Bit of `$100000` | Tool | Controls (code read) |
 |---|---|---|
-| 0 | sound test: "Sound Code" and "Sound Mode" (Normal, PCM A 18, PCM A 1A, PCM B 19, Stop 14, Stop 15, Fade Out) | directions change the code, B the mode, A plays |
+| 0 | sound test: "Sound Code" and "Sound Mode" (Normal, PCM A 18, PCM A 1A, PCM B 19, Stop 14, Stop 15, Fade Out). "PCM B 19" plays nothing: the driver has no such sounds here ([sound](sound.md)) | directions change the code, B the mode, A plays |
 | 1 | palette editor ("PAL-00 CD-00 R-00 G-00 B-00") | Left / Right choose the field (palette, colour, red, green, blue); A +1, B -1, C +16, D -16 |
 | 2 to 5 | empty (the routine is a bare `rts`) | |
 | 6 | sprite viewer: any picture number | A next, B previous, C +16 |

@@ -1,0 +1,288 @@
+code,kind,requested,length_s,samples
+20,music,seen,0.0,
+21,music,seen,loops,
+22,music,seen,loops,
+23,music,in the code,8.2,
+24,music,in the code,42.8,
+25,music,seen,loops,
+26,music,in the code,15.6,
+27,music,in the code,65.2,
+28,music,none,52.7,
+2A,music,in the code,loops,
+2B,music,in the code,6.8,
+2C,music,in the code,11.5,
+2D,music,in the code,10.6,
+2E,music,in the code,5.8,
+2F,music,seen,11.0,
+30,music,seen,loops,
+31,music,seen,loops,
+32,music,seen,loops,
+33,music,seen,loops,
+34,music,seen,loops,
+35,music,in the code,loops,
+36,music,in the code,loops,
+37,music,seen,3.0,
+38,music,seen,loops,
+39,music,in the code,3.2,
+40,music,seen,loops,
+41,music,seen,loops,
+42,music,seen,7.9,
+43,music,seen,3.9,
+44,music,seen,loops,
+45,music,seen,loops,
+46,music,seen,loops,
+47,music,seen,loops,
+48,music,in the code,10.6,
+49,music,in the code,loops,
+5F,internal tune,driver only,7.1,
+60,SSG effect,seen,,
+61,SSG effect,seen,,
+62,SSG effect,in the code,,
+63,SSG effect,in the code,,
+64,SSG effect,seen,,
+65,SSG effect,seen,,
+66,SSG effect,seen,,
+67,SSG effect,seen,,
+68,SSG effect,seen,,
+69,SSG effect,in the code,,
+6A,SSG effect,in the code,,
+6B,SSG effect,in the code,,
+7F,SSG effect,seen,,
+C0,effect,seen,0.64,05C9-05DF
+C1,effect,seen,0.55,03BC-03CF
+C2,effect,seen,0.66,03E8-03FF
+C3,effect,seen,0.58,05B4-05C8
+C4,effect,seen,0.41,01B8-01C6
+C5,effect,seen,0.55,01C7-01DA
+C6,effect,in the code,2.10,049A-04E5
+C7,effect,in the code,2.10,049A-04E5
+C8,effect,seen,0.41,01B8-01C6
+C9,effect,seen,0.58,05B4-05C8
+CA,effect,seen,2.41,0315-036B
+CB,effect,seen,2.41,0315-036B
+CC,effect,seen,0.66,1DAB-1DC2
+CD,effect,seen,0.88,0867-0886
+CE,effect,seen,0.41,01B8-01C6
+CF,effect,seen,0.88,0867-0886
+D0,effect,seen,1.55,2200-2237
+D1,effect,seen,1.55,2200-2237
+D2,effect,seen,0.66,03D0-03E7
+D3,effect,seen,0.88,0867-0886
+D4,effect,seen,0.58,05B4-05C8
+D5,effect,seen,1.24,07D3-07FF
+D6,effect,none,2.49,0263-02BC
+D7,effect,seen,2.38,19E0-19FF 1CB0-1D05
+D8,effect,seen,1.99,1F33-1F7A
+DA,effect,seen,0.88,08E6-0905
+DB,effect,seen,2.27,1D59-1DAA
+DC,effect,seen,2.27,1D59-1DAA
+DD,effect,seen,1.22,248D-24B8
+DE,effect,seen,1.16,24B9-24E2
+DF,effect,seen,0.41,177D-178B
+E0,effect,seen,0.41,177D-178B
+E1,effect,seen,1.38,0715-0746
+E2,effect,seen,1.24,07A6-07D2
+E3,effect,seen,0.58,179C-17B0
+E4,effect,seen,2.27,1D59-1DAA
+E5,effect,seen,1.99,1F33-1F7A
+E6,effect,seen,0.88,08E6-0905
+E7,effect,seen,1.22,248D-24B8
+E8,effect,seen,0.88,19E0-19FF
+E9,effect,seen,1.49,2690-26C5
+EA,effect,seen,1.49,2690-26C5
+EB,effect,seen,2.43,02BD-0314
+EC,effect,seen,1.24,07D3-07FF
+ED,effect,seen,1.24,07D3-07FF
+EE,effect,seen,1.24,07D3-07FF
+EF,effect,in the code,2.49,098A-09E3
+F0,effect,in the code,2.49,098A-09E3
+F1,effect,seen,0.91,26C6-26E6
+F2,effect,seen,0.91,26C6-26E6
+F3,effect,seen,0.91,26C6-26E6
+F4,effect,seen,1.55,2200-2237
+F5,effect,seen,1.55,2200-2237
+F6,effect,seen,1.94,1F7B-1FC0 236A-2399
+F7,effect,none,0.03,24B9-24B9
+F8,effect,none,0.03,24B9-24B9
+F9,effect,none,0.03,24B9-24B9
+1820,effect,seen,3.21,0000-0073
+1821,effect,seen,0.91,0846-0866
+1822,effect,seen,2.90,00E7-014F
+1823,effect,none,0.64,05C9-05DF
+1824,effect,none,0.55,03BC-03CF
+1825,effect,none,0.66,03E8-03FF
+1826,effect,none,0.58,05B4-05C8
+1827,effect,seen,0.66,03E8-03FF
+1828,effect,seen,0.55,01C7-01DA
+1829,effect,seen,0.83,08A6-08C3
+182A,effect,seen,1.52,0674-06AA
+182B,effect,none,0.41,01B8-01C6
+182C,effect,none,0.55,01C7-01DA
+182D,effect,seen,0.66,03E8-03FF
+182E,effect,in the code,2.43,02BD-0314
+182F,effect,seen,1.02,01DB-01FF
+1830,effect,none,2.10,049A-04E5
+1831,effect,none,2.10,049A-04E5
+1832,effect,seen,2.88,0150-01B7
+1833,effect,seen,1.77,0574-05B3
+1834,effect,seen,1.33,0747-0776
+1835,effect,seen,3.18,0074-00E6
+1836,effect,none,0.41,01B8-01C6
+1837,effect,none,0.58,05B4-05C8
+1838,effect,seen,2.41,0315-036B
+1839,effect,seen,0.97,0800-0822
+183A,effect,seen,1.52,06AB-06E1
+183B,effect,seen,1.24,07A6-07D2
+183C,effect,none,2.41,0315-036B
+183D,effect,none,2.41,0315-036B
+183E,effect,in the code,2.16,0400-044D
+183F,effect,in the code,1.69,0600-063C
+1840,effect,seen,2.21,036C-03BB
+1841,effect,seen,0.86,0887-08A5
+1842,effect,seen,1.88,0530-0573
+1843,effect,none,0.66,1DAB-1DC2
+1844,effect,none,0.88,0867-0886
+1845,effect,none,0.41,01B8-01C6
+1846,effect,none,0.88,0867-0886
+1847,effect,seen,2.05,04E6-052F
+1848,effect,seen,0.97,0823-0845
+1849,effect,seen,1.38,0715-0746
+184A,effect,seen,1.38,0715-0746
+184B,effect,seen,0.97,0823-0845
+184C,effect,seen,0.88,05E0-05FF
+184D,effect,seen,1.24,07A6-07D2
+184E,effect,none,1.55,2200-2237
+184F,effect,none,1.55,2200-2237
+1850,effect,none,0.66,03D0-03E7
+1851,effect,none,0.88,0867-0886
+1852,effect,in the code,2.10,044E-0499
+1853,effect,seen,1.30,0777-07A5
+1854,effect,seen,1.52,063D-0673
+1855,effect,none,0.58,05B4-05C8
+1856,effect,none,1.24,07D3-07FF
+1857,effect,none,2.49,0263-02BC
+1858,effect,seen,2.74,0200-0262
+1859,effect,none,1.41,06E2-0714
+1A11,effect,seen,2.10,1E9D-1EE8
+1A12,effect,seen,1.30,242F-245D
+1A13,effect,seen,2.18,17B1-17FF
+1A14,effect,seen,1.05,2580-25A5
+1A15,effect,in the code,2.54,1AC3-1B1E
+1A16,effect,in the code,2.54,1AC3-1B1E
+1A17,effect,seen,0.83,25C4-25E1
+1A18,effect,seen,0.83,25C4-25E1
+1A19,effect,seen,1.08,2559-257F
+1A1A,effect,seen,1.77,210B-214A
+1A1B,effect,seen,1.08,250B-2531
+1A1C,effect,seen,2.46,1B7A-1BD2
+1A1D,effect,seen,1.55,2238-226F
+1A1E,effect,seen,1.33,236A-2399
+1A1F,effect,none,1.22,248D-24B8
+1A20,effect,seen,2.43,1C58-1CAF
+1A21,effect,seen,2.43,1C58-1CAF
+1A22,effect,seen,0.88,0906-0925
+1A23,effect,seen,1.58,214B-2183
+1A24,effect,seen,1.52,2270-22A6
+1A25,effect,seen,3.26,1800-1875
+1A26,effect,seen,1.30,2400-242E
+1A27,effect,seen,2.76,1A00-1A63
+1A28,effect,in the code,1.27,23D2-23FF
+1A29,effect,in the code,1.27,23D2-23FF
+1A2A,effect,seen,0.75,21BC-21D6
+1A2B,effect,seen,0.66,2000-2017
+1A2C,effect,seen,1.52,0674-06AA
+1A2D,effect,seen,1.52,0674-06AA
+1A2E,effect,seen,1.82,2089-20CA
+1A2F,effect,seen,1.24,1BD3-1BFF
+1A30,effect,seen,3.01,1876-18E2
+1A31,effect,seen,0.69,1FC1-1FD9
+1A32,effect,seen,0.77,23B6-23D1
+1A33,effect,seen,0.44,178C-179B
+1A34,effect,in the code,0.77,239A-23B5
+1A35,effect,in the code,0.72,1DC3-1DDC
+1A36,effect,in the code,0.72,1DC3-1DDC
+1A37,effect,seen,2.18,1E00-1E4E
+1A38,effect,seen,1.33,230A-2339
+1A39,effect,seen,2.43,1C00-1C57
+1A3A,effect,seen,0.55,19B5-19C8
+1A3B,effect,seen,0.91,26C6-26E6
+1A3C,effect,in the code,1.00,095D-0980
+1A3D,effect,seen,1.38,0715-0746
+1A3E,effect,in the code,1.11,24E3-250A
+1A3F,effect,seen,1.38,22A7-22D8
+1A40,effect,seen,0.36,09E4-09F0
+1A41,effect,seen,2.52,1B1F-1B79
+1A42,effect,seen,1.13,21D7-21FF
+1A43,effect,seen,2.82,194F-19B4
+1A44,effect,in the code,0.66,03E8-03FF
+1A45,effect,seen,0.55,271A-272D
+1A46,effect,seen,0.83,25A6-25C3
+1A47,effect,seen,1.08,2532-2558
+1A48,effect,seen,1.08,2532-2558
+1A49,effect,in the code,0.64,19C9-19DF
+1A4A,effect,seen,0.94,08C4-08E5
+1A4B,effect,seen,0.94,08C4-08E5
+1A4C,effect,in the code,1.55,2184-21BB
+1A4D,effect,in the code,2.63,1A64-1AC2
+1A4E,effect,in the code,1.33,233A-2369
+1A4F,effect,in the code,3.46,1700-177C
+1A50,effect,in the code,1.08,2559-257F
+1A51,effect,in the code,1.11,24E3-250A
+1A52,effect,in the code,1.11,24E3-250A
+1A53,effect,in the code,0.72,1DC3-1DDC
+1A54,effect,in the code,0.25,0981-0989
+1A55,effect,seen,0.64,19C9-19DF
+1A56,effect,in the code,0.41,09F1-09FF
+1A57,effect,in the code,1.52,0926-095C
+1A58,effect,in the code,1.52,0926-095C
+1A59,effect,in the code,0.55,272E-2741
+1A5A,effect,in the code,2.41,0315-036B
+1A5B,effect,seen,2.99,18E3-194E
+1A5C,effect,seen,0.97,1DDD-1DFF
+1A5D,effect,seen,1.41,06E2-0714
+1A5E,effect,seen,0.97,0823-0845
+1A5F,effect,seen,1.94,1F7B-1FC0
+1A60,effect,seen,1.30,245E-248C
+1A61,effect,seen,1.38,0715-0746
+1A62,effect,seen,0.80,26E7-2703
+1A63,effect,none,1.55,2200-2237
+1A64,effect,seen,1.88,2045-2088
+1A65,effect,seen,1.91,2000-2044
+1A66,effect,seen,1.52,2270-22A6
+1A67,effect,seen,1.52,2270-22A6
+1A68,effect,seen,1.30,245E-248C
+1A69,effect,seen,1.05,1FDA-1FFF
+1A6A,effect,none,2.16,1E4F-1E9C
+1A6B,effect,none,2.29,1D06-1D58
+1A6C,effect,seen,1.35,22D9-2309
+1A6D,effect,seen,1.24,07D3-07FF
+1A6E,effect,none,2.29,1D06-1D58
+1A6F,effect,none,2.29,1D06-1D58
+1A70,effect,seen,5.25,2742-27FF
+1A71,effect,seen,2.05,1EE9-1F32
+1A72,effect,seen,2.16,1E4F-1E9C
+1A73,effect,seen,2.16,1E4F-1E9C
+1A74,effect,seen,2.16,1E4F-1E9C
+1A75,effect,seen,2.16,1E4F-1E9C
+1A76,effect,seen,2.29,1D06-1D58
+1A77,effect,seen,2.29,1D06-1D58
+1A78,effect,seen,2.29,1D06-1D58
+1A79,effect,seen,2.29,1D06-1D58
+1A7A,effect,in the code,1.99,2648-268F
+1A7B,effect,in the code,1.99,2648-268F
+1A7C,effect,in the code,1.99,2600-2647
+1A7D,effect,in the code,1.99,2600-2647
+1A7E,effect,seen,2.41,0315-036B
+1A7F,effect,seen,1.30,0777-07A5
+1A80,effect,seen,1.30,0777-07A5
+1A81,effect,seen,5.25,2742-27FF
+1A82,effect,seen,5.25,2742-27FF
+1A83,effect,seen,2.49,0263-02BC
+1A84,effect,seen,2.49,0263-02BC
+1A85,effect,in the code,0.50,26C6-26D7
+1A86,effect,seen,2.10,044E-0499
+1A87,effect,seen,2.10,044E-0499
+1A88,effect,in the code,0.55,271A-272D
+1A89,effect,seen,3.10,0A00-0A6F
+1A8A,effect,seen,2.10,044E-0499
+1A8B,effect,seen,0.83,08A6-08C3

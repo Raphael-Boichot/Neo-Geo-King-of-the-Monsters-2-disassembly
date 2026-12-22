@@ -5,7 +5,7 @@ The full guide, with the MAME traps, is the
 This page lists what is specific here.
 
 ```sh
-sudo apt-get install -y binutils-m68k-linux-gnu mame python3-pil python3-numpy
+sudo apt-get install -y binutils-m68k-linux-gnu mame python3-pil python3-numpy z80asm
 pip install capstone
 ```
 
@@ -19,6 +19,7 @@ pip install capstone
 |---|---|
 | `make source` | trace, label, write `src/` (overwrites it) and loop until the image is identical (about 10 s) |
 | `make check` | assemble, link, split into the two P ROMs and compare the SHA-1s |
+| `make m1-source`, `make m1-check` | the same for the Z80 sound program, `m1/m1.asm` |
 | `make stats` / `make missed` | counts behind the status table / code that ran in MAME but was not traced |
 | `tools/mame_coverage.sh NAME kotm2 BOT=1 SEED=1 LAST=4800` | traced run into `coverage/NAME.txt` (`MAME=/usr/games/mame`) |
 | `make consistency` | figures quoted in the docs, links, no SNK file tracked, fresh source |

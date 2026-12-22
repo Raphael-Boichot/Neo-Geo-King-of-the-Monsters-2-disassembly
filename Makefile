@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles unused-actions rom-map compare-builds
+.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles unused-actions rom-map compare-builds m1-source m1-check
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -64,6 +64,18 @@ unused-tiles: build/p1.bin
 
 unused-actions: build/p1.bin
 	$(PY) tools/unused_actions.py $< docs/unreached/actions_seen.csv docs/unreached/unused_actions.csv
+
+# ---------------------------------------------------------------- M1 ROM (Z80)
+# regenerate m1/m1.asm from the dump and m1/names.csv (OVERWRITES it)
+m1-source: roms/mvs/039-m1.m1
+	$(PY) tools/gen_m1.py $< m1/names.csv m1/m1.asm
+
+# rebuild the sound program with z80asm; the music data ($6A37 on) is taken from the dump
+m1-check: roms/mvs/039-m1.m1 m1/m1.asm
+	@mkdir -p build
+	tail -c +27192 $< > build/m1_music.bin
+	z80asm -o build/039-m1.m1 m1/m1.asm
+	$(PY) tools/romtool.py check build/039-m1.m1 15eb5ea10fecdbdbcfd06225ae6d88bb239592e7
 
 # stage data of the older revision and the prototype against retail (docs/prototype.md)
 compare-builds: build/p1.bin

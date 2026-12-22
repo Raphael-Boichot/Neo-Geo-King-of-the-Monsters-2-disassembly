@@ -23,5 +23,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
 | `compare_builds.py` | `make compare-builds`: enemy delays, places and items that the older revision and the prototype have different |
+| `gen_m1.py`, `z80dis.py` | `make m1-source`: write `m1/m1.asm` from the sound program and `m1/names.csv` |
+| `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |
 | `rom_map.py` | `make rom-map`: the byte map of the program |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |
