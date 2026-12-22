@@ -14,4 +14,5 @@
 - **Actions that nothing asks for by a constant (I):** Huge Frogger $19, $44, $47 and $48, Beetle Master $06 and $33, Famardy $38. An action can also come from a table
   or a sum, so these are not proven unused: Beetle Master $06 did play once ([animations](unused_animations.md)).
 - **Buildings carried by a monster ($0E):** no constant either, because the number is a sum: $0C plus the number of the monster.
-- **Panel $29: $3C, item $2D: $40 and $41:** the sites found belong to players, bosses and scenery, so probably none of them is for these types (I).
+- **Panel $29: $3C:** the coloured THE NEXT THING; `Select_GameTypeMark` (`$00E2E8`) skips its place, so only the grey copy is shown ([README](README.md#unclear-pictures-the-owners-opinion)).
+- **Item $2D: $40 and $41:** the sites found belong to players, bosses and scenery, so probably none of them is for these types (I).

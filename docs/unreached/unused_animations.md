@@ -64,7 +64,7 @@ run the mouth opened and Atomic Guy was not caught. Cyber Woo $28 and $61 and Aq
 | Huge Frogger | $0B, $18, $19 | nothing found |
 | Beetle Master | $06, $11, $33 | $06 and $33 play for other bosses. Forced in his battle on the second try |
 | small enemies and objects | $0C, $19, $1A, $1D, $23, $48 | not studied; some are asked for by code (`$021D22`, `$021DBA`) |
-| panels | $29: $3C, $4F | "THE NEXT THING", a fireball |
+| panels | $29: $3C, $4F | "THE NEXT THING" in colour (its grey copy, $3D, is shown), a fireball |
 | items | $2D: $0A, $40, $41 | $0A is the 1-up, seen in the earlier forced test |
 
 These can still turn up in a situation that the runs did not reach. Only the statue and the pictures below are shown to be out of reach by the program itself.

@@ -82,7 +82,7 @@ hold 326 tiles that no used picture and no background shows; these tiles are in 
 | `$5FC` | a chain of explosions, 19 frames | 188 |
 | `$351` | a strip of water spray, 4 frames | 48 |
 | `$65` | a firework burst | 38 |
-| `$17F` | Lavicus bent forward, a pose between two used ones | 28 |
+| `$17F` | Lavicus lying after a slam, a second drawing of the used picture `$164` ([below](#unclear-pictures-the-owners-opinion)) | 28 |
 | `$2B5` | a yellow flash in the shape of a star | 14 |
 | `$230` | a green splash | 4 |
 | `$248` to `$24A` | more frames of the enemy helicopter | 2 |
@@ -96,8 +96,34 @@ A picture that is in a list, but whose action never plays, is not counted here: 
 ![1 explosions, 2 water spray, 3 firework, 4 Lavicus, 5 yellow flash, 6 green splash, 7 THE NEXT THING, 8 fireball](../screens/unclear_pictures.png)
 
 *Forced, in the hidden viewers. 1 to 6 are asked for by no action; 7 and 8 have an action that no run displayed.* Shown to the owner with these
-descriptions, who answered for all eight at once: "yeah, looks OK" (2026-12-22). So the descriptions are agreed. What the pictures were made for, and whether 7 and 8
-appear somewhere in the game, was not said and stays unknown. The record is [owner_verdicts.csv](owner_verdicts.csv), in the same order.
+descriptions, who first answered for all eight at once: "yeah, looks OK" (2026-12-22). So the descriptions are agreed. The owner then said more about two of them, and
+both remarks were right about what the player sees. The record is [owner_verdicts.csv](owner_verdicts.csv). What the other six were made for was not said and stays unknown.
+
+### Picture 4, Lavicus: "pretty sure Lavicus bent forward is used, like after a slam for example"
+
+![Lavicus slammed by Super Geon, the picture used there, the unused picture](../screens/lavicus_slammed.png)
+
+*1: helped (grapple won by `tools/mame_grapple.lua`). 2 and 3: forced, in the hidden viewers.*
+
+The pose is used: after a slam by any of the three monsters, Lavicus lies like this, with action `$2D`, picture `$164` (2). Picture `$17F` (3) is a second drawing of it, with
+the arms and the fin hanging down, perhaps meant for the fall (I). Nothing asks for it (C): throws only choose an action, and no action of any type holds `$17F`. In 206 throws in
+MAME, with both throws of the three monsters, none of its 28 tiles was displayed.
+
+### Picture 7, THE NEXT THING: "the next thing is the main spalsh screen of the game..."
+
+![The coloured panel, then the choice of the game with two players, twice](../screens/game_choice_two_players.png)
+
+*1: forced, in the hidden viewer. 2 and 3: normal play, both players in before the choice of the game.*
+
+The title screen shows the same words, but as another graphic: none of the 30 tiles of the panel is displayed there. The panel belongs to the choice of the game. When both
+players are in, the one-player game cannot be chosen, and a grey THE NEXT THING takes its place (action `$3D`, `Select_GameTypePictures`). The coloured panel (action `$3C`) would
+be its chosen look, but `Select_GameTypeMark` skips that place, so only its colours are never shown (C).
+
+### Same drawing, other tile number (C)
+
+The lists count tile numbers, not drawings. All 30 tiles of the coloured panel are exact copies of those of the grey one. The other entries were checked for the same cause: 411
+of the 2,749 listed tiles are copies of a displayed tile (mirrored ones included), 343 of the never seen and 68 of the forced ones. The panel is the only group that is a copy as
+a whole. The other pictures above are not: `$5FC` has 4 such tiles of 188, and `$17F` none.
 
 ## 34 KB of an older build (C)
 

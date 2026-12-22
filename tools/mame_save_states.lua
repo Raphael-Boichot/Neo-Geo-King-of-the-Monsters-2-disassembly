@@ -1,6 +1,7 @@
 -- Makes MAME save states of a battle: one when the fight starts and one when its boss has arrived (tools/save_states.sh runs it for every battle).
 -- Env: BATTLE (1 to 7, or 8 for the versus game), P2=1 (two players), NAME (states NAME_start and NAME_boss, in -state_directory), OUT (log of mame_battle.lua),
 --      battle 7 also gives NAME_famardy, with the last boss: with WEAK=120 the bosses that come back before it are weakened,
+--      MONSTER (0 Super Geon, the default, 1 Atomic Guy, 2 Cyber Woo: the choice of player 1 is moved to the right that many times),
 --      BG (background of the battle, for mame_battle.lua).
 -- Helped: the battle is chosen by writing the step of the game on the world map (docs/unibios_guide.md#level-select), then the bot of mame_battle.lua
 -- plays with refilled energy up to the boss. Nothing else is written, and no debug switch is set in the states.
@@ -12,6 +13,7 @@ local STEPS = {0x00, 0x03, 0x09, 0x0C, 0x0F, 0x15, 0x18}         -- wStep of the
 local battle, two, name = tonumber(os.getenv("BATTLE")), os.getenv("P2") == "1", os.getenv("NAME")
 local versus = battle == 8
 local phase, chosen, calm, since, bot = "start", false, 0, 0, false
+local moved, turning = 0, false
 local function release() for n, x in pairs(F) do if n:match("^P[12] ") or n:match("Start") or n == "Coin 1" then x:set_value(0) end end end
 local function tap(n, f, at) F[n]:set_value(f % 120 >= at and f % 120 < at + 5 and 1 or 0) end
 local function save(what)
@@ -37,6 +39,14 @@ SAVER = emu.register_frame_done(function()
     if p1 == 0 then tap("1 Player Start", f, 0) else F["1 Player Start"]:set_value(0) end
     if two and p2 == 0 and p1 ~= 0 then tap("2 Players Start", f, 40) else F["2 Players Start"]:set_value(0) end
     if versus and mode ~= 11 then tap("P1 Left", f, 60) end        -- the choice "player against player"
+    local right = tonumber(os.getenv("MONSTER") or "0")
+    if mode ~= 11 and moved < right and mem:read_u16(0x101272) == 6 then     -- choice of the monster: no A before the cursor is there
+      F["P1 A"]:set_value(0)
+      if f % 120 == 30 then turning = true end                              -- a whole press only
+      if turning then tap("P1 Right", f, 60) end
+      if turning and f % 120 == 66 then moved = moved + 1 end
+      return
+    end
     tap("P1 A", f, 80); if two then tap("P2 A", f, 100) end
   elseif phase == "boss" or phase == "famardy" then
     since = since + 1
