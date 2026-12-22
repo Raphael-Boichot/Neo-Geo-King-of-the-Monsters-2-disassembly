@@ -9,7 +9,7 @@ The cartridge checksums match MAME's `hash/neogeo.xml` (W).
 |---|---|---|
 | Retail (`kotm2`) | `039-p1.p1` + `039-p2.p2`, 512 KB each, words byte-swapped | S1 128 KB, M1 128 KB, V2 2 MB, V4 1 MB, C1/C2 2 MB, C3/C4 512 KB |
 | Older revision (`kotm2a`) | its own P1, same P2 | same as retail (W, MAME) |
-| Prototype (`kotm2p`) | byte-interleaved: `proto_039-p2.p2` holds the even bytes, `proto_039-p1.p1` the odd bytes (C) | samples identical once joined; no sprite tile that retail lacks (C) |
+| Prototype (`kotm2p`) | byte-interleaved: `proto_039-p2.p2` holds the even bytes, `proto_039-p1.p1` the odd bytes (C) | samples identical once joined; no sprite tile that retail lacks (C); changes in the program: [prototype.md](prototype.md) |
 
 - P1 is mapped at `$000000` and P2 at `$080000`: 1 MB in a row, no bank switch (no access to `$2FFFF0` in the traced code, C).
 - P1 is used up to `$05CDA5`, then `$FF`. The first palettes are read at `$080000` (C, `$00093E`).

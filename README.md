@@ -28,6 +28,7 @@ Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
 - [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Unreached tiles](docs/unreached/README.md): 1,459 sprite tiles that nothing in the program shows, [in context](docs/unreached/unreached_in_context_1.png) and the [full list](docs/Unreached_tiles.png)
+- [Prototype and older revision](docs/prototype.md): what changed before the final game
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers

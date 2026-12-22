@@ -22,5 +22,6 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_force_action.lua` | shows chosen animations on their own monster (forced) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
+| `compare_builds.py` | `make compare-builds`: enemy delays, places and items that the older revision and the prototype have different |
 | `rom_map.py` | `make rom-map`: the byte map of the program |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

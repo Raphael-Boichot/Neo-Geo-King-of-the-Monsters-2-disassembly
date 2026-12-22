@@ -33,7 +33,8 @@ I inferred, ? doubt) are defined in that repository's
 
 ## Stage 3. Other builds
 
-- [ ] Older revision (`kotm2a`) and prototype (`kotm2p`): rebuild, port the names, list what changed
+- [x] Older revision (`kotm2a`) and prototype (`kotm2p`): list what changed ([docs/prototype.md](docs/prototype.md))
+- [ ] Older revision and prototype: rebuild and port the names
 - [ ] NGCD program (`039_P1.PRG`, `039_P2.PRG`), then `039_P3.PRG`, which `IPL.TXT` does not load
 
 ## Stage 4. Sound and graphics
