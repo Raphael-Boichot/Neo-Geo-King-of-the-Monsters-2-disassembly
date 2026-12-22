@@ -8,6 +8,8 @@ kept up to date after every verification pass. Of the 40,639 sprite tiles that a
 | **never seen** in any MAME run | 1,498 <!--f:tiles_never--> | [sheet](../Unreached_tiles.png), [list](unreached_labels.csv) |
 | **seen only in forced runs** | 1,251 <!--f:tiles_forced--> | [sheet](../Unreached_tiles_forced_only.png), [list](forced_only.csv) |
 
+The [character sheets](../characters.md) (44 types filmed in the hidden viewer) added nothing to either list.
+
 All the others were displayed in 130 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
 every battle fought in full with each monster, one and two players, all bosses, both endings, the versus game, the attract mode and the Japanese system ROM.
 

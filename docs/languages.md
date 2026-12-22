@@ -31,6 +31,25 @@ The routine also takes the country straight from the system ROM (`$C00401`) when
 (Japan 0, USA 1, Europe 2). A fourth settings table follows the European one, at `$040540`, with SPANISH as the default. The cartridge header
 points to it at `$00018E`, after the three usual ones at `$000116`. Together they look like support for a system ROM made for Spain (I); no such ROM was tested or is known to this project.
 
+## The bosses have other names in Japan (C)
+
+The staff roll shows each boss with its name, height and weight. `loc_0105D2` takes one list of names (`$041C38`) when the country is 0 (Japan) and another (`$041C70`)
+for every other country. The height and the weight are the same in both. The choice follows the country, not the language.
+
+| Boss | Name in Japan |
+|---|---|
+| CLAWHEAD | YAMAMORDON |
+| HUGE FROGGER | HUGE KEAL |
+| AQUA SLUG | SACK EYES |
+| EIFFLELYTE | HORN DU OUT |
+| BEETLE MASTER | KILI·KILI |
+| LAVICUS | EAT WOW |
+| FAMARDY | KING FAMARDY |
+
+![The seven Japanese name plates, UNKNOWN and CLAWHEAD](screens/japanese_boss_names.png)
+
+The pictures come from the hidden viewer (forced), type `$2F`, actions `$1B` to `$22` and `$54`.
+
 ## Operator settings (C)
 
 | Setting | Address | Default | Values |

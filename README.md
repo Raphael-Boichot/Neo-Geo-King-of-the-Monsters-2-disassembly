@@ -54,6 +54,7 @@ data and tables do not run, so that area has none. How they were checked: [SKILL
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Characters](docs/characters.md): a sheet of frames for each monster, boss and enemy, taken in the hidden viewer of the game
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
 - [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
@@ -66,7 +67,7 @@ More pages on this game:
 - [The two endings](docs/endings.md): a bad ending when the time runs out against the last boss in parts
 - [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Memory card](docs/memory_card.md): what is saved, and how an edited save starts any battle or the ending
-- [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings
+- [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings, and the other names of the bosses in Japan
 - [Music](docs/music.md): the format of the tunes, checked note by note in MAME, and why there is no hidden tune
 - [Prototype and older revision](docs/prototype.md): what changed before the final game; both have their [own source](builds/README.md), with the same names and a list of every changed line
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers

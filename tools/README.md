@@ -28,6 +28,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_force_action.lua` | shows chosen animations on their own monster (forced) |
 | `mame_force.lua` | starts from a save state, creates objects, changes registers, and logs which watched routines ran (forced) |
 | `mame_picture_view.lua` | shows any picture in the hidden sprite viewer (forced) |
+| `mame_type_view.lua`, `type_sheets.py` | every action of a type in the hidden viewer (forced), and the sheets of [docs/characters.md](../docs/characters.md) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
 | `compare_builds.py` | `make compare-builds`: enemy delays, places and items that the older revision and the prototype have different |

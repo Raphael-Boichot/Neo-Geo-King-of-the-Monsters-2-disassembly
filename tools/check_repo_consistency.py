@@ -103,6 +103,22 @@ for path in sorted(glob.glob('symbols/*.csv') + glob.glob('symbols/bios/*.csv'))
         else:
             ok('symbols', f'{path}: {len(rows)} rows')
         continue
+    if path == 'symbols/sprite_types.csv':      # object types with their sheets of frames
+        cols = ['type', 'name', 'kind', 'picture', 'background', 'y', 'sheet', 'tag']
+        for i, r in enumerate(rows, 2):
+            if None in r or list(r) != cols or not re.fullmatch(r'[0-9A-F]{2}', r['type'] or '') or r['tag'] not in ('C', 'I', '?'):
+                errs.append(f'line {i}: columns, type or tag'); continue
+            png = f"{r['type']}_{r['name'].replace(' ', '_')}.png"
+            for f in (f'docs/characters/{png}', f'docs/characters/sheets/{png}'):
+                if r['sheet'] == 'yes' and not os.path.isfile(f):
+                    errs.append(f'{f} is missing')
+        if [r['type'] for r in rows] != sorted({r['type'] for r in rows}):
+            errs.append('types not in order or twice')
+        if errs:
+            bad('symbols', f'{path}: ' + '; '.join(errs[:5]))
+        else:
+            ok('symbols', f'{path}: {len(rows)} rows, every sheet present')
+        continue
     if path == 'symbols/constants.csv':
         if any(list(r) != ['name', 'value', 'note'] or not re.fullmatch(r'[0-9A-F]{6}', r['value'] or '') for r in rows):
             bad('symbols', f'{path}: columns or value')
@@ -339,6 +355,10 @@ def pictures():
                 if r == rows - 1 and c > 0 and (f == f[0, 0]).all() \
                         and (a[r * 228:, c * 324:] == f[0, 0]).all():
                     continue   # empty filler after the last frame of the last row
+                if p.startswith('docs/characters/sheets/'):      # one object on a plain backdrop, above the numbers of the viewer
+                    if (f[:184] == f[0, 0]).all():
+                        errs.append(f'{p}: frame row {r + 1} column {c + 1} shows nothing')
+                    continue
                 lit = (f.max(2) > 40).mean()
                 t = f.reshape(28, 8, 40, 8, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 192)
                 tiles = len({b.tobytes() for b in t})

@@ -85,7 +85,7 @@ Side work already done on Sengoku 2, one pass at a time, each on the owner's go 
 1. [x] Two lists of unreached tiles ([docs/unreached](docs/unreached/README.md))
 2. [x] Forced checks in MAME of the routines still tagged I (`tools/mame_force.lua`, method in [SKILL.md](SKILL.md))
 3. [x] Names by tag: README table for the program, the work RAM and the sound program; no name is left tagged I
-4. [ ] One sheet of frames per character (`docs/characters.md`, `docs/characters/sheets/`)
+4. [x] One sheet of frames per character, boss and enemy ([docs/characters.md](docs/characters.md), `docs/characters/sheets/`)
 5. [ ] Universe BIOS 4.0 guides, a screenshot per step (`docs/guide/`)
 6. [ ] Save states at every battle, for one and two players
 7. [ ] Owner's verdicts on unclear content (the table is ready: [owner_verdicts.csv](docs/unreached/owner_verdicts.csv))

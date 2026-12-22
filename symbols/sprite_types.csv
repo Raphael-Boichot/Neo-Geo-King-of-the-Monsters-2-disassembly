@@ -1,0 +1,45 @@
+type,name,kind,picture,background,y,sheet,tag
+00,Super Geon,player,00,0,56,yes,C
+01,Atomic Guy,player,00,0,56,yes,C
+02,Cyber Woo,player,00,0,56,yes,C
+03,Clawhead,boss,00,3,56,yes,C
+04,Huge Frogger,boss,00,0,56,yes,C
+05,Aqua Slug,boss,00,1,56,yes,C
+06,Eifflelyte,boss,00,2,56,yes,C
+07,Beetle Master,boss,00,4,56,yes,C
+08,Lavicus,boss,00,5,-44/56,yes,C
+09,Famardy,boss,00,6,78,yes,C
+0A,One-eyed walker,enemy,00,3,56,yes,I
+0B,Green shell mound,enemy,00,0,56,yes,I
+0C,Biting plant,enemy,10,3,56,yes,I
+0D,Sun face,enemy,00,1,56,yes,I
+0E,Jellyfish,enemy,00,1,56,yes,I
+0F,Finned skull,enemy,30,4,56,yes,I
+10,Shell worm,enemy,30,4,56,yes,I
+11,Three-eyed car,enemy,00,3,56,yes,I
+12,Green ghoul,enemy,00,4,56,yes,I
+13,Blowfish,enemy,00,1,56,yes,I
+14,Winged slug,enemy,00,3,56,yes,I
+15,Clawed face,enemy,00,4,56,yes,I
+16,Laughing skull,enemy,00,0,56,yes,I
+17,Flying brain,enemy,00,0,56,yes,I
+18,Blue jet,enemy,00,0,56,yes,I
+19,Tank,enemy,00,0,56,yes,I
+1A,Submarine,enemy,00,0,56,yes,I
+1B,Submarine facing right,enemy,00,1,56,yes,I
+1C,Turret,enemy,00,0,56,yes,I
+1D,Flat turret,enemy,00,0,56,yes,I
+1E,Column of light,effect,00,0,56,yes,I
+1F,Red helicopter,enemy,76,2,56,yes,I
+20,Small robot,enemy,00,0,56,yes,I
+21,Green airship,enemy,00,0,56,yes,I
+22,Jets in formation,enemy,00,0,56,yes,I
+23,Warship,enemy,75,0,56,yes,I
+24,Jets in formation 2,enemy,00,0,56,yes,I
+25,Famardy in parts,boss,00,6,56,yes,C
+26,Pieces of Famardy,effect,00,6,56,yes,I
+27,Pieces of the bosses,effect,00,0,56,yes,I
+2C,Hidden portraits,item,05,0,56,yes,I
+2D,Items and portraits,item,21,0,56,yes,I
+2E,Effects,effect,01,0,56,yes,I
+2F,Screens and titles,screen,18,0,56,yes,I
