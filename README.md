@@ -35,6 +35,9 @@ Findings so far:
 - [Engrish](docs/engrish.md): mistakes in the texts, and the staff names
 - [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
 
+## Program byte map
+![Program byte map: code, palettes, pictures, backgrounds, free space](docs/rom_map.png)
+
 No ROM, CD file or extracted asset is in this repository: they are SNK's. Use your own dumps.
 
 ## Sources and thanks

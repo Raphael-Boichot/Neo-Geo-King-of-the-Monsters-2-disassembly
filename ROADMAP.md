@@ -28,7 +28,8 @@ I inferred, ? doubt) are defined in that repository's
 - [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
 - [ ] Players, enemies, bosses, stages, soft DIPs; sprite drawing and backgrounds in detail
 - [ ] Rest of the work RAM map (`make ram-access`) and of the [object fields](docs/objects.md)
-- [ ] Data typed by its reader; P ROM byte map
+- [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
+- [ ] Data typed by its reader
 
 ## Stage 3. Other builds
 

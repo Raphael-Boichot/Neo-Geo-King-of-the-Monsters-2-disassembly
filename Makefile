@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles
+.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery unused-tiles rom-map
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -61,6 +61,9 @@ source: build/prom.mame
 
 unused-tiles: build/p1.bin
 	$(PY) tools/unused_tiles.py $< docs/unreached
+
+rom-map: build/p1.bin
+	$(PY) tools/rom_map.py $< docs/rom_map.png
 
 scenery: build/p1.bin
 	$(PY) tools/scenery.py $< docs/scenery_table.md
