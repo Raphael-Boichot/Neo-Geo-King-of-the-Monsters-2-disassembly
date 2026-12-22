@@ -1166,7 +1166,7 @@ loc_008302:
 sub_00830E:
 	move.l	a2,-(a7)	| 00830E
 	moveq	#0xF,d0	| 008310
-	and.b	(ram_10105D-A5_BASE,a5),d0	| 008312
+	and.b	(bBonusRound-A5_BASE,a5),d0	| 008312
 	bne.w	loc_008414	| 008316
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00831A
 	bne.w	loc_008332	| 00831E
@@ -1257,11 +1257,11 @@ loc_008436:
 	cmpi.b	#0x1,0x1(a3)	| 00844A
 	bne.w	loc_008466	| 008450
 loc_008454:
-	move.b	(ram_101018-A5_BASE,a5),d0	| 008454
+	move.b	(wStepVar0-A5_BASE,a5),d0	| 008454
 	sub.w	d1,d1	| 008458
 	moveq	#0x1,d1	| 00845A
 	abcd	d1,d0	| 00845C
-	move.b	d0,(ram_101018-A5_BASE,a5)	| 00845E
+	move.b	d0,(wStepVar0-A5_BASE,a5)	| 00845E
 	bra.w	loc_008474	| 008462
 loc_008466:
 	move.b	(wStepTimer-A5_BASE,a5),d0	| 008466
@@ -1397,7 +1397,7 @@ loc_00860E:
 	lea.l	(lScoreP2-A5_BASE,a5),a2	| 00860E
 	cmpi.b	#0x1,0x1(a0)	| 008612
 	beq.w	loc_008620	| 008618
-	lea.l	(ram_100016-A5_BASE,a5),a2	| 00861C
+	lea.l	(tRanking-A5_BASE,a5),a2	| 00861C
 loc_008620:
 	sub.w	d0,d0	| 008620
 	abcd	-(a1),-(a2)	| 008622

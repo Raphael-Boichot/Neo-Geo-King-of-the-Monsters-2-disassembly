@@ -14,7 +14,7 @@ dumps are in [docs/intake.md](docs/intake.md).
 | L1 every byte typed | partial: code, data, free split; [pointer tables](symbols/pointers.csv) typed; other data as bytes | not started | S1, C and V done; M1 partial: music data not typed | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 47,735<!--f:covered--> addresses run in 7<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (85.2<!--f:coverage_pct--> % of the traced instructions) | not started | M1 partial: traced, every sound code played in MAME | not started |
 | L3 names | partial: 1,337<!--f:rom_names--> routines and tables named, tagged C / I | not started | M1 partial: 62 names | not started |
-| L4 RAM names applied | partial: 169<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
+| L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | not started | not started | not started |
 | L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | not started | not started | not started |
 | L6 understanding | partial: hidden content | not started | partial: sound codes, unused tune and samples | not started |
 

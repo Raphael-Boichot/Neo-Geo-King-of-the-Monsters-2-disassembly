@@ -4391,9 +4391,9 @@ loc_01FA48:
 loc_01FA72:
 	cmpi.w	#0x40,(wActionP1-A5_BASE,a5)	| 01FA72
 	bne.w	loc_01FC1A	| 01FA78
-	tst.b	(ram_101400-A5_BASE,a5)	| 01FA7C
+	tst.b	(bActionStartP1-A5_BASE,a5)	| 01FA7C
 	bne.w	loc_01FC1A	| 01FA80
-	tst.b	(ram_10140A-A5_BASE,a5)	| 01FA84
+	tst.b	(bSprite0P1-A5_BASE,a5)	| 01FA84
 	bpl.w	loc_01FC1A	| 01FA88
 loc_01FA8C:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 01FA8C
@@ -4404,12 +4404,12 @@ loc_01FA8C:
 loc_01FAA2:
 	cmpi.w	#0x40,(wActionP2-A5_BASE,a5)	| 01FAA2
 	bne.w	loc_01FC1A	| 01FAA8
-	tst.b	(ram_101500-A5_BASE,a5)	| 01FAAC
+	tst.b	(bActionStartP2-A5_BASE,a5)	| 01FAAC
 	bne.w	loc_01FC1A	| 01FAB0
-	tst.b	(ram_10150A-A5_BASE,a5)	| 01FAB4
+	tst.b	(bSprite0P2-A5_BASE,a5)	| 01FAB4
 	bpl.w	loc_01FC1A	| 01FAB8
 loc_01FABC:
-	move.w	#0xFFFF,(ram_101020-A5_BASE,a5)	| 01FABC
+	move.w	#0xFFFF,(lStepVar3-A5_BASE,a5)	| 01FABC
 	moveq	#0x4,d0	| 01FAC2
 	jsr	(Obj_FreeSprites).l	| 01FAC4
 	move.w	#0x8,(wPalFxType-A5_BASE,a5)	| 01FACA
@@ -4449,13 +4449,13 @@ loc_01FB36:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01FB74
 	beq.w	loc_01FB8E	| 01FB78
 	move.w	#0x2F,(wActionP1-A5_BASE,a5)	| 01FB7C
-	move.b	#0xFF,(ram_101400-A5_BASE,a5)	| 01FB82
+	move.b	#0xFF,(bActionStartP1-A5_BASE,a5)	| 01FB82
 	addi.w	#0x140,(lPlayer1X-A5_BASE,a5)	| 01FB88
 loc_01FB8E:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 01FB8E
 	beq.w	loc_01FBA8	| 01FB92
 	move.w	#0x2F,(wActionP2-A5_BASE,a5)	| 01FB96
-	move.b	#0xFF,(ram_101500-A5_BASE,a5)	| 01FB9C
+	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 01FB9C
 	addi.w	#0x140,(lPlayer2X-A5_BASE,a5)	| 01FBA2
 loc_01FBA8:
 	moveq	#0x0,d5	| 01FBA8
@@ -12847,12 +12847,12 @@ Eifflelyte_F6_Init:
 	bclr.b	#0x0,0x4B(a1)	| 027700
 	bset.b	#0x7,0x4B(a1)	| 027706
 	jsr	(Hit_TakeEnergy).l	| 02770C
-	tst.b	(ram_106F0A-A5_BASE,a5)	| 027712
+	tst.b	(bCloudSoundCount-A5_BASE,a5)	| 027712
 	bne.w	loc_027726	| 027716
 	move.w	#0x1A2B,(wSoundCode-A5_BASE,a5)	| 02771A
 	jsr	(Sound_Request).l	| 027720
 loc_027726:
-	addq.b	#0x1,(ram_106F0A-A5_BASE,a5)	| 027726
+	addq.b	#0x1,(bCloudSoundCount-A5_BASE,a5)	| 027726
 	clr.b	0x7A(a0)	| 02772A
 	clr.b	0x51(a0)	| 02772E
 	rts	| 027732
@@ -12875,7 +12875,7 @@ Eifflelyte_F6_Run:
 	jsr	(Hit_TakeEnergy).l	| 027766
 	bra.w	loc_0277B2	| 02776C
 loc_027770:
-	subq.b	#0x1,(ram_106F0A-A5_BASE,a5)	| 027770
+	subq.b	#0x1,(bCloudSoundCount-A5_BASE,a5)	| 027770
 	bne.w	loc_027784	| 027774
 	move.w	#0x152B,(wSoundCode-A5_BASE,a5)	| 027778
 	jsr	(Sound_Request).l	| 02777E

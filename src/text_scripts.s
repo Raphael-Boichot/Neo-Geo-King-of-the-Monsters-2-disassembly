@@ -94,7 +94,7 @@ Text_35_Start:
 | Text_36_Start [C] wTextTask value $36 of table $04360E
 Text_36_Start:
 	moveq	#0xF,d0	| 03C5B0
-	and.w	(ram_101018-A5_BASE,a5),d0	| 03C5B2
+	and.w	(wStepVar0-A5_BASE,a5),d0	| 03C5B2
 	add.w	d0,d0	| 03C5B6
 	add.w	d0,d0	| 03C5B8
 	lea.l	(dat_049046).l,a1	| 03C5BA
@@ -269,7 +269,7 @@ Text_44_Start:
 	move.b	#0x13,0x4(a0)	| 03C836
 	move.b	#0x0,0x5(a0)	| 03C83C
 	move.w	#0x7192,0x6(a0)	| 03C842
-	move.l	#ram_101018,0xC(a0)	| 03C848
+	move.l	#wStepVar0,0xC(a0)	| 03C848
 	move.b	#0x2,(0.w,a0)	| 03C850
 	rts	| 03C856
 | Text_45_Start [C] wTextTask value $45 of table $04360E
@@ -320,7 +320,7 @@ Text_48_Start:
 	move.b	#0x13,0x4(a0)	| 03C90A
 	move.b	#0x1,0x5(a0)	| 03C910
 	move.w	#0x7116,0x6(a0)	| 03C916
-	move.l	#ram_101018,0xC(a0)	| 03C91C
+	move.l	#wStepVar0,0xC(a0)	| 03C91C
 	move.b	#0x2,(0.w,a0)	| 03C924
 	rts	| 03C92A
 | Text_49_Start [C] wTextTask value $49 of table $04360E
@@ -561,7 +561,7 @@ loc_03CC60:
 	clr.b	(bTextDone-A5_BASE,a5)	| 03CC60
 	clr.b	0xF(a0)	| 03CC64
 	moveq	#0x0,d0	| 03CC68
-	move.b	(ram_10128E-A5_BASE,a5),d0	| 03CC6A
+	move.b	(bScene1E-A5_BASE,a5),d0	| 03CC6A
 	lsl.w	#0x2,d0	| 03CC6E
 	move.l	(a1,d0.w),0x8(a0)	| 03CC70
 	move.b	#0x3,(0.w,a0)	| 03CC76
@@ -570,7 +570,7 @@ loc_03CC60:
 Text_09_Start:
 	moveq	#0x0,d0	| 03CC7E
 	lea.l	(dat_04412A).l,a1	| 03CC80
-	move.b	(ram_10128E-A5_BASE,a5),d0	| 03CC86
+	move.b	(bScene1E-A5_BASE,a5),d0	| 03CC86
 	lsl.w	#0x2,d0	| 03CC8A
 	movea.l	(a1,d0.w),a1	| 03CC8C
 	bra.w	loc_03CCE4	| 03CC90
@@ -581,7 +581,7 @@ Text_00_Start:
 | Text_0D_Start [C] wTextTask value $0D of table $04360E
 Text_0D_Start:
 	lea.l	(dat_043800).l,a1	| 03CC9E
-	cmpi.w	#0x6,(ram_101272-A5_BASE,a5)	| 03CCA4
+	cmpi.w	#0x6,(bScene02-A5_BASE,a5)	| 03CCA4
 	bne.w	loc_03CCB4	| 03CCAA
 	lea.l	(dat_04380A).l,a1	| 03CCAE
 loc_03CCB4:
@@ -589,17 +589,17 @@ loc_03CCB4:
 | Text_11_Start [C] wTextTask value $11 of table $04360E
 Text_11_Start:
 	lea.l	(dat_04561A).l,a1	| 03CCB8
-	move.w	(ram_101278-A5_BASE,a5),d0	| 03CCBE
+	move.w	(bScene08-A5_BASE,a5),d0	| 03CCBE
 	bra.w	loc_03CCDE	| 03CCC2
 | Text_12_Start [C] wTextTask value $12 of table $04360E
 Text_12_Start:
 	lea.l	(dat_045636).l,a1	| 03CCC6
-	move.w	(ram_101278-A5_BASE,a5),d0	| 03CCCC
+	move.w	(bScene08-A5_BASE,a5),d0	| 03CCCC
 	bra.w	loc_03CCDE	| 03CCD0
 | Text_1F_Start [C] wTextTask value $1F of table $04360E
 Text_1F_Start:
 	lea.l	(dat_045716).l,a1	| 03CCD4
-	move.w	(ram_101282-A5_BASE,a5),d0	| 03CCDA
+	move.w	(bScene12-A5_BASE,a5),d0	| 03CCDA
 loc_03CCDE:
 	lsl.w	#0x2,d0	| 03CCDE
 	movea.l	(a1,d0.w),a1	| 03CCE0
@@ -620,12 +620,12 @@ Text_0E_Start:
 	move.b	#0x13,0x4(a0)	| 03CD12
 	move.b	#0x80,0x5(a0)	| 03CD18
 	move.w	#0x72B0,d0	| 03CD1E
-	cmpi.w	#0x6,(ram_101272-A5_BASE,a5)	| 03CD22
+	cmpi.w	#0x6,(bScene02-A5_BASE,a5)	| 03CD22
 	bne.w	loc_03CD30	| 03CD28
 	move.w	#0x72B7,d0	| 03CD2C
 loc_03CD30:
 	move.w	d0,0x6(a0)	| 03CD30
-	move.l	#ram_10127D,0xC(a0)	| 03CD34
+	move.l	#bScene0D,0xC(a0)	| 03CD34
 	move.b	#0x2,(0.w,a0)	| 03CD3C
 	rts	| 03CD42
 | Text_08_Start [C] wTextTask value $08 of table $04360E
@@ -640,7 +640,7 @@ Text_0A_Start:
 loc_03CD5C:
 	clr.b	0x10(a0)	| 03CD5C
 	moveq	#0x0,d0	| 03CD60
-	move.b	(ram_10128E-A5_BASE,a5),d0	| 03CD62
+	move.b	(bScene1E-A5_BASE,a5),d0	| 03CD62
 	lsl.w	#0x2,d0	| 03CD66
 	lea.l	(dat_0452B0).l,a1	| 03CD68
 	movea.l	(a1,d0.w),a1	| 03CD6E
@@ -654,7 +654,7 @@ loc_03CD5C:
 Text_0C_Start:
 	moveq	#0x0,d0	| 03CD88
 	lea.l	(dat_045370).l,a1	| 03CD8A
-	move.b	(ram_10128E-A5_BASE,a5),d0	| 03CD90
+	move.b	(bScene1E-A5_BASE,a5),d0	| 03CD90
 	lsl.w	#0x2,d0	| 03CD94
 	move.l	(a1,d0.w),0x4(a0)	| 03CD96
 	move.b	#0x5,(0.w,a0)	| 03CD9C
@@ -679,7 +679,7 @@ loc_03CDC8:
 	move.b	#0x1E,0xD(a0)	| 03CDD6
 	move.w	#0x604,0xA(a0)	| 03CDDC
 	move.l	#0x73547114,d0	| 03CDE2
-	tst.b	(ram_10128E-A5_BASE,a5)	| 03CDE8
+	tst.b	(bScene1E-A5_BASE,a5)	| 03CDE8
 	beq.w	loc_03CDF2	| 03CDEC
 	swap	d0	| 03CDF0
 loc_03CDF2:
@@ -690,7 +690,7 @@ loc_03CDF2:
 Text_19_Start:
 	move.w	#0xA01,0x4(a0)	| 03CDFE
 	move.w	#0x70DA,d0	| 03CE04
-	tst.b	(ram_101275-A5_BASE,a5)	| 03CE08
+	tst.b	(bScene05-A5_BASE,a5)	| 03CE08
 	beq.w	loc_03CE14	| 03CE0C
 	move.w	#0x731A,d0	| 03CE10
 loc_03CE14:
@@ -703,11 +703,11 @@ Text_05_Start:
 	move.w	#0xA01,0xA(a0)	| 03CE26
 	move.b	#0x13,0x12(a0)	| 03CE2C
 	moveq	#0x0,d0	| 03CE32
-	move.b	(ram_101290-A5_BASE,a5),d0	| 03CE34
+	move.b	(bScene20-A5_BASE,a5),d0	| 03CE34
 	move.w	#0x70DA,0x8(a0)	| 03CE38
-	tst.b	(ram_101275-A5_BASE,a5)	| 03CE3E
+	tst.b	(bScene05-A5_BASE,a5)	| 03CE3E
 	beq.w	loc_03CE50	| 03CE42
-	move.b	(ram_1012A0-A5_BASE,a5),d0	| 03CE46
+	move.b	(bScene30-A5_BASE,a5),d0	| 03CE46
 	move.w	#0x731A,0x8(a0)	| 03CE4A
 loc_03CE50:
 	btst.b	#0x0,d0	| 03CE50
@@ -728,11 +728,11 @@ Text_15_Start:
 	clr.b	0xE(a0)	| 03CE80
 	clr.b	0xD(a0)	| 03CE84
 	moveq	#0x0,d0	| 03CE88
-	move.b	(ram_101297-A5_BASE,a5),d0	| 03CE8A
+	move.b	(bScene27-A5_BASE,a5),d0	| 03CE8A
 	move.w	#0x7151,0x8(a0)	| 03CE8E
-	tst.b	(ram_101275-A5_BASE,a5)	| 03CE94
+	tst.b	(bScene05-A5_BASE,a5)	| 03CE94
 	beq.w	loc_03CEA6	| 03CE98
-	move.b	(ram_1012A7-A5_BASE,a5),d0	| 03CE9C
+	move.b	(bScene37-A5_BASE,a5),d0	| 03CE9C
 	move.w	#0x7331,0x8(a0)	| 03CEA0
 loc_03CEA6:
 	lea.l	(dat_045F02).l,a1	| 03CEA6
@@ -762,7 +762,7 @@ loc_03CEE2:
 	movea.l	(a1,d0.w),a1	| 03CEEC
 loc_03CEF0:
 	moveq	#0x0,d0	| 03CEF0
-	move.b	(ram_10128E-A5_BASE,a5),d0	| 03CEF2
+	move.b	(bScene1E-A5_BASE,a5),d0	| 03CEF2
 	lsl.w	#0x2,d0	| 03CEF6
 	movea.l	(a1,d0.w),a1	| 03CEF8
 	bra.w	loc_03CFA8	| 03CEFC
@@ -777,7 +777,7 @@ loc_03CF14:
 | Text_21_Start [C] wTextTask value $21 of table $04360E
 Text_21_Start:
 	lea.l	(dat_044DF1).l,a1	| 03CF18
-	tst.b	(ram_10127A-A5_BASE,a5)	| 03CF1E
+	tst.b	(bScene0A-A5_BASE,a5)	| 03CF1E
 	bmi.w	loc_03CF36	| 03CF22
 	lea.l	(dat_044E12).l,a1	| 03CF26
 	bne.w	loc_03CF36	| 03CF2C

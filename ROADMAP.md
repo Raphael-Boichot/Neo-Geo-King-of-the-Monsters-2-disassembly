@@ -28,7 +28,8 @@ I inferred, ? doubt) are defined in that repository's
 - [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
 - [x] Soft DIPs and languages ([docs/languages.md](docs/languages.md)); behaviours of players, enemies, bosses and scenery by table number
 - [ ] What each numbered behaviour does; sprite drawing and backgrounds in detail
-- [ ] Rest of the work RAM map (`make ram-access`) and of the [object fields](docs/objects.md)
+- [x] Work RAM map (`make ram-access`), every address used by the code named
+- [ ] Rest of the [object fields](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
 - [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
 - [ ] The other data typed by its reader (records of enemies, scenery, frames)

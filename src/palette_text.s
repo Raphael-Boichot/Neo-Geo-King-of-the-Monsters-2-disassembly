@@ -56,7 +56,7 @@ PalFx_Update:
 	beq.w	loc_00870E	| 0086EE
 	tst.b	(bVersusMode-A5_BASE,a5)	| 0086F2
 	bne.w	loc_00870E	| 0086F6
-	tst.b	(ram_10105D-A5_BASE,a5)	| 0086FA
+	tst.b	(bBonusRound-A5_BASE,a5)	| 0086FA
 	bne.w	loc_00870E	| 0086FE
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 008702
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 008706
@@ -65,7 +65,7 @@ loc_00870E:
 	move.w	#0x1F,d7	| 00870E
 	lea.l	(tPalFx).l,a2	| 008712
 	lea.l	(tPalFxBuffer).l,a3	| 008718
-	lea.l	(ram_107618).l,a4	| 00871E
+	lea.l	(aPalFxWork).l,a4	| 00871E
 loc_008724:
 	tst.w	(a3)	| 008724
 	bpl.w	loc_008738	| 008726
@@ -417,9 +417,9 @@ loc_008ADA:
 loc_008AEE:
 	move.b	(bPalFxPalette-A5_BASE,a5),0x1(a0)	| 008AEE
 	move.b	(bPalFxSpeed-A5_BASE,a5),0x5(a0)	| 008AF4
-	move.b	(ram_106F15-A5_BASE,a5),0x2(a0)	| 008AFA
-	move.b	(ram_106F16-A5_BASE,a5),0x7(a0)	| 008B00
-	move.b	(ram_106F17-A5_BASE,a5),0x6(a0)	| 008B06
+	move.b	(bPalFxTarget-A5_BASE,a5),0x2(a0)	| 008AFA
+	move.b	(bPalFxArg7-A5_BASE,a5),0x7(a0)	| 008B00
+	move.b	(bPalFxArg6-A5_BASE,a5),0x6(a0)	| 008B06
 	clr.b	0x4(a0)	| 008B0C
 	clr.b	0x3(a0)	| 008B10
 	move.b	d1,(a0)	| 008B14
@@ -662,7 +662,7 @@ loc_008DE6:
 	add.w	d0,d0	| 008DF0
 	lea.l	(dat_046076).l,a4	| 008DF2
 	adda.w	d0,a4	| 008DF8
-	lea.l	(ram_107B5C-A5_BASE,a5),a2	| 008DFA
+	lea.l	(aTextRows-A5_BASE,a5),a2	| 008DFA
 	add.w	d1,d1	| 008DFE
 	adda.w	d1,a2	| 008E00
 	move.b	0xE(a0),d0	| 008E02
@@ -681,7 +681,7 @@ loc_008E26:
 	lsl.w	#0x3,d0	| 008E26
 	lea.l	(dat_0463F6).l,a4	| 008E28
 	adda.w	d0,a4	| 008E2E
-	lea.l	(ram_107B5C-A5_BASE,a5),a2	| 008E30
+	lea.l	(aTextRows-A5_BASE,a5),a2	| 008E30
 	add.w	d1,d1	| 008E34
 	adda.w	d1,a2	| 008E36
 	move.b	0xE(a0),d0	| 008E38
@@ -715,7 +715,7 @@ loc_008E6E:
 sub_008E8C:
 	move.w	#0x3,d7	| 008E8C
 	move.l	#0xFF00FF,d2	| 008E90
-	lea.l	(ram_107B5C-A5_BASE,a5),a2	| 008E96
+	lea.l	(aTextRows-A5_BASE,a5),a2	| 008E96
 loc_008E9A:
 	move.l	d2,(a2)+	| 008E9A
 	move.l	d2,(a2)+	| 008E9C
@@ -818,7 +818,7 @@ TextDraw_03:
 	beq.w	loc_009016	| 008FAA
 	move.w	0x4(a0),d0	| 008FAE
 	move.w	d0,-0x2(a6)	| 008FB2
-	lea.l	(ram_107B5C-A5_BASE,a5),a3	| 008FB6
+	lea.l	(aTextRows-A5_BASE,a5),a3	| 008FB6
 	move.w	#0x20,0x2(a6)	| 008FBA
 	moveq	#0x1,d6	| 008FC0
 loc_008FC2:
@@ -894,7 +894,7 @@ TextUpdate_08:
 	dc.w	0x117C,0xFFED,0x000E	| 0090A8: move.b #$ed, $e(a0)
 	tst.b	(objPlayer1-A5_BASE,a5)	| 0090AE
 	beq.w	loc_0090EE	| 0090B2
-	cmpi.b	#0x1,(ram_1013DB-A5_BASE,a5)	| 0090B6
+	cmpi.b	#0x1,(bSideP1-A5_BASE,a5)	| 0090B6
 	bne.w	loc_0090EE	| 0090BC
 	move.b	(bMonsterP1-A5_BASE,a5),d2	| 0090C0
 	addq.b	#0x1,d2	| 0090C4
@@ -904,7 +904,7 @@ loc_0090CA:
 	move.b	#0x13,0xE(a0)	| 0090D0
 	tst.b	(objPlayer2-A5_BASE,a5)	| 0090D6
 	beq.w	loc_0090EE	| 0090DA
-	cmpi.b	#0x2,(ram_1014DB-A5_BASE,a5)	| 0090DE
+	cmpi.b	#0x2,(bSideP2-A5_BASE,a5)	| 0090DE
 	bne.w	loc_0090EE	| 0090E4
 	move.b	(bMonsterP2-A5_BASE,a5),d2	| 0090E8
 	addq.b	#0x1,d2	| 0090EC
@@ -1208,7 +1208,7 @@ loc_0094C2:
 	move.b	d0,0x7(a0)	| 0094D8
 	bset.b	#0x2,0x4(a0)	| 0094DC
 loc_0094E2:
-	move.b	(ram_1013E3-A5_BASE,a5),d0	| 0094E2
+	move.b	(bPowerP1-A5_BASE,a5),d0	| 0094E2
 	cmp.b	0x9(a0),d0	| 0094E6
 	beq.w	loc_0094F8	| 0094EA
 	move.b	d0,0x9(a0)	| 0094EE
@@ -1336,7 +1336,7 @@ loc_0096B6:
 	move.b	d0,0x7(a0)	| 0096CC
 	bset.b	#0x2,0x4(a0)	| 0096D0
 loc_0096D6:
-	move.b	(ram_1014E3-A5_BASE,a5),d0	| 0096D6
+	move.b	(bPowerP2-A5_BASE,a5),d0	| 0096D6
 	cmp.b	0x9(a0),d0	| 0096DA
 	beq.w	loc_0096EC	| 0096DE
 	move.b	d0,0x9(a0)	| 0096E2
@@ -2102,7 +2102,7 @@ loc_00A0AA:
 	move.b	#0xFF,0x4(a0)	| 00A0B8
 	cmpi.b	#0x10,d0	| 00A0BE
 	bhi.w	loc_00A18A	| 00A0C2
-	tst.b	(ram_10105D-A5_BASE,a5)	| 00A0C6
+	tst.b	(bBonusRound-A5_BASE,a5)	| 00A0C6
 	bne.w	loc_00A18A	| 00A0CA
 	move.w	#0x65,(wSoundCode-A5_BASE,a5)	| 00A0CE
 	jsr	(Sound_Request).l	| 00A0D4
@@ -2205,7 +2205,7 @@ loc_00A21A:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 00A22C
 	beq.w	loc_00A24A	| 00A230
 	ori.b	#0xF,0x5(a0)	| 00A234
-	move.b	(ram_101018-A5_BASE,a5),d0	| 00A23A
+	move.b	(wStepVar0-A5_BASE,a5),d0	| 00A23A
 	not.b	d0	| 00A23E
 	move.b	d0,0x6(a0)	| 00A240
 	bset.b	#0x0,0x4(a0)	| 00A244
@@ -2224,7 +2224,7 @@ loc_00A274:
 	moveq	#0xF,d0	| 00A274
 	and.b	0x5(a0),d0	| 00A276
 	beq.w	loc_00A294	| 00A27A
-	move.b	(ram_101018-A5_BASE,a5),d0	| 00A27E
+	move.b	(wStepVar0-A5_BASE,a5),d0	| 00A27E
 	cmp.b	0x6(a0),d0	| 00A282
 	beq.w	loc_00A294	| 00A286
 	move.b	d0,0x6(a0)	| 00A28A
@@ -2362,7 +2362,7 @@ loc_00A454:
 	moveq	#0x3,d0	| 00A454
 	and.b	0x4(a0),d0	| 00A456
 	bne.w	loc_00A4F6	| 00A45A
-	move.w	(ram_101018-A5_BASE,a5),d0	| 00A45E
+	move.w	(wStepVar0-A5_BASE,a5),d0	| 00A45E
 	cmp.w	0xC(a0),d0	| 00A462
 	beq.w	loc_00A4AA	| 00A466
 	bcs.w	loc_00A476	| 00A46A
@@ -2571,7 +2571,7 @@ loc_00A6D6:
 loc_00A6F0:
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00A6F0
 	bne.w	loc_00A73C	| 00A6F4
-	tst.b	(ram_10126C-A5_BASE,a5)	| 00A6F8
+	tst.b	(bWaitForPlayer-A5_BASE,a5)	| 00A6F8
 	bne.w	loc_00A73C	| 00A6FC
 	move.w	#0x4,(wSoundCode-A5_BASE,a5)	| 00A700
 	jsr	(Sound_Request).l	| 00A706
@@ -2583,7 +2583,7 @@ loc_00A6F0:
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 00A728
 	jsr	(Video_SetAutoAnim).l	| 00A72C
 	move.b	d0,(bAutoAnimSpeed-A5_BASE,a5)	| 00A732
-	move.b	#0xFF,(ram_10126C-A5_BASE,a5)	| 00A736
+	move.b	#0xFF,(bWaitForPlayer-A5_BASE,a5)	| 00A736
 loc_00A73C:
 	lea.l	(wPadPrevP1-A5_BASE,a5),a3	| 00A73C
 	move.b	(bStateP1-A5_BASE,a5),d0	| 00A740
@@ -2727,12 +2727,12 @@ TextUpdate_0F:
 	beq.w	loc_00ABBC	| 00A936
 	cmpi.b	#0x1,0x5(a0)	| 00A93A
 	bne.w	loc_00A956	| 00A940
-	move.l	(lScoreP1-A5_BASE,a5),(ram_100066-A5_BASE,a5)	| 00A944
-	move.l	#0xD3C1D2D5,(ram_10006A-A5_BASE,a5)	| 00A94A
+	move.l	(lScoreP1-A5_BASE,a5),(lNewRankScore-A5_BASE,a5)	| 00A944
+	move.l	#0xD3C1D2D5,(lNewRankName-A5_BASE,a5)	| 00A94A
 	bra.w	loc_00A964	| 00A952
 loc_00A956:
-	move.l	(lScoreP2-A5_BASE,a5),(ram_100066-A5_BASE,a5)	| 00A956
-	move.l	#0xC2D5D4C1,(ram_10006A-A5_BASE,a5)	| 00A95C
+	move.l	(lScoreP2-A5_BASE,a5),(lNewRankScore-A5_BASE,a5)	| 00A956
+	move.l	#0xC2D5D4C1,(lNewRankName-A5_BASE,a5)	| 00A95C
 loc_00A964:
 	jsr	(sub_00ACD2,pc)	| 00A964
 	cmpi.b	#0xA,d0	| 00A968
@@ -2770,7 +2770,7 @@ loc_00A9D0:
 loc_00A9EA:
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00A9EA
 	bne.w	loc_00AA36	| 00A9EE
-	tst.b	(ram_10126C-A5_BASE,a5)	| 00A9F2
+	tst.b	(bWaitForPlayer-A5_BASE,a5)	| 00A9F2
 	bne.w	loc_00AA36	| 00A9F6
 	move.w	#0x4,(wSoundCode-A5_BASE,a5)	| 00A9FA
 	jsr	(Sound_Request).l	| 00AA00
@@ -2782,7 +2782,7 @@ loc_00A9EA:
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 00AA22
 	jsr	(Video_SetAutoAnim).l	| 00AA26
 	move.b	d0,(bAutoAnimSpeed-A5_BASE,a5)	| 00AA2C
-	move.b	#0xFF,(ram_10126C-A5_BASE,a5)	| 00AA30
+	move.b	#0xFF,(bWaitForPlayer-A5_BASE,a5)	| 00AA30
 loc_00AA36:
 	lea.l	(wPadPrevP1-A5_BASE,a5),a3	| 00AA36
 	cmpi.b	#0x1,0x5(a0)	| 00AA3A
@@ -2896,7 +2896,7 @@ loc_00ABDE:
 	move.l	#0xC2D5D4C1,d0	| 00ABF6
 loc_00ABFC:
 	moveq	#0x9,d7	| 00ABFC
-	lea.l	(ram_10001A-A5_BASE,a5),a3	| 00ABFE
+	lea.l	(tRankingNames-A5_BASE,a5),a3	| 00ABFE
 loc_00AC02:
 	cmp.l	(a3),d0	| 00AC02
 	bne.w	loc_00AC38	| 00AC04
@@ -2958,7 +2958,7 @@ loc_00ACD0:
 	rts	| 00ACD0
 sub_00ACD2:
 	movem.l	d1-d2/d7/a0,-(a7)	| 00ACD2
-	lea.l	(ram_10005E-A5_BASE,a5),a0	| 00ACD6
+	lea.l	(tRankingLast-A5_BASE,a5),a0	| 00ACD6
 	moveq	#0xB,d0	| 00ACDA
 	move.w	#0x9,d7	| 00ACDC
 loc_00ACE0:
@@ -3116,7 +3116,7 @@ loc_00AEF0:
 	move.b	#0x5,0x12(a0)	| 00AF00
 	lea.l	0x4(a0),a1	| 00AF06
 	lea.l	(dat_00B036).l,a2	| 00AF0A
-	lea.l	(ram_100016-A5_BASE,a5),a3	| 00AF10
+	lea.l	(tRanking-A5_BASE,a5),a3	| 00AF10
 	moveq	#0x0,d0	| 00AF14
 	moveq	#0x20,d3	| 00AF16
 	move.b	0x13(a0),d0	| 00AF18
@@ -3328,7 +3328,7 @@ loc_00B184:
 	dbra	d7,loc_00B184	| 00B186
 	cmp.b	-(a3),d1	| 00B18A
 	bne.w	loc_00B198	| 00B18C
-	move.w	(ram_101384-A5_BASE,a5),(wBackground-A5_BASE,a5)	| 00B190
+	move.w	(wCardBattle-A5_BASE,a5),(wBackground-A5_BASE,a5)	| 00B190
 	moveq	#0x0,d0	| 00B196
 loc_00B198:
 	movem.l	(a7)+,d1-d7/a0-a6	| 00B198
@@ -3369,7 +3369,7 @@ loc_00B1EA:
 	movem.l	a5-a6,-(a7)	| 00B202
 	jsr	(CARD).l	| 00B206
 	movem.l	(a7)+,a5-a6	| 00B20C
-	btst.b	#0x0,(ram_10FDD1-A5_BASE,a5)	| 00B210
+	btst.b	#0x0,(bCardFileLow-A5_BASE,a5)	| 00B210
 	beq.w	loc_00B238	| 00B216
 	move.b	#0x4,(BIOS_CRDF-A5_BASE,a5)	| 00B21A
 	move.w	#0x39,(BIOS_CRDNGH-A5_BASE,a5)	| 00B220

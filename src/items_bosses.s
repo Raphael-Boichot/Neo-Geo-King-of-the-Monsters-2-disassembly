@@ -4279,14 +4279,14 @@ loc_0341BC:
 	jsr	(sub_02AC00).l	| 0341D6
 	tst.w	d0	| 0341DC
 	bne.w	loc_0341EE	| 0341DE
-	btst.b	#0x5,(ram_1013BF).l	| 0341E2
+	btst.b	#0x5,(bPadChangeP1).l	| 0341E2
 	bne.w	loc_03420C	| 0341EA
 loc_0341EE:
 	lea.l	(objPlayer2).l,a3	| 0341EE
 	jsr	(sub_02AC00).l	| 0341F4
 	tst.w	d0	| 0341FA
 	bne.w	loc_034232	| 0341FC
-	btst.b	#0x5,(ram_1013C7).l	| 034200
+	btst.b	#0x5,(bPadChangeP2).l	| 034200
 	beq.w	loc_034232	| 034208
 loc_03420C:
 	move.w	#0x17,(wTextTask-A5_BASE,a5)	| 03420C
@@ -6370,12 +6370,12 @@ loc_0361A0:
 	move.w	0x20(a3),0x20(a1)	| 0361C4
 	subq.w	#0x2,0xE(a0)	| 0361CA
 	subq.w	#0x2,0x20(a1)	| 0361CE
-	tst.b	(ram_106F0A-A5_BASE,a5)	| 0361D2
+	tst.b	(bCloudSoundCount-A5_BASE,a5)	| 0361D2
 	bne.w	loc_0361E6	| 0361D6
 	move.w	#0x1A2B,(wSoundCode-A5_BASE,a5)	| 0361DA
 	jsr	(Sound_Request).l	| 0361E0
 loc_0361E6:
-	addq.b	#0x1,(ram_106F0A-A5_BASE,a5)	| 0361E6
+	addq.b	#0x1,(bCloudSoundCount-A5_BASE,a5)	| 0361E6
 	tst.b	0x37(a0)	| 0361EA
 	bpl.w	loc_036216	| 0361EE
 	moveq	#0x2,d0	| 0361F2
@@ -6457,7 +6457,7 @@ loc_036304:
 	move.l	#0x4000,0x3C(a1)	| 036314
 	cmpi.w	#0x21,0x4(a3)	| 03631C
 	beq.w	loc_03634A	| 036322
-	subq.b	#0x1,(ram_106F0A-A5_BASE,a5)	| 036326
+	subq.b	#0x1,(bCloudSoundCount-A5_BASE,a5)	| 036326
 	bne.w	loc_03633A	| 03632A
 	move.w	#0x152B,(wSoundCode-A5_BASE,a5)	| 03632E
 	jsr	(Sound_Request).l	| 036334
@@ -6466,7 +6466,7 @@ loc_03633A:
 	move.b	#0xFF,0x51(a0)	| 036340
 	bra.w	loc_03638C	| 036346
 loc_03634A:
-	subq.b	#0x1,(ram_106F0A-A5_BASE,a5)	| 03634A
+	subq.b	#0x1,(bCloudSoundCount-A5_BASE,a5)	| 03634A
 	bne.w	loc_03635E	| 03634E
 	move.w	#0x152B,(wSoundCode-A5_BASE,a5)	| 036352
 	jsr	(Sound_Request).l	| 036358
@@ -6662,7 +6662,7 @@ loc_036620:
 	jsr	(sub_0369EE).l	| 036636
 	tst.w	d0	| 03663C
 	bne.w	loc_036A30	| 03663E
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 036642
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 036642
 	beq.w	loc_03665A	| 036648
 	clr.w	0x4(a3)	| 03664C
 	move.b	#0xFF,0x26(a3)	| 036650
@@ -6704,7 +6704,7 @@ loc_0366CC:
 	jsr	(sub_0369EE).l	| 0366CC
 	tst.w	d0	| 0366D2
 	bne.w	loc_036A30	| 0366D4
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 0366D8
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 0366D8
 	beq.w	loc_03665A	| 0366DE
 	clr.w	0x4(a3)	| 0366E2
 	move.b	#0xFF,0x26(a3)	| 0366E6
@@ -6717,7 +6717,7 @@ loc_0366F0:
 	jsr	(sub_0369EE).l	| 036706
 	tst.w	d0	| 03670C
 	bne.w	loc_036A30	| 03670E
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 036712
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 036712
 	beq.w	loc_03665A	| 036718
 	clr.w	0x4(a3)	| 03671C
 	move.b	#0xFF,0x26(a3)	| 036720
@@ -6739,7 +6739,7 @@ loc_036754:
 	jsr	(sub_0369EE).l	| 036754
 	tst.w	d0	| 03675A
 	bne.w	loc_036A30	| 03675C
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 036760
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 036760
 	beq.w	loc_03665A	| 036766
 	clr.w	0x4(a3)	| 03676A
 	move.b	#0xFF,0x26(a3)	| 03676E
@@ -6761,7 +6761,7 @@ loc_0367A4:
 	jsr	(sub_0369EE).l	| 0367A4
 	tst.w	d0	| 0367AA
 	bne.w	loc_036A30	| 0367AC
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 0367B0
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 0367B0
 	beq.w	loc_03665A	| 0367B6
 	clr.w	0x4(a3)	| 0367BA
 	move.b	#0xFF,0x26(a3)	| 0367BE
@@ -6783,7 +6783,7 @@ loc_0367F4:
 	jsr	(sub_0369EE).l	| 0367F4
 	tst.w	d0	| 0367FA
 	bne.w	loc_036A30	| 0367FC
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 036800
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 036800
 	beq.w	loc_03665A	| 036806
 	clr.w	0x4(a3)	| 03680A
 	move.b	#0xFF,0x26(a3)	| 03680E
@@ -6805,7 +6805,7 @@ Item_06_Effect:
 	jsr	(sub_0369EE).l	| 036848
 	tst.w	d0	| 03684E
 	bne.w	loc_036A30	| 036850
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 036854
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 036854
 	beq.w	loc_03665A	| 03685A
 	clr.w	0x4(a3)	| 03685E
 	move.b	#0xFF,0x26(a3)	| 036862
@@ -6841,7 +6841,7 @@ loc_0368CA:
 	jsr	(sub_0369EE).l	| 0368CE
 	tst.w	d0	| 0368D4
 	bne.w	loc_036A30	| 0368D6
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 0368DA
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 0368DA
 	beq.w	loc_03665A	| 0368E0
 	clr.w	0x4(a3)	| 0368E4
 	move.b	#0xFF,0x26(a3)	| 0368E8
@@ -9142,7 +9142,7 @@ loc_038BA4:
 	move.l	d0,0x3C(a1)	| 038BD4
 	tst.w	d0	| 038BD8
 	bpl.w	loc_038BEE	| 038BDA
-	btst.b	#0x1,(ram_101009-A5_BASE,a5)	| 038BDE
+	btst.b	#0x1,(bVBlankCount-A5_BASE,a5)	| 038BDE
 	beq.w	loc_038BEE	| 038BE4
 	bset.b	#0x1,0x49(a1)	| 038BE8
 loc_038BEE:
@@ -9162,7 +9162,7 @@ loc_038BEE:
 	move.l	d0,0x3C(a1)	| 038C1E
 	tst.w	d0	| 038C22
 	bpl.w	loc_038C38	| 038C24
-	btst.b	#0x1,(ram_101009-A5_BASE,a5)	| 038C28
+	btst.b	#0x1,(bVBlankCount-A5_BASE,a5)	| 038C28
 	beq.w	loc_038C38	| 038C2E
 	bset.b	#0x1,0x49(a1)	| 038C32
 loc_038C38:
@@ -9182,7 +9182,7 @@ loc_038C38:
 	move.l	d0,0x3C(a1)	| 038C68
 	tst.w	d0	| 038C6C
 	bpl.w	loc_038C82	| 038C6E
-	btst.b	#0x1,(ram_101009-A5_BASE,a5)	| 038C72
+	btst.b	#0x1,(bVBlankCount-A5_BASE,a5)	| 038C72
 	beq.w	loc_038C82	| 038C78
 	bset.b	#0x1,0x49(a1)	| 038C7C
 loc_038C82:
@@ -9202,7 +9202,7 @@ loc_038C82:
 	move.l	d0,0x3C(a1)	| 038CB2
 	tst.w	d0	| 038CB6
 	bpl.w	loc_038CDC	| 038CB8
-	btst.b	#0x1,(ram_101009-A5_BASE,a5)	| 038CBC
+	btst.b	#0x1,(bVBlankCount-A5_BASE,a5)	| 038CBC
 	beq.w	loc_038CDC	| 038CC2
 	bset.b	#0x1,0x49(a1)	| 038CC6
 	bra.w	loc_038CDC	| 038CCC

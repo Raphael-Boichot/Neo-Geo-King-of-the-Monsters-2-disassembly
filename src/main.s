@@ -46,7 +46,7 @@ loc_000472:
 	jsr	(Fix_PrintHex).l	| 000484
 	move.w	#0x7439,d0	| 00048A
 	moveq	#0x0,d1	| 00048E
-	move.b	(ram_106F0A-A5_BASE,a5),d1	| 000490
+	move.b	(bCloudSoundCount-A5_BASE,a5),d1	| 000490
 	jsr	(Fix_PrintHex).l	| 000494
 	move.b	d0,(REG_SHADOW).l	| 00049A
 | Main_Loop [C] one pass per frame: coin sound, starts, pause and tools, the screen mode routine, palette effects, text tasks
@@ -240,11 +240,11 @@ tbl_0006ED:
 	dc.b	0x03
 | Mode01_Init [C] clears the switches and the scores, sets the default high scores, returns to the BIOS
 Mode01_Init:
-	clr.w	(ram_100002-A5_BASE,a5)	| 00070E
+	clr.w	(wPlayFrames-A5_BASE,a5)	| 00070E
 	clr.b	(bCoinSound-A5_BASE,a5)	| 000712
 	clr.w	(bToolSelect-A5_BASE,a5)	| 000716
 	move.l	#0x20000,(lHighScoreVersus-A5_BASE,a5)	| 00071A
-	lea.l	(ram_100016).l,a0	| 000722
+	lea.l	(tRanking).l,a0	| 000722
 	lea.l	(DefaultHighScores,pc),a1	| 000728
 	move.l	(a1),(lHighScore-A5_BASE,a5)	| 00072C
 	clr.l	(lScoreP1-A5_BASE,a5)	| 000730
@@ -297,7 +297,7 @@ loc_000810:
 	lea.l	(ram_108000).l,a5	| 000816
 	jsr	(Input_Copy,pc)	| 00081C
 	addq.w	#0x1,(wVBlankCount-A5_BASE,a5)	| 000820
-	addq.w	#0x1,(ram_100002-A5_BASE,a5)	| 000824
+	addq.w	#0x1,(wPlayFrames-A5_BASE,a5)	| 000824
 	clr.b	(bVBlankFlag-A5_BASE,a5)	| 000828
 	movem.l	(a7)+,d0-d7/a0-a6	| 00082C
 	move.w	#0x4,(REG_IRQACK).l	| 000830
@@ -507,7 +507,7 @@ loc_000AB2:
 	beq.w	loc_000ACE	| 000AB8
 	cmpi.w	#0x9,(wScreenMode-A5_BASE,a5)	| 000ABC
 	bne.w	loc_000AD6	| 000AC2
-	tst.b	(ram_10126E-A5_BASE,a5)	| 000AC6
+	tst.b	(bAllowStart-A5_BASE,a5)	| 000AC6
 	bne.w	loc_000AD6	| 000ACA
 loc_000ACE:
 	clr.b	(BIOS_START_FLAG-A5_BASE,a5)	| 000ACE
@@ -561,7 +561,7 @@ loc_000B76:
 Start_Update:
 	tst.b	(bStartFlags-A5_BASE,a5)	| 000B78
 	beq.w	loc_000C9C	| 000B7C
-	btst.b	#0x0,(ram_101007-A5_BASE,a5)	| 000B80
+	btst.b	#0x0,(bScreenMode-A5_BASE,a5)	| 000B80
 	beq.w	loc_000C9C	| 000B86
 	btst.b	#0x0,(bStartFlags-A5_BASE,a5)	| 000B8A
 	beq.w	loc_000C04	| 000B90
@@ -630,7 +630,7 @@ loc_000C7E:
 	cmpi.w	#0x7,(wScreenMode-A5_BASE,a5)	| 000C88
 	bhi.w	loc_000C9C	| 000C8E
 	move.w	#0x8,(wScreenMode-A5_BASE,a5)	| 000C92
-	clr.b	(ram_10126D-A5_BASE,a5)	| 000C98
+	clr.b	(bSelectAgain-A5_BASE,a5)	| 000C98
 loc_000C9C:
 	rts	| 000C9C
 | Player_SpawnWaiting [C] starts the players whose flag is $FF ($1013B6 / $1013B7)
@@ -848,10 +848,10 @@ Mode02_IntroInit:
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 000FC0
 	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 000FC4
 	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 000FC8
-	move.w	d0,(ram_10B19E-A5_BASE,a5)	| 000FCC
-	move.w	d0,(ram_10B1A0-A5_BASE,a5)	| 000FD0
-	move.w	d0,(ram_10B1B2-A5_BASE,a5)	| 000FD4
-	move.w	d0,(ram_10B1B4-A5_BASE,a5)	| 000FD8
+	move.w	d0,(wCrushRead-A5_BASE,a5)	| 000FCC
+	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 000FD0
+	move.w	d0,(wPatchRead-A5_BASE,a5)	| 000FD4
+	move.w	d0,(wPatchWrite-A5_BASE,a5)	| 000FD8
 	move.b	d0,(bEvenFrame-A5_BASE,a5)	| 000FDC
 	move.w	d0,(wSpritesDrawn-A5_BASE,a5)	| 000FE0
 	move.b	d0,(bSpritesReady-A5_BASE,a5)	| 000FE4
@@ -882,10 +882,10 @@ Mode02_IntroInit:
 loc_00105E:
 	move.b	#0xFF,(bSoundOff-A5_BASE,a5)	| 00105E
 loc_001064:
-	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(ram_101270-A5_BASE,a5)	| 001064
-	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(ram_101271-A5_BASE,a5)	| 00106A
-	clr.w	(ram_101272-A5_BASE,a5)	| 001070
-	move.b	#0xFF,(ram_101274-A5_BASE,a5)	| 001074
+	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(bScene00-A5_BASE,a5)	| 001064
+	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(bScene01-A5_BASE,a5)	| 00106A
+	clr.w	(bScene02-A5_BASE,a5)	| 001070
+	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 001074
 	addq.w	#0x1,(wScreenMode-A5_BASE,a5)	| 00107A
 	bset.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 00107E
 	rts	| 001084
@@ -919,10 +919,10 @@ Mode06_TitleInit:
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 0010EA
 	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0010EE
 	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0010F2
-	move.w	d0,(ram_10B19E-A5_BASE,a5)	| 0010F6
-	move.w	d0,(ram_10B1A0-A5_BASE,a5)	| 0010FA
-	move.w	d0,(ram_10B1B2-A5_BASE,a5)	| 0010FE
-	move.w	d0,(ram_10B1B4-A5_BASE,a5)	| 001102
+	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0010F6
+	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0010FA
+	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0010FE
+	move.w	d0,(wPatchWrite-A5_BASE,a5)	| 001102
 	move.b	d0,(bEvenFrame-A5_BASE,a5)	| 001106
 	move.w	d0,(wSpritesDrawn-A5_BASE,a5)	| 00110A
 	move.b	d0,(bSpritesReady-A5_BASE,a5)	| 00110E
@@ -951,9 +951,9 @@ Mode06_TitleInit:
 loc_00117E:
 	move.b	#0xFF,(bSoundOff-A5_BASE,a5)	| 00117E
 loc_001184:
-	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(ram_101270-A5_BASE,a5)	| 001184
-	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(ram_101271-A5_BASE,a5)	| 00118A
-	clr.w	(ram_101272-A5_BASE,a5)	| 001190
+	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(bScene00-A5_BASE,a5)	| 001184
+	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(bScene01-A5_BASE,a5)	| 00118A
+	clr.w	(bScene02-A5_BASE,a5)	| 001190
 	addq.w	#0x1,(wScreenMode-A5_BASE,a5)	| 001194
 	bset.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 001198
 	rts	| 00119E
@@ -992,8 +992,8 @@ loc_001210:
 Intro_CheatCode:
 	tst.b	(bCheatState-A5_BASE,a5)	| 001212
 	bpl.w	loc_001264	| 001216
-	move.b	(ram_1013BF-A5_BASE,a5),d1	| 00121A
-	or.b	(ram_1013C7-A5_BASE,a5),d1	| 00121E
+	move.b	(bPadChangeP1-A5_BASE,a5),d1	| 00121A
+	or.b	(bPadChangeP2-A5_BASE,a5),d1	| 00121E
 	beq.w	loc_001264	| 001222
 	moveq	#0x0,d0	| 001226
 	move.b	(bCheatIndex-A5_BASE,a5),d0	| 001228
@@ -1032,10 +1032,10 @@ Mode08_SelectInit:
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 0012A8
 	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0012AC
 	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0012B0
-	move.w	d0,(ram_10B19E-A5_BASE,a5)	| 0012B4
-	move.w	d0,(ram_10B1A0-A5_BASE,a5)	| 0012B8
-	move.w	d0,(ram_10B1B2-A5_BASE,a5)	| 0012BC
-	move.w	d0,(ram_10B1B4-A5_BASE,a5)	| 0012C0
+	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0012B4
+	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0012B8
+	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0012BC
+	move.w	d0,(wPatchWrite-A5_BASE,a5)	| 0012C0
 	move.b	d0,(bEvenFrame-A5_BASE,a5)	| 0012C4
 	move.w	d0,(wSpritesDrawn-A5_BASE,a5)	| 0012C8
 	move.b	d0,(bSpritesReady-A5_BASE,a5)	| 0012CC
@@ -1053,13 +1053,13 @@ Mode08_SelectInit:
 	jsr	(Sound_Request).l	| 001308
 	move.w	#0x7,(wSoundCode-A5_BASE,a5)	| 00130E
 	jsr	(Sound_Request).l	| 001314
-	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(ram_101270-A5_BASE,a5)	| 00131A
-	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(ram_101271-A5_BASE,a5)	| 001320
-	clr.w	(ram_101272-A5_BASE,a5)	| 001326
-	move.b	#0xFF,(ram_101274-A5_BASE,a5)	| 00132A
-	clr.b	(ram_101275-A5_BASE,a5)	| 001330
-	move.b	#0xFF,(ram_101276-A5_BASE,a5)	| 001334
-	clr.b	(ram_10126E-A5_BASE,a5)	| 00133A
+	move.b	(BIOS_MVS_FLAG-A5_BASE,a5),(bScene00-A5_BASE,a5)	| 00131A
+	move.b	(BIOS_COUNTRY_CODE-A5_BASE,a5),(bScene01-A5_BASE,a5)	| 001320
+	clr.w	(bScene02-A5_BASE,a5)	| 001326
+	move.b	#0xFF,(bScene04-A5_BASE,a5)	| 00132A
+	clr.b	(bScene05-A5_BASE,a5)	| 001330
+	move.b	#0xFF,(bScene06-A5_BASE,a5)	| 001334
+	clr.b	(bAllowStart-A5_BASE,a5)	| 00133A
 	addq.w	#0x1,(wScreenMode-A5_BASE,a5)	| 00133E
 	bset.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 001342
 	rts	| 001348
@@ -1081,7 +1081,7 @@ Select_Player1:
 	andi.b	#0x7F,(bStateP1-A5_BASE,a5)	| 001376
 	move.w	#0x24,(wTextTask-A5_BASE,a5)	| 00137C
 	jsr	(TextTask_Start).l	| 001382
-	move.w	#0x12C,(ram_101054-A5_BASE,a5)	| 001388
+	move.w	#0x12C,(wChooseTimerP1-A5_BASE,a5)	| 001388
 	btst.b	#0x0,(bStateP1-A5_BASE,a5)	| 00138E
 	beq.w	loc_0014D8	| 001394
 	clr.b	(bMonsterP1-A5_BASE,a5)	| 001398
@@ -1092,11 +1092,11 @@ Select_Player1:
 	addq.b	#0x1,(bMonsterP1-A5_BASE,a5)	| 0013AE
 	bra.w	loc_0014D8	| 0013B2
 loc_0013B6:
-	tst.w	(ram_101020-A5_BASE,a5)	| 0013B6
+	tst.w	(lStepVar3-A5_BASE,a5)	| 0013B6
 	bne.w	loc_001458	| 0013BA
-	subq.w	#0x1,(ram_101054-A5_BASE,a5)	| 0013BE
+	subq.w	#0x1,(wChooseTimerP1-A5_BASE,a5)	| 0013BE
 	ble.w	loc_0013D0	| 0013C2
-	btst.b	#0x4,(ram_1013BF-A5_BASE,a5)	| 0013C6
+	btst.b	#0x4,(bPadChangeP1-A5_BASE,a5)	| 0013C6
 	beq.w	loc_001458	| 0013CC
 loc_0013D0:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 0013D0
@@ -1126,14 +1126,14 @@ loc_00142A:
 	move.b	#0xFF,(bStateP1-A5_BASE,a5)	| 00142A
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 001430
 	jsr	(Sound_Request).l	| 001436
-	tst.b	(ram_10126C-A5_BASE,a5)	| 00143C
+	tst.b	(bWaitForPlayer-A5_BASE,a5)	| 00143C
 	beq.w	loc_0014D8	| 001440
 	jsr	(Video_SetAutoAnim).l	| 001444
 	jsr	(Music_PlayStage).l	| 00144A
-	clr.b	(ram_10126C-A5_BASE,a5)	| 001450
+	clr.b	(bWaitForPlayer-A5_BASE,a5)	| 001450
 	bra.w	loc_0014D8	| 001454
 loc_001458:
-	btst.b	#0x2,(ram_1013BF-A5_BASE,a5)	| 001458
+	btst.b	#0x2,(bPadChangeP1-A5_BASE,a5)	| 001458
 	beq.w	loc_001498	| 00145E
 	move.w	#0x60,(wSoundCode-A5_BASE,a5)	| 001462
 	jsr	(Sound_Request).l	| 001468
@@ -1150,7 +1150,7 @@ loc_00147E:
 	dbne	d7,loc_001470	| 001490
 	bra.w	loc_0014D8	| 001494
 loc_001498:
-	btst.b	#0x3,(ram_1013BF-A5_BASE,a5)	| 001498
+	btst.b	#0x3,(bPadChangeP1-A5_BASE,a5)	| 001498
 	beq.w	loc_0014D8	| 00149E
 	move.w	#0x60,(wSoundCode-A5_BASE,a5)	| 0014A2
 	jsr	(Sound_Request).l	| 0014A8
@@ -1186,11 +1186,11 @@ loc_0014D8:
 	addq.b	#0x1,(bMonsterP2-A5_BASE,a5)	| 001526
 	bra.w	loc_001650	| 00152A
 loc_00152E:
-	tst.w	(ram_101020-A5_BASE,a5)	| 00152E
+	tst.w	(lStepVar3-A5_BASE,a5)	| 00152E
 	bne.w	loc_0015D0	| 001532
 	subq.w	#0x1,(wMinFreeTime-A5_BASE,a5)	| 001536
 	ble.w	loc_001548	| 00153A
-	btst.b	#0x4,(ram_1013C7-A5_BASE,a5)	| 00153E
+	btst.b	#0x4,(bPadChangeP2-A5_BASE,a5)	| 00153E
 	beq.w	loc_0015D0	| 001544
 loc_001548:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 001548
@@ -1220,14 +1220,14 @@ loc_0015A2:
 	move.b	#0xFF,(bStateP2-A5_BASE,a5)	| 0015A2
 	move.w	#0x61,(wSoundCode-A5_BASE,a5)	| 0015A8
 	jsr	(Sound_Request).l	| 0015AE
-	tst.b	(ram_10126C-A5_BASE,a5)	| 0015B4
+	tst.b	(bWaitForPlayer-A5_BASE,a5)	| 0015B4
 	beq.w	loc_001650	| 0015B8
 	jsr	(Video_SetAutoAnim).l	| 0015BC
 	jsr	(Music_PlayStage).l	| 0015C2
-	clr.b	(ram_10126C-A5_BASE,a5)	| 0015C8
+	clr.b	(bWaitForPlayer-A5_BASE,a5)	| 0015C8
 	bra.w	loc_001650	| 0015CC
 loc_0015D0:
-	btst.b	#0x2,(ram_1013C7-A5_BASE,a5)	| 0015D0
+	btst.b	#0x2,(bPadChangeP2-A5_BASE,a5)	| 0015D0
 	beq.w	loc_001610	| 0015D6
 	move.w	#0x60,(wSoundCode-A5_BASE,a5)	| 0015DA
 	jsr	(Sound_Request).l	| 0015E0
@@ -1244,7 +1244,7 @@ loc_0015F6:
 	dbne	d7,loc_0015E8	| 001608
 	bra.w	loc_001650	| 00160C
 loc_001610:
-	btst.b	#0x3,(ram_1013C7-A5_BASE,a5)	| 001610
+	btst.b	#0x3,(bPadChangeP2-A5_BASE,a5)	| 001610
 	beq.w	loc_001650	| 001616
 	move.w	#0x60,(wSoundCode-A5_BASE,a5)	| 00161A
 	jsr	(Sound_Request).l	| 001620
@@ -1293,15 +1293,15 @@ Mode04_DemoInit:
 	move.b	d0,(bBgRedraw-A5_BASE,a5)	| 0016C6
 	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0016CA
 	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0016CE
-	move.w	d0,(ram_10B19E-A5_BASE,a5)	| 0016D2
-	move.w	d0,(ram_10B1A0-A5_BASE,a5)	| 0016D6
-	move.w	d0,(ram_10B1B2-A5_BASE,a5)	| 0016DA
-	move.w	d0,(ram_10B1B4-A5_BASE,a5)	| 0016DE
+	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0016D2
+	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0016D6
+	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0016DA
+	move.w	d0,(wPatchWrite-A5_BASE,a5)	| 0016DE
 	move.b	d0,(bEvenFrame-A5_BASE,a5)	| 0016E2
 	move.w	d0,(wSpritesDrawn-A5_BASE,a5)	| 0016E6
 	move.b	d0,(bSpritesReady-A5_BASE,a5)	| 0016EA
 	move.b	d0,(bVideoBusy-A5_BASE,a5)	| 0016EE
-	move.b	d0,(ram_10105F-A5_BASE,a5)	| 0016F2
+	move.b	d0,(bUnused5F-A5_BASE,a5)	| 0016F2
 	move.b	d0,(bEnemyWaves-A5_BASE,a5)	| 0016F6
 	move.w	d0,(wStageColumn-A5_BASE,a5)	| 0016FA
 	move.w	d0,(wWaveStep-A5_BASE,a5)	| 0016FE
@@ -1314,7 +1314,7 @@ Mode04_DemoInit:
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 001722
 	jsr	(Video_SetAutoAnim).l	| 001726
 	clr.b	(bFreeze-A5_BASE,a5)	| 00172C
-	clr.b	(ram_10105D-A5_BASE,a5)	| 001730
+	clr.b	(bBonusRound-A5_BASE,a5)	| 001730
 	move.b	#0xFF,(bStepSetup-A5_BASE,a5)	| 001734
 	clr.w	(wStep-A5_BASE,a5)	| 00173A
 	addq.w	#0x1,(wScreenMode-A5_BASE,a5)	| 00173E

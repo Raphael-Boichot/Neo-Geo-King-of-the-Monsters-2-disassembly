@@ -700,7 +700,7 @@ loc_004286:
 	cmpi.b	#0x7,0x2(a1)	| 0042A6
 	beq.w	loc_004312	| 0042AC
 loc_0042B0:
-	clr.b	(ram_10126F-A5_BASE,a5)	| 0042B0
+	clr.b	(bFinalBoss-A5_BASE,a5)	| 0042B0
 	jsr	(sub_005FF0).l	| 0042B4
 	tst.b	(bBossFight-A5_BASE,a5)	| 0042BA
 	bpl.w	loc_0042C6	| 0042BE
@@ -754,7 +754,7 @@ loc_00434C:
 	bne.w	loc_00439E	| 004360
 	cmpi.b	#0x9,0x2(a0)	| 004364
 	bne.w	loc_0043A4	| 00436A
-	move.b	#0xFF,(ram_10126F-A5_BASE,a5)	| 00436E
+	move.b	#0xFF,(bFinalBoss-A5_BASE,a5)	| 00436E
 	cmpi.w	#0x1A,(wStep-A5_BASE,a5)	| 004374
 	bne.w	loc_00438E	| 00437A
 	move.w	#0x5D,(wTextTask-A5_BASE,a5)	| 00437E
@@ -765,7 +765,7 @@ loc_00438E:
 	move.b	#0xFF,(bStepSetup-A5_BASE,a5)	| 004394
 	bra.w	loc_0043A4	| 00439A
 loc_00439E:
-	move.b	#0xFF,(ram_10126B-A5_BASE,a5)	| 00439E
+	move.b	#0xFF,(bStageDone-A5_BASE,a5)	| 00439E
 loc_0043A4:
 	movem.l	(a7)+,d7/a2	| 0043A4
 	rts	| 0043A8
@@ -1123,7 +1123,7 @@ loc_004808:
 	moveq	#0x3B,d7	| 004818
 loc_00481A:
 	move.l	(a3),d0	| 00481A
-	lea.l	(ram_10B1E2).l,a4	| 00481C
+	lea.l	(aHoleMap).l,a4	| 00481C
 loc_004822:
 	move.l	(a3)+,(a4)+	| 004822
 	dbra	d7,loc_004822	| 004824
@@ -1144,7 +1144,7 @@ Bg_AddHole:
 	andi.w	#0x7F0,d0	| 004842
 	lsr.w	#0x2,d0	| 004846
 	lsr.w	#0x4,d1	| 004848
-	lea.l	(ram_10B1E2-A5_BASE,a5),a3	| 00484A
+	lea.l	(aHoleMap-A5_BASE,a5),a3	| 00484A
 	adda.w	d0,a3	| 00484E
 	add.w	d2,d2	| 004850
 	add.w	d2,d2	| 004852
@@ -1171,7 +1171,7 @@ Obj_SetGround:
 	cmpi.w	#0x5,d0	| 00488E
 	bne.w	loc_0048C2	| 004892
 loc_004896:
-	lea.l	(ram_10B1E2).l,a3	| 004896
+	lea.l	(aHoleMap).l,a3	| 004896
 	move.w	0xA(a0),d0	| 00489C
 	move.w	0xE(a0),d1	| 0048A0
 	andi.w	#0x7F0,d0	| 0048A4
@@ -1199,7 +1199,7 @@ Bg_HoleHeight:
 	cmpi.w	#0x5,d2	| 0048E8
 	bne.w	loc_004910	| 0048EC
 loc_0048F0:
-	lea.l	(ram_10B1E2).l,a3	| 0048F0
+	lea.l	(aHoleMap).l,a3	| 0048F0
 	andi.w	#0x7F0,d0	| 0048F6
 	lsr.w	#0x2,d0	| 0048FA
 	lsr.w	#0x4,d1	| 0048FC
@@ -1223,7 +1223,7 @@ sub_004918:
 	cmpi.w	#0x5,d1	| 00492C
 	bne.w	loc_004962	| 004930
 loc_004934:
-	lea.l	(ram_10B1E2).l,a3	| 004934
+	lea.l	(aHoleMap).l,a3	| 004934
 	move.w	0xA(a0),d1	| 00493A
 	move.w	0xE(a0),d2	| 00493E
 	andi.w	#0x7F0,d1	| 004942
@@ -1250,7 +1250,7 @@ loc_004962:
 	moveq	#0x0,d0	| 004982
 	bra.w	loc_0049AE	| 004984
 loc_004988:
-	lea.l	(ram_10B1E2).l,a3	| 004988
+	lea.l	(aHoleMap).l,a3	| 004988
 	andi.w	#0x7F0,d0	| 00498E
 	lsr.w	#0x2,d0	| 004992
 	lsr.w	#0x4,d1	| 004994
@@ -1288,7 +1288,7 @@ Random_Byte:
 	lea.l	(RandomTable).l,a3	| 0049F0
 	move.b	(a3,d1.w),d0	| 0049F6
 	lsl.w	#0x8,d0	| 0049FA
-	move.b	(ram_10100D-A5_BASE,a5),d1	| 0049FC
+	move.b	(bRandom-A5_BASE,a5),d1	| 0049FC
 	move.b	(a3,d1.w),d0	| 004A00
 	movem.l	(a7)+,d1/a3	| 004A04
 	rts	| 004A08
@@ -1334,7 +1334,7 @@ Score_Add:
 	lea.l	(lScoreP2-A5_BASE,a5),a2	| 004A70
 	tst.l	d0	| 004A74
 	beq.w	loc_004A7E	| 004A76
-	lea.l	(ram_100016-A5_BASE,a5),a2	| 004A7A
+	lea.l	(tRanking-A5_BASE,a5),a2	| 004A7A
 loc_004A7E:
 	sub.w	d0,d0	| 004A7E
 	abcd	-(a1),-(a2)	| 004A80
@@ -1527,7 +1527,7 @@ Bg_QueueTiles:
 	dc.w	0x022D,0xFF0F,0x315C	| 004CC4: andi.b #$f, $315c(a5)
 	bra.w	loc_004CFA	| 004CCA
 loc_004CCE:
-	ori.b	#0xF0,(ram_10B15C-A5_BASE,a5)	| 004CCE
+	ori.b	#0xF0,(bBgVisible-A5_BASE,a5)	| 004CCE
 	bra.w	loc_004CFA	| 004CD4
 loc_004CD8:
 	move.w	(wBgColumnX-A5_BASE,a5),d1	| 004CD8
@@ -1538,7 +1538,7 @@ loc_004CD8:
 	dc.w	0x022D,0xFFF0,0x315C	| 004CEA: andi.b #$f0, $315c(a5)
 	bra.w	loc_004CFA	| 004CF0
 loc_004CF4:
-	ori.b	#0xF,(ram_10B15C-A5_BASE,a5)	| 004CF4
+	ori.b	#0xF,(bBgVisible-A5_BASE,a5)	| 004CF4
 loc_004CFA:
 	rts	| 004CFA
 | Bg_UploadTiles [I] VBlank: writes the queued tiles to video memory
@@ -1562,7 +1562,7 @@ loc_004D3E:
 	move.w	#0xF0,d0	| 004D3E
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004D42
 	beq.w	loc_004DE4	| 004D46
-	lea.l	(ram_10B0FC-A5_BASE,a5),a3	| 004D4A
+	lea.l	(aBgHeights-A5_BASE,a5),a3	| 004D4A
 	moveq	#0x0,d0	| 004D4E
 	move.w	(lCameraY-A5_BASE,a5),d1	| 004D50
 	sub.w	d1,d0	| 004D54
@@ -1586,7 +1586,7 @@ loc_004D88:
 	move.w	d0,(0.w,a6)	| 004D88
 	addi.w	#0x800,d0	| 004D8C
 	dbra	d7,loc_004D88	| 004D90
-	lea.l	(ram_10B13C-A5_BASE,a5),a3	| 004D94
+	lea.l	(aBg2Heights-A5_BASE,a5),a3	| 004D94
 	moveq	#0x0,d0	| 004D98
 	move.w	(lCamera2Y-A5_BASE,a5),d1	| 004D9A
 	sub.w	d1,d0	| 004D9E
@@ -1622,7 +1622,7 @@ sub_004DE6:
 	beq.w	loc_004EEC	| 004DF8
 	moveq	#0x1F,d3	| 004DFC
 loc_004DFE:
-	lea.l	(ram_107CE8-A5_BASE,a5),a3	| 004DFE
+	lea.l	(tBgQueue-A5_BASE,a5),a3	| 004DFE
 	lsl.w	#0x3,d0	| 004E02
 	move.w	(a3,d0.w),d1	| 004E04
 	andi.w	#0x1,d1	| 004E08
@@ -1634,14 +1634,14 @@ loc_004DFE:
 	move.w	#0x840,d6	| 004E1E
 	move.w	#0x800,d5	| 004E22
 	move.w	#0x1000,d4	| 004E26
-	lea.l	(ram_10B0FC).l,a4	| 004E2A
+	lea.l	(aBgHeights).l,a4	| 004E2A
 	bra.w	loc_004E48	| 004E30
 loc_004E34:
 	moveq	#0x27,d7	| 004E34
 	move.w	#0x1840,d6	| 004E36
 	move.w	#0x1000,d5	| 004E3A
 	move.w	#0x2000,d4	| 004E3E
-	lea.l	(ram_10A0FC).l,a4	| 004E42
+	lea.l	(aBg2Tiles).l,a4	| 004E42
 loc_004E48:
 	move.w	#0x1,0x2(a6)	| 004E48
 	move.w	0x2(a3,d0.w),d1	| 004E4E
@@ -1702,22 +1702,22 @@ sub_004EF4:
 	move.w	#0xF0,d0	| 004EF4
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004EF8
 	bne.w	loc_004F78	| 004EFC
-	lea.l	(ram_10B0FC-A5_BASE,a5),a3	| 004F00
+	lea.l	(aBgHeights-A5_BASE,a5),a3	| 004F00
 	moveq	#0xF,d7	| 004F04
 	moveq	#0x0,d1	| 004F06
 loc_004F08:
 	move.l	d1,(a3)+	| 004F08
 	dbra	d7,loc_004F08	| 004F0A
-	lea.l	(ram_10B13C-A5_BASE,a5),a3	| 004F0E
+	lea.l	(aBg2Heights-A5_BASE,a5),a3	| 004F0E
 	moveq	#0x7,d7	| 004F12
 	moveq	#0x0,d1	| 004F14
 loc_004F16:
 	move.l	d1,(a3)+	| 004F16
 	dbra	d7,loc_004F16	| 004F18
 	moveq	#0xF,d0	| 004F1C
-	and.b	(ram_10B15C-A5_BASE,a5),d0	| 004F1E
+	and.b	(bBgVisible-A5_BASE,a5),d0	| 004F1E
 	beq.w	loc_004F46	| 004F22
-	lea.l	(ram_10B0FC-A5_BASE,a5),a3	| 004F26
+	lea.l	(aBgHeights-A5_BASE,a5),a3	| 004F26
 	move.w	(lCameraX-A5_BASE,a5),d0	| 004F2A
 	andi.w	#0x3F0,d0	| 004F2E
 	lsr.w	#0x4,d0	| 004F32
@@ -1729,9 +1729,9 @@ loc_004F36:
 	dbra	d7,loc_004F36	| 004F42
 loc_004F46:
 	move.w	#0xF0,d0	| 004F46
-	and.b	(ram_10B15C-A5_BASE,a5),d0	| 004F4A
+	and.b	(bBgVisible-A5_BASE,a5),d0	| 004F4A
 	beq.w	loc_004F72	| 004F4E
-	lea.l	(ram_10B13C-A5_BASE,a5),a3	| 004F52
+	lea.l	(aBg2Heights-A5_BASE,a5),a3	| 004F52
 	move.w	(lCamera2X-A5_BASE,a5),d0	| 004F56
 	andi.w	#0x1F0,d0	| 004F5A
 	lsr.w	#0x4,d0	| 004F5E
@@ -1884,7 +1884,7 @@ sub_005134:
 	moveq	#0x1,d3	| 005144
 	move.w	#0x1F0,d4	| 005146
 loc_00514A:
-	lea.l	(ram_107CE8-A5_BASE,a5),a4	| 00514A
+	lea.l	(tBgQueue-A5_BASE,a5),a4	| 00514A
 	move.w	(wBgQueueRead-A5_BASE,a5),d0	| 00514E
 	lsl.w	#0x3,d0	| 005152
 	move.w	d7,(a4,d0.w)	| 005154
@@ -2161,15 +2161,15 @@ Bg_QueueCrush:
 	lsr.w	#0x3,d1	| 0054C8
 	add.w	d1,d0	| 0054CA
 	addi.w	#0x840,d0	| 0054CC
-	move.w	(ram_10B1A0-A5_BASE,a5),d7	| 0054D0
+	move.w	(wCrushWrite-A5_BASE,a5),d7	| 0054D0
 	ori.w	#0x20,d7	| 0054D4
-	sub.w	(ram_10B19E-A5_BASE,a5),d7	| 0054D8
+	sub.w	(wCrushRead-A5_BASE,a5),d7	| 0054D8
 	andi.w	#0x1F,d7	| 0054DC
 	beq.w	loc_005502	| 0054E0
 	subq.w	#0x1,d7	| 0054E4
-	move.w	(ram_10B19E-A5_BASE,a5),d2	| 0054E6
+	move.w	(wCrushRead-A5_BASE,a5),d2	| 0054E6
 	add.w	d2,d2	| 0054EA
-	lea.l	(ram_10B15E-A5_BASE,a5),a1	| 0054EC
+	lea.l	(tCrushQueue-A5_BASE,a5),a1	| 0054EC
 loc_0054F0:
 	cmp.w	(a1,d2.w),d0	| 0054F0
 	beq.w	loc_005538	| 0054F4
@@ -2177,12 +2177,12 @@ loc_0054F0:
 	andi.w	#0x3E,d2	| 0054FA
 	dbra	d7,loc_0054F0	| 0054FE
 loc_005502:
-	move.w	(ram_10B1A0-A5_BASE,a5),d2	| 005502
+	move.w	(wCrushWrite-A5_BASE,a5),d2	| 005502
 	add.w	d2,d2	| 005506
-	lea.l	(ram_10B15E-A5_BASE,a5),a1	| 005508
+	lea.l	(tCrushQueue-A5_BASE,a5),a1	| 005508
 	move.w	d0,(a1,d2.w)	| 00550C
-	addq.w	#0x1,(ram_10B1A0-A5_BASE,a5)	| 005510
-	andi.w	#0x1F,(ram_10B1A0-A5_BASE,a5)	| 005514
+	addq.w	#0x1,(wCrushWrite-A5_BASE,a5)	| 005510
+	andi.w	#0x1F,(wCrushWrite-A5_BASE,a5)	| 005514
 	jsr	(Obj_SpawnLinked).l	| 00551A
 	tst.w	d0	| 005520
 	bne.w	loc_005538	| 005522
@@ -2197,11 +2197,11 @@ loc_005538:
 Bg_CrushTiles:
 	move.w	#0x0,0x2(a6)	| 00553E
 loc_005544:
-	move.w	(ram_10B19E-A5_BASE,a5),d0	| 005544
-	cmp.w	(ram_10B1A0-A5_BASE,a5),d0	| 005548
+	move.w	(wCrushRead-A5_BASE,a5),d0	| 005544
+	cmp.w	(wCrushWrite-A5_BASE,a5),d0	| 005548
 	beq.w	loc_0055A8	| 00554C
 	add.w	d0,d0	| 005550
-	lea.l	(ram_10B15E-A5_BASE,a5),a3	| 005552
+	lea.l	(tCrushQueue-A5_BASE,a5),a3	| 005552
 	move.w	(a3,d0.w),d0	| 005556
 	move.w	d0,-0x2(a6)	| 00555A
 	nop	| 00555E
@@ -2224,8 +2224,8 @@ loc_005544:
 	or.w	d0,d1	| 005596
 	move.w	d1,(0.w,a6)	| 005598
 loc_00559C:
-	addq.w	#0x1,(ram_10B19E-A5_BASE,a5)	| 00559C
-	andi.w	#0x1F,(ram_10B19E-A5_BASE,a5)	| 0055A0
+	addq.w	#0x1,(wCrushRead-A5_BASE,a5)	| 00559C
+	andi.w	#0x1F,(wCrushRead-A5_BASE,a5)	| 0055A0
 	bra.b	loc_005544	| 0055A6
 loc_0055A8:
 	rts	| 0055A8
@@ -2238,26 +2238,26 @@ sub_0055AA:
 	lsr.w	#0x3,d1	| 0055BA
 	add.w	d1,d0	| 0055BC
 	addi.w	#0x840,d0	| 0055BE
-	move.w	(ram_10B1B4-A5_BASE,a5),d1	| 0055C2
+	move.w	(wPatchWrite-A5_BASE,a5),d1	| 0055C2
 	add.w	d1,d1	| 0055C6
 	add.w	d1,d1	| 0055C8
-	lea.l	(ram_10B1A2-A5_BASE,a5),a3	| 0055CA
+	lea.l	(tPatchQueue-A5_BASE,a5),a3	| 0055CA
 	move.w	d0,(a3,d1.w)	| 0055CE
 	move.w	d2,0x2(a3,d1.w)	| 0055D2
-	addq.w	#0x1,(ram_10B1B4-A5_BASE,a5)	| 0055D6
-	andi.w	#0x3,(ram_10B1B4-A5_BASE,a5)	| 0055DA
+	addq.w	#0x1,(wPatchWrite-A5_BASE,a5)	| 0055D6
+	andi.w	#0x3,(wPatchWrite-A5_BASE,a5)	| 0055DA
 	movea.l	(a7)+,a3	| 0055E0
 	rts	| 0055E2
 | Bg_DrawPatches [C] VBlank: writes the replaced background parts
 Bg_DrawPatches:
 	move.w	#0x1,0x2(a6)	| 0055E4
 loc_0055EA:
-	move.w	(ram_10B1B2-A5_BASE,a5),d0	| 0055EA
-	cmp.w	(ram_10B1B4-A5_BASE,a5),d0	| 0055EE
+	move.w	(wPatchRead-A5_BASE,a5),d0	| 0055EA
+	cmp.w	(wPatchWrite-A5_BASE,a5),d0	| 0055EE
 	beq.w	loc_00563E	| 0055F2
 	add.w	d0,d0	| 0055F6
 	add.w	d0,d0	| 0055F8
-	lea.l	(ram_10B1A2-A5_BASE,a5),a3	| 0055FA
+	lea.l	(tPatchQueue-A5_BASE,a5),a3	| 0055FA
 	move.w	0x2(a3,d0.w),d1	| 0055FE
 	move.w	(a3,d0.w),d0	| 005602
 	add.w	d1,d1	| 005606
@@ -2275,8 +2275,8 @@ loc_00561E:
 	dbra	d6,loc_00561E	| 005626
 	addi.w	#0x40,d0	| 00562A
 	dbra	d7,loc_005618	| 00562E
-	addq.w	#0x1,(ram_10B1B2-A5_BASE,a5)	| 005632
-	andi.w	#0x3,(ram_10B1B2-A5_BASE,a5)	| 005636
+	addq.w	#0x1,(wPatchRead-A5_BASE,a5)	| 005632
+	andi.w	#0x3,(wPatchRead-A5_BASE,a5)	| 005636
 	bra.b	loc_0055EA	| 00563C
 loc_00563E:
 	rts	| 00563E
@@ -2308,17 +2308,17 @@ Bg_Setup:
 	move.w	d0,(wScrollMaxX-A5_BASE,a5)	| 005694
 	moveq	#0x0,d0	| 005698
 	move.b	d0,(bScrollLock-A5_BASE,a5)	| 00569A
-	move.b	d0,(ram_10B15D-A5_BASE,a5)	| 00569E
+	move.b	d0,(bLiftSound-A5_BASE,a5)	| 00569E
 	move.b	d0,(bQuake-A5_BASE,a5)	| 0056A2
 	move.w	d0,(wQuakeOffset-A5_BASE,a5)	| 0056A6
 	move.w	d0,(wCameraSpeedX-A5_BASE,a5)	| 0056AA
 	move.w	d0,(wCameraSpeedY-A5_BASE,a5)	| 0056AE
 	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0056B2
 	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0056B6
-	move.w	d0,(ram_10B19E-A5_BASE,a5)	| 0056BA
-	move.w	d0,(ram_10B1A0-A5_BASE,a5)	| 0056BE
-	move.w	d0,(ram_10B1B2-A5_BASE,a5)	| 0056C2
-	move.w	d0,(ram_10B1B4-A5_BASE,a5)	| 0056C6
+	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0056BA
+	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0056BE
+	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0056C2
+	move.w	d0,(wPatchWrite-A5_BASE,a5)	| 0056C6
 	move.w	d0,(wScrollMinX0-A5_BASE,a5)	| 0056CA
 	move.w	(wBackground-A5_BASE,a5),d0	| 0056CE
 	cmpi.w	#0x8,d0	| 0056D2
@@ -2345,7 +2345,7 @@ Bg_Setup:
 	ext.w	d3	| 00570E
 	swap	d3	| 005710
 	move.l	d3,(lPlayer1Height-A5_BASE,a5)	| 005712
-	move.b	0x5(a0,d0.w),(ram_1013FD-A5_BASE,a5)	| 005716
+	move.b	0x5(a0,d0.w),(bFaceRightP1-A5_BASE,a5)	| 005716
 	moveq	#0x0,d3	| 00571C
 	move.w	0x6(a0,d0.w),d3	| 00571E
 	add.w	d1,d3	| 005722
@@ -2361,7 +2361,7 @@ Bg_Setup:
 	ext.w	d3	| 00573E
 	swap	d3	| 005740
 	move.l	d3,(lPlayer2Height-A5_BASE,a5)	| 005742
-	move.b	0xB(a0,d0.w),(ram_1014FD-A5_BASE,a5)	| 005746
+	move.b	0xB(a0,d0.w),(bFaceRightP2-A5_BASE,a5)	| 005746
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00574C
 	bne.w	loc_00575C	| 005750
 	clr.b	(bBossFight-A5_BASE,a5)	| 005754
@@ -2438,10 +2438,10 @@ sub_00583E:
 	move.w	d0,(wCameraSpeedY-A5_BASE,a5)	| 0058A8
 	move.w	d0,(wBgQueueWrite-A5_BASE,a5)	| 0058AC
 	move.w	d0,(wBgQueueRead-A5_BASE,a5)	| 0058B0
-	move.w	d0,(ram_10B19E-A5_BASE,a5)	| 0058B4
-	move.w	d0,(ram_10B1A0-A5_BASE,a5)	| 0058B8
-	move.w	d0,(ram_10B1B2-A5_BASE,a5)	| 0058BC
-	move.w	d0,(ram_10B1B4-A5_BASE,a5)	| 0058C0
+	move.w	d0,(wCrushRead-A5_BASE,a5)	| 0058B4
+	move.w	d0,(wCrushWrite-A5_BASE,a5)	| 0058B8
+	move.w	d0,(wPatchRead-A5_BASE,a5)	| 0058BC
+	move.w	d0,(wPatchWrite-A5_BASE,a5)	| 0058C0
 	move.w	d0,(wScrollMinX0-A5_BASE,a5)	| 0058C4
 	moveq	#0x0,d0	| 0058C8
 	move.w	(lCameraX-A5_BASE,a5),d1	| 0058CA
@@ -2954,13 +2954,13 @@ loc_005F5A:
 	asr.l	#0x1,d0	| 005F6E
 	btst.b	#0x0,(bScroll2-A5_BASE,a5)	| 005F70
 	beq.w	loc_005FA2	| 005F76
-	tst.b	(ram_10B15D-A5_BASE,a5)	| 005F7A
+	tst.b	(bLiftSound-A5_BASE,a5)	| 005F7A
 	bne.w	loc_005FAE	| 005F7E
 	cmpi.w	#0x3,(wBackground-A5_BASE,a5)	| 005F82
 	bne.w	loc_005FAE	| 005F88
 	move.w	#0xDB,(wSoundCode-A5_BASE,a5)	| 005F8C
 	jsr	(Sound_Request).l	| 005F92
-	move.b	#0xFF,(ram_10B15D-A5_BASE,a5)	| 005F98
+	move.b	#0xFF,(bLiftSound-A5_BASE,a5)	| 005F98
 	bra.w	loc_005FAE	| 005F9E
 loc_005FA2:
 	btst.b	#0x1,(bScroll2-A5_BASE,a5)	| 005FA2
@@ -2971,7 +2971,7 @@ loc_005FAE:
 	btst.b	#0x2,(bScroll-A5_BASE,a5)	| 005FB2
 	beq.w	loc_005FCE	| 005FB8
 	moveq	#0x1,d0	| 005FBC
-	btst.b	#0x1,(ram_1080F9-A5_BASE,a5)	| 005FBE
+	btst.b	#0x1,(bCamera2YLow-A5_BASE,a5)	| 005FBE
 	beq.w	loc_005FCA	| 005FC4
 	neg.w	d0	| 005FC8
 loc_005FCA:
@@ -3127,7 +3127,7 @@ tbl_0061E6:
 	dc.b	0xFF,0xFF,0x00,0xFF
 | SpriteList_Clear [I] empties the draw order list at $1065EA
 SpriteList_Clear:
-	move.b	#0xFF,(ram_1065E9-A5_BASE,a5)	| 00621A
+	move.b	#0xFF,(bDrawOrderEnd-A5_BASE,a5)	| 00621A
 	clr.w	(wSpritesDrawn-A5_BASE,a5)	| 006220
 	lea.l	(tDrawOrder-A5_BASE,a5),a1	| 006224
 	moveq	#-0x1,d0	| 006228
@@ -3139,7 +3139,7 @@ loc_00622E:
 	rts	| 006236
 sub_006238:
 	moveq	#-0x1,d4	| 006238
-	move.b	d4,(ram_1065E9-A5_BASE,a5)	| 00623A
+	move.b	d4,(bDrawOrderEnd-A5_BASE,a5)	| 00623A
 	move.w	(lCameraY-A5_BASE,a5),d3	| 00623E
 	addi.w	#0xFF80,d3	| 006242
 	andi.w	#0xFFFE,d3	| 006246
@@ -3208,7 +3208,7 @@ loc_0062FC:
 	lea.l	0x80(a0),a0	| 0062FE
 	dbra	d7,loc_006258	| 006302
 	lea.l	(dat_040D80).l,a2	| 006306
-	lea.l	(ram_1065E2-A5_BASE,a5),a1	| 00630C
+	lea.l	(tDrawOrderPre-A5_BASE,a5),a1	| 00630C
 	moveq	#0x0,d5	| 006310
 	move.w	#0xFF,d7	| 006312
 loc_006316:
@@ -3245,13 +3245,13 @@ loc_00636E:
 	dbra	d7,loc_006316	| 00636E
 loc_006372:
 	move.w	d5,(wSpritesBuilt-A5_BASE,a5)	| 006372
-	clr.b	(ram_1065E9-A5_BASE,a5)	| 006376
+	clr.b	(bDrawOrderEnd-A5_BASE,a5)	| 006376
 	jsr	(SpriteList_Prepare,pc)	| 00637A
 	rts	| 00637E
 | SpriteList_Build [I] sorts the active sprite blocks into the draw order list
 SpriteList_Build:
 	moveq	#-0x1,d4	| 006380
-	move.b	d4,(ram_1065E9-A5_BASE,a5)	| 006382
+	move.b	d4,(bDrawOrderEnd-A5_BASE,a5)	| 006382
 	lea.l	(sprPool0-A5_BASE,a5),a0	| 006386
 	lea.l	(tDrawOrder-A5_BASE,a5),a1	| 00638A
 	moveq	#0x0,d5	| 00638E
@@ -3319,7 +3319,7 @@ loc_006438:
 	lea.l	0x8(a1),a1	| 006438
 	dbra	d7,loc_0063E6	| 00643C
 	move.w	d5,(wSpritesBuilt-A5_BASE,a5)	| 006440
-	clr.b	(ram_1065E9-A5_BASE,a5)	| 006444
+	clr.b	(bDrawOrderEnd-A5_BASE,a5)	| 006444
 	jsr	(SpriteList_Prepare,pc)	| 006448
 	rts	| 00644C
 | SpriteList_Prepare [I] animates the 112 sprite blocks and marks the list ready
@@ -3555,7 +3555,7 @@ loc_006700:
 	or.w	d1,d0	| 006700
 	move.w	0x12(a0),d5	| 006702
 	add.w	d5,d5	| 006706
-	lea.l	(ram_106DEA).l,a3	| 006708
+	lea.l	(aSpriteY).l,a3	| 006708
 	adda.w	d5,a3	| 00670E
 	move.w	d0,(a3)+	| 006710
 	moveq	#0x0,d7	| 006712
@@ -3605,7 +3605,7 @@ sub_006782:
 	sub.w	d0,d7	| 00678A
 	bmi.w	loc_0067A2	| 00678C
 	add.w	d0,d0	| 006790
-	lea.l	(ram_106DEA).l,a3	| 006792
+	lea.l	(aSpriteY).l,a3	| 006792
 	adda.w	d0,a3	| 006798
 	moveq	#0x0,d0	| 00679A
 loc_00679C:
@@ -3620,7 +3620,7 @@ loc_0067B2:
 	move.w	#0x1,0x2(a6)	| 0067B2
 	addi.w	#0x8201,d0	| 0067B8
 	move.w	d0,-0x2(a6)	| 0067BC
-	lea.l	(ram_106DEA).l,a3	| 0067C0
+	lea.l	(aSpriteY).l,a3	| 0067C0
 	jsr	(sub_006804,pc)	| 0067C6
 	rts	| 0067CA
 sub_0067CC:

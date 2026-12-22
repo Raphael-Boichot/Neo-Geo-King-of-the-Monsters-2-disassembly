@@ -1,11 +1,17 @@
 addr,name,tag,note
 100000,bToolSelect,C,debug: lowest set bit = hidden tool opened by Select; the game only clears it
 100001,bDebugSwitches,C,"debug switches, only cleared by the game (docs/debug_switches.md)"
+100002,wPlayFrames,I,VBlanks counted while the game runs (VBlank_Handler)
 100004,bCoinSound,C,set by COIN_SOUND
 100006,lHighScore,C,high score of the normal game (BCD)
 10000A,lHighScoreVersus,C,high score of the versus game (BCD)
 10000E,lScoreP1,I,"score of player 1 (BCD), ends at $100012"
 100012,lScoreP2,I,"score of player 2 (BCD), ends at $100016"
+100016,tRanking,C,"ten best scores, 8 bytes each: score (BCD), 3 letters, battle. The score additions start here and go down"
+10001A,tRankingNames,C,letters and battle of the first entry of tRanking
+10005E,tRankingLast,C,tenth entry of tRanking
+100066,lNewRankScore,C,eleventh entry: the score that enters the ranking
+10006A,lNewRankName,C,its letters: a marker while the player types them
 101000,bVBlankFlag,C,"set by the main loop, cleared by the VBlank handler"
 101001,bLateFrame,C,$FF when the VBlank came before the main loop had finished: palette effects are skipped
 101002,bPauseState,C,"bit 7 just opened, bit 6 open, low bits tool number"
@@ -13,23 +19,46 @@ addr,name,tag,note
 101004,bCountry,C,country code
 101005,bLanguage,C,"0 Japanese, 1 English (USA), 2 English (Europe), 3 Spanish; set by Country_Read"
 101006,wScreenMode,C,index in ScreenModeTable
+101007,bScreenMode,C,low byte of wScreenMode
 101008,wVBlankCount,C,counts VBlanks
+101009,bVBlankCount,C,low byte of wVBlankCount
 10100A,wFrameCount,C,passes of the main loop
 10100B,bFrameCountLow,C,low byte of wFrameCount
 10100C,wRandom,C,state of the random number routine
+10100D,bRandom,C,low byte of wRandom
 10100E,bStartFlags,C,"bit 0 player 1 started, bit 1 player 2 started (then copied to BIOS_START_FLAG)"
 10100F,bPaletteLoad,C,"$FF starts Palette_LoadSet, 0 when done"
 101010,wPaletteSet,C,palette set of the screen
 101012,bStepSetup,C,$FF: run the setup routine of the step
 101014,wStep,C,step of the demo or of the game
+101015,bStep,C,low byte of wStep
 101016,wSubStep,C,step inside the current step
+101018,wStepVar0,C,variable of the game step: place in the stage script; presses of player 1 on the rock
 10101A,wStepTimer,C,countdown of the current step
+10101C,wStepVar1,C,as above: argument of the script command; frames on the rock
+10101E,wStepVar2,C,as above: second argument; which player pushes on the rock
+10101F,bStepVar2,C,low byte of wStepVar2
+101020,lStepVar3,C,as above: $FFFF locks the monster choice; position of the rock (16.16)
+101024,bJoinTextP1,C,bonus round on the rock: the text of player 1 (task $31) is shown
+101025,bJoinTextP2,C,the same for player 2 (task $32)
+101028,aPressesP1,C,"bonus round on the rock: presses of A of player 1 in the last 64 frames, 16 slots of 4 frames"
+10102C,aPressesP1_4,C,inside aPressesP1
+101030,aPressesP1_8,C,inside aPressesP1
+101034,aPressesP1_C,C,inside aPressesP1
+101038,aPressesP2,C,the same for player 2
+10103C,aPressesP2_4,C,inside aPressesP2
+101040,aPressesP2_8,C,inside aPressesP2
+101044,aPressesP2_C,C,inside aPressesP2
+101054,wChooseTimerP1,C,frames left to choose a monster when player 1 joins (300)
 101056,wMinFreeTime,C,lowest free time counted by Main_WaitVBlank
 101058,bCheatState,C,"$FF waiting, $0F code entered, 0 on MVS"
 101059,bCheatIndex,C,buttons of the code entered so far
+10105A,bHiddenItemReady,C,$FF: the hidden item of the stage (HiddenItemSpots) has not come out yet
 10105B,bAutoAnimSpeed,C,"auto-animation speed + 1, 0 stops it"
 10105C,bFreeze,I,"not 0: players, enemies and timer stand still ($FF start of a battle, $0F end)"
+10105D,bBonusRound,C,"0 battle, $0F bonus round on the sea, $F0 bonus round on the rock"
 10105E,bEnemyWaves,C,$FF: enemy waves are sent (Enemy_WaveUpdate)
+10105F,bUnused5F,C,"only cleared, never read"
 101060,wStageColumn,C,columns of 16 pixels already scrolled: index of the enemy and scenery lists of the background
 101062,wWaveStep,C,step in the current list of enemy waves
 101064,wWaveList,C,number of the list of enemy waves
@@ -37,11 +66,64 @@ addr,name,tag,note
 101068,wWaveDelay,C,value reloaded in wWaveTimer
 10106A,tSceneryWaiting,C,64 scenery elements of 8 bytes waiting to come near the screen
 10126A,bVersusMode,C,set in the versus game
+10126B,bStageDone,C,$FF: go to the next game step (end of the boss or debug switch 0)
+10126C,bWaitForPlayer,C,$FF during a continue countdown with nobody playing: the next player to join restarts the stage music
+10126D,bSelectAgain,C,not 0: the select screens start at their step 4 (I: after a lost game)
+10126E,bAllowStart,C,"$FF: the start buttons work in the select screens (set by step 5, the player choice)"
+10126F,bFinalBoss,I,"$FF once the first form of the last boss is beaten, and with background 7"
+101270,bScene00,C,"scratch of the intros, story, select and ending screens: setup flag of the scene"
+101271,bScene01,C,"scratch of the intros, story, select and ending screens: setup flag of its current part"
+101272,bScene02,C,"scratch of the intros, story, select and ending screens: step of the scene (word); 0 to $0E for the select screens"
+101273,bScene03,C,"scratch of the intros, story, select and ending screens, another use in each"
+101274,bScene04,C,"scratch of the intros, story, select and ending screens: $FF: set up the step"
+101275,bScene05,C,"scratch of the intros, story, select and ending screens: select: column being drawn; then the monster of player 1"
+101276,bScene06,C,"scratch of the intros, story, select and ending screens: select: $FF; countdown (word) in the story"
+101277,bScene07,C,"scratch of the intros, story, select and ending screens: select: monster of player 2"
+101278,bScene08,C,"scratch of the intros, story, select and ending screens: select: countdown (word), then the choice of loading the card"
+101279,bScene09,C,"scratch of the intros, story, select and ending screens: part of the scene; select: difficulty"
+10127A,bScene0A,C,"scratch of the intros, story, select and ending screens: countdown (word)"
+10127B,bScene0B,C,"scratch of the intros, story, select and ending screens, another use in each"
+10127C,bScene0C,C,"scratch of the intros, story, select and ending screens, another use in each"
+10127D,bScene0D,C,"scratch of the intros, story, select and ending screens, another use in each"
+10127E,bScene0E,C,"scratch of the intros, story, select and ending screens: intro of a battle: part; select: answer YES (0) or NO ($FF) for the card"
+10127F,bScene0F,C,"scratch of the intros, story, select and ending screens: select: bit 1 answer given, 2 card found, 4 first press"
+101280,bScene10,C,"scratch of the intros, story, select and ending screens: select: game type"
+101281,bScene11,C,"scratch of the intros, story, select and ending screens: select: difficulty"
+101282,bScene12,C,"scratch of the intros, story, select and ending screens: select: frames to wait"
+101283,bScene13,C,"scratch of the intros, story, select and ending screens, another use in each"
+101284,bScene14,C,"scratch of the intros, story, select and ending screens, another use in each"
+101285,bScene15,C,"scratch of the intros, story, select and ending screens, another use in each"
+101286,bScene16,C,"scratch of the intros, story, select and ending screens, another use in each"
+101287,bScene17,C,"scratch of the intros, story, select and ending screens, another use in each"
+101288,bScene18,C,"scratch of the intros, story, select and ending screens, another use in each"
+101289,bScene19,C,"scratch of the intros, story, select and ending screens, another use in each"
+10128A,bScene1A,C,"scratch of the intros, story, select and ending screens: ending: countdown (word)"
+10128B,bScene1B,C,"scratch of the intros, story, select and ending screens, another use in each"
+10128C,bScene1C,C,"scratch of the intros, story, select and ending screens: ending: state of the fade"
+10128D,bScene1D,C,"scratch of the intros, story, select and ending screens, another use in each"
+10128E,bScene1E,C,"scratch of the intros, story, select and ending screens: story and ending: page of the text"
+10128F,bScene1F,C,"scratch of the intros, story, select and ending screens: ending: $FF somebody is playing"
+101290,bScene20,C,"scratch of the intros, story, select and ending screens: select: 16 bytes for player 1"
+101291,bScene21,C,"scratch of the intros, story, select and ending screens, another use in each"
+101292,wScene22,C,"scratch of the intros, story, select and ending screens, another use in each"
+101294,wScene24,C,"scratch of the intros, story, select and ending screens, another use in each"
+101296,bScene26,C,"scratch of the intros, story, select and ending screens, another use in each"
+101297,bScene27,C,"scratch of the intros, story, select and ending screens: select: monster of player 1"
+101298,lScene28,C,"scratch of the intros, story, select and ending screens, another use in each"
+10129C,lScene2C,C,"scratch of the intros, story, select and ending screens, another use in each"
+1012A0,bScene30,C,"scratch of the intros, story, select and ending screens: select: 16 bytes for player 2"
+1012A7,bScene37,C,"scratch of the intros, story, select and ending screens: select: monster of player 2"
+1012BA,bScene4A,C,"scratch of the intros, story, select and ending screens, another use in each"
+1012BC,lScene4C,C,"scratch of the intros, story, select and ending screens, another use in each"
 1012EA,bPalEditField,C,"palette editor: field chosen, 0 palette, 1 colour, 2 to 4 red, green, blue"
 1012EB,bPalEditPalette,C,palette editor: palette number
 1012EC,bPalEditColour,C,palette editor: colour number
+1012ED,bPalEditRed,C,"palette editor: red, 0 to 31"
+1012EE,bPalEditGreen,C,palette editor: green (tool 1 and the sprite viewers use the word for their own choices)
+1012EF,bPalEditBlue,C,palette editor: blue
 1012F0,aPalEditSaved,C,"palette editor: palettes 0 to 3 of the game, put back when it closes"
 101370,aCardSave,C,the 64 bytes of the memory card save
+101384,wCardBattle,C,battle number of the memory card save (+20)
 1013B0,bDifficulty,C,difficulty 0 to 7
 1013B2,bPlayersStarted,I,"$0F player 1, $F0 player 2"
 1013B3,bPlayersSpawn,I,$FF: put the waiting players on the stage
@@ -53,11 +135,15 @@ addr,name,tag,note
 1013B9,bHeroesP2,C,lives of player 2
 1013BA,wPadPrevP1,C,BIOS previous inputs of player 1
 1013BC,wPadP1,C,BIOS current inputs of player 1
+1013BD,bPadP1,C,low byte of wPadP1
 1013BE,wPadChangeP1,C,buttons just pressed by player 1
+1013BF,bPadChangeP1,C,"low byte of wPadChangeP1: bits 0 up, 1 down, 2 left, 3 right, 4 A, 5 B, 6 C, 7 D"
 1013C0,wPadRepeatP1,C,buttons of player 1 with auto-repeat
 1013C2,wPadPrevP2,C,as player 1
 1013C4,wPadP2,C,as player 1
+1013C5,bPadP2,C,low byte of wPadP2
 1013C6,wPadChangeP2,C,as player 1
+1013C7,bPadChangeP2,C,low byte of wPadChangeP2
 1013C8,wPadRepeatP2,C,as player 1
 1013CA,bDemoNumber,C,recorded demo in bits 0 and 1; bit 7 ends it
 1013CB,bDemoIndex,C,index in the recorded inputs
@@ -69,19 +155,48 @@ addr,name,tag,note
 1013D6,wBossFrames,C,frames spent with the boss
 1013D8,wItemHits,I,objects of side 8 destroyed
 1013DA,objPlayer1,C,object block of player 1 ($100 bytes)
+1013DB,bSideP1,C,side of player 1 (object +$01)
 1013DC,bMonsterP1,C,"monster of player 1: 0 Super Geon, 1 Atomic Guy, 2 Cyber Woo"
+1013DD,bPaletteP1,C,added to the palette number of the monster (object +$03)
 1013DE,wActionP1,C,action of player 1 (object +$04)
+1013E2,wPowerP1,C,"power level of player 1, 0 to 2 (object +$08)"
+1013E3,bPowerP1,C,low byte of wPowerP1
 1013E4,lPlayer1X,C,"x of player 1 (object +$0A, 16.16)"
 1013E8,lPlayer1Y,C,"y of player 1 (object +$0E, 16.16)"
 1013EC,lPlayer1Height,C,"height of player 1 (object +$12, 16.16)"
+1013FD,bFaceRightP1,C,$FF when player 1 looks to the right (object +$23)
+1013FE,bAngleP1,C,angle of player 1 (object +$24)
+1013FF,bSpeedP1,C,speed of player 1 (object +$25)
+101400,bActionStartP1,C,not 0: the action has just been chosen and must be set up (object +$26)
+101401,bActionStepP1,C,step inside the action (object +$27)
+10140A,bSprite0P1,C,"first sprite block of player 1, $FF = none (object +$30)"
 101416,wEnergyP1,C,energy of player 1 (object +$3C)
+101419,bInvincibleP1,C,not 0: player 1 cannot be hit (object +$3F)
+101431,bBlinkP1,C,"frames left of the invincibility, the monster blinks (object +$57)"
+101439,bBlockedP1,I,result of the last scenery test sub_0044D2 (object +$5F)
+10144A,wActionVar70P1,C,counter of the current action (object +$70)
+101458,wActionVar7EP1,C,counter of the current action (object +$7E)
 1014DA,objPlayer2,C,object block of player 2 ($100 bytes)
+1014DB,bSideP2,C,as player 1
 1014DC,bMonsterP2,C,as player 1
+1014DD,bPaletteP2,C,as player 1
 1014DE,wActionP2,C,as player 1
+1014E2,wPowerP2,C,as player 1
+1014E3,bPowerP2,C,as player 1
 1014E4,lPlayer2X,C,as player 1
 1014E8,lPlayer2Y,C,as player 1
 1014EC,lPlayer2Height,C,as player 1
+1014FD,bFaceRightP2,C,as player 1
+1014FE,bAngleP2,C,as player 1
+1014FF,bSpeedP2,C,as player 1
+101500,bActionStartP2,C,as player 1
+101501,bActionStepP2,C,as player 1
+10150A,bSprite0P2,C,as player 1
 101516,wEnergyP2,C,as player 1
+101519,bInvincibleP2,C,as player 1
+101531,bBlinkP2,C,as player 1
+101539,bBlockedP2,I,as player 1
+101558,wActionVar7EP2,C,as player 1
 1015DA,objPool2,C,16 object blocks: enemies and scenery
 101DDA,objPool3,C,16 object blocks
 1025DA,objPool4,C,"16 object blocks, shared by pools 4 to 7"
@@ -89,21 +204,40 @@ addr,name,tag,note
 102DDE,lBossObject2,C,second of the two current bosses
 102DE2,bBossCount,C,number of bosses on screen
 102DE4,sprPool0,C,first $80-byte sprite block
+102E64,sprPool0_1,C,block 1 of sprite pool 0
+102EE4,sprPool0_2,C,block 2 of sprite pool 0
+102F64,sprPool0_3,C,block 3 of sprite pool 0
+102FE4,sprPool0_4,C,block 4 of sprite pool 0
+103064,sprPool0_5,C,block 5 of sprite pool 0
 1031E4,sprPool1,C,8 sprite blocks
+103264,sprPool1_1,C,block 1 of sprite pool 1
+1032E4,sprPool1_2,C,block 2 of sprite pool 1
+103464,sprPool1_5,C,block 5 of sprite pool 1
+1034E4,sprPool1_6,C,block 6 of sprite pool 1
+1034E8,sprPool1_6Anim,C,+$04 of block 6 of sprite pool 1
 1035E4,sprPool2,C,32 sprite blocks
+103664,sprPool2_1,C,block 1 of sprite pool 2
+1036E4,sprPool2_2,C,block 2 of sprite pool 2
+1036E8,sprPool2_2Anim,C,+$04 of block 2 of sprite pool 2
+103864,sprPool2_5,C,block 5 of sprite pool 2
 1045E4,sprPool3,C,32 sprite blocks
 1055E4,sprPool4,C,"32 sprite blocks, shared by pools 4 to 7"
+1065E2,tDrawOrderPre,C,tDrawOrder - 8: start of loops that add 8 first
 1065E4,wSpritesDrawn,I,sprites of the list being shown
 1065E6,wSpritesBuilt,I,sprites of the list just built
 1065E8,bEvenFrame,C,inverted at each sprite list; also used to flicker
+1065E9,bDrawOrderEnd,C,always $FF: end mark just before tDrawOrder
 1065EA,tDrawOrder,I,256 entries of 8 bytes: draw order of the sprites
+106DEA,aSpriteY,C,"140 words: vertical position and height of the hardware sprites, copied in the VBlank"
 106F02,bSpritesReady,C,$FF: a sprite list waits for the VBlank
 106F03,bVideoBusy,C,$FF while the main loop writes to video memory: the VBlank handler keeps out
+106F04,bEnemy16Flags,I,bit 0 is cleared and tested by the behaviours $16 and $23 only
 106F05,bPortraitFound,C,a hidden portrait has been shown in this stage
 106F06,bWaitEnemiesScroll,C,"no new wave until all enemies are gone, then the scroll limit wScrollMaxX is lifted"
 106F07,bWaitEnemies,C,no new wave until all enemies are gone
 106F08,bBlowUpEnemies,C,"$FF: destroys the enemies on screen, when the boss comes"
 106F09,bWaitAll,C,no new wave until all objects of the pool are gone
+106F0A,bCloudSoundCount,C,objects of behaviours $5E and $F6 that share one looping sound; printed by the debug display
 106F0C,wEmptyTimer,C,frames without any enemy; after 1200 the scroll limit is lifted
 106F0E,wPalFxType,C,argument of PalFx_Start
 106F0F,bPalFxType,C,low byte of wPalFxType
@@ -111,11 +245,17 @@ addr,name,tag,note
 106F11,bPalFxPalette,C,low byte
 106F12,wPalFxSpeed,I,"argument of PalFx_Start, copied to +$05"
 106F13,bPalFxSpeed,I,low byte
+106F14,wPalFxTarget,I,"argument of PalFx_Start type 8, copied to +$02 (low byte)"
+106F15,bPalFxTarget,I,low byte
+106F16,bPalFxArg7,C,"argument of PalFx_Start type 8, copied to +$07"
+106F17,bPalFxArg6,C,"argument of PalFx_Start type 8, copied to +$06"
 106F18,tPalFx,C,32 palette effects of 8 bytes
 107018,tPalFxBuffer,C,32 palettes waiting for the VBlank copy
+107618,aPalFxWork,C,16 bytes of work data for each of the 32 palette effects
 107A18,wTextTask,C,argument of TextTask_Start
 107A1A,bTextTaskFailed,I,$FF after TextTask_Start when no task is free
 107A1C,tTextTasks,C,16 fix-layer tasks of 20 bytes
+107B5C,aTextRows,C,two rows of 32 fix tiles built by the text task 3
 107BDC,bTextDone,I,$FF when a text task has finished
 107BDD,bSoundOff,C,set when the demo sound is off: Sound_Request does nothing
 107BDE,wSoundCode,C,argument of Sound_Request
@@ -126,6 +266,7 @@ addr,name,tag,note
 107CE2,bBgRedraw,C,"high bits: columns of the front background to draw, low bits: of the back one"
 107CE4,wBgDirection,C,"directions of the scroll, for the choice of the drawing routine"
 107CE6,wBackground,I,number of the current background
+107CE8,tBgQueue,C,128 entries of 8 bytes: tile columns and rows waiting for the VBlank
 1080E8,wBgQueueWrite,I,write index of the tile columns queue
 1080EA,wBgQueueRead,I,read index of the tile columns queue
 1080EC,lCameraX,I,camera x (16.16)
@@ -134,6 +275,18 @@ addr,name,tag,note
 1080F2,wCameraYFraction,C,fraction of lCameraY
 1080F4,lCamera2X,C,x of the back background (16.16)
 1080F8,lCamera2Y,C,y of the back background (16.16)
+1080F9,bCamera2YLow,C,low byte of the integer part of lCamera2Y
+10A0FC,aBg2Tiles,C,tile map of the back background; the one of the front ends here
+10B0FC,aBgHeights,C,"64 bytes: height of each column of the front background ($20 shown, 0 hidden)"
+10B13C,aBg2Heights,C,32 bytes: the same for the back background
+10B15C,bBgVisible,C,"low bits front background, high bits back one: 0 when the camera is outside it"
+10B15D,bLiftSound,C,$FF once the sound $DB of the moving back background of battle 4 has been asked
+10B15E,tCrushQueue,C,32 words: ground tiles to crush at the next VBlank
+10B19E,wCrushRead,C,read index of tCrushQueue
+10B1A0,wCrushWrite,C,write index of tCrushQueue
+10B1A2,tPatchQueue,C,4 entries of 4 bytes: background parts to replace at the next VBlank
+10B1B2,wPatchRead,C,read index of tPatchQueue
+10B1B4,wPatchWrite,C,write index of tPatchQueue
 10B1B6,wCameraStartX,C,"camera x at the start of the background, only written"
 10B1B8,wCameraStartY,C,"camera y at the start of the background, only written"
 10B1BA,wScroll,C,directions allowed now for the camera (low byte bScroll)
@@ -160,6 +313,7 @@ addr,name,tag,note
 10B1DF,bBossFight,C,"0 stage, $0F the boss comes, $FF boss fight"
 10B1E0,bScrollLock,C,"bit 0 down, 1 up, 2 left, 3 right: the camera may not move that way"
 10B1E1,bBgFullRedraw,C,$FF: draw the whole background
+10B1E2,aHoleMap,C,"128 longs, one per 16-pixel column: a bit for each hole in the ground (battles 4 and 6)"
 10FD88,bSetTime,C,setting BATTLE TIME
 10FD8A,bSetHero,C,setting HERO (lives)
 10FD8B,bSetContinue,C,setting CONTINUE
@@ -168,3 +322,5 @@ addr,name,tag,note
 10FD8E,bSetCreditDisplay,C,setting CREDIT DISP.
 10FD8F,bSetVsContinue,C,setting VS CONTINUE
 10FD91,bSetLanguage,C,"setting LANGUAGE, Europe only: 0 English, 1 Spanish"
+10FDD1,bCardFileLow,C,"low byte of BIOS_CRDFILE, bit 0 tested after a save"
+10FE00,wDevCredits,I,"credits shown when BIOS_DEVMODE is set, in place of $D00034"

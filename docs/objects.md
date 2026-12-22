@@ -19,9 +19,14 @@ Both kinds are $80 bytes; the first byte is not zero when the block is in use.
 | +$08 | power level of a player, 0 to 2 |
 | +$0A, +$0E, +$12 | x, y, height (16.16) |
 | +$16, +$1A, +$1E | speeds (16.16) |
+| +$03 | added to the palette number (players) |
+| +$23 | $FF looks to the right (players, C) |
 | +$24, +$25 | angle, speed used by `Obj_SetVelocity` |
 | +$30 to +$37 | index of up to 8 sprite blocks, $FF = none |
-| +$3C | energy (I) |
+| +$26 | not 0: the action has just been chosen, its set-up routine runs (C) |
+| +$27 | step inside the action or behaviour |
+| +$3C | energy |
+| +$3F, +$57 | cannot be hit; frames left of it (players, C) |
 
 | Sprite field | Meaning |
 |---|---|

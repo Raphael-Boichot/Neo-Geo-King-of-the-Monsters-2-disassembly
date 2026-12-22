@@ -2,17 +2,17 @@
 
 	.equ	bToolSelect,0x100000
 	.equ	bDebugSwitches,0x100001
-	.equ	ram_100002,0x100002
+	.equ	wPlayFrames,0x100002
 	.equ	bCoinSound,0x100004
 	.equ	lHighScore,0x100006
 	.equ	lHighScoreVersus,0x10000A
 	.equ	lScoreP1,0x10000E
 	.equ	lScoreP2,0x100012
-	.equ	ram_100016,0x100016
-	.equ	ram_10001A,0x10001A
-	.equ	ram_10005E,0x10005E
-	.equ	ram_100066,0x100066
-	.equ	ram_10006A,0x10006A
+	.equ	tRanking,0x100016
+	.equ	tRankingNames,0x10001A
+	.equ	tRankingLast,0x10005E
+	.equ	lNewRankScore,0x100066
+	.equ	lNewRankName,0x10006A
 	.equ	bVBlankFlag,0x101000
 	.equ	bLateFrame,0x101001
 	.equ	bPauseState,0x101002
@@ -20,46 +20,46 @@
 	.equ	bCountry,0x101004
 	.equ	bLanguage,0x101005
 	.equ	wScreenMode,0x101006
-	.equ	ram_101007,0x101007
+	.equ	bScreenMode,0x101007
 	.equ	wVBlankCount,0x101008
-	.equ	ram_101009,0x101009
+	.equ	bVBlankCount,0x101009
 	.equ	wFrameCount,0x10100A
 	.equ	bFrameCountLow,0x10100B
 	.equ	wRandom,0x10100C
-	.equ	ram_10100D,0x10100D
+	.equ	bRandom,0x10100D
 	.equ	bStartFlags,0x10100E
 	.equ	bPaletteLoad,0x10100F
 	.equ	wPaletteSet,0x101010
 	.equ	bStepSetup,0x101012
 	.equ	wStep,0x101014
-	.equ	ram_101015,0x101015
+	.equ	bStep,0x101015
 	.equ	wSubStep,0x101016
-	.equ	ram_101018,0x101018
+	.equ	wStepVar0,0x101018
 	.equ	wStepTimer,0x10101A
-	.equ	ram_10101C,0x10101C
-	.equ	ram_10101E,0x10101E
-	.equ	ram_10101F,0x10101F
-	.equ	ram_101020,0x101020
-	.equ	ram_101024,0x101024
-	.equ	ram_101025,0x101025
-	.equ	ram_101028,0x101028
-	.equ	ram_10102C,0x10102C
-	.equ	ram_101030,0x101030
-	.equ	ram_101034,0x101034
-	.equ	ram_101038,0x101038
-	.equ	ram_10103C,0x10103C
-	.equ	ram_101040,0x101040
-	.equ	ram_101044,0x101044
-	.equ	ram_101054,0x101054
+	.equ	wStepVar1,0x10101C
+	.equ	wStepVar2,0x10101E
+	.equ	bStepVar2,0x10101F
+	.equ	lStepVar3,0x101020
+	.equ	bJoinTextP1,0x101024
+	.equ	bJoinTextP2,0x101025
+	.equ	aPressesP1,0x101028
+	.equ	aPressesP1_4,0x10102C
+	.equ	aPressesP1_8,0x101030
+	.equ	aPressesP1_C,0x101034
+	.equ	aPressesP2,0x101038
+	.equ	aPressesP2_4,0x10103C
+	.equ	aPressesP2_8,0x101040
+	.equ	aPressesP2_C,0x101044
+	.equ	wChooseTimerP1,0x101054
 	.equ	wMinFreeTime,0x101056
 	.equ	bCheatState,0x101058
 	.equ	bCheatIndex,0x101059
-	.equ	ram_10105A,0x10105A
+	.equ	bHiddenItemReady,0x10105A
 	.equ	bAutoAnimSpeed,0x10105B
 	.equ	bFreeze,0x10105C
-	.equ	ram_10105D,0x10105D
+	.equ	bBonusRound,0x10105D
 	.equ	bEnemyWaves,0x10105E
-	.equ	ram_10105F,0x10105F
+	.equ	bUnused5F,0x10105F
 	.equ	wStageColumn,0x101060
 	.equ	wWaveStep,0x101062
 	.equ	wWaveList,0x101064
@@ -67,64 +67,64 @@
 	.equ	wWaveDelay,0x101068
 	.equ	tSceneryWaiting,0x10106A
 	.equ	bVersusMode,0x10126A
-	.equ	ram_10126B,0x10126B
-	.equ	ram_10126C,0x10126C
-	.equ	ram_10126D,0x10126D
-	.equ	ram_10126E,0x10126E
-	.equ	ram_10126F,0x10126F
-	.equ	ram_101270,0x101270
-	.equ	ram_101271,0x101271
-	.equ	ram_101272,0x101272
-	.equ	ram_101273,0x101273
-	.equ	ram_101274,0x101274
-	.equ	ram_101275,0x101275
-	.equ	ram_101276,0x101276
-	.equ	ram_101277,0x101277
-	.equ	ram_101278,0x101278
-	.equ	ram_101279,0x101279
-	.equ	ram_10127A,0x10127A
-	.equ	ram_10127B,0x10127B
-	.equ	ram_10127C,0x10127C
-	.equ	ram_10127D,0x10127D
-	.equ	ram_10127E,0x10127E
-	.equ	ram_10127F,0x10127F
-	.equ	ram_101280,0x101280
-	.equ	ram_101281,0x101281
-	.equ	ram_101282,0x101282
-	.equ	ram_101283,0x101283
-	.equ	ram_101284,0x101284
-	.equ	ram_101285,0x101285
-	.equ	ram_101286,0x101286
-	.equ	ram_101287,0x101287
-	.equ	ram_101288,0x101288
-	.equ	ram_101289,0x101289
-	.equ	ram_10128A,0x10128A
-	.equ	ram_10128B,0x10128B
-	.equ	ram_10128C,0x10128C
-	.equ	ram_10128D,0x10128D
-	.equ	ram_10128E,0x10128E
-	.equ	ram_10128F,0x10128F
-	.equ	ram_101290,0x101290
-	.equ	ram_101291,0x101291
-	.equ	ram_101292,0x101292
-	.equ	ram_101294,0x101294
-	.equ	ram_101296,0x101296
-	.equ	ram_101297,0x101297
-	.equ	ram_101298,0x101298
-	.equ	ram_10129C,0x10129C
-	.equ	ram_1012A0,0x1012A0
-	.equ	ram_1012A7,0x1012A7
-	.equ	ram_1012BA,0x1012BA
-	.equ	ram_1012BC,0x1012BC
+	.equ	bStageDone,0x10126B
+	.equ	bWaitForPlayer,0x10126C
+	.equ	bSelectAgain,0x10126D
+	.equ	bAllowStart,0x10126E
+	.equ	bFinalBoss,0x10126F
+	.equ	bScene00,0x101270
+	.equ	bScene01,0x101271
+	.equ	bScene02,0x101272
+	.equ	bScene03,0x101273
+	.equ	bScene04,0x101274
+	.equ	bScene05,0x101275
+	.equ	bScene06,0x101276
+	.equ	bScene07,0x101277
+	.equ	bScene08,0x101278
+	.equ	bScene09,0x101279
+	.equ	bScene0A,0x10127A
+	.equ	bScene0B,0x10127B
+	.equ	bScene0C,0x10127C
+	.equ	bScene0D,0x10127D
+	.equ	bScene0E,0x10127E
+	.equ	bScene0F,0x10127F
+	.equ	bScene10,0x101280
+	.equ	bScene11,0x101281
+	.equ	bScene12,0x101282
+	.equ	bScene13,0x101283
+	.equ	bScene14,0x101284
+	.equ	bScene15,0x101285
+	.equ	bScene16,0x101286
+	.equ	bScene17,0x101287
+	.equ	bScene18,0x101288
+	.equ	bScene19,0x101289
+	.equ	bScene1A,0x10128A
+	.equ	bScene1B,0x10128B
+	.equ	bScene1C,0x10128C
+	.equ	bScene1D,0x10128D
+	.equ	bScene1E,0x10128E
+	.equ	bScene1F,0x10128F
+	.equ	bScene20,0x101290
+	.equ	bScene21,0x101291
+	.equ	wScene22,0x101292
+	.equ	wScene24,0x101294
+	.equ	bScene26,0x101296
+	.equ	bScene27,0x101297
+	.equ	lScene28,0x101298
+	.equ	lScene2C,0x10129C
+	.equ	bScene30,0x1012A0
+	.equ	bScene37,0x1012A7
+	.equ	bScene4A,0x1012BA
+	.equ	lScene4C,0x1012BC
 	.equ	bPalEditField,0x1012EA
 	.equ	bPalEditPalette,0x1012EB
 	.equ	bPalEditColour,0x1012EC
-	.equ	ram_1012ED,0x1012ED
-	.equ	ram_1012EE,0x1012EE
-	.equ	ram_1012EF,0x1012EF
+	.equ	bPalEditRed,0x1012ED
+	.equ	bPalEditGreen,0x1012EE
+	.equ	bPalEditBlue,0x1012EF
 	.equ	aPalEditSaved,0x1012F0
 	.equ	aCardSave,0x101370
-	.equ	ram_101384,0x101384
+	.equ	wCardBattle,0x101384
 	.equ	bDifficulty,0x1013B0
 	.equ	bPlayersStarted,0x1013B2
 	.equ	bPlayersSpawn,0x1013B3
@@ -136,15 +136,15 @@
 	.equ	bHeroesP2,0x1013B9
 	.equ	wPadPrevP1,0x1013BA
 	.equ	wPadP1,0x1013BC
-	.equ	ram_1013BD,0x1013BD
+	.equ	bPadP1,0x1013BD
 	.equ	wPadChangeP1,0x1013BE
-	.equ	ram_1013BF,0x1013BF
+	.equ	bPadChangeP1,0x1013BF
 	.equ	wPadRepeatP1,0x1013C0
 	.equ	wPadPrevP2,0x1013C2
 	.equ	wPadP2,0x1013C4
-	.equ	ram_1013C5,0x1013C5
+	.equ	bPadP2,0x1013C5
 	.equ	wPadChangeP2,0x1013C6
-	.equ	ram_1013C7,0x1013C7
+	.equ	bPadChangeP2,0x1013C7
 	.equ	wPadRepeatP2,0x1013C8
 	.equ	bDemoNumber,0x1013CA
 	.equ	bDemoIndex,0x1013CB
@@ -156,48 +156,48 @@
 	.equ	wBossFrames,0x1013D6
 	.equ	wItemHits,0x1013D8
 	.equ	objPlayer1,0x1013DA
-	.equ	ram_1013DB,0x1013DB
+	.equ	bSideP1,0x1013DB
 	.equ	bMonsterP1,0x1013DC
-	.equ	ram_1013DD,0x1013DD
+	.equ	bPaletteP1,0x1013DD
 	.equ	wActionP1,0x1013DE
-	.equ	ram_1013E2,0x1013E2
-	.equ	ram_1013E3,0x1013E3
+	.equ	wPowerP1,0x1013E2
+	.equ	bPowerP1,0x1013E3
 	.equ	lPlayer1X,0x1013E4
 	.equ	lPlayer1Y,0x1013E8
 	.equ	lPlayer1Height,0x1013EC
-	.equ	ram_1013FD,0x1013FD
-	.equ	ram_1013FE,0x1013FE
-	.equ	ram_1013FF,0x1013FF
-	.equ	ram_101400,0x101400
-	.equ	ram_101401,0x101401
-	.equ	ram_10140A,0x10140A
+	.equ	bFaceRightP1,0x1013FD
+	.equ	bAngleP1,0x1013FE
+	.equ	bSpeedP1,0x1013FF
+	.equ	bActionStartP1,0x101400
+	.equ	bActionStepP1,0x101401
+	.equ	bSprite0P1,0x10140A
 	.equ	wEnergyP1,0x101416
-	.equ	ram_101419,0x101419
-	.equ	ram_101431,0x101431
-	.equ	ram_101439,0x101439
-	.equ	ram_10144A,0x10144A
-	.equ	ram_101458,0x101458
+	.equ	bInvincibleP1,0x101419
+	.equ	bBlinkP1,0x101431
+	.equ	bBlockedP1,0x101439
+	.equ	wActionVar70P1,0x10144A
+	.equ	wActionVar7EP1,0x101458
 	.equ	objPlayer2,0x1014DA
-	.equ	ram_1014DB,0x1014DB
+	.equ	bSideP2,0x1014DB
 	.equ	bMonsterP2,0x1014DC
-	.equ	ram_1014DD,0x1014DD
+	.equ	bPaletteP2,0x1014DD
 	.equ	wActionP2,0x1014DE
-	.equ	ram_1014E2,0x1014E2
-	.equ	ram_1014E3,0x1014E3
+	.equ	wPowerP2,0x1014E2
+	.equ	bPowerP2,0x1014E3
 	.equ	lPlayer2X,0x1014E4
 	.equ	lPlayer2Y,0x1014E8
 	.equ	lPlayer2Height,0x1014EC
-	.equ	ram_1014FD,0x1014FD
-	.equ	ram_1014FE,0x1014FE
-	.equ	ram_1014FF,0x1014FF
-	.equ	ram_101500,0x101500
-	.equ	ram_101501,0x101501
-	.equ	ram_10150A,0x10150A
+	.equ	bFaceRightP2,0x1014FD
+	.equ	bAngleP2,0x1014FE
+	.equ	bSpeedP2,0x1014FF
+	.equ	bActionStartP2,0x101500
+	.equ	bActionStepP2,0x101501
+	.equ	bSprite0P2,0x10150A
 	.equ	wEnergyP2,0x101516
-	.equ	ram_101519,0x101519
-	.equ	ram_101531,0x101531
-	.equ	ram_101539,0x101539
-	.equ	ram_101558,0x101558
+	.equ	bInvincibleP2,0x101519
+	.equ	bBlinkP2,0x101531
+	.equ	bBlockedP2,0x101539
+	.equ	wActionVar7EP2,0x101558
 	.equ	objPool2,0x1015DA
 	.equ	objPool3,0x101DDA
 	.equ	objPool4,0x1025DA
@@ -205,40 +205,40 @@
 	.equ	lBossObject2,0x102DDE
 	.equ	bBossCount,0x102DE2
 	.equ	sprPool0,0x102DE4
-	.equ	ram_102E64,0x102E64
-	.equ	ram_102EE4,0x102EE4
-	.equ	ram_102F64,0x102F64
-	.equ	ram_102FE4,0x102FE4
-	.equ	ram_103064,0x103064
+	.equ	sprPool0_1,0x102E64
+	.equ	sprPool0_2,0x102EE4
+	.equ	sprPool0_3,0x102F64
+	.equ	sprPool0_4,0x102FE4
+	.equ	sprPool0_5,0x103064
 	.equ	sprPool1,0x1031E4
-	.equ	ram_103264,0x103264
-	.equ	ram_1032E4,0x1032E4
-	.equ	ram_103464,0x103464
-	.equ	ram_1034E4,0x1034E4
-	.equ	ram_1034E8,0x1034E8
+	.equ	sprPool1_1,0x103264
+	.equ	sprPool1_2,0x1032E4
+	.equ	sprPool1_5,0x103464
+	.equ	sprPool1_6,0x1034E4
+	.equ	sprPool1_6Anim,0x1034E8
 	.equ	sprPool2,0x1035E4
-	.equ	ram_103664,0x103664
-	.equ	ram_1036E4,0x1036E4
-	.equ	ram_1036E8,0x1036E8
-	.equ	ram_103864,0x103864
+	.equ	sprPool2_1,0x103664
+	.equ	sprPool2_2,0x1036E4
+	.equ	sprPool2_2Anim,0x1036E8
+	.equ	sprPool2_5,0x103864
 	.equ	sprPool3,0x1045E4
 	.equ	sprPool4,0x1055E4
-	.equ	ram_1065E2,0x1065E2
+	.equ	tDrawOrderPre,0x1065E2
 	.equ	wSpritesDrawn,0x1065E4
 	.equ	wSpritesBuilt,0x1065E6
 	.equ	bEvenFrame,0x1065E8
-	.equ	ram_1065E9,0x1065E9
+	.equ	bDrawOrderEnd,0x1065E9
 	.equ	tDrawOrder,0x1065EA
-	.equ	ram_106DEA,0x106DEA
+	.equ	aSpriteY,0x106DEA
 	.equ	bSpritesReady,0x106F02
 	.equ	bVideoBusy,0x106F03
-	.equ	ram_106F04,0x106F04
+	.equ	bEnemy16Flags,0x106F04
 	.equ	bPortraitFound,0x106F05
 	.equ	bWaitEnemiesScroll,0x106F06
 	.equ	bWaitEnemies,0x106F07
 	.equ	bBlowUpEnemies,0x106F08
 	.equ	bWaitAll,0x106F09
-	.equ	ram_106F0A,0x106F0A
+	.equ	bCloudSoundCount,0x106F0A
 	.equ	wEmptyTimer,0x106F0C
 	.equ	wPalFxType,0x106F0E
 	.equ	bPalFxType,0x106F0F
@@ -246,17 +246,17 @@
 	.equ	bPalFxPalette,0x106F11
 	.equ	wPalFxSpeed,0x106F12
 	.equ	bPalFxSpeed,0x106F13
-	.equ	ram_106F14,0x106F14
-	.equ	ram_106F15,0x106F15
-	.equ	ram_106F16,0x106F16
-	.equ	ram_106F17,0x106F17
+	.equ	wPalFxTarget,0x106F14
+	.equ	bPalFxTarget,0x106F15
+	.equ	bPalFxArg7,0x106F16
+	.equ	bPalFxArg6,0x106F17
 	.equ	tPalFx,0x106F18
 	.equ	tPalFxBuffer,0x107018
-	.equ	ram_107618,0x107618
+	.equ	aPalFxWork,0x107618
 	.equ	wTextTask,0x107A18
 	.equ	bTextTaskFailed,0x107A1A
 	.equ	tTextTasks,0x107A1C
-	.equ	ram_107B5C,0x107B5C
+	.equ	aTextRows,0x107B5C
 	.equ	bTextDone,0x107BDC
 	.equ	bSoundOff,0x107BDD
 	.equ	wSoundCode,0x107BDE
@@ -267,7 +267,7 @@
 	.equ	bBgRedraw,0x107CE2
 	.equ	wBgDirection,0x107CE4
 	.equ	wBackground,0x107CE6
-	.equ	ram_107CE8,0x107CE8
+	.equ	tBgQueue,0x107CE8
 	.equ	ram_108000,0x108000
 	.equ	wBgQueueWrite,0x1080E8
 	.equ	wBgQueueRead,0x1080EA
@@ -277,18 +277,18 @@
 	.equ	wCameraYFraction,0x1080F2
 	.equ	lCamera2X,0x1080F4
 	.equ	lCamera2Y,0x1080F8
-	.equ	ram_1080F9,0x1080F9
-	.equ	ram_10A0FC,0x10A0FC
-	.equ	ram_10B0FC,0x10B0FC
-	.equ	ram_10B13C,0x10B13C
-	.equ	ram_10B15C,0x10B15C
-	.equ	ram_10B15D,0x10B15D
-	.equ	ram_10B15E,0x10B15E
-	.equ	ram_10B19E,0x10B19E
-	.equ	ram_10B1A0,0x10B1A0
-	.equ	ram_10B1A2,0x10B1A2
-	.equ	ram_10B1B2,0x10B1B2
-	.equ	ram_10B1B4,0x10B1B4
+	.equ	bCamera2YLow,0x1080F9
+	.equ	aBg2Tiles,0x10A0FC
+	.equ	aBgHeights,0x10B0FC
+	.equ	aBg2Heights,0x10B13C
+	.equ	bBgVisible,0x10B15C
+	.equ	bLiftSound,0x10B15D
+	.equ	tCrushQueue,0x10B15E
+	.equ	wCrushRead,0x10B19E
+	.equ	wCrushWrite,0x10B1A0
+	.equ	tPatchQueue,0x10B1A2
+	.equ	wPatchRead,0x10B1B2
+	.equ	wPatchWrite,0x10B1B4
 	.equ	wCameraStartX,0x10B1B6
 	.equ	wCameraStartY,0x10B1B8
 	.equ	wScroll,0x10B1BA
@@ -315,7 +315,7 @@
 	.equ	bBossFight,0x10B1DF
 	.equ	bScrollLock,0x10B1E0
 	.equ	bBgFullRedraw,0x10B1E1
-	.equ	ram_10B1E2,0x10B1E2
+	.equ	aHoleMap,0x10B1E2
 	.equ	BIOS_SYSTEM_MODE,0x10FD80
 	.equ	BIOS_SYSRET_STATUS,0x10FD81
 	.equ	BIOS_MVS_FLAG,0x10FD82
@@ -365,7 +365,7 @@
 	.equ	BIOS_CRDNGH,0x10FDCE
 	.equ	BIOS_CRDNGH_LO,0x10FDCF
 	.equ	BIOS_CRDFILE,0x10FDD0
-	.equ	ram_10FDD1,0x10FDD1
+	.equ	bCardFileLow,0x10FDD1
 	.equ	BIOS_YEAR,0x10FDD2
 	.equ	BIOS_MONTH,0x10FDD3
 	.equ	BIOS_DAY,0x10FDD4
@@ -375,7 +375,7 @@
 	.equ	BIOS_SECOND,0x10FDD8
 	.equ	BIOS_SELECT_TIMER,0x10FDDA
 	.equ	BIOS_COMPULSION_FRAME_TIMER,0x10FDDB
-	.equ	ram_10FE00,0x10FE00
+	.equ	wDevCredits,0x10FE00
 	.equ	BIOS_DEVMODE,0x10FE80
 	.equ	BIOS_FRAME_COUNTER,0x10FE88
 	.equ	BIOS_FRAME_COUNTER_LO,0x10FE8A

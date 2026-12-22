@@ -38,28 +38,28 @@ loc_00F1C2:
 	jsr	(sub_0100BA,pc)	| 00F1C2
 	tst.w	d0	| 00F1C6
 	bne.w	loc_00F1E8	| 00F1C8
-	move.b	#0xFF,(ram_10127E-A5_BASE,a5)	| 00F1CC
-	addq.b	#0x1,(ram_101289-A5_BASE,a5)	| 00F1D2
-	move.b	#0xFF,(ram_10127C-A5_BASE,a5)	| 00F1D6
+	move.b	#0xFF,(bScene0E-A5_BASE,a5)	| 00F1CC
+	addq.b	#0x1,(bScene19-A5_BASE,a5)	| 00F1D2
+	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00F1D6
 	move.w	#0x2D,(wSoundCode-A5_BASE,a5)	| 00F1DC
 	jsr	(Sound_Request).l	| 00F1E2
 loc_00F1E8:
 	rts	| 00F1E8
 loc_00F1EA:
-	clr.b	(ram_101291-A5_BASE,a5)	| 00F1EA
-	move.w	#0xD,(ram_10128A-A5_BASE,a5)	| 00F1EE
+	clr.b	(bScene21-A5_BASE,a5)	| 00F1EA
+	move.w	#0xD,(bScene1A-A5_BASE,a5)	| 00F1EE
 	move.w	#0x81,d1	| 00F1F4
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 00F1F8
 	beq.w	loc_00F204	| 00F1FC
 	move.w	#0x6B,d1	| 00F200
 loc_00F204:
-	move.w	d1,(ram_101292-A5_BASE,a5)	| 00F204
-	clr.w	(ram_101294-A5_BASE,a5)	| 00F208
-	move.b	#0xFF,(ram_10128F-A5_BASE,a5)	| 00F20C
-	move.b	#0xFF,(ram_101297-A5_BASE,a5)	| 00F212
-	clr.b	(ram_101296-A5_BASE,a5)	| 00F218
-	move.l	#0xFFFFFFF6,(ram_101298-A5_BASE,a5)	| 00F21C
-	lea.l	(ram_10129C-A5_BASE,a5),a1	| 00F224
+	move.w	d1,(wScene22-A5_BASE,a5)	| 00F204
+	clr.w	(wScene24-A5_BASE,a5)	| 00F208
+	move.b	#0xFF,(bScene1F-A5_BASE,a5)	| 00F20C
+	move.b	#0xFF,(bScene27-A5_BASE,a5)	| 00F212
+	clr.b	(bScene26-A5_BASE,a5)	| 00F218
+	move.l	#0xFFFFFFF6,(lScene28-A5_BASE,a5)	| 00F21C
+	lea.l	(lScene2C-A5_BASE,a5),a1	| 00F224
 	moveq	#0x0,d0	| 00F228
 	move.w	#0x7,d7	| 00F22A
 loc_00F22E:
@@ -81,7 +81,7 @@ loc_00F252:
 	jsr	(sub_00F34E,pc)	| 00F256
 	rts	| 00F25A
 sub_00F25C:
-	lea.l	(ram_102E64-A5_BASE,a5),a0	| 00F25C
+	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00F25C
 	move.w	#0xF,d7	| 00F260
 	moveq	#0x0,d2	| 00F264
 loc_00F266:
@@ -119,20 +119,20 @@ sub_00F286:
 	move.w	d1,0x4(a0)	| 00F2D2
 	move.b	0x1(a3,d0.w),0x4A(a0)	| 00F2D6
 	lea.l	(dat_0418B0).l,a1	| 00F2DC
-	lea.l	(ram_10129C-A5_BASE,a5),a2	| 00F2E2
+	lea.l	(lScene2C-A5_BASE,a5),a2	| 00F2E2
 	move.b	(a1,d0.w),(a2,d0.w)	| 00F2E6
 	move.b	0x1(a1,d0.w),0x1(a2,d0.w)	| 00F2EC
 	moveq	#0x0,d0	| 00F2F2
-	move.b	(ram_101296-A5_BASE,a5),d0	| 00F2F4
+	move.b	(bScene26-A5_BASE,a5),d0	| 00F2F4
 	add.w	d0,d0	| 00F2F8
 	lea.l	(dat_041870).l,a1	| 00F2FA
-	move.w	(a1,d0.w),(ram_10128A-A5_BASE,a5)	| 00F300
-	addq.b	#0x1,(ram_101296-A5_BASE,a5)	| 00F306
-	andi.b	#0x1F,(ram_101296-A5_BASE,a5)	| 00F30A
+	move.w	(a1,d0.w),(bScene1A-A5_BASE,a5)	| 00F300
+	addq.b	#0x1,(bScene26-A5_BASE,a5)	| 00F306
+	andi.b	#0x1F,(bScene26-A5_BASE,a5)	| 00F30A
 	rts	| 00F310
 sub_00F312:
-	lea.l	(ram_102E64-A5_BASE,a5),a0	| 00F312
-	lea.l	(ram_10129C-A5_BASE,a5),a1	| 00F316
+	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00F312
+	lea.l	(lScene2C-A5_BASE,a5),a1	| 00F316
 	move.w	#0xF,d7	| 00F31A
 	moveq	#0x0,d2	| 00F31E
 loc_00F320:
@@ -151,7 +151,7 @@ loc_00F342:
 	dbra	d7,loc_00F320	| 00F348
 	rts	| 00F34C
 sub_00F34E:
-	lea.l	(ram_102E64-A5_BASE,a5),a0	| 00F34E
+	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 00F34E
 	move.w	#0xF,d7	| 00F352
 loc_00F356:
 	move.w	#0xFFC0,d1	| 00F356
@@ -180,7 +180,7 @@ loc_00F39A:
 	rts	| 00F39A
 sub_00F39C:
 	moveq	#0x0,d0	| 00F39C
-	move.b	(ram_101291-A5_BASE,a5),d0	| 00F39E
+	move.b	(bScene21-A5_BASE,a5),d0	| 00F39E
 	add.w	d0,d0	| 00F3A2
 	add.w	d0,d0	| 00F3A4
 	movea.l	(tbl_00F3AE,pc,d0.w),a0	| 00F3A6
@@ -191,7 +191,7 @@ tbl_00F3AE:
 	dc.l	loc_00F3F8
 	dc.l	loc_00F496
 loc_00F3BA:
-	lea.l	(ram_103664-A5_BASE,a5),a0	| 00F3BA
+	lea.l	(sprPool2_1-A5_BASE,a5),a0	| 00F3BA
 	tst.b	(bStateP1-A5_BASE,a5)	| 00F3BE
 	beq.w	loc_00F3DE	| 00F3C2
 	move.b	(bMonsterP1-A5_BASE,a5),d0	| 00F3C6
@@ -205,11 +205,11 @@ loc_00F3DE:
 	beq.w	loc_00F3EE	| 00F3E6
 	move.w	#0x6B,d1	| 00F3EA
 loc_00F3EE:
-	move.w	d1,(ram_101292-A5_BASE,a5)	| 00F3EE
-	addq.b	#0x1,(ram_101291-A5_BASE,a5)	| 00F3F2
+	move.w	d1,(wScene22-A5_BASE,a5)	| 00F3EE
+	addq.b	#0x1,(bScene21-A5_BASE,a5)	| 00F3F2
 	rts	| 00F3F6
 loc_00F3F8:
-	lea.l	(ram_1036E4-A5_BASE,a5),a0	| 00F3F8
+	lea.l	(sprPool2_2-A5_BASE,a5),a0	| 00F3F8
 	tst.b	(bStateP2-A5_BASE,a5)	| 00F3FC
 	beq.w	loc_00F41C	| 00F400
 	move.b	(bMonsterP2-A5_BASE,a5),d0	| 00F404
@@ -223,8 +223,8 @@ loc_00F41C:
 	beq.w	loc_00F42C	| 00F424
 	move.w	#0x6B,d1	| 00F428
 loc_00F42C:
-	move.w	d1,(ram_101292-A5_BASE,a5)	| 00F42C
-	addq.b	#0x1,(ram_101291-A5_BASE,a5)	| 00F430
+	move.w	d1,(wScene22-A5_BASE,a5)	| 00F42C
+	addq.b	#0x1,(bScene21-A5_BASE,a5)	| 00F430
 	rts	| 00F434
 sub_00F436:
 	move.w	#0x32,0x4(a0)	| 00F436
@@ -251,10 +251,10 @@ sub_00F436:
 	move.l	#0x2C000,0x38(a0)	| 00F48C
 	rts	| 00F494
 loc_00F496:
-	clr.b	(ram_10128F-A5_BASE,a5)	| 00F496
+	clr.b	(bScene1F-A5_BASE,a5)	| 00F496
 	rts	| 00F49A
 sub_00F49C:
-	lea.l	(ram_103664).l,a0	| 00F49C
+	lea.l	(sprPool2_1).l,a0	| 00F49C
 	move.w	#0x1,d7	| 00F4A2
 loc_00F4A6:
 	tst.b	(0.w,a0)	| 00F4A6
@@ -266,7 +266,7 @@ loc_00F4B6:
 	dbra	d7,loc_00F4A6	| 00F4BA
 	rts	| 00F4BE
 sub_00F4C0:
-	move.l	(ram_101298-A5_BASE,a5),d0	| 00F4C0
+	move.l	(lScene28-A5_BASE,a5),d0	| 00F4C0
 	add.l	d0,0x38(a0)	| 00F4C4
 	move.l	0x38(a0),d0	| 00F4C8
 	add.l	d0,0x20(a0)	| 00F4CC
@@ -288,7 +288,7 @@ loc_00F4EE:
 loc_00F50A:
 	rts	| 00F50A
 sub_00F50C:
-	lea.l	(ram_103664-A5_BASE,a5),a0	| 00F50C
+	lea.l	(sprPool2_1-A5_BASE,a5),a0	| 00F50C
 	move.w	#0x1,d7	| 00F510
 loc_00F514:
 	move.w	(lCameraY-A5_BASE,a5),d0	| 00F514
@@ -304,12 +304,12 @@ loc_00F532:
 	dbra	d7,loc_00F514	| 00F536
 	rts	| 00F53A
 sub_00F53C:
-	tst.b	(ram_10128F-A5_BASE,a5)	| 00F53C
+	tst.b	(bScene1F-A5_BASE,a5)	| 00F53C
 	bne.w	loc_00F584	| 00F540
 	jsr	(sub_0100E2,pc)	| 00F544
 	tst.w	d0	| 00F548
 	bne.w	loc_00F584	| 00F54A
-	tst.b	(ram_101297-A5_BASE,a5)	| 00F54E
+	tst.b	(bScene27-A5_BASE,a5)	| 00F54E
 	beq.w	loc_00F55E	| 00F552
 	jsr	(sub_00F586,pc)	| 00F556
 	bra.w	loc_00F584	| 00F55A
@@ -322,8 +322,8 @@ loc_00F566:
 	clr.w	0x16(a0)	| 00F56E
 	lea.l	0x80(a0),a0	| 00F572
 	dbra	d7,loc_00F566	| 00F576
-	addq.b	#0x1,(ram_101289-A5_BASE,a5)	| 00F57A
-	move.b	#0xFF,(ram_10127C-A5_BASE,a5)	| 00F57E
+	addq.b	#0x1,(bScene19-A5_BASE,a5)	| 00F57A
+	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00F57E
 loc_00F584:
 	rts	| 00F584
 sub_00F586:
@@ -357,9 +357,9 @@ sub_00F586:
 	jsr	(PalFx_Start).l	| 00F628
 	move.w	#0xD,(wPalFxPalette-A5_BASE,a5)	| 00F62E
 	jsr	(PalFx_Start).l	| 00F634
-	move.w	#0x21,(ram_101294-A5_BASE,a5)	| 00F63A
-	clr.b	(ram_101297-A5_BASE,a5)	| 00F640
-	clr.b	(ram_10127E-A5_BASE,a5)	| 00F644
+	move.w	#0x21,(wScene24-A5_BASE,a5)	| 00F63A
+	clr.b	(bScene27-A5_BASE,a5)	| 00F640
+	clr.b	(bScene0E-A5_BASE,a5)	| 00F644
 	rts	| 00F648
 loc_00F64A:
 	jsr	(sub_00F6E8,pc)	| 00F64A
@@ -415,10 +415,10 @@ loc_00F752:
 	move.w	d0,(wBackground-A5_BASE,a5)	| 00F754
 	move.w	#0x640,d1	| 00F758
 	jsr	(sub_00583E).l	| 00F75C
-	clr.b	(ram_1012BA-A5_BASE,a5)	| 00F762
+	clr.b	(bScene4A-A5_BASE,a5)	| 00F762
 	rts	| 00F766
 sub_00F768:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 00F768
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00F768
 	lea.l	(dat_0418F0).l,a1	| 00F76C
 	lea.l	(dat_041910).l,a2	| 00F772
 	lea.l	(dat_041930).l,a3	| 00F778
@@ -507,7 +507,7 @@ loc_00F89A:
 	dbra	d7,loc_00F88A	| 00F89E
 	rts	| 00F8A2
 sub_00F8A4:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 00F8A4
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00F8A4
 	move.w	#0x7,d7	| 00F8A8
 loc_00F8AC:
 	tst.b	(0.w,a0)	| 00F8AC
@@ -543,12 +543,12 @@ sub_00F90C:
 	move.w	(lCameraY-A5_BASE,a5),d0	| 00F90C
 	cmpi.w	#0xA00,d0	| 00F910
 	ble.w	loc_00F91E	| 00F914
-	move.b	(bScroll-A5_BASE,a5),(ram_1012BA-A5_BASE,a5)	| 00F918
+	move.b	(bScroll-A5_BASE,a5),(bScene4A-A5_BASE,a5)	| 00F918
 loc_00F91E:
-	cmpi.b	#0xF0,(ram_1012BA-A5_BASE,a5)	| 00F91E
+	cmpi.b	#0xF0,(bScene4A-A5_BASE,a5)	| 00F91E
 	bne.w	loc_00F932	| 00F924
-	addq.b	#0x1,(ram_101289-A5_BASE,a5)	| 00F928
-	move.b	#0xFF,(ram_10127C-A5_BASE,a5)	| 00F92C
+	addq.b	#0x1,(bScene19-A5_BASE,a5)	| 00F928
+	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00F92C
 loc_00F932:
 	rts	| 00F932
 loc_00F934:
@@ -561,15 +561,15 @@ loc_00F934:
 	beq.w	loc_00F95C	| 00F954
 	move.w	#0x36,d1	| 00F958
 loc_00F95C:
-	move.w	d1,(ram_10128A-A5_BASE,a5)	| 00F95C
+	move.w	d1,(bScene1A-A5_BASE,a5)	| 00F95C
 	rts	| 00F960
 loc_00F962:
 	jsr	(sub_00F97C,pc)	| 00F962
 	jsr	(sub_0100BA,pc)	| 00F966
 	tst.w	d0	| 00F96A
 	bne.w	loc_00F97A	| 00F96C
-	addq.b	#0x1,(ram_101289-A5_BASE,a5)	| 00F970
-	move.b	#0xFF,(ram_10127C-A5_BASE,a5)	| 00F974
+	addq.b	#0x1,(bScene19-A5_BASE,a5)	| 00F970
+	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00F974
 loc_00F97A:
 	rts	| 00F97A
 sub_00F97C:
@@ -592,7 +592,7 @@ loc_00F9A6:
 	beq.w	loc_00F9BA	| 00F9B2
 	move.w	#0x51,d1	| 00F9B6
 loc_00F9BA:
-	move.w	d1,(ram_10128A-A5_BASE,a5)	| 00F9BA
+	move.w	d1,(bScene1A-A5_BASE,a5)	| 00F9BA
 	move.w	#0x48,(wSoundCode-A5_BASE,a5)	| 00F9BE
 	jsr	(Sound_Request).l	| 00F9C4
 	rts	| 00F9CA
@@ -624,15 +624,15 @@ loc_00FA22:
 	jsr	(sub_0100BA,pc)	| 00FA22
 	tst.w	d0	| 00FA26
 	bne.w	loc_00FA36	| 00FA28
-	addq.b	#0x1,(ram_101289-A5_BASE,a5)	| 00FA2C
-	move.b	#0xFF,(ram_10127C-A5_BASE,a5)	| 00FA30
+	addq.b	#0x1,(bScene19-A5_BASE,a5)	| 00FA2C
+	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00FA30
 loc_00FA36:
 	rts	| 00FA36
 loc_00FA38:
-	clr.b	(ram_10128C-A5_BASE,a5)	| 00FA38
-	clr.b	(ram_10128E-A5_BASE,a5)	| 00FA3C
-	clr.w	(ram_10128A-A5_BASE,a5)	| 00FA40
-	move.b	#0xFF,(ram_10128F-A5_BASE,a5)	| 00FA44
+	clr.b	(bScene1C-A5_BASE,a5)	| 00FA38
+	clr.b	(bScene1E-A5_BASE,a5)	| 00FA3C
+	clr.w	(bScene1A-A5_BASE,a5)	| 00FA40
+	move.b	#0xFF,(bScene1F-A5_BASE,a5)	| 00FA44
 	rts	| 00FA4A
 loc_00FA4C:
 	jsr	(sub_0100BA,pc)	| 00FA4C
@@ -642,13 +642,13 @@ loc_00FA4C:
 loc_00FA5A:
 	rts	| 00FA5A
 sub_00FA5C:
-	cmpi.b	#0xE,(ram_10128E-A5_BASE,a5)	| 00FA5C
+	cmpi.b	#0xE,(bScene1E-A5_BASE,a5)	| 00FA5C
 	beq.w	loc_00FA8E	| 00FA62
 	lea.l	(loc_00FAAC).l,a0	| 00FA66
-	tst.b	(ram_10128C-A5_BASE,a5)	| 00FA6C
+	tst.b	(bScene1C-A5_BASE,a5)	| 00FA6C
 	beq.w	loc_00FA88	| 00FA70
 	lea.l	(loc_00FA94).l,a0	| 00FA74
-	tst.b	(ram_10128C-A5_BASE,a5)	| 00FA7A
+	tst.b	(bScene1C-A5_BASE,a5)	| 00FA7A
 	bmi.w	loc_00FA88	| 00FA7E
 	lea.l	(loc_00FB4C).l,a0	| 00FA82
 loc_00FA88:
@@ -661,11 +661,11 @@ loc_00FA92:
 loc_00FA94:
 	move.w	#0x1C,(wTextTask-A5_BASE,a5)	| 00FA94
 	jsr	(TextTask_Start).l	| 00FA9A
-	addi.b	#0x1,(ram_10128E-A5_BASE,a5)	| 00FAA0
-	clr.b	(ram_10128C-A5_BASE,a5)	| 00FAA6
+	addi.b	#0x1,(bScene1E-A5_BASE,a5)	| 00FAA0
+	clr.b	(bScene1C-A5_BASE,a5)	| 00FAA6
 	rts	| 00FAAA
 loc_00FAAC:
-	cmpi.b	#0xC,(ram_10128E-A5_BASE,a5)	| 00FAAC
+	cmpi.b	#0xC,(bScene1E-A5_BASE,a5)	| 00FAAC
 	beq.w	loc_00FB04	| 00FAB2
 	move.w	#0x5,(wPalFxType-A5_BASE,a5)	| 00FAB6
 	move.w	#0x8,(wPalFxPalette-A5_BASE,a5)	| 00FABC
@@ -680,8 +680,8 @@ loc_00FAAC:
 	beq.w	loc_00FAF6	| 00FAEE
 	move.w	#0x1B,d1	| 00FAF2
 loc_00FAF6:
-	move.w	d1,(ram_10128A-A5_BASE,a5)	| 00FAF6
-	move.b	#0xFF,(ram_10128C-A5_BASE,a5)	| 00FAFA
+	move.w	d1,(bScene1A-A5_BASE,a5)	| 00FAF6
+	move.b	#0xFF,(bScene1C-A5_BASE,a5)	| 00FAFA
 	bra.w	loc_00FB46	| 00FB00
 loc_00FB04:
 	move.w	#0x81,d1	| 00FB04
@@ -689,7 +689,7 @@ loc_00FB04:
 	beq.w	loc_00FB14	| 00FB0C
 	move.w	#0x6B,d1	| 00FB10
 loc_00FB14:
-	move.w	d1,(ram_10128A-A5_BASE,a5)	| 00FB14
+	move.w	d1,(bScene1A-A5_BASE,a5)	| 00FB14
 	move.l	#0x100000,(lBonusPoints-A5_BASE,a5)	| 00FB18
 	tst.b	(bStateP1-A5_BASE,a5)	| 00FB20
 	beq.w	loc_00FB30	| 00FB24
@@ -701,9 +701,9 @@ loc_00FB30:
 	moveq	#-0x1,d0	| 00FB38
 	jsr	(Score_Add).l	| 00FB3A
 loc_00FB40:
-	move.b	#0xF,(ram_10128C-A5_BASE,a5)	| 00FB40
+	move.b	#0xF,(bScene1C-A5_BASE,a5)	| 00FB40
 loc_00FB46:
-	addq.b	#0x1,(ram_10128E-A5_BASE,a5)	| 00FB46
+	addq.b	#0x1,(bScene1E-A5_BASE,a5)	| 00FB46
 	rts	| 00FB4A
 loc_00FB4C:
 	move.w	#0x5A,(wTextTask-A5_BASE,a5)	| 00FB4C
@@ -713,21 +713,21 @@ loc_00FB4C:
 	beq.w	loc_00FB68	| 00FB60
 	move.w	#0xD6,d1	| 00FB64
 loc_00FB68:
-	move.w	d1,(ram_10128A-A5_BASE,a5)	| 00FB68
+	move.w	d1,(bScene1A-A5_BASE,a5)	| 00FB68
 	move.w	#0x64,(wSoundCode-A5_BASE,a5)	| 00FB6C
 	jsr	(Sound_Request).l	| 00FB72
-	addq.b	#0x1,(ram_10128E-A5_BASE,a5)	| 00FB78
+	addq.b	#0x1,(bScene1E-A5_BASE,a5)	| 00FB78
 	rts	| 00FB7C
 sub_00FB7E:
-	tst.b	(ram_10128F-A5_BASE,a5)	| 00FB7E
+	tst.b	(bScene1F-A5_BASE,a5)	| 00FB7E
 	bne.w	loc_00FB94	| 00FB82
-	addq.b	#0x1,(ram_101289-A5_BASE,a5)	| 00FB86
-	move.b	#0xFF,(ram_10127C-A5_BASE,a5)	| 00FB8A
+	addq.b	#0x1,(bScene19-A5_BASE,a5)	| 00FB86
+	move.b	#0xFF,(bScene0C-A5_BASE,a5)	| 00FB8A
 	bra.w	loc_00FBA2	| 00FB90
 loc_00FB94:
 	jsr	(sub_00FBA4,pc)	| 00FB94
-	move.w	#0x21,(ram_10128A-A5_BASE,a5)	| 00FB98
-	clr.b	(ram_10128F-A5_BASE,a5)	| 00FB9E
+	move.w	#0x21,(bScene1A-A5_BASE,a5)	| 00FB98
+	clr.b	(bScene1F-A5_BASE,a5)	| 00FB9E
 loc_00FBA2:
 	rts	| 00FBA2
 sub_00FBA4:
@@ -769,15 +769,15 @@ loc_00FC32:
 	jsr	(sub_00FCCE,pc)	| 00FC56
 	jsr	(sub_00FD98,pc)	| 00FC5A
 	jsr	(sub_00FE2E,pc)	| 00FC5E
-	clr.b	(ram_10128C-A5_BASE,a5)	| 00FC62
-	clr.b	(ram_10128E-A5_BASE,a5)	| 00FC66
-	move.w	#0x21,(ram_10128A-A5_BASE,a5)	| 00FC6A
-	move.b	#0xFF,(ram_101290-A5_BASE,a5)	| 00FC70
-	move.b	#0xFF,(ram_10128F-A5_BASE,a5)	| 00FC76
+	clr.b	(bScene1C-A5_BASE,a5)	| 00FC62
+	clr.b	(bScene1E-A5_BASE,a5)	| 00FC66
+	move.w	#0x21,(bScene1A-A5_BASE,a5)	| 00FC6A
+	move.b	#0xFF,(bScene20-A5_BASE,a5)	| 00FC70
+	move.b	#0xFF,(bScene1F-A5_BASE,a5)	| 00FC76
 	jsr	(sub_00FE84,pc)	| 00FC7C
 	move.w	#0x27,(wSoundCode-A5_BASE,a5)	| 00FC80
 	jsr	(Sound_Request).l	| 00FC86
-	clr.l	(ram_1012BC-A5_BASE,a5)	| 00FC8C
+	clr.l	(lScene4C-A5_BASE,a5)	| 00FC8C
 	rts	| 00FC90
 sub_00FC92:
 	move.w	#0x2,(wPalFxType-A5_BASE,a5)	| 00FC92
@@ -845,7 +845,7 @@ loc_00FD74:
 loc_00FD96:
 	rts	| 00FD96
 sub_00FD98:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 00FD98
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 00FD98
 	move.w	#0x1,d7	| 00FD9C
 	move.w	#0x3,d6	| 00FDA0
 	moveq	#0x0,d0	| 00FDA4
@@ -882,7 +882,7 @@ loc_00FDC4:
 	dbra	d7,loc_00FDC4	| 00FE28
 	rts	| 00FE2C
 sub_00FE2E:
-	lea.l	(ram_1032E4-A5_BASE,a5),a0	| 00FE2E
+	lea.l	(sprPool1_2-A5_BASE,a5),a0	| 00FE2E
 	move.w	#0x1,d7	| 00FE32
 	move.w	#0x5D,d1	| 00FE36
 	move.w	#0xFFB0,d2	| 00FE3A
@@ -932,7 +932,7 @@ sub_00FEF0:
 	jsr	(sub_00FF36,pc)	| 00FEF4
 	rts	| 00FEF8
 sub_00FEFA:
-	lea.l	(ram_102EE4).l,a0	| 00FEFA
+	lea.l	(sprPool0_2).l,a0	| 00FEFA
 	move.w	#0x7,d7	| 00FF00
 loc_00FF04:
 	move.l	0x34(a0),d0	| 00FF04
@@ -968,13 +968,13 @@ sub_00FF58:
 loc_00FF66:
 	rts	| 00FF66
 sub_00FF68:
-	cmpi.b	#0x3,(ram_10128E-A5_BASE,a5)	| 00FF68
+	cmpi.b	#0x3,(bScene1E-A5_BASE,a5)	| 00FF68
 	bne.w	loc_00FF7A	| 00FF6E
 	jsr	(sub_010048,pc)	| 00FF72
 	bra.w	loc_00FF9A	| 00FF76
 loc_00FF7A:
 	lea.l	(loc_00FF9C).l,a0	| 00FF7A
-	tst.b	(ram_10128C-A5_BASE,a5)	| 00FF80
+	tst.b	(bScene1C-A5_BASE,a5)	| 00FF80
 	beq.w	loc_00FF98	| 00FF84
 	lea.l	(loc_010024).l,a0	| 00FF88
 	bmi.w	loc_00FF98	| 00FF8E
@@ -984,11 +984,11 @@ loc_00FF98:
 loc_00FF9A:
 	rts	| 00FF9A
 loc_00FF9C:
-	tst.b	(ram_101290-A5_BASE,a5)	| 00FF9C
+	tst.b	(bScene20-A5_BASE,a5)	| 00FF9C
 	beq.w	loc_00FFB4	| 00FFA0
 	move.w	#0x20,(wTextTask-A5_BASE,a5)	| 00FFA4
 	jsr	(TextTask_Start).l	| 00FFAA
-	clr.b	(ram_101290-A5_BASE,a5)	| 00FFB0
+	clr.b	(bScene20-A5_BASE,a5)	| 00FFB0
 loc_00FFB4:
 	tst.b	(bTextDone-A5_BASE,a5)	| 00FFB4
 	beq.w	loc_00FFFC	| 00FFB8
@@ -1003,12 +1003,12 @@ loc_00FFB4:
 	movea.l	a1,a0	| 00FFDA
 loc_00FFDC:
 	moveq	#0x0,d0	| 00FFDC
-	move.b	(ram_10128E-A5_BASE,a5),d0	| 00FFDE
+	move.b	(bScene1E-A5_BASE,a5),d0	| 00FFDE
 	add.w	d0,d0	| 00FFE2
-	move.w	(a0,d0.w),(ram_10128A-A5_BASE,a5)	| 00FFE4
-	addi.b	#0x1,(ram_10128E-A5_BASE,a5)	| 00FFEA
-	move.b	#0xF,(ram_10128C-A5_BASE,a5)	| 00FFF0
-	move.b	#0xFF,(ram_101290-A5_BASE,a5)	| 00FFF6
+	move.w	(a0,d0.w),(bScene1A-A5_BASE,a5)	| 00FFE4
+	addi.b	#0x1,(bScene1E-A5_BASE,a5)	| 00FFEA
+	move.b	#0xF,(bScene1C-A5_BASE,a5)	| 00FFF0
+	move.b	#0xFF,(bScene20-A5_BASE,a5)	| 00FFF6
 loc_00FFFC:
 	rts	| 00FFFC
 loc_00FFFE:
@@ -1016,8 +1016,8 @@ loc_00FFFE:
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 010004
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 01000A
 	jsr	(PalFx_Start).l	| 010010
-	move.w	#0x21,(ram_10128A-A5_BASE,a5)	| 010016
-	move.b	#0xFF,(ram_10128C-A5_BASE,a5)	| 01001C
+	move.w	#0x21,(bScene1A-A5_BASE,a5)	| 010016
+	move.b	#0xFF,(bScene1C-A5_BASE,a5)	| 01001C
 	rts	| 010022
 loc_010024:
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 010024
@@ -1025,17 +1025,17 @@ loc_010024:
 	move.w	#0x2,(wPalFxType-A5_BASE,a5)	| 010030
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 010036
 	jsr	(PalFx_Start).l	| 01003C
-	clr.b	(ram_10128C-A5_BASE,a5)	| 010042
+	clr.b	(bScene1C-A5_BASE,a5)	| 010042
 	rts	| 010046
 sub_010048:
-	tst.b	(ram_10128F-A5_BASE,a5)	| 010048
+	tst.b	(bScene1F-A5_BASE,a5)	| 010048
 	bne.w	loc_01005A	| 01004C
 	jsr	(Step_Next).l	| 010050
 	bra.w	loc_0100B8	| 010056
 loc_01005A:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 01005A
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 010060
-	move.w	#0x21,(ram_10128A-A5_BASE,a5)	| 010066
+	move.w	#0x21,(bScene1A-A5_BASE,a5)	| 010066
 	move.w	#0x68,(wPalFxPalette-A5_BASE,a5)	| 01006C
 	jsr	(PalFx_Start).l	| 010072
 	move.w	#0x69,(wPalFxPalette-A5_BASE,a5)	| 010078
@@ -1048,29 +1048,29 @@ loc_01005A:
 	jsr	(PalFx_Start).l	| 0100A2
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 0100A8
 	jsr	(PalFx_Start).l	| 0100AE
-	clr.b	(ram_10128F-A5_BASE,a5)	| 0100B4
+	clr.b	(bScene1F-A5_BASE,a5)	| 0100B4
 loc_0100B8:
 	rts	| 0100B8
 sub_0100BA:
-	move.w	(ram_10128A-A5_BASE,a5),d0	| 0100BA
+	move.w	(bScene1A-A5_BASE,a5),d0	| 0100BA
 	beq.w	loc_0100CC	| 0100BE
-	subq.w	#0x1,(ram_10128A-A5_BASE,a5)	| 0100C2
+	subq.w	#0x1,(bScene1A-A5_BASE,a5)	| 0100C2
 	beq.w	loc_0100CC	| 0100C6
 	moveq	#-0x1,d0	| 0100CA
 loc_0100CC:
 	rts	| 0100CC
 sub_0100CE:
-	move.w	(ram_101292-A5_BASE,a5),d0	| 0100CE
+	move.w	(wScene22-A5_BASE,a5),d0	| 0100CE
 	beq.w	loc_0100E0	| 0100D2
-	subq.w	#0x1,(ram_101292-A5_BASE,a5)	| 0100D6
+	subq.w	#0x1,(wScene22-A5_BASE,a5)	| 0100D6
 	beq.w	loc_0100E0	| 0100DA
 	moveq	#-0x1,d0	| 0100DE
 loc_0100E0:
 	rts	| 0100E0
 sub_0100E2:
-	move.w	(ram_101294-A5_BASE,a5),d0	| 0100E2
+	move.w	(wScene24-A5_BASE,a5),d0	| 0100E2
 	beq.w	loc_0100F4	| 0100E6
-	subq.w	#0x1,(ram_101294-A5_BASE,a5)	| 0100EA
+	subq.w	#0x1,(wScene24-A5_BASE,a5)	| 0100EA
 	beq.w	loc_0100F4	| 0100EE
 	moveq	#-0x1,d0	| 0100F2
 loc_0100F4:
@@ -1089,7 +1089,7 @@ GameStep_28_Setup:
 	jsr	(Obj_ClearAll).l	| 010126
 	jsr	(SpriteList_Clear).l	| 01012C
 	bset.b	#0x7,(BIOS_SYSTEM_MODE-A5_BASE,a5)	| 010132
-	move.b	#0xFF,(ram_101270-A5_BASE,a5)	| 010138
+	move.b	#0xFF,(bScene00-A5_BASE,a5)	| 010138
 	clr.b	(bStepSetup-A5_BASE,a5)	| 01013E
 	rts	| 010142
 | GameStep_28_Update [I] step 28, after the ending
@@ -1101,16 +1101,16 @@ GameStep_28_Update:
 	jsr	(SpriteList_Build).l	| 010158
 	rts	| 01015E
 sub_010160:
-	tst.b	(ram_101270-A5_BASE,a5)	| 010160
+	tst.b	(bScene00-A5_BASE,a5)	| 010160
 	beq.w	loc_01017A	| 010164
-	clr.b	(ram_10128B-A5_BASE,a5)	| 010168
-	clr.b	(ram_10128C-A5_BASE,a5)	| 01016C
-	move.b	#0xFF,(ram_101271-A5_BASE,a5)	| 010170
-	clr.b	(ram_101270-A5_BASE,a5)	| 010176
+	clr.b	(bScene1B-A5_BASE,a5)	| 010168
+	clr.b	(bScene1C-A5_BASE,a5)	| 01016C
+	move.b	#0xFF,(bScene01-A5_BASE,a5)	| 010170
+	clr.b	(bScene00-A5_BASE,a5)	| 010176
 loc_01017A:
 	rts	| 01017A
 sub_01017C:
-	tst.b	(ram_10128B-A5_BASE,a5)	| 01017C
+	tst.b	(bScene1B-A5_BASE,a5)	| 01017C
 	bmi.w	loc_01018C	| 010180
 	jsr	(sub_010192,pc)	| 010184
 	bra.w	loc_010190	| 010188
@@ -1119,27 +1119,27 @@ loc_01018C:
 loc_010190:
 	rts	| 010190
 sub_010192:
-	cmpi.b	#0x2,(ram_101284-A5_BASE,a5)	| 010192
+	cmpi.b	#0x2,(bScene14-A5_BASE,a5)	| 010192
 	beq.w	loc_0101D0	| 010198
 	moveq	#0x0,d0	| 01019C
 	tst.b	(bStateP1-A5_BASE,a5)	| 01019E
 	beq.w	loc_0101AA	| 0101A2
-	move.b	(ram_1013BD-A5_BASE,a5),d0	| 0101A6
+	move.b	(bPadP1-A5_BASE,a5),d0	| 0101A6
 loc_0101AA:
 	tst.b	(bStateP2-A5_BASE,a5)	| 0101AA
 	beq.w	loc_0101B6	| 0101AE
-	or.b	(ram_1013C5-A5_BASE,a5),d0	| 0101B2
+	or.b	(bPadP2-A5_BASE,a5),d0	| 0101B2
 loc_0101B6:
 	btst.b	#0x5,d0	| 0101B6
 	beq.w	loc_0101D0	| 0101BA
-	move.b	#0xFF,(ram_10128C-A5_BASE,a5)	| 0101BE
+	move.b	#0xFF,(bScene1C-A5_BASE,a5)	| 0101BE
 	move.w	#0xA80,(wSoundCode-A5_BASE,a5)	| 0101C4
 	jsr	(Sound_Request).l	| 0101CA
 loc_0101D0:
-	tst.b	(ram_10128C-A5_BASE,a5)	| 0101D0
+	tst.b	(bScene1C-A5_BASE,a5)	| 0101D0
 	beq.w	loc_0101E8	| 0101D4
-	move.b	#0xFF,(ram_10128B-A5_BASE,a5)	| 0101D8
-	move.b	#0xFF,(ram_101271-A5_BASE,a5)	| 0101DE
+	move.b	#0xFF,(bScene1B-A5_BASE,a5)	| 0101D8
+	move.b	#0xFF,(bScene01-A5_BASE,a5)	| 0101DE
 	bra.w	loc_0101F0	| 0101E4
 loc_0101E8:
 	jsr	(sub_0101F2,pc)	| 0101E8
@@ -1147,11 +1147,11 @@ loc_0101E8:
 loc_0101F0:
 	rts	| 0101F0
 sub_0101F2:
-	tst.b	(ram_101271-A5_BASE,a5)	| 0101F2
+	tst.b	(bScene01-A5_BASE,a5)	| 0101F2
 	beq.w	loc_010208	| 0101F6
-	clr.b	(ram_101279-A5_BASE,a5)	| 0101FA
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 0101FE
-	clr.b	(ram_101271-A5_BASE,a5)	| 010204
+	clr.b	(bScene09-A5_BASE,a5)	| 0101FA
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 0101FE
+	clr.b	(bScene01-A5_BASE,a5)	| 010204
 loc_010208:
 	rts	| 010208
 sub_01020A:
@@ -1159,15 +1159,15 @@ sub_01020A:
 	jsr	(sub_01024A,pc)	| 01020E
 	rts	| 010212
 sub_010214:
-	tst.b	(ram_101272-A5_BASE,a5)	| 010214
+	tst.b	(bScene02-A5_BASE,a5)	| 010214
 	beq.w	loc_010230	| 010218
 	moveq	#0x0,d0	| 01021C
-	move.b	(ram_101279-A5_BASE,a5),d0	| 01021E
+	move.b	(bScene09-A5_BASE,a5),d0	| 01021E
 	add.w	d0,d0	| 010222
 	add.w	d0,d0	| 010224
 	movea.l	(tbl_010232,pc,d0.w),a0	| 010226
 	jsr	(a0)	| 01022A
-	clr.b	(ram_101272-A5_BASE,a5)	| 01022C
+	clr.b	(bScene02-A5_BASE,a5)	| 01022C
 loc_010230:
 	rts	| 010230
 tbl_010232:
@@ -1179,7 +1179,7 @@ tbl_010232:
 	dc.l	loc_0104E4
 sub_01024A:
 	moveq	#0x0,d0	| 01024A
-	move.b	(ram_101279-A5_BASE,a5),d0	| 01024C
+	move.b	(bScene09-A5_BASE,a5),d0	| 01024C
 	add.w	d0,d0	| 010250
 	add.w	d0,d0	| 010252
 	movea.l	(tbl_01025C,pc,d0.w),a0	| 010254
@@ -1193,22 +1193,22 @@ tbl_01025C:
 	dc.l	loc_0104DE
 	dc.l	loc_010516
 loc_010274:
-	clr.b	(ram_10127A-A5_BASE,a5)	| 010274
-	clr.w	(ram_10127C-A5_BASE,a5)	| 010278
-	move.b	#0xFF,(ram_10127B-A5_BASE,a5)	| 01027C
-	move.b	#0xFF,(ram_101289-A5_BASE,a5)	| 010282
+	clr.b	(bScene0A-A5_BASE,a5)	| 010274
+	clr.w	(bScene0C-A5_BASE,a5)	| 010278
+	move.b	#0xFF,(bScene0B-A5_BASE,a5)	| 01027C
+	move.b	#0xFF,(bScene19-A5_BASE,a5)	| 010282
 	rts	| 010288
 loc_01028A:
 	jsr	(sub_011186,pc)	| 01028A
 	tst.b	d0	| 01028E
 	bne.w	loc_0102C8	| 010290
-	tst.b	(ram_101289-A5_BASE,a5)	| 010294
+	tst.b	(bScene19-A5_BASE,a5)	| 010294
 	beq.w	loc_0102C4	| 010298
 	lea.l	(loc_0102CA).l,a0	| 01029C
-	tst.b	(ram_10127A-A5_BASE,a5)	| 0102A2
+	tst.b	(bScene0A-A5_BASE,a5)	| 0102A2
 	beq.w	loc_0102BE	| 0102A6
 	lea.l	(loc_0102F4).l,a0	| 0102AA
-	tst.b	(ram_10127A-A5_BASE,a5)	| 0102B0
+	tst.b	(bScene0A-A5_BASE,a5)	| 0102B0
 	bmi.w	loc_0102BE	| 0102B4
 	lea.l	(loc_01030E).l,a0	| 0102B8
 loc_0102BE:
@@ -1222,16 +1222,16 @@ loc_0102CA:
 	move.w	#0x21,(wTextTask-A5_BASE,a5)	| 0102CA
 	jsr	(TextTask_Start).l	| 0102D0
 	move.w	#0x1F,(wTextTask-A5_BASE,a5)	| 0102D6
-	clr.w	(ram_101282-A5_BASE,a5)	| 0102DC
+	clr.w	(bScene12-A5_BASE,a5)	| 0102DC
 	jsr	(TextTask_Start).l	| 0102E0
-	move.w	#0x2,(ram_10127C-A5_BASE,a5)	| 0102E6
-	move.b	#0xFF,(ram_10127A-A5_BASE,a5)	| 0102EC
+	move.w	#0x2,(bScene0C-A5_BASE,a5)	| 0102E6
+	move.b	#0xFF,(bScene0A-A5_BASE,a5)	| 0102EC
 	rts	| 0102F2
 loc_0102F4:
 	move.w	#0x21,(wTextTask-A5_BASE,a5)	| 0102F4
 	jsr	(TextTask_Start).l	| 0102FA
-	move.w	#0x2,(ram_10127C-A5_BASE,a5)	| 010300
-	move.b	#0xF,(ram_10127A-A5_BASE,a5)	| 010306
+	move.w	#0x2,(bScene0C-A5_BASE,a5)	| 010300
+	move.b	#0xF,(bScene0A-A5_BASE,a5)	| 010306
 	rts	| 01030C
 loc_01030E:
 	move.w	#0x21,(wTextTask-A5_BASE,a5)	| 01030E
@@ -1245,22 +1245,22 @@ loc_01030E:
 	beq.w	loc_010342	| 01033A
 	move.w	#0x86,d1	| 01033E
 loc_010342:
-	move.w	d1,(ram_10127C-A5_BASE,a5)	| 010342
-	clr.b	(ram_101289-A5_BASE,a5)	| 010346
+	move.w	d1,(bScene0C-A5_BASE,a5)	| 010342
+	clr.b	(bScene19-A5_BASE,a5)	| 010346
 	rts	| 01034A
 sub_01034C:
-	tst.b	(ram_10127B-A5_BASE,a5)	| 01034C
+	tst.b	(bScene0B-A5_BASE,a5)	| 01034C
 	bne.w	loc_010362	| 010350
-	addq.b	#0x1,(ram_101279-A5_BASE,a5)	| 010354
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 010358
+	addq.b	#0x1,(bScene09-A5_BASE,a5)	| 010354
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 010358
 	bra.w	loc_010384	| 01035E
 loc_010362:
 	move.w	#0x4,(wPalFxType-A5_BASE,a5)	| 010362
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 010368
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 01036E
 	jsr	(PalFx_Start).l	| 010374
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 01037A
-	clr.b	(ram_10127B-A5_BASE,a5)	| 010380
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 01037A
+	clr.b	(bScene0B-A5_BASE,a5)	| 010380
 loc_010384:
 	rts	| 010384
 loc_010386:
@@ -1285,14 +1285,14 @@ loc_010386:
 	move.w	#0x6C,(wPalFxPalette-A5_BASE,a5)	| 0103DA
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 0103E0
 	jsr	(PalFx_Start).l	| 0103E6
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 0103EC
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 0103EC
 	rts	| 0103F2
 sub_0103F4:
 	jsr	(sub_011186,pc)	| 0103F4
 	tst.w	d0	| 0103F8
 	bne.w	loc_010408	| 0103FA
-	addq.b	#0x1,(ram_101279-A5_BASE,a5)	| 0103FE
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 010402
+	addq.b	#0x1,(bScene09-A5_BASE,a5)	| 0103FE
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 010402
 loc_010408:
 	rts	| 010408
 loc_01040A:
@@ -1305,7 +1305,7 @@ loc_01040A:
 	beq.w	loc_010432	| 01042A
 	move.w	#0x3B,d1	| 01042E
 loc_010432:
-	move.w	d1,(ram_10127C-A5_BASE,a5)	| 010432
+	move.w	d1,(bScene0C-A5_BASE,a5)	| 010432
 	rts	| 010436
 loc_010438:
 	jsr	(sub_0103F4,pc)	| 010438
@@ -1334,16 +1334,16 @@ loc_01043E:
 	move.w	#0x0,0x46(a0)	| 01049E
 	jsr	(Sprite_Init).l	| 0104A4
 	move.w	#0x1F,(wTextTask-A5_BASE,a5)	| 0104AA
-	move.w	#0x29,(ram_101282-A5_BASE,a5)	| 0104B0
+	move.w	#0x29,(bScene12-A5_BASE,a5)	| 0104B0
 	jsr	(TextTask_Start).l	| 0104B6
-	move.w	#0x2A,(ram_101282-A5_BASE,a5)	| 0104BC
+	move.w	#0x2A,(bScene12-A5_BASE,a5)	| 0104BC
 	jsr	(TextTask_Start).l	| 0104C2
 	move.w	#0x101,d1	| 0104C8
 	tst.b	(bIs50Hz-A5_BASE,a5)	| 0104CC
 	beq.w	loc_0104D8	| 0104D0
 	move.w	#0xC3,d1	| 0104D4
 loc_0104D8:
-	move.w	d1,(ram_10127C-A5_BASE,a5)	| 0104D8
+	move.w	d1,(bScene0C-A5_BASE,a5)	| 0104D8
 	rts	| 0104DC
 loc_0104DE:
 	jsr	(sub_0103F4,pc)	| 0104DE
@@ -1356,32 +1356,32 @@ loc_0104E4:
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 0104FC
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 010502
 	jsr	(PalFx_Start).l	| 010508
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 01050E
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 01050E
 	rts	| 010514
 loc_010516:
 	jsr	(sub_011186,pc)	| 010516
 	tst.w	d0	| 01051A
 	bne.w	loc_010526	| 01051C
-	move.b	#0xFF,(ram_10128C-A5_BASE,a5)	| 010520
+	move.b	#0xFF,(bScene1C-A5_BASE,a5)	| 010520
 loc_010526:
 	rts	| 010526
 loc_010528:
-	clr.b	(ram_101280-A5_BASE,a5)	| 010528
-	move.b	#0xFF,(ram_101273-A5_BASE,a5)	| 01052C
+	clr.b	(bScene10-A5_BASE,a5)	| 010528
+	move.b	#0xFF,(bScene03-A5_BASE,a5)	| 01052C
 	rts	| 010532
 loc_010534:
 	jsr	(sub_01053E,pc)	| 010534
 	jsr	(sub_010562,pc)	| 010538
 	rts	| 01053C
 sub_01053E:
-	tst.b	(ram_101273-A5_BASE,a5)	| 01053E
+	tst.b	(bScene03-A5_BASE,a5)	| 01053E
 	beq.w	loc_010560	| 010542
-	clr.w	(ram_101282-A5_BASE,a5)	| 010546
-	clr.b	(ram_101284-A5_BASE,a5)	| 01054A
-	clr.w	(ram_10127C-A5_BASE,a5)	| 01054E
-	clr.b	(ram_101281-A5_BASE,a5)	| 010552
-	move.b	#0xFF,(ram_10128A-A5_BASE,a5)	| 010556
-	clr.b	(ram_101273-A5_BASE,a5)	| 01055C
+	clr.w	(bScene12-A5_BASE,a5)	| 010546
+	clr.b	(bScene14-A5_BASE,a5)	| 01054A
+	clr.w	(bScene0C-A5_BASE,a5)	| 01054E
+	clr.b	(bScene11-A5_BASE,a5)	| 010552
+	move.b	#0xFF,(bScene1A-A5_BASE,a5)	| 010556
+	clr.b	(bScene03-A5_BASE,a5)	| 01055C
 loc_010560:
 	rts	| 010560
 sub_010562:
@@ -1393,22 +1393,22 @@ sub_010562:
 loc_010574:
 	rts	| 010574
 sub_010576:
-	cmpi.b	#0x3,(ram_101281-A5_BASE,a5)	| 010576
+	cmpi.b	#0x3,(bScene11-A5_BASE,a5)	| 010576
 	beq.w	loc_010588	| 01057C
 	jsr	(sub_01058A,pc)	| 010580
 	jsr	(sub_0105B4,pc)	| 010584
 loc_010588:
 	rts	| 010588
 sub_01058A:
-	tst.b	(ram_10128A-A5_BASE,a5)	| 01058A
+	tst.b	(bScene1A-A5_BASE,a5)	| 01058A
 	beq.w	loc_0105A6	| 01058E
 	moveq	#0x0,d0	| 010592
-	move.b	(ram_101281-A5_BASE,a5),d0	| 010594
+	move.b	(bScene11-A5_BASE,a5),d0	| 010594
 	add.w	d0,d0	| 010598
 	add.w	d0,d0	| 01059A
 	movea.l	(tbl_0105A8,pc,d0.w),a0	| 01059C
 	jsr	(a0)	| 0105A0
-	clr.b	(ram_10128A-A5_BASE,a5)	| 0105A2
+	clr.b	(bScene1A-A5_BASE,a5)	| 0105A2
 loc_0105A6:
 	rts	| 0105A6
 tbl_0105A8:
@@ -1417,7 +1417,7 @@ tbl_0105A8:
 	dc.l	loc_010690
 sub_0105B4:
 	moveq	#0x0,d0	| 0105B4
-	move.b	(ram_101281-A5_BASE,a5),d0	| 0105B6
+	move.b	(bScene11-A5_BASE,a5),d0	| 0105B6
 	add.w	d0,d0	| 0105BA
 	add.w	d0,d0	| 0105BC
 	movea.l	(tbl_0105C6,pc,d0.w),a0	| 0105BE
@@ -1428,14 +1428,14 @@ tbl_0105C6:
 	dc.l	loc_0106AA
 	dc.l	loc_010698
 loc_0105D2:
-	lea.l	(ram_102E64-A5_BASE,a5),a0	| 0105D2
+	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 0105D2
 	lea.l	(dat_041C38).l,a1	| 0105D6
 	tst.b	(bCountry-A5_BASE,a5)	| 0105DC
 	beq.w	loc_0105EA	| 0105E0
 	lea.l	(dat_041C70).l,a1	| 0105E4
 loc_0105EA:
 	moveq	#0x0,d0	| 0105EA
-	move.b	(ram_101280-A5_BASE,a5),d0	| 0105EC
+	move.b	(bScene10-A5_BASE,a5),d0	| 0105EC
 	lsl.w	#0x3,d0	| 0105F0
 	movea.l	(a1,d0.w),a2	| 0105F2
 	movea.l	0x4(a1,d0.w),a3	| 0105F6
@@ -1455,19 +1455,19 @@ loc_0105FC:
 	jsr	(Sprite_Init).l	| 010628
 	lea.l	0x80(a0),a0	| 01062E
 	dbra	d7,loc_0105FC	| 010632
-	move.b	#0x21,(ram_101285-A5_BASE,a5)	| 010636
+	move.b	#0x21,(bScene15-A5_BASE,a5)	| 010636
 	rts	| 01063C
 sub_01063E:
-	tst.b	(ram_101285-A5_BASE,a5)	| 01063E
+	tst.b	(bScene15-A5_BASE,a5)	| 01063E
 	beq.w	loc_010684	| 010642
-	lea.l	(ram_102E64-A5_BASE,a5),a0	| 010646
+	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 010646
 	lea.l	(dat_041C38).l,a1	| 01064A
 	tst.b	(bCountry-A5_BASE,a5)	| 010650
 	beq.w	loc_01065E	| 010654
 	lea.l	(dat_041C70).l,a1	| 010658
 loc_01065E:
 	moveq	#0x0,d0	| 01065E
-	move.b	(ram_101280-A5_BASE,a5),d0	| 010660
+	move.b	(bScene10-A5_BASE,a5),d0	| 010660
 	lsl.w	#0x3,d0	| 010664
 	movea.l	(a1,d0.w),a1	| 010666
 	move.w	(a1),d7	| 01066A
@@ -1476,54 +1476,54 @@ loc_01066C:
 	add.l	d0,0x20(a0)	| 010670
 	lea.l	0x80(a0),a0	| 010674
 	dbra	d7,loc_01066C	| 010678
-	subq.b	#0x1,(ram_101285-A5_BASE,a5)	| 01067C
+	subq.b	#0x1,(bScene15-A5_BASE,a5)	| 01067C
 	bra.w	loc_01068E	| 010680
 loc_010684:
-	addq.b	#0x1,(ram_101281-A5_BASE,a5)	| 010684
-	move.b	#0xFF,(ram_10128A-A5_BASE,a5)	| 010688
+	addq.b	#0x1,(bScene11-A5_BASE,a5)	| 010684
+	move.b	#0xFF,(bScene1A-A5_BASE,a5)	| 010688
 loc_01068E:
 	rts	| 01068E
 loc_010690:
-	move.b	#0x21,(ram_101285-A5_BASE,a5)	| 010690
+	move.b	#0x21,(bScene15-A5_BASE,a5)	| 010690
 	rts	| 010696
 loc_010698:
 	jsr	(sub_01063E,pc)	| 010698
 	rts	| 01069C
 loc_01069E:
-	clr.b	(ram_101286-A5_BASE,a5)	| 01069E
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 0106A2
+	clr.b	(bScene16-A5_BASE,a5)	| 01069E
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 0106A2
 	rts	| 0106A8
 loc_0106AA:
 	jsr	(sub_0106B4,pc)	| 0106AA
 	jsr	(sub_0106E6,pc)	| 0106AE
 	rts	| 0106B2
 sub_0106B4:
-	tst.b	(ram_101275-A5_BASE,a5)	| 0106B4
+	tst.b	(bScene05-A5_BASE,a5)	| 0106B4
 	beq.w	loc_0106E4	| 0106B8
 	moveq	#0x0,d0	| 0106BC
-	move.b	(ram_101280-A5_BASE,a5),d0	| 0106BE
+	move.b	(bScene10-A5_BASE,a5),d0	| 0106BE
 	add.w	d0,d0	| 0106C2
 	add.w	d0,d0	| 0106C4
 	lea.l	(dat_041970).l,a0	| 0106C6
 	movea.l	(a0,d0.w),a0	| 0106CC
 	moveq	#0x0,d1	| 0106D0
-	move.b	(ram_101286-A5_BASE,a5),d1	| 0106D2
+	move.b	(bScene16-A5_BASE,a5),d1	| 0106D2
 	add.w	d1,d1	| 0106D6
 	add.w	d1,d1	| 0106D8
 	movea.l	(a0,d1.w),a0	| 0106DA
 	jsr	(a0)	| 0106DE
-	clr.b	(ram_101275-A5_BASE,a5)	| 0106E0
+	clr.b	(bScene05-A5_BASE,a5)	| 0106E0
 loc_0106E4:
 	rts	| 0106E4
 sub_0106E6:
 	moveq	#0x0,d0	| 0106E6
-	move.b	(ram_101280-A5_BASE,a5),d0	| 0106E8
+	move.b	(bScene10-A5_BASE,a5),d0	| 0106E8
 	add.w	d0,d0	| 0106EC
 	add.w	d0,d0	| 0106EE
 	lea.l	(dat_04198C).l,a0	| 0106F0
 	movea.l	(a0,d0.w),a0	| 0106F6
 	moveq	#0x0,d1	| 0106FA
-	move.b	(ram_101286-A5_BASE,a5),d1	| 0106FC
+	move.b	(bScene16-A5_BASE,a5),d1	| 0106FC
 	add.w	d1,d1	| 010700
 	add.w	d1,d1	| 010702
 	movea.l	(a0,d1.w),a0	| 010704
@@ -1536,19 +1536,19 @@ sub_01070C:
 	lea.l	(dat_041AD6).l,a0	| 01071A
 loc_010720:
 	moveq	#0x0,d0	| 010720
-	move.b	(ram_101280-A5_BASE,a5),d0	| 010722
+	move.b	(bScene10-A5_BASE,a5),d0	| 010722
 	add.w	d0,d0	| 010726
-	move.w	(a0,d0.w),(ram_10127E-A5_BASE,a5)	| 010728
+	move.w	(a0,d0.w),(bScene0E-A5_BASE,a5)	| 010728
 	rts	| 01072E
 loc_010730:
-	lea.l	(ram_102E64-A5_BASE,a5),a0	| 010730
+	lea.l	(sprPool0_1-A5_BASE,a5),a0	| 010730
 	lea.l	(dat_041C38).l,a1	| 010734
 	tst.b	(bCountry-A5_BASE,a5)	| 01073A
 	beq.w	loc_010748	| 01073E
 	lea.l	(dat_041C70).l,a1	| 010742
 loc_010748:
 	moveq	#0x0,d0	| 010748
-	move.b	(ram_101280-A5_BASE,a5),d0	| 01074A
+	move.b	(bScene10-A5_BASE,a5),d0	| 01074A
 	lsl.w	#0x3,d0	| 01074E
 	movea.l	(a1,d0.w),a2	| 010750
 	move.w	(a2)+,d7	| 010754
@@ -1566,18 +1566,18 @@ loc_010778:
 	jsr	(sub_01119E,pc)	| 010778
 	tst.w	d0	| 01077C
 	bne.w	loc_01078C	| 01077E
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010782
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010786
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010782
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010786
 loc_01078C:
 	rts	| 01078C
 loc_01078E:
 	rts	| 01078E
 loc_010790:
-	addq.b	#0x1,(ram_101281-A5_BASE,a5)	| 010790
-	move.b	#0xFF,(ram_10128A-A5_BASE,a5)	| 010794
+	addq.b	#0x1,(bScene11-A5_BASE,a5)	| 010790
+	move.b	#0xFF,(bScene1A-A5_BASE,a5)	| 010794
 	rts	| 01079A
 loc_01079C:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 01079C
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 01079C
 	move.w	#0x62,0x4(a0)	| 0107A0
 	jsr	(Sprite_Init).l	| 0107A6
 	move.w	#0x61,d1	| 0107AC
@@ -1585,32 +1585,32 @@ loc_01079C:
 	beq.w	loc_0107BC	| 0107B4
 	move.w	#0x51,d1	| 0107B8
 loc_0107BC:
-	move.w	d1,(ram_10127E-A5_BASE,a5)	| 0107BC
+	move.w	d1,(bScene0E-A5_BASE,a5)	| 0107BC
 	rts	| 0107C0
 sub_0107C2:
 	jsr	(sub_01119E,pc)	| 0107C2
 	tst.w	d0	| 0107C6
 	bne.w	loc_0107D6	| 0107C8
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 0107CC
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 0107D0
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 0107CC
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 0107D0
 loc_0107D6:
 	rts	| 0107D6
 loc_0107D8:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 0107D8
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 0107D8
 	move.w	#0x63,0x4(a0)	| 0107DC
 	jsr	(Sprite_Init).l	| 0107E2
 	rts	| 0107E8
 sub_0107EA:
-	lea.l	(ram_102EE4-A5_BASE,a5),a1	| 0107EA
+	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 0107EA
 	jsr	(sub_004440).l	| 0107EE
 	tst.w	d0	| 0107F4
 	bne.w	loc_010804	| 0107F6
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 0107FA
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 0107FE
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 0107FA
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 0107FE
 loc_010804:
 	rts	| 010804
 loc_010806:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010806
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010806
 	move.w	#0x66,0x4(a0)	| 01080A
 	jsr	(Sprite_Init,pc)	| 010810
 	lea.l	0x80(a0),a0	| 010814
@@ -1618,19 +1618,19 @@ loc_010806:
 	jsr	(Sprite_Init).l	| 01081E
 	rts	| 010824
 sub_010826:
-	lea.l	(ram_102EE4-A5_BASE,a5),a1	| 010826
+	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 010826
 	jsr	(sub_004440).l	| 01082A
-	move.w	d0,(ram_101288-A5_BASE,a5)	| 010830
-	lea.l	(ram_102F64-A5_BASE,a5),a1	| 010834
+	move.w	d0,(bScene18-A5_BASE,a5)	| 010830
+	lea.l	(sprPool0_3-A5_BASE,a5),a1	| 010834
 	jsr	(sub_004440).l	| 010838
-	and.w	(ram_101288-A5_BASE,a5),d0	| 01083E
+	and.w	(bScene18-A5_BASE,a5),d0	| 01083E
 	bne.w	loc_010850	| 010842
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010846
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 01084A
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010846
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 01084A
 loc_010850:
 	rts	| 010850
 loc_010852:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010852
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010852
 	clr.b	(0.w,a0)	| 010856
 	clr.b	0x48(a0)	| 01085A
 	clr.w	0x16(a0)	| 01085E
@@ -1642,10 +1642,10 @@ loc_010852:
 	beq.w	loc_010882	| 01087A
 	move.w	#0xA1,d1	| 01087E
 loc_010882:
-	move.w	d1,(ram_10127E-A5_BASE,a5)	| 010882
+	move.w	d1,(bScene0E-A5_BASE,a5)	| 010882
 	rts	| 010886
 loc_010888:
-	lea.l	(ram_102F64-A5_BASE,a5),a1	| 010888
+	lea.l	(sprPool0_3-A5_BASE,a5),a1	| 010888
 	jsr	(sub_004440).l	| 01088C
 	tst.w	d0	| 010892
 	bne.w	loc_0108BC	| 010894
@@ -1662,7 +1662,7 @@ loc_0108BC:
 	jsr	(sub_0107C2,pc)	| 0108BC
 	rts	| 0108C0
 loc_0108C2:
-	lea.l	(ram_102EE4).l,a0	| 0108C2
+	lea.l	(sprPool0_2).l,a0	| 0108C2
 	move.w	#0x68,0x4(a0)	| 0108C8
 	jsr	(Sprite_Init).l	| 0108CE
 	lea.l	0x80(a0),a0	| 0108D4
@@ -1673,7 +1673,7 @@ loc_0108E6:
 	jsr	(sub_010826,pc)	| 0108E6
 	rts	| 0108EA
 loc_0108EC:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 0108EC
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 0108EC
 	move.w	#0x45,0x4(a0)	| 0108F0
 	jsr	(Sprite_Init).l	| 0108F6
 	rts	| 0108FC
@@ -1681,7 +1681,7 @@ loc_0108FE:
 	jsr	(sub_0107EA,pc)	| 0108FE
 	rts	| 010902
 loc_010904:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010904
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010904
 	move.w	#0x53,0x4(a0)	| 010908
 	jsr	(Sprite_Init).l	| 01090E
 	rts	| 010914
@@ -1689,14 +1689,14 @@ loc_010916:
 	jsr	(sub_0107EA,pc)	| 010916
 	rts	| 01091A
 loc_01091C:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 01091C
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 01091C
 	move.w	#0x28,0x4(a0)	| 010920
 	jsr	(Sprite_Init).l	| 010926
 	move.w	0x20(a0),d0	| 01092C
 	addi.w	#0x78,d0	| 010930
 	move.w	d0,0x20(a0)	| 010934
-	move.b	#0x14,(ram_10128D-A5_BASE,a5)	| 010938
-	lea.l	(ram_102F64-A5_BASE,a5),a0	| 01093E
+	move.b	#0x14,(bScene1D-A5_BASE,a5)	| 010938
+	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 01093E
 	move.b	#0x2F,0x2(a0)	| 010942
 	move.w	#0x7F,0x4(a0)	| 010948
 	move.w	#0x2,0x46(a0)	| 01094E
@@ -1709,15 +1709,15 @@ loc_01091C:
 	jsr	(Sprite_Init).l	| 01096E
 	rts	| 010974
 loc_010976:
-	tst.b	(ram_10128D-A5_BASE,a5)	| 010976
+	tst.b	(bScene1D-A5_BASE,a5)	| 010976
 	beq.w	loc_010990	| 01097A
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 01097E
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 01097E
 	addi.w	#0xFFFC,0x20(a0)	| 010982
-	subq.b	#0x1,(ram_10128D-A5_BASE,a5)	| 010988
+	subq.b	#0x1,(bScene1D-A5_BASE,a5)	| 010988
 	bra.w	loc_01099A	| 01098C
 loc_010990:
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010990
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010994
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010990
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010994
 loc_01099A:
 	rts	| 01099A
 loc_01099C:
@@ -1726,10 +1726,10 @@ loc_01099C:
 	beq.w	loc_0109AC	| 0109A4
 	move.w	#0x36,d0	| 0109A8
 loc_0109AC:
-	move.w	d0,(ram_10127E-A5_BASE,a5)	| 0109AC
+	move.w	d0,(bScene0E-A5_BASE,a5)	| 0109AC
 	rts	| 0109B0
 loc_0109B2:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 0109B2
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 0109B2
 	move.w	#0x5C,0x4(a0)	| 0109B6
 	jsr	(Sprite_Init).l	| 0109BC
 	rts	| 0109C2
@@ -1737,15 +1737,15 @@ loc_0109C4:
 	jsr	(sub_0107EA,pc)	| 0109C4
 	rts	| 0109C8
 loc_0109CA:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 0109CA
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 0109CA
 	move.w	#0x5D,0x4(a0)	| 0109CE
 	jsr	(Sprite_Init).l	| 0109D4
 	lea.l	(dat_041AE4).l,a1	| 0109DA
 	lea.l	(dat_041AF2).l,a2	| 0109E0
-	lea.l	(ram_102F64-A5_BASE,a5),a0	| 0109E6
+	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 0109E6
 	jsr	(sub_010A10,pc)	| 0109EA
 	move.w	#0x5F,0x4(a0)	| 0109EE
-	lea.l	(ram_102FE4-A5_BASE,a5),a0	| 0109F4
+	lea.l	(sprPool0_4-A5_BASE,a5),a0	| 0109F4
 	move.w	#0x5,d7	| 0109F8
 loc_0109FC:
 	jsr	(sub_010A10,pc)	| 0109FC
@@ -1766,10 +1766,10 @@ sub_010A10:
 	jsr	(Sprite_Init).l	| 010A38
 	rts	| 010A3E
 loc_010A40:
-	lea.l	(ram_102F64-A5_BASE,a5),a0	| 010A40
+	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 010A40
 	movea.l	a0,a2	| 010A44
 	lea.l	(dat_041B0E).l,a1	| 010A46
-	clr.b	(ram_101287-A5_BASE,a5)	| 010A4C
+	clr.b	(bScene17-A5_BASE,a5)	| 010A4C
 	moveq	#0x0,d1	| 010A50
 	move.w	#0x6,d7	| 010A52
 loc_010A56:
@@ -1795,19 +1795,19 @@ loc_010A98:
 	move.w	(lCameraX-A5_BASE,a5),d0	| 010A98
 	addi.w	#0xF0,d0	| 010A9C
 	move.w	d0,0x1C(a0)	| 010AA0
-	addq.b	#0x1,(ram_101287-A5_BASE,a5)	| 010AA4
+	addq.b	#0x1,(bScene17-A5_BASE,a5)	| 010AA4
 loc_010AA8:
 	addq.l	#0x4,d1	| 010AA8
 	lea.l	0x80(a0),a0	| 010AAA
 	dbra	d7,loc_010A56	| 010AAE
-	cmpi.b	#0x7,(ram_101287-A5_BASE,a5)	| 010AB2
+	cmpi.b	#0x7,(bScene17-A5_BASE,a5)	| 010AB2
 	bne.w	loc_010AC6	| 010AB8
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010ABC
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010AC0
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010ABC
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010AC0
 loc_010AC6:
 	rts	| 010AC6
 loc_010AC8:
-	lea.l	(ram_102F64-A5_BASE,a5),a0	| 010AC8
+	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 010AC8
 	move.w	#0x6,d7	| 010ACC
 loc_010AD0:
 	clr.b	(0.w,a0)	| 010AD0
@@ -1815,7 +1815,7 @@ loc_010AD0:
 	clr.w	0x16(a0)	| 010AD8
 	lea.l	0x80(a0),a0	| 010ADC
 	dbra	d7,loc_010AD0	| 010AE0
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010AE4
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010AE4
 	move.w	#0x5E,0x4(a0)	| 010AE8
 	jsr	(Sprite_Init).l	| 010AEE
 	rts	| 010AF4
@@ -1823,7 +1823,7 @@ loc_010AF6:
 	jsr	(sub_0107EA,pc)	| 010AF6
 	rts	| 010AFA
 loc_010AFC:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010AFC
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010AFC
 	move.w	#0x6F,0x4(a0)	| 010B00
 	jsr	(Sprite_Init).l	| 010B06
 	lea.l	0x80(a0),a0	| 010B0C
@@ -1840,7 +1840,7 @@ loc_010B46:
 	jsr	(sub_010826,pc)	| 010B46
 	rts	| 010B4A
 loc_010B4C:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010B4C
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010B4C
 	move.w	#0x71,0x4(a0)	| 010B50
 	jsr	(Sprite_Init).l	| 010B56
 	lea.l	0x80(a0),a0	| 010B5C
@@ -1848,28 +1848,28 @@ loc_010B4C:
 	jsr	(Sprite_Init).l	| 010B66
 	rts	| 010B6C
 loc_010B6E:
-	lea.l	(ram_102F64-A5_BASE,a5),a0	| 010B6E
+	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 010B6E
 	addi.l	#0x6000,0x34(a0)	| 010B72
 	move.l	0x34(a0),d0	| 010B7A
 	add.l	d0,0x1C(a0)	| 010B7E
 	cmpi.w	#0xF0,0x1C(a0)	| 010B82
 	blt.w	loc_010B96	| 010B88
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010B8C
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010B90
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010B8C
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010B90
 loc_010B96:
 	rts	| 010B96
 loc_010B98:
-	lea.l	(ram_102F64-A5_BASE,a5),a0	| 010B98
+	lea.l	(sprPool0_3-A5_BASE,a5),a0	| 010B98
 	clr.b	(0.w,a0)	| 010B9C
 	clr.b	0x48(a0)	| 010BA0
 	clr.w	0x16(a0)	| 010BA4
 	rts	| 010BA8
 loc_010BAA:
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010BAA
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010BAE
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010BAA
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010BAE
 	rts	| 010BB4
 loc_010BB6:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010BB6
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010BB6
 	move.w	#0x76,0x4(a0)	| 010BBA
 	jsr	(Sprite_Init).l	| 010BC0
 	lea.l	0x80(a0),a0	| 010BC6
@@ -1890,25 +1890,25 @@ loc_010BB6:
 	jsr	(Sprite_Init).l	| 010C14
 	rts	| 010C1A
 loc_010C1C:
-	lea.l	(ram_102EE4-A5_BASE,a5),a1	| 010C1C
+	lea.l	(sprPool0_2-A5_BASE,a5),a1	| 010C1C
 	jsr	(sub_004440).l	| 010C20
-	move.w	d0,(ram_101288-A5_BASE,a5)	| 010C26
-	lea.l	(ram_102F64-A5_BASE,a5),a1	| 010C2A
+	move.w	d0,(bScene18-A5_BASE,a5)	| 010C26
+	lea.l	(sprPool0_3-A5_BASE,a5),a1	| 010C2A
 	jsr	(sub_004440).l	| 010C2E
-	and.w	d0,(ram_101288-A5_BASE,a5)	| 010C34
-	lea.l	(ram_102FE4-A5_BASE,a5),a1	| 010C38
+	and.w	d0,(bScene18-A5_BASE,a5)	| 010C34
+	lea.l	(sprPool0_4-A5_BASE,a5),a1	| 010C38
 	jsr	(sub_004440).l	| 010C3C
-	and.w	d0,(ram_101288-A5_BASE,a5)	| 010C42
-	lea.l	(ram_103064-A5_BASE,a5),a1	| 010C46
+	and.w	d0,(bScene18-A5_BASE,a5)	| 010C42
+	lea.l	(sprPool0_5-A5_BASE,a5),a1	| 010C46
 	jsr	(sub_004440).l	| 010C4A
-	and.w	d0,(ram_101288-A5_BASE,a5)	| 010C50
+	and.w	d0,(bScene18-A5_BASE,a5)	| 010C50
 	bne.w	loc_010C62	| 010C54
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010C58
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010C5C
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010C58
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010C5C
 loc_010C62:
 	rts	| 010C62
 loc_010C64:
-	lea.l	(ram_102EE4-A5_BASE,a5),a0	| 010C64
+	lea.l	(sprPool0_2-A5_BASE,a5),a0	| 010C64
 	move.w	#0x73,0x4(a0)	| 010C68
 	jsr	(Sprite_Init).l	| 010C6E
 	lea.l	0x80(a0),a0	| 010C74
@@ -1930,7 +1930,7 @@ loc_010C64:
 	jsr	(Sprite_Init).l	| 010CCA
 	rts	| 010CD0
 loc_010CD2:
-	lea.l	(ram_103064-A5_BASE,a5),a0	| 010CD2
+	lea.l	(sprPool0_5-A5_BASE,a5),a0	| 010CD2
 	addi.l	#0xFFFF8000,0x38(a0)	| 010CD6
 	move.l	0x38(a0),d0	| 010CDE
 	add.l	d0,0x20(a0)	| 010CE2
@@ -1938,13 +1938,13 @@ loc_010CD2:
 	add.l	d0,0x1C(a0)	| 010CEA
 	cmpi.w	#0x918,0x20(a0)	| 010CEE
 	bgt.w	loc_010D02	| 010CF4
-	addq.b	#0x1,(ram_101286-A5_BASE,a5)	| 010CF8
-	move.b	#0xFF,(ram_101275-A5_BASE,a5)	| 010CFC
+	addq.b	#0x1,(bScene16-A5_BASE,a5)	| 010CF8
+	move.b	#0xFF,(bScene05-A5_BASE,a5)	| 010CFC
 loc_010D02:
 	rts	| 010D02
 sub_010D04:
 	moveq	#0x0,d0	| 010D04
-	move.b	(ram_101284-A5_BASE,a5),d0	| 010D06
+	move.b	(bScene14-A5_BASE,a5),d0	| 010D06
 	add.w	d0,d0	| 010D0A
 	add.w	d0,d0	| 010D0C
 	movea.l	(tbl_010D16,pc,d0.w),a0	| 010D0E
@@ -1968,32 +1968,32 @@ loc_010D26:
 	beq.w	loc_010D60	| 010D58
 	move.w	#0xD6,d1	| 010D5C
 loc_010D60:
-	move.w	d1,(ram_10127C-A5_BASE,a5)	| 010D60
+	move.w	d1,(bScene0C-A5_BASE,a5)	| 010D60
 	jsr	(sub_010D70).l	| 010D64
-	addq.b	#0x1,(ram_101284-A5_BASE,a5)	| 010D6A
+	addq.b	#0x1,(bScene14-A5_BASE,a5)	| 010D6A
 	rts	| 010D6E
 sub_010D70:
 	lea.l	(dat_041B2A).l,a0	| 010D70
 	moveq	#0x0,d0	| 010D76
-	move.b	(ram_101280-A5_BASE,a5),d0	| 010D78
+	move.b	(bScene10-A5_BASE,a5),d0	| 010D78
 	add.w	d0,d0	| 010D7C
 	add.w	d0,d0	| 010D7E
 	movea.l	(a0,d0.w),a2	| 010D80
 	move.w	#0x1F,(wTextTask-A5_BASE,a5)	| 010D84
 	move.w	(a2)+,d7	| 010D8A
 loc_010D8C:
-	move.w	(a2)+,(ram_101282-A5_BASE,a5)	| 010D8C
+	move.w	(a2)+,(bScene12-A5_BASE,a5)	| 010D8C
 	jsr	(TextTask_Start).l	| 010D90
 	dbra	d7,loc_010D8C	| 010D96
 	jsr	(sub_010DA0,pc)	| 010D9A
 	rts	| 010D9E
 sub_010DA0:
-	lea.l	(ram_1032E4-A5_BASE,a5),a0	| 010DA0
+	lea.l	(sprPool1_2-A5_BASE,a5),a0	| 010DA0
 	lea.l	(dat_041BA4).l,a1	| 010DA4
 	move.w	(lCameraX-A5_BASE,a5),d1	| 010DAA
 	addi.w	#0x2A,d1	| 010DAE
 	moveq	#0x0,d0	| 010DB2
-	move.b	(ram_101280-A5_BASE,a5),d0	| 010DB4
+	move.b	(bScene10-A5_BASE,a5),d0	| 010DB4
 	lsl.w	#0x3,d0	| 010DB8
 	movea.l	(a1,d0.w),a2	| 010DBA
 	movea.l	0x4(a1,d0.w),a3	| 010DBE
@@ -2025,13 +2025,13 @@ loc_010E04:
 	jsr	(PalFx_Start).l	| 010E22
 	move.w	#0xDB,(wPalFxPalette-A5_BASE,a5)	| 010E28
 	jsr	(PalFx_Start).l	| 010E2E
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 010E34
-	addq.b	#0x1,(ram_101284-A5_BASE,a5)	| 010E3A
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 010E34
+	addq.b	#0x1,(bScene14-A5_BASE,a5)	| 010E3A
 	rts	| 010E3E
 loc_010E40:
 	move.w	#0x68,(wTextTask-A5_BASE,a5)	| 010E40
 	jsr	(TextTask_Start).l	| 010E46
-	lea.l	(ram_1032E4-A5_BASE,a5),a0	| 010E4C
+	lea.l	(sprPool1_2-A5_BASE,a5),a0	| 010E4C
 	move.w	#0x4,d7	| 010E50
 loc_010E54:
 	clr.b	(0.w,a0)	| 010E54
@@ -2044,18 +2044,18 @@ loc_010E54:
 	beq.w	loc_010E78	| 010E70
 	move.w	#0x36,d1	| 010E74
 loc_010E78:
-	move.w	d1,(ram_10127C-A5_BASE,a5)	| 010E78
-	addq.b	#0x1,(ram_101284-A5_BASE,a5)	| 010E7C
+	move.w	d1,(bScene0C-A5_BASE,a5)	| 010E78
+	addq.b	#0x1,(bScene14-A5_BASE,a5)	| 010E7C
 	rts	| 010E80
 loc_010E82:
-	cmpi.b	#0x6,(ram_101280-A5_BASE,a5)	| 010E82
+	cmpi.b	#0x6,(bScene10-A5_BASE,a5)	| 010E82
 	bne.w	loc_010E9A	| 010E88
-	addq.b	#0x1,(ram_101279-A5_BASE,a5)	| 010E8C
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 010E90
+	addq.b	#0x1,(bScene09-A5_BASE,a5)	| 010E8C
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 010E90
 	bra.w	loc_010EA4	| 010E96
 loc_010E9A:
-	addq.b	#0x1,(ram_101280-A5_BASE,a5)	| 010E9A
-	move.b	#0xFF,(ram_101273-A5_BASE,a5)	| 010E9E
+	addq.b	#0x1,(bScene10-A5_BASE,a5)	| 010E9A
+	move.b	#0xFF,(bScene03-A5_BASE,a5)	| 010E9E
 loc_010EA4:
 	rts	| 010EA4
 sub_010EA6:
@@ -2063,11 +2063,11 @@ sub_010EA6:
 	jsr	(sub_010EC8,pc)	| 010EAA
 	rts	| 010EAE
 sub_010EB0:
-	tst.b	(ram_101271-A5_BASE,a5)	| 010EB0
+	tst.b	(bScene01-A5_BASE,a5)	| 010EB0
 	beq.w	loc_010EC6	| 010EB4
-	clr.b	(ram_101278-A5_BASE,a5)	| 010EB8
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 010EBC
-	clr.b	(ram_101271-A5_BASE,a5)	| 010EC2
+	clr.b	(bScene08-A5_BASE,a5)	| 010EB8
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 010EBC
+	clr.b	(bScene01-A5_BASE,a5)	| 010EC2
 loc_010EC6:
 	rts	| 010EC6
 sub_010EC8:
@@ -2075,15 +2075,15 @@ sub_010EC8:
 	jsr	(sub_010F08,pc)	| 010ECC
 	rts	| 010ED0
 sub_010ED2:
-	tst.b	(ram_101272-A5_BASE,a5)	| 010ED2
+	tst.b	(bScene02-A5_BASE,a5)	| 010ED2
 	beq.w	loc_010EEE	| 010ED6
 	moveq	#0x0,d0	| 010EDA
-	move.b	(ram_101278-A5_BASE,a5),d0	| 010EDC
+	move.b	(bScene08-A5_BASE,a5),d0	| 010EDC
 	add.w	d0,d0	| 010EE0
 	add.w	d0,d0	| 010EE2
 	movea.l	(tbl_010EF0,pc,d0.w),a0	| 010EE4
 	jsr	(a0)	| 010EE8
-	clr.b	(ram_101272-A5_BASE,a5)	| 010EEA
+	clr.b	(bScene02-A5_BASE,a5)	| 010EEA
 loc_010EEE:
 	rts	| 010EEE
 tbl_010EF0:
@@ -2095,7 +2095,7 @@ tbl_010EF0:
 	dc.l	loc_011148
 sub_010F08:
 	moveq	#0x0,d0	| 010F08
-	move.b	(ram_101278-A5_BASE,a5),d0	| 010F0A
+	move.b	(bScene08-A5_BASE,a5),d0	| 010F0A
 	add.w	d0,d0	| 010F0E
 	add.w	d0,d0	| 010F10
 	movea.l	(tbl_010F1A,pc,d0.w),a0	| 010F12
@@ -2173,8 +2173,8 @@ sub_010FF6:
 	jsr	(TextTask_Start).l	| 011000
 	rts	| 011006
 loc_011008:
-	addq.b	#0x1,(ram_101278-A5_BASE,a5)	| 011008
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 01100C
+	addq.b	#0x1,(bScene08-A5_BASE,a5)	| 011008
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 01100C
 	rts	| 011012
 loc_011014:
 	tst.b	(bStateP1-A5_BASE,a5)	| 011014
@@ -2197,15 +2197,15 @@ sub_01104E:
 	move.w	#0x22,(wTextTask-A5_BASE,a5)	| 01104E
 	jsr	(TextTask_Start).l	| 011054
 	move.w	#0x1F,(wTextTask-A5_BASE,a5)	| 01105A
-	move.w	#0x26,(ram_101282-A5_BASE,a5)	| 011060
+	move.w	#0x26,(bScene12-A5_BASE,a5)	| 011060
 	jsr	(TextTask_Start).l	| 011066
 	rts	| 01106C
 loc_01106E:
 	move.b	(bStateP1-A5_BASE,a5),d0	| 01106E
 	or.b	(bStateP2-A5_BASE,a5),d0	| 011072
 	bne.w	loc_011084	| 011076
-	addq.b	#0x1,(ram_101278-A5_BASE,a5)	| 01107A
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 01107E
+	addq.b	#0x1,(bScene08-A5_BASE,a5)	| 01107A
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 01107E
 loc_011084:
 	rts	| 011084
 loc_011086:
@@ -2217,7 +2217,7 @@ loc_011086:
 	jsr	(PalFx_Start).l	| 0110A4
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 0110AA
 	jsr	(PalFx_Start).l	| 0110B0
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 0110B6
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 0110B6
 	move.w	#0xA80,(wSoundCode-A5_BASE,a5)	| 0110BC
 	jsr	(Sound_Request).l	| 0110C2
 	rts	| 0110C8
@@ -2225,8 +2225,8 @@ sub_0110CA:
 	jsr	(sub_011186,pc)	| 0110CA
 	tst.b	d0	| 0110CE
 	bne.w	loc_0110DE	| 0110D0
-	addq.b	#0x1,(ram_101278-A5_BASE,a5)	| 0110D4
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 0110D8
+	addq.b	#0x1,(bScene08-A5_BASE,a5)	| 0110D4
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 0110D8
 loc_0110DE:
 	rts	| 0110DE
 loc_0110E0:
@@ -2238,23 +2238,23 @@ loc_0110E0:
 	jsr	(PalFx_Start).l	| 0110FE
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 011104
 	jsr	(PalFx_Start).l	| 01110A
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 011110
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 011110
 	rts	| 011116
 loc_011118:
 	jsr	(sub_0110CA,pc)	| 011118
 	rts	| 01111C
 loc_01111E:
-	clr.b	(ram_101274-A5_BASE,a5)	| 01111E
+	clr.b	(bScene04-A5_BASE,a5)	| 01111E
 	jsr	(Story_18_Setup).l	| 011122
 	rts	| 011128
 loc_01112A:
-	tst.b	(ram_101274-A5_BASE,a5)	| 01112A
+	tst.b	(bScene04-A5_BASE,a5)	| 01112A
 	bne.w	loc_01113C	| 01112E
 	jsr	(Story_18_Update).l	| 011132
 	bra.w	loc_011146	| 011138
 loc_01113C:
-	addq.b	#0x1,(ram_101278-A5_BASE,a5)	| 01113C
-	move.b	#0xFF,(ram_101272-A5_BASE,a5)	| 011140
+	addq.b	#0x1,(bScene08-A5_BASE,a5)	| 01113C
+	move.b	#0xFF,(bScene02-A5_BASE,a5)	| 011140
 loc_011146:
 	rts	| 011146
 loc_011148:
@@ -2264,7 +2264,7 @@ loc_011148:
 	jsr	(PalFx_Start).l	| 01115A
 	move.w	#0x1,(wPalFxPalette-A5_BASE,a5)	| 011160
 	jsr	(PalFx_Start).l	| 011166
-	move.w	#0x21,(ram_10127C-A5_BASE,a5)	| 01116C
+	move.w	#0x21,(bScene0C-A5_BASE,a5)	| 01116C
 	rts	| 011172
 loc_011174:
 	jsr	(sub_011186,pc)	| 011174
@@ -2274,20 +2274,20 @@ loc_011174:
 loc_011184:
 	rts	| 011184
 sub_011186:
-	cmpi.w	#0x0,(ram_10127C-A5_BASE,a5)	| 011186
+	cmpi.w	#0x0,(bScene0C-A5_BASE,a5)	| 011186
 	ble.w	loc_01119A	| 01118C
 	moveq	#-0x1,d0	| 011190
-	subq.w	#0x1,(ram_10127C-A5_BASE,a5)	| 011192
+	subq.w	#0x1,(bScene0C-A5_BASE,a5)	| 011192
 	bpl.w	loc_01119C	| 011196
 loc_01119A:
 	moveq	#0x0,d0	| 01119A
 loc_01119C:
 	rts	| 01119C
 sub_01119E:
-	cmpi.w	#0x0,(ram_10127E-A5_BASE,a5)	| 01119E
+	cmpi.w	#0x0,(bScene0E-A5_BASE,a5)	| 01119E
 	ble.w	loc_0111B2	| 0111A4
 	moveq	#-0x1,d0	| 0111A8
-	subq.w	#0x1,(ram_10127E-A5_BASE,a5)	| 0111AA
+	subq.w	#0x1,(bScene0E-A5_BASE,a5)	| 0111AA
 	bpl.w	loc_0111B4	| 0111AE
 loc_0111B2:
 	moveq	#0x0,d0	| 0111B2
@@ -2297,7 +2297,7 @@ sub_0111B6:
 	move.b	(bScrollLock-A5_BASE,a5),d0	| 0111B6
 	lsr.b	#0x4,d0	| 0111BA
 	move.b	d0,(bScrollLock-A5_BASE,a5)	| 0111BC
-	btst.b	#0x1,(ram_101009-A5_BASE,a5)	| 0111C0
+	btst.b	#0x1,(bVBlankCount-A5_BASE,a5)	| 0111C0
 	bne.w	loc_0111D6	| 0111C6
 	bsr.w	sub_0111E0	| 0111CA
 	bsr.w	sub_01122E	| 0111CE
@@ -3017,7 +3017,7 @@ loc_011B46:
 	move.b	(objPlayer1-A5_BASE,a5),d0	| 011B4E
 	or.b	(objPlayer2-A5_BASE,a5),d0	| 011B52
 	beq.w	loc_011BEC	| 011B56
-	move.b	#0xFF,(ram_10126B-A5_BASE,a5)	| 011B5A
+	move.b	#0xFF,(bStageDone-A5_BASE,a5)	| 011B5A
 	bra.w	loc_011BEC	| 011B60
 loc_011B64:
 	cmpi.b	#0x1,0x1(a0)	| 011B64
@@ -3304,8 +3304,8 @@ loc_011EF0:
 	movem.l	(a7)+,d0-d3/a2	| 011EF0
 	rts	| 011EF4
 sub_011EF6:
-	clr.l	(ram_101018-A5_BASE,a5)	| 011EF6
-	clr.w	(ram_101020-A5_BASE,a5)	| 011EFA
+	clr.l	(wStepVar0-A5_BASE,a5)	| 011EF6
+	clr.w	(lStepVar3-A5_BASE,a5)	| 011EFA
 	rts	| 011EFE
 sub_011F00:
 	movem.l	d0-d3/a3,-(a7)	| 011F00
@@ -3317,7 +3317,7 @@ loc_011F0C:
 	add.w	d0,d0	| 011F12
 	lea.l	(dat_04C946).l,a3	| 011F14
 	movea.l	(a3,d0.w),a3	| 011F1A
-	move.w	(ram_101018-A5_BASE,a5),d0	| 011F1E
+	move.w	(wStepVar0-A5_BASE,a5),d0	| 011F1E
 	lsl.w	#0x3,d0	| 011F22
 	adda.w	d0,a3	| 011F24
 	move.w	(a3)+,d0	| 011F26
@@ -3333,35 +3333,35 @@ loc_011F38:
 loc_011F48:
 	move.w	(a3)+,d0	| 011F48
 	bpl.w	loc_011F54	| 011F4A
-	move.w	#0xFFFF,(ram_101020-A5_BASE,a5)	| 011F4E
+	move.w	#0xFFFF,(lStepVar3-A5_BASE,a5)	| 011F4E
 loc_011F54:
 	andi.w	#0x7FFF,d0	| 011F54
 	move.w	d0,(wStepTimer-A5_BASE,a5)	| 011F58
-	move.l	(a3)+,(ram_10101C-A5_BASE,a5)	| 011F5C
-	addq.w	#0x1,(ram_101018-A5_BASE,a5)	| 011F60
+	move.l	(a3)+,(wStepVar1-A5_BASE,a5)	| 011F5C
+	addq.w	#0x1,(wStepVar0-A5_BASE,a5)	| 011F60
 loc_011F64:
 	move.w	(wStepTimer-A5_BASE,a5),d0	| 011F64
 	bne.w	loc_011F98	| 011F68
 	tst.b	(objPlayer1-A5_BASE,a5)	| 011F6C
 	beq.w	loc_011F80	| 011F70
-	tst.b	(ram_101431-A5_BASE,a5)	| 011F74
+	tst.b	(bBlinkP1-A5_BASE,a5)	| 011F74
 	bne.w	loc_011F80	| 011F78
-	clr.b	(ram_101419-A5_BASE,a5)	| 011F7C
+	clr.b	(bInvincibleP1-A5_BASE,a5)	| 011F7C
 loc_011F80:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 011F80
 	beq.w	loc_011FD4	| 011F84
-	tst.b	(ram_101531-A5_BASE,a5)	| 011F88
+	tst.b	(bBlinkP2-A5_BASE,a5)	| 011F88
 	bne.w	loc_011FD4	| 011F8C
-	clr.b	(ram_101519-A5_BASE,a5)	| 011F90
+	clr.b	(bInvincibleP2-A5_BASE,a5)	| 011F90
 	bra.w	loc_011FD4	| 011F94
 loc_011F98:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 011F98
 	beq.w	loc_011FA6	| 011F9C
-	move.b	#0xFF,(ram_101419-A5_BASE,a5)	| 011FA0
+	move.b	#0xFF,(bInvincibleP1-A5_BASE,a5)	| 011FA0
 loc_011FA6:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 011FA6
 	beq.w	loc_011FB4	| 011FAA
-	move.b	#0xFF,(ram_101519-A5_BASE,a5)	| 011FAE
+	move.b	#0xFF,(bInvincibleP2-A5_BASE,a5)	| 011FAE
 loc_011FB4:
 	add.w	d0,d0	| 011FB4
 	add.w	d0,d0	| 011FB6
@@ -3370,7 +3370,7 @@ loc_011FB4:
 	jsr	(a3)	| 011FC2
 	tst.w	(wStepTimer-A5_BASE,a5)	| 011FC4
 	bne.w	loc_011FD4	| 011FC8
-	clr.w	(ram_101020-A5_BASE,a5)	| 011FCC
+	clr.w	(lStepVar3-A5_BASE,a5)	| 011FCC
 	bra.w	loc_011F0C	| 011FD0
 loc_011FD4:
 	movem.l	(a7)+,d0-d3/a3	| 011FD4
@@ -3378,8 +3378,8 @@ loc_011FD4:
 loc_011FDA:
 	rts	| 011FDA
 loc_011FDC:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 011FDC
-	move.w	(ram_10101E-A5_BASE,a5),d1	| 011FE0
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 011FDC
+	move.w	(wStepVar2-A5_BASE,a5),d1	| 011FE0
 	andi.w	#0xFFFE,d0	| 011FE4
 	andi.w	#0xFFFE,d1	| 011FE8
 	moveq	#0xF,d2	| 011FEC
@@ -3400,7 +3400,7 @@ loc_012024:
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 012024
 	clr.w	(wPadP1-A5_BASE,a5)	| 012028
 	clr.w	(wPadChangeP1-A5_BASE,a5)	| 01202C
-	move.b	#0x20,(ram_1013FF-A5_BASE,a5)	| 012030
+	move.b	#0x20,(bSpeedP1-A5_BASE,a5)	| 012030
 	move.w	(wActionP1-A5_BASE,a5),d3	| 012036
 	beq.w	loc_01207C	| 01203A
 	cmpi.w	#0x1,d3	| 01203E
@@ -3418,7 +3418,7 @@ loc_012024:
 	bra.w	loc_01207C	| 01206E
 loc_012072:
 	clr.w	(wActionP1-A5_BASE,a5)	| 012072
-	move.b	#0xFF,(ram_101400-A5_BASE,a5)	| 012076
+	move.b	#0xFF,(bActionStartP1-A5_BASE,a5)	| 012076
 loc_01207C:
 	move.w	(lPlayer1X-A5_BASE,a5),d3	| 01207C
 	andi.w	#0xFFFE,d3	| 012080
@@ -3428,13 +3428,13 @@ loc_01207C:
 	bra.w	loc_0120B6	| 01208E
 loc_012092:
 	bge.w	loc_0120A6	| 012092
-	bset.b	#0x2,(ram_1013BD-A5_BASE,a5)	| 012096
-	bset.b	#0x2,(ram_1013BF-A5_BASE,a5)	| 01209C
+	bset.b	#0x2,(bPadP1-A5_BASE,a5)	| 012096
+	bset.b	#0x2,(bPadChangeP1-A5_BASE,a5)	| 01209C
 	bra.w	loc_0120B6	| 0120A2
 loc_0120A6:
 	ble.w	loc_0120B6	| 0120A6
-	bset.b	#0x3,(ram_1013BD-A5_BASE,a5)	| 0120AA
-	bset.b	#0x3,(ram_1013BF-A5_BASE,a5)	| 0120B0
+	bset.b	#0x3,(bPadP1-A5_BASE,a5)	| 0120AA
+	bset.b	#0x3,(bPadChangeP1-A5_BASE,a5)	| 0120B0
 loc_0120B6:
 	move.w	(lPlayer1Y-A5_BASE,a5),d3	| 0120B6
 	andi.w	#0xFFFE,d3	| 0120BA
@@ -3444,13 +3444,13 @@ loc_0120B6:
 	bra.w	loc_0120F0	| 0120C8
 loc_0120CC:
 	bge.w	loc_0120E0	| 0120CC
-	bset.b	#0x1,(ram_1013BD-A5_BASE,a5)	| 0120D0
-	bset.b	#0x1,(ram_1013BF-A5_BASE,a5)	| 0120D6
+	bset.b	#0x1,(bPadP1-A5_BASE,a5)	| 0120D0
+	bset.b	#0x1,(bPadChangeP1-A5_BASE,a5)	| 0120D6
 	bra.w	loc_0120F0	| 0120DC
 loc_0120E0:
 	ble.w	loc_0120F0	| 0120E0
-	bset.b	#0x0,(ram_1013BD-A5_BASE,a5)	| 0120E4
-	bset.b	#0x0,(ram_1013BF-A5_BASE,a5)	| 0120EA
+	bset.b	#0x0,(bPadP1-A5_BASE,a5)	| 0120E4
+	bset.b	#0x0,(bPadChangeP1-A5_BASE,a5)	| 0120EA
 loc_0120F0:
 	addi.w	#0xFFE0,d0	| 0120F0
 	addi.w	#0x20,d1	| 0120F4
@@ -3469,7 +3469,7 @@ loc_012126:
 	clr.w	(wPadPrevP2-A5_BASE,a5)	| 012126
 	clr.w	(wPadP2-A5_BASE,a5)	| 01212A
 	clr.w	(wPadChangeP2-A5_BASE,a5)	| 01212E
-	move.b	#0x20,(ram_1014FF-A5_BASE,a5)	| 012132
+	move.b	#0x20,(bSpeedP2-A5_BASE,a5)	| 012132
 	move.w	(wActionP2-A5_BASE,a5),d3	| 012138
 	beq.w	loc_01217E	| 01213C
 	cmpi.w	#0x1,d3	| 012140
@@ -3487,7 +3487,7 @@ loc_012126:
 	bra.w	loc_01217E	| 012170
 loc_012174:
 	clr.w	(wActionP2-A5_BASE,a5)	| 012174
-	move.b	#0xFF,(ram_101500-A5_BASE,a5)	| 012178
+	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 012178
 loc_01217E:
 	move.w	(lPlayer2X-A5_BASE,a5),d3	| 01217E
 	andi.w	#0xFFFE,d3	| 012182
@@ -3497,13 +3497,13 @@ loc_01217E:
 	bra.w	loc_0121B8	| 012190
 loc_012194:
 	bge.w	loc_0121A8	| 012194
-	bset.b	#0x2,(ram_1013C5-A5_BASE,a5)	| 012198
-	bset.b	#0x2,(ram_1013C7-A5_BASE,a5)	| 01219E
+	bset.b	#0x2,(bPadP2-A5_BASE,a5)	| 012198
+	bset.b	#0x2,(bPadChangeP2-A5_BASE,a5)	| 01219E
 	bra.w	loc_0121B8	| 0121A4
 loc_0121A8:
 	ble.w	loc_0121B8	| 0121A8
-	bset.b	#0x3,(ram_1013C5-A5_BASE,a5)	| 0121AC
-	bset.b	#0x3,(ram_1013C7-A5_BASE,a5)	| 0121B2
+	bset.b	#0x3,(bPadP2-A5_BASE,a5)	| 0121AC
+	bset.b	#0x3,(bPadChangeP2-A5_BASE,a5)	| 0121B2
 loc_0121B8:
 	move.w	(lPlayer2Y-A5_BASE,a5),d3	| 0121B8
 	andi.w	#0xFFFE,d3	| 0121BC
@@ -3513,13 +3513,13 @@ loc_0121B8:
 	bra.w	loc_0121F2	| 0121CA
 loc_0121CE:
 	bge.w	loc_0121E2	| 0121CE
-	bset.b	#0x1,(ram_1013C5-A5_BASE,a5)	| 0121D2
-	bset.b	#0x1,(ram_1013C7-A5_BASE,a5)	| 0121D8
+	bset.b	#0x1,(bPadP2-A5_BASE,a5)	| 0121D2
+	bset.b	#0x1,(bPadChangeP2-A5_BASE,a5)	| 0121D8
 	bra.w	loc_0121F2	| 0121DE
 loc_0121E2:
 	ble.w	loc_0121F2	| 0121E2
-	bset.b	#0x0,(ram_1013C5-A5_BASE,a5)	| 0121E6
-	bset.b	#0x0,(ram_1013C7-A5_BASE,a5)	| 0121EC
+	bset.b	#0x0,(bPadP2-A5_BASE,a5)	| 0121E6
+	bset.b	#0x0,(bPadChangeP2-A5_BASE,a5)	| 0121EC
 loc_0121F2:
 	tst.w	d2	| 0121F2
 	beq.w	loc_012290	| 0121F4
@@ -3536,13 +3536,13 @@ loc_0121F2:
 	cmpi.w	#0x10,d0	| 01221C
 	bne.w	loc_012242	| 012220
 loc_012224:
-	cmpi.b	#0x2,(ram_101401-A5_BASE,a5)	| 012224
+	cmpi.b	#0x2,(bActionStepP1-A5_BASE,a5)	| 012224
 	bne.w	loc_012242	| 01222A
 loc_01222E:
-	tst.b	(ram_101439-A5_BASE,a5)	| 01222E
+	tst.b	(bBlockedP1-A5_BASE,a5)	| 01222E
 	beq.w	loc_012242	| 012232
 	move.w	#0x2,(wActionP1-A5_BASE,a5)	| 012236
-	move.b	#0xFF,(ram_101400-A5_BASE,a5)	| 01223C
+	move.b	#0xFF,(bActionStartP1-A5_BASE,a5)	| 01223C
 loc_012242:
 	andi.w	#0xC,d2	| 012242
 	beq.w	loc_0122EC	| 012246
@@ -3556,13 +3556,13 @@ loc_012242:
 	cmpi.w	#0x10,d0	| 012266
 	bne.w	loc_0122EC	| 01226A
 loc_01226E:
-	cmpi.b	#0x2,(ram_101501-A5_BASE,a5)	| 01226E
+	cmpi.b	#0x2,(bActionStepP2-A5_BASE,a5)	| 01226E
 	bne.w	loc_0122EC	| 012274
 loc_012278:
-	tst.b	(ram_101539-A5_BASE,a5)	| 012278
+	tst.b	(bBlockedP2-A5_BASE,a5)	| 012278
 	beq.w	loc_0122EC	| 01227C
 	move.w	#0x2,(wActionP2-A5_BASE,a5)	| 012280
-	move.b	#0xFF,(ram_101500-A5_BASE,a5)	| 012286
+	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 012286
 	bra.w	loc_0122EC	| 01228C
 loc_012290:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 012290
@@ -3574,9 +3574,9 @@ loc_012290:
 	add.w	d0,d0	| 0122A6
 	adda.w	d0,a3	| 0122A8
 	moveq	#0x3,d0	| 0122AA
-	and.w	(ram_1013E2-A5_BASE,a5),d0	| 0122AC
-	move.b	(a3,d0.w),(ram_1013FF-A5_BASE,a5)	| 0122B0
-	move.b	#0xFF,(ram_1013FD-A5_BASE,a5)	| 0122B6
+	and.w	(wPowerP1-A5_BASE,a5),d0	| 0122AC
+	move.b	(a3,d0.w),(bSpeedP1-A5_BASE,a5)	| 0122B0
+	move.b	#0xFF,(bFaceRightP1-A5_BASE,a5)	| 0122B6
 loc_0122BC:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 0122BC
 	beq.w	loc_0122E8	| 0122C0
@@ -3587,9 +3587,9 @@ loc_0122BC:
 	add.w	d0,d0	| 0122D2
 	adda.w	d0,a3	| 0122D4
 	moveq	#0x3,d0	| 0122D6
-	and.w	(ram_1014E2-A5_BASE,a5),d0	| 0122D8
-	move.b	(a3,d0.w),(ram_1014FF-A5_BASE,a5)	| 0122DC
-	move.b	#0xFF,(ram_1014FD-A5_BASE,a5)	| 0122E2
+	and.w	(wPowerP2-A5_BASE,a5),d0	| 0122D8
+	move.b	(a3,d0.w),(bSpeedP2-A5_BASE,a5)	| 0122DC
+	move.b	#0xFF,(bFaceRightP2-A5_BASE,a5)	| 0122E2
 loc_0122E8:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0122E8
 loc_0122EC:
@@ -3598,14 +3598,14 @@ loc_0122EE:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 0122EE
 	beq.w	loc_012306	| 0122F2
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 0122F6
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 0122FA
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 0122FA
 	move.w	d0,(wPadP1-A5_BASE,a5)	| 0122FE
 	move.w	d0,(wPadChangeP1-A5_BASE,a5)	| 012302
 loc_012306:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 012306
 	beq.w	loc_01231E	| 01230A
 	clr.w	(wPadPrevP2-A5_BASE,a5)	| 01230E
-	move.w	(ram_10101E-A5_BASE,a5),d0	| 012312
+	move.w	(wStepVar2-A5_BASE,a5),d0	| 012312
 	move.w	d0,(wPadP2-A5_BASE,a5)	| 012316
 	move.w	d0,(wPadChangeP2-A5_BASE,a5)	| 01231A
 loc_01231E:
@@ -3622,7 +3622,7 @@ loc_012338:
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012338
 	ori.b	#0xF0,(bScrollLock-A5_BASE,a5)	| 01233E
 	moveq	#0x3,d2	| 012344
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 012346
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 012346
 	bmi.w	loc_012360	| 01234A
 	andi.w	#0xFFFE,d0	| 01234E
 	move.w	(lCameraX-A5_BASE,a5),d3	| 012352
@@ -3646,7 +3646,7 @@ loc_012382:
 	ori.w	#0x8,(wScroll-A5_BASE,a5)	| 01238E
 	ori.w	#0x8,(wScroll2-A5_BASE,a5)	| 012394
 loc_01239A:
-	move.w	(ram_10101E-A5_BASE,a5),d1	| 01239A
+	move.w	(wStepVar2-A5_BASE,a5),d1	| 01239A
 	bmi.w	loc_0123C2	| 01239E
 	andi.w	#0xFF90,d1	| 0123A2
 	move.w	(lCameraY-A5_BASE,a5),d3	| 0123A6
@@ -3719,25 +3719,25 @@ loc_012480:
 loc_012496:
 	jmp	(loc_011FDC,pc)	| 012496
 loc_01249A:
-	tst.b	(ram_10101E-A5_BASE,a5)	| 01249A
+	tst.b	(wStepVar2-A5_BASE,a5)	| 01249A
 	bne.w	loc_0124A8	| 01249E
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0124A2
 loc_0124A8:
-	tst.b	(ram_10101F-A5_BASE,a5)	| 0124A8
+	tst.b	(bStepVar2-A5_BASE,a5)	| 0124A8
 	beq.w	loc_0124D8	| 0124AC
 	tst.b	(objPlayer1-A5_BASE,a5)	| 0124B0
 	beq.w	loc_0124C4	| 0124B4
-	tst.b	(ram_101431-A5_BASE,a5)	| 0124B8
+	tst.b	(bBlinkP1-A5_BASE,a5)	| 0124B8
 	bne.w	loc_0124C4	| 0124BC
-	clr.b	(ram_101419-A5_BASE,a5)	| 0124C0
+	clr.b	(bInvincibleP1-A5_BASE,a5)	| 0124C0
 loc_0124C4:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 0124C4
 	beq.w	loc_0124D8	| 0124C8
-	tst.b	(ram_101531-A5_BASE,a5)	| 0124CC
+	tst.b	(bBlinkP2-A5_BASE,a5)	| 0124CC
 	bne.w	loc_0124D8	| 0124D0
-	clr.b	(ram_101519-A5_BASE,a5)	| 0124D4
+	clr.b	(bInvincibleP2-A5_BASE,a5)	| 0124D4
 loc_0124D8:
-	subq.w	#0x1,(ram_10101C-A5_BASE,a5)	| 0124D8
+	subq.w	#0x1,(wStepVar1-A5_BASE,a5)	| 0124D8
 	bge.w	loc_0124EA	| 0124DC
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 0124E0
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0124E6
@@ -3764,20 +3764,20 @@ loc_012524:
 loc_01252A:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01252A
 	beq.w	loc_01253E	| 01252E
-	tst.b	(ram_101431-A5_BASE,a5)	| 012532
+	tst.b	(bBlinkP1-A5_BASE,a5)	| 012532
 	bne.w	loc_01253E	| 012536
-	clr.b	(ram_101419-A5_BASE,a5)	| 01253A
+	clr.b	(bInvincibleP1-A5_BASE,a5)	| 01253A
 loc_01253E:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 01253E
 	beq.w	loc_012552	| 012542
-	tst.b	(ram_101531-A5_BASE,a5)	| 012546
+	tst.b	(bBlinkP2-A5_BASE,a5)	| 012546
 	bne.w	loc_012552	| 01254A
-	clr.b	(ram_101519-A5_BASE,a5)	| 01254E
+	clr.b	(bInvincibleP2-A5_BASE,a5)	| 01254E
 loc_012552:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 012552
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 012552
 	cmp.w	(lCameraX-A5_BASE,a5),d0	| 012556
 	bne.w	loc_01258C	| 01255A
-	move.w	(ram_10101E-A5_BASE,a5),d0	| 01255E
+	move.w	(wStepVar2-A5_BASE,a5),d0	| 01255E
 	cmp.w	(lCameraY-A5_BASE,a5),d0	| 012562
 	bne.w	loc_01258C	| 012566
 	jsr	(sub_01ED0E).l	| 01256A
@@ -3803,14 +3803,14 @@ loc_01258E:
 	cmpi.w	#0x10,d0	| 0125B6
 	bne.w	loc_012616	| 0125BA
 loc_0125BE:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 0125BE
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 0125BE
 	bmi.w	loc_012616	| 0125C2
 	move.w	d0,(wActionP1-A5_BASE,a5)	| 0125C6
-	move.b	#0xFF,(ram_101400-A5_BASE,a5)	| 0125CA
+	move.b	#0xFF,(bActionStartP1-A5_BASE,a5)	| 0125CA
 	cmpi.w	#0x2,d0	| 0125D0
 	bne.w	loc_012604	| 0125D4
 	moveq	#0x0,d1	| 0125D8
-	move.b	(ram_1013FE-A5_BASE,a5),d1	| 0125DA
+	move.b	(bAngleP1-A5_BASE,a5),d1	| 0125DA
 	addi.b	#0x10,d1	| 0125DE
 	lsr.b	#0x5,d1	| 0125E2
 	lea.l	(dat_041F24).l,a3	| 0125E4
@@ -3818,14 +3818,14 @@ loc_0125BE:
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 0125EE
 	move.w	d1,(wPadP1-A5_BASE,a5)	| 0125F2
 	move.w	d1,(wPadChangeP1-A5_BASE,a5)	| 0125F6
-	move.b	#0x20,(ram_1013FF-A5_BASE,a5)	| 0125FA
+	move.b	#0x20,(bSpeedP1-A5_BASE,a5)	| 0125FA
 	bra.w	loc_012610	| 012600
 loc_012604:
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 012604
 	clr.w	(wPadP1-A5_BASE,a5)	| 012608
 	clr.w	(wPadChangeP1-A5_BASE,a5)	| 01260C
 loc_012610:
-	move.w	#0xFFFF,(ram_10101C-A5_BASE,a5)	| 012610
+	move.w	#0xFFFF,(wStepVar1-A5_BASE,a5)	| 012610
 loc_012616:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 012616
 	beq.w	loc_012698	| 01261A
@@ -3840,14 +3840,14 @@ loc_012616:
 	cmpi.w	#0x10,d0	| 01263E
 	bne.w	loc_01269E	| 012642
 loc_012646:
-	move.w	(ram_10101E-A5_BASE,a5),d0	| 012646
+	move.w	(wStepVar2-A5_BASE,a5),d0	| 012646
 	bmi.w	loc_01269E	| 01264A
 	move.w	d0,(wActionP2-A5_BASE,a5)	| 01264E
-	move.b	#0xFF,(ram_101500-A5_BASE,a5)	| 012652
+	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 012652
 	cmpi.w	#0x2,d0	| 012658
 	bne.w	loc_01268C	| 01265C
 	moveq	#0x0,d1	| 012660
-	move.b	(ram_1014FE-A5_BASE,a5),d1	| 012662
+	move.b	(bAngleP2-A5_BASE,a5),d1	| 012662
 	addi.b	#0x10,d1	| 012666
 	lsr.b	#0x5,d1	| 01266A
 	lea.l	(dat_041F24).l,a3	| 01266C
@@ -3855,64 +3855,64 @@ loc_012646:
 	clr.w	(wPadPrevP2-A5_BASE,a5)	| 012676
 	move.w	d1,(wPadP2-A5_BASE,a5)	| 01267A
 	move.w	d1,(wPadChangeP2-A5_BASE,a5)	| 01267E
-	move.b	#0x20,(ram_1014FF-A5_BASE,a5)	| 012682
+	move.b	#0x20,(bSpeedP2-A5_BASE,a5)	| 012682
 	bra.w	loc_012698	| 012688
 loc_01268C:
 	clr.w	(wPadPrevP2-A5_BASE,a5)	| 01268C
 	clr.w	(wPadP2-A5_BASE,a5)	| 012690
 	clr.w	(wPadChangeP2-A5_BASE,a5)	| 012694
 loc_012698:
-	move.w	#0xFFFF,(ram_10101E-A5_BASE,a5)	| 012698
+	move.w	#0xFFFF,(wStepVar2-A5_BASE,a5)	| 012698
 loc_01269E:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 01269E
-	and.w	(ram_10101E-A5_BASE,a5),d0	| 0126A2
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 01269E
+	and.w	(wStepVar2-A5_BASE,a5),d0	| 0126A2
 	bpl.w	loc_0126AE	| 0126A6
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0126AA
 loc_0126AE:
 	rts	| 0126AE
 loc_0126B0:
-	move.w	(ram_10101C-A5_BASE,a5),(wPalFxType-A5_BASE,a5)	| 0126B0
-	move.w	(ram_10101E-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 0126B6
+	move.w	(wStepVar1-A5_BASE,a5),(wPalFxType-A5_BASE,a5)	| 0126B0
+	move.w	(wStepVar2-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 0126B6
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 0126BC
 	jsr	(PalFx_Start).l	| 0126C2
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0126C8
 	rts	| 0126CC
 loc_0126CE:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 0126CE
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 0126CE
 	add.w	d0,d0	| 0126D2
 	add.w	d0,d0	| 0126D4
 	lea.l	(dat_041F2C).l,a3	| 0126D6
 	adda.w	d0,a3	| 0126DC
 	move.w	#0x8,(wPalFxType-A5_BASE,a5)	| 0126DE
-	move.w	(ram_10101E-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 0126E4
+	move.w	(wStepVar2-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 0126E4
 	moveq	#0x0,d0	| 0126EA
 	move.b	(a3)+,d0	| 0126EC
-	move.w	d0,(ram_106F14-A5_BASE,a5)	| 0126EE
+	move.w	d0,(wPalFxTarget-A5_BASE,a5)	| 0126EE
 	move.b	(a3)+,d0	| 0126F2
 	move.w	d0,(wPalFxSpeed-A5_BASE,a5)	| 0126F4
-	move.w	(a3)+,(ram_106F16-A5_BASE,a5)	| 0126F8
+	move.w	(a3)+,(bPalFxArg7-A5_BASE,a5)	| 0126F8
 	jsr	(PalFx_Start).l	| 0126FC
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012702
 	rts	| 012706
 loc_012708:
-	move.w	(ram_10101C-A5_BASE,a5),(wPalFxType-A5_BASE,a5)	| 012708
-	move.w	(ram_10101E-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 01270E
+	move.w	(wStepVar1-A5_BASE,a5),(wPalFxType-A5_BASE,a5)	| 012708
+	move.w	(wStepVar2-A5_BASE,a5),(wPalFxPalette-A5_BASE,a5)	| 01270E
 	jsr	(PalFx_Stop).l	| 012714
 	clr.w	(wStepTimer-A5_BASE,a5)	| 01271A
 	rts	| 01271E
 loc_012720:
 	move.w	(wBackground-A5_BASE,a5),d0	| 012720
-	move.w	(ram_10101C-A5_BASE,a5),d1	| 012724
-	move.w	(ram_10101E-A5_BASE,a5),d2	| 012728
+	move.w	(wStepVar1-A5_BASE,a5),d1	| 012724
+	move.w	(wStepVar2-A5_BASE,a5),d2	| 012728
 	jsr	(sub_00583E).l	| 01272C
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012732
 	rts	| 012736
 loc_012738:
-	tst.w	(ram_10101E-A5_BASE,a5)	| 012738
+	tst.w	(wStepVar2-A5_BASE,a5)	| 012738
 	bne.w	loc_012746	| 01273C
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012740
 loc_012746:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 012746
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 012746
 	cmp.b	(bBossCount-A5_BASE,a5),d0	| 01274A
 	bne.w	loc_01275C	| 01274E
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 012752
@@ -3922,11 +3922,11 @@ loc_01275C:
 loc_01275E:
 	tst.b	(objPlayer1-A5_BASE,a5)	| 01275E
 	beq.w	loc_01278A	| 012762
-	tst.w	(ram_10101E-A5_BASE,a5)	| 012766
+	tst.w	(wStepVar2-A5_BASE,a5)	| 012766
 	beq.w	loc_01277E	| 01276A
-	tst.b	(ram_101431-A5_BASE,a5)	| 01276E
+	tst.b	(bBlinkP1-A5_BASE,a5)	| 01276E
 	bne.w	loc_01278A	| 012772
-	clr.b	(ram_101419-A5_BASE,a5)	| 012776
+	clr.b	(bInvincibleP1-A5_BASE,a5)	| 012776
 	bra.w	loc_01278A	| 01277A
 loc_01277E:
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 01277E
@@ -3935,11 +3935,11 @@ loc_01277E:
 loc_01278A:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 01278A
 	beq.w	loc_0127B6	| 01278E
-	tst.w	(ram_10101E-A5_BASE,a5)	| 012792
+	tst.w	(wStepVar2-A5_BASE,a5)	| 012792
 	beq.w	loc_0127AA	| 012796
-	tst.b	(ram_101531-A5_BASE,a5)	| 01279A
+	tst.b	(bBlinkP2-A5_BASE,a5)	| 01279A
 	bne.w	loc_0127B6	| 01279E
-	clr.b	(ram_101519-A5_BASE,a5)	| 0127A2
+	clr.b	(bInvincibleP2-A5_BASE,a5)	| 0127A2
 	bra.w	loc_0127B6	| 0127A6
 loc_0127AA:
 	clr.w	(wPadPrevP2-A5_BASE,a5)	| 0127AA
@@ -3948,7 +3948,7 @@ loc_0127AA:
 loc_0127B6:
 	tst.b	(bBossCount-A5_BASE,a5)	| 0127B6
 	beq.w	loc_01280A	| 0127BA
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 0127BE
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 0127BE
 	tst.w	(lBossObjects-A5_BASE,a5)	| 0127C2
 	bmi.w	loc_0127D6	| 0127C6
 	movea.l	(lBossObjects-A5_BASE,a5),a3	| 0127CA
@@ -3963,7 +3963,7 @@ loc_0127D6:
 loc_0127EA:
 	cmpi.w	#0xFC,d0	| 0127EA
 	bne.w	loc_012806	| 0127EE
-	clr.w	(ram_10101E-A5_BASE,a5)	| 0127F2
+	clr.w	(wStepVar2-A5_BASE,a5)	| 0127F2
 	move.w	0xA(a3),d0	| 0127F6
 	sub.w	(lCameraX-A5_BASE,a5),d0	| 0127FA
 	cmpi.w	#0xC0,d0	| 0127FE
@@ -3973,12 +3973,12 @@ loc_012806:
 loc_01280A:
 	rts	| 01280A
 loc_01280C:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 01280C
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 01280C
 	bmi.w	loc_01281E	| 012810
 	move.w	d0,(wTextTask-A5_BASE,a5)	| 012814
 	jsr	(TextTask_Start).l	| 012818
 loc_01281E:
-	move.w	(ram_10101E-A5_BASE,a5),d0	| 01281E
+	move.w	(wStepVar2-A5_BASE,a5),d0	| 01281E
 	bmi.w	loc_012830	| 012822
 	move.w	d0,(wTextTask-A5_BASE,a5)	| 012826
 	jsr	(TextTask_Stop).l	| 01282A
@@ -3986,9 +3986,9 @@ loc_012830:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 012830
 	rts	| 012834
 loc_012836:
-	move.w	(ram_10101C-A5_BASE,a5),(wSoundCode-A5_BASE,a5)	| 012836
+	move.w	(wStepVar1-A5_BASE,a5),(wSoundCode-A5_BASE,a5)	| 012836
 	jsr	(Sound_Request).l	| 01283C
-	move.w	(ram_10101E-A5_BASE,a5),d0	| 012842
+	move.w	(wStepVar2-A5_BASE,a5),d0	| 012842
 	beq.w	loc_01286C	| 012846
 	move.w	#0x0,(wSoundCode-A5_BASE,a5)	| 01284A
 	jsr	(Sound_Request).l	| 012850
@@ -4001,22 +4001,22 @@ loc_01286C:
 	rts	| 012870
 loc_012872:
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 012872
-	tst.w	(ram_10101C-A5_BASE,a5)	| 012878
+	tst.w	(wStepVar1-A5_BASE,a5)	| 012878
 	beq.w	loc_01288C	| 01287C
-	subq.w	#0x1,(ram_10101C-A5_BASE,a5)	| 012880
+	subq.w	#0x1,(wStepVar1-A5_BASE,a5)	| 012880
 	bgt.w	loc_0124EA	| 012884
-	clr.w	(ram_10101C-A5_BASE,a5)	| 012888
+	clr.w	(wStepVar1-A5_BASE,a5)	| 012888
 loc_01288C:
 	tst.b	(bTextDone-A5_BASE,a5)	| 01288C
 	beq.w	loc_0128A6	| 012890
-	subq.w	#0x1,(ram_10101E-A5_BASE,a5)	| 012894
+	subq.w	#0x1,(wStepVar2-A5_BASE,a5)	| 012894
 	bgt.w	loc_0124EA	| 012898
 	move.b	#0xFF,(bFreeze-A5_BASE,a5)	| 01289C
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128A2
 loc_0128A6:
 	rts	| 0128A6
 loc_0128A8:
-	move.w	(ram_10101C-A5_BASE,a5),d0	| 0128A8
+	move.w	(wStepVar1-A5_BASE,a5),d0	| 0128A8
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 0128AC
 	jsr	(sub_012CF2).l	| 0128B2
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128B8
@@ -4025,13 +4025,13 @@ loc_0128BE:
 	jsr	(sub_01ED0E).l	| 0128BE
 	tst.w	d0	| 0128C4
 	bmi.w	loc_0128D6	| 0128C6
-	move.w	(ram_10101C-A5_BASE,a5),0x4(a1)	| 0128CA
-	move.w	(ram_10101E-A5_BASE,a5),0x6A(a1)	| 0128D0
+	move.w	(wStepVar1-A5_BASE,a5),0x4(a1)	| 0128CA
+	move.w	(wStepVar2-A5_BASE,a5),0x6A(a1)	| 0128D0
 loc_0128D6:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 0128D6
 	rts	| 0128DA
 loc_0128DC:
-	tst.w	(ram_10101E-A5_BASE,a5)	| 0128DC
+	tst.w	(wStepVar2-A5_BASE,a5)	| 0128DC
 	bne.w	loc_0128EA	| 0128E0
 	move.b	#0xF,(bFreeze-A5_BASE,a5)	| 0128E4
 loc_0128EA:
@@ -4057,19 +4057,19 @@ loc_01291E:
 	clr.w	(wStepTimer-A5_BASE,a5)	| 01292A
 	rts	| 01292E
 loc_012930:
-	tst.b	(ram_10101E-A5_BASE,a5)	| 012930
+	tst.b	(wStepVar2-A5_BASE,a5)	| 012930
 	beq.w	loc_012960	| 012934
 	tst.b	(objPlayer1-A5_BASE,a5)	| 012938
 	beq.w	loc_01294C	| 01293C
-	tst.b	(ram_101431-A5_BASE,a5)	| 012940
+	tst.b	(bBlinkP1-A5_BASE,a5)	| 012940
 	bne.w	loc_01294C	| 012944
-	clr.b	(ram_101419-A5_BASE,a5)	| 012948
+	clr.b	(bInvincibleP1-A5_BASE,a5)	| 012948
 loc_01294C:
 	tst.b	(objPlayer2-A5_BASE,a5)	| 01294C
 	beq.w	loc_012960	| 012950
-	tst.b	(ram_101531-A5_BASE,a5)	| 012954
+	tst.b	(bBlinkP2-A5_BASE,a5)	| 012954
 	bne.w	loc_012960	| 012958
-	clr.b	(ram_101519-A5_BASE,a5)	| 01295C
+	clr.b	(bInvincibleP2-A5_BASE,a5)	| 01295C
 loc_012960:
 	tst.b	(bBattleTimer-A5_BASE,a5)	| 012960
 	beq.w	loc_01296C	| 012964
@@ -4355,7 +4355,7 @@ sub_012CF2:
 	moveq	#0x3,d1	| 012D08
 	and.b	(bMonsterP1-A5_BASE,a5),d1	| 012D0A
 	move.b	(a4,d1.w),d1	| 012D0E
-	add.b	(ram_1013DD-A5_BASE,a5),d1	| 012D12
+	add.b	(bPaletteP1-A5_BASE,a5),d1	| 012D12
 	move.w	d1,(wPalFxPalette-A5_BASE,a5)	| 012D16
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 012D1A
 	jsr	(PalFx_Start).l	| 012D20
@@ -4366,7 +4366,7 @@ loc_012D26:
 	moveq	#0x3,d1	| 012D32
 	and.b	(bMonsterP2-A5_BASE,a5),d1	| 012D34
 	move.b	(a4,d1.w),d1	| 012D38
-	add.b	(ram_1014DD-A5_BASE,a5),d1	| 012D3C
+	add.b	(bPaletteP2-A5_BASE,a5),d1	| 012D3C
 	move.w	d1,(wPalFxPalette-A5_BASE,a5)	| 012D40
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 012D44
 	jsr	(PalFx_Start).l	| 012D4A
@@ -5564,7 +5564,7 @@ loc_013EB6:
 	beq.w	loc_013ED2	| 013EBA
 	cmpi.w	#0x41,(wActionP1-A5_BASE,a5)	| 013EBE
 	bne.w	loc_013ED2	| 013EC4
-	cmpi.w	#0x2,(ram_10144A-A5_BASE,a5)	| 013EC8
+	cmpi.w	#0x2,(wActionVar70P1-A5_BASE,a5)	| 013EC8
 	blt.w	loc_014052	| 013ECE
 loc_013ED2:
 	tst.w	0x72(a0)	| 013ED2
@@ -6243,7 +6243,7 @@ loc_01485C:
 	asr.l	#0x1,d0	| 01485E
 	add.l	(lCameraX-A5_BASE,a5),d0	| 014860
 	addi.l	#0xA00000,d0	| 014864
-	add.l	(ram_101020-A5_BASE,a5),d0	| 01486A
+	add.l	(lStepVar3-A5_BASE,a5),d0	| 01486A
 	move.l	d0,0xA(a0)	| 01486E
 	move.l	d0,0x1C(a1)	| 014872
 	btst.b	#0x4,0x16(a1)	| 014876
@@ -6322,7 +6322,7 @@ loc_014956:
 loc_014980:
 	swap	d0	| 014980
 	asr.l	#0x1,d0	| 014982
-	add.l	(ram_101020-A5_BASE,a5),d0	| 014984
+	add.l	(lStepVar3-A5_BASE,a5),d0	| 014984
 	move.l	d0,d1	| 014988
 	add.l	(lCameraX-A5_BASE,a5),d0	| 01498A
 	addi.l	#0xA00000,d0	| 01498E
@@ -6666,7 +6666,7 @@ loc_014E5E:
 	subq.w	#0x1,0x72(a0)	| 014E64
 	bgt.w	loc_014EA6	| 014E68
 	jsr	(sub_012C02).l	| 014E6C
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 014E72
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 014E72
 	bne.w	loc_014E8C	| 014E78
 	move.w	#0x45,0x4(a0)	| 014E7C
 	move.b	#0xFF,0x26(a0)	| 014E82
@@ -6739,7 +6739,7 @@ loc_014F4E:
 loc_014F6E:
 	jsr	(sub_012C02).l	| 014F6E
 loc_014F74:
-	cmpi.b	#0xF0,(ram_10105D-A5_BASE,a5)	| 014F74
+	cmpi.b	#0xF0,(bBonusRound-A5_BASE,a5)	| 014F74
 	bne.w	loc_014F8E	| 014F7A
 	move.w	#0x45,0x4(a0)	| 014F7E
 	move.b	#0xFF,0x26(a0)	| 014F84
@@ -7733,7 +7733,7 @@ loc_015D96:
 	clr.b	0x44(a1)	| 015DB8
 	movea.l	(a7)+,a1	| 015DBC
 	addq.w	#0x1,0x70(a0)	| 015DBE
-	tst.b	(ram_10105A-A5_BASE,a5)	| 015DC2
+	tst.b	(bHiddenItemReady-A5_BASE,a5)	| 015DC2
 	beq.w	loc_015E3C	| 015DC6
 	tst.b	(bBossFight-A5_BASE,a5)	| 015DCA
 	bpl.w	loc_015E3C	| 015DCE
@@ -7765,7 +7765,7 @@ loc_015D96:
 loc_015E2E:
 	move.w	#0x800A,d4	| 015E2E
 	jsr	(Item_Spawn).l	| 015E32
-	clr.b	(ram_10105A-A5_BASE,a5)	| 015E38
+	clr.b	(bHiddenItemReady-A5_BASE,a5)	| 015E38
 loc_015E3C:
 	movea.l	a1,a2	| 015E3C
 	moveq	#0x1,d1	| 015E3E
@@ -10763,7 +10763,7 @@ loc_018A20:
 	addi.w	#0x2C,0x24(a1)	| 018A3C
 	clr.b	0x44(a1)	| 018A42
 	move.b	(a3,d7.w),d0	| 018A46
-	add.b	(ram_101009-A5_BASE,a5),d0	| 018A4A
+	add.b	(bVBlankCount-A5_BASE,a5),d0	| 018A4A
 	move.w	#0x80,d1	| 018A4E
 	jsr	(Math_AngleToVector).l	| 018A52
 	move.l	d0,0x34(a1)	| 018A58
@@ -11971,7 +11971,7 @@ loc_019C64:
 	tst.w	d0	| 019CA2
 	bne.w	loc_019CD0	| 019CA4
 	moveq	#0xF,d0	| 019CA8
-	and.b	(ram_10105D-A5_BASE,a5),d0	| 019CAA
+	and.b	(bBonusRound-A5_BASE,a5),d0	| 019CAA
 	beq.w	loc_019CB8	| 019CAE
 	move.b	#0x3C,0x57(a0)	| 019CB2
 loc_019CB8:
@@ -13525,7 +13525,7 @@ loc_01B39C:
 Step_38_Init:
 	clr.w	0x70(a0)	| 01B39E
 	clr.w	0x7C(a0)	| 01B3A2
-	tst.b	(ram_10105D-A5_BASE,a5)	| 01B3A6
+	tst.b	(bBonusRound-A5_BASE,a5)	| 01B3A6
 	bne.w	loc_01B3B4	| 01B3AA
 	move.w	#0x1E0,0x7C(a0)	| 01B3AE
 loc_01B3B4:
