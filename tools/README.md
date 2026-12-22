@@ -15,4 +15,6 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_watchmode.lua` | fast run: logs changes of RAM words (`WORDS`, default the screen mode) with a snapshot |
 | `merge_shots.py` | merges full-size MAME frames for the docs |
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
+| `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles that no list of the program refers to, and their sheets |
+| `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

@@ -38,4 +38,5 @@ I inferred, ? doubt) are defined in that repository's
 ## Stage 4. Sound and graphics
 
 - [ ] M1 (Z80) rebuild and sound command map; CD driver `SOUND3.Z80`
-- [ ] S1 and C ROM tile sheets, V samples, unreached tiles
+- [x] Unreached sprite tiles, from the tile lists of the program ([docs/unreached](docs/unreached/README.md))
+- [ ] Picture numbers never asked for; S1 and C ROM tile sheets, V samples

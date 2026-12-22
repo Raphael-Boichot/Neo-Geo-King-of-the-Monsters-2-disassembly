@@ -40,6 +40,7 @@ addr,name,tag,note
 00347E,Tool8_SpriteViewer,C,hidden viewer: steps through the frames of a sprite block (forced in MAME)
 0037C0,Tool7_SpriteViewer,C,hidden viewer of any sprite picture number (forced in MAME)
 003A72,Fix_PrintHex,C,prints word d1 as 4 hex digits at fix address d0
+003B3E,Sprite_SetFrame,C,"tile list, size and offset of the current frame of picture +$04"
 003D14,Obj_Alloc,C,"finds a free object block in pool d0: a1 = block, d0 = index or -1"
 003D4A,Sprite_Alloc,C,"finds a free $80-byte sprite block in pool d0: a1 = block, d0 = index or -1"
 003D88,ObjPoolTable,C,address and count - 1 of each object pool
@@ -54,6 +55,8 @@ addr,name,tag,note
 004420,GrappleMasks,C,"8 masks of 32 bits, 30 to 12 bits set"
 004A48,Video_SetAutoAnim,C,writes the auto-animation speed to REG_LSPCMODE
 004A68,Score_Add,C,"adds the BCD points at $1013CE to player d0, updates the high score"
+00553E,Bg_CrushTiles,C,"VBlank: ground tile + 1 and darker palette where a monster steps"
+0055E4,Bg_DrawPatches,C,"VBlank: writes the replaced background parts"
 005640,Bg_Setup,I,"selects background d0 and sets the camera to d1, d2"
 00621A,SpriteList_Clear,I,empties the draw order list at $1065EA
 006380,SpriteList_Build,I,sorts the active sprite blocks into the draw order list
@@ -115,3 +118,13 @@ addr,name,tag,note
 052A22,SceneryTypes,C,"85 types x 4: owner, picture, setup script, behaviour script"
 052B76,ScenerySetupScripts,C,"8 bytes each; value - 3 = item dropped"
 052C66,SceneryBehaviourScripts,I,"8 bytes each; event run by the element"
+0549AC,FrameSizeIndex,C,"width and height to size number"
+054AAC,FrameSizeBytes,C,"bytes of one tile list per size number"
+054B80,FrameSizeData,C,"tile lists of each size number"
+05C912,BgPatches,C,"16 background parts replaced after an event"
+086000,PictureTable,C,"2048 picture numbers: start of the frame list (x 16 from PictureFrames)"
+087000,PictureOffsets,C,"x and y offset of each frame"
+0D6000,BgBlocks,C,"background blocks of 20 x 16 tiles"
+0F2800,BgTerrainFlags,C,"flags of each terrain number"
+0F3000,BgTerrain,C,"terrain number of each background tile"
+0F5000,PictureFrames,C,"frame lists: flags and frame number, width - 1, height - 1"
