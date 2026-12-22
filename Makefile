@@ -22,7 +22,7 @@ LD := m68k-linux-gnu-ld -Ttext=0x000000 -e 0x000122 --oformat binary
 P1_SHA1 := b70fc6f72e16a66b6e144cc01370548e3398b8b8
 P2_SHA1 := 6c85ff6ab334b1ca744f726f42dac211537e7315
 
-.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency
+.PHONY: all roms-check ngcd-files check source stats missed ram-access consistency scenery
 
 # figures in the docs, symbols, links, no SNK file tracked, src/ fresh and identical rebuild
 consistency: build/prom.mame
@@ -58,6 +58,9 @@ build/prom.mame: roms/mvs/039-p1.p1 roms/mvs/039-p2.p2
 # regenerate src/ from the dumps (OVERWRITES src/): trace, labels, assemble-compare loop
 source: build/prom.mame
 	$(PY) tools/gen_source.py $< src tools/hints.txt
+
+scenery: build/p1.bin
+	$(PY) tools/scenery.py $< docs/scenery_table.md
 
 stats: build/prom.mame
 	$(PY) tools/stats.py $< src coverage

@@ -44,11 +44,7 @@ The newest move is always on A, and the older ones shift to B and C:
 The action number of a player (word at +$04 of its object) selects a list of up to 8 steps: `PlayerActionLists` (one list per monster) points into `ActionSteps`. Each step has
 an init and a run routine (`StepInitTable`, `StepRunTable`). The special moves are actions $10, $12 and $14: level x 2 + $10 for A.
 
-## Hidden item (code read)
+## Power level
 
-`$015DC2`: one spot in some stages gives item $0A when a player with energy of 24 or less jumps straight up on it (within 8 pixels), once
-(`HiddenItemSpots`). Not reproduced in MAME yet.
-
-Published sources: the select screen of the game only says "Keep pressing A button: special attack". The
-[neo-geo.com review](https://neo-geo.com/reviews/neo-reviews/kom2/kom2.html) mentions three charging moves unlocked by two power-ups,
-which agrees with the table. No complete list for the Neo Geo version could be opened.
+Item 1 (P) raises the level and item 2 lowers it to 0: see [destructible elements and items](scenery.md). A spot in four stages also gives a
+hidden 1-up: see [undocumented contents](undocumented.md).

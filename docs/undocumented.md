@@ -30,3 +30,33 @@ The tools were opened by writing `bPauseState` directly; Select itself could not
 They draw over the paused game:
 
 ![Sound test, palette editor, sprite viewer](screens/hidden_tools.png)
+
+## Hidden portraits (C, forced)
+
+Backgrounds 0 to 6 each have one secret spot, 8 pixels wide and high (`HiddenPortraitSpots`, `$042594`). A player in the victory pose (action
+$33, taken after some attacks that hit) on that spot makes a small face appear, once per stage. The face depends on the stage and on the monster:
+item $20 + 4 x background + monster. They give 1 point or nothing, except (code read) $2C (666 points and energy), $2D (69 points) and $32
+(1 point and energy).
+
+| Background | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| Spot (x, y) | 1408, 160 | 1560, 240 | 1416, 32 | 1072, 72 | 1808, 96 | 840, 176 | 72, 168 |
+
+One row per background, one column per monster (Super Geon, Atomic Guy, Cyber Woo). Who is drawn is not known; caricatures of the developers
+are only a guess. Forced here: the spot was moved under the player, the pose was written in RAM and the background number changed in the ROM image
+in memory. The real spots were not reached in play.
+
+![The 21 hidden portraits](screens/hidden_portraits.png)
+
+## Hidden 1-ups (C, forced)
+
+In four backgrounds, a player who jumps straight up within 8 pixels of a spot (`HiddenItemSpots`, `$040976`) during the boss, with 24 energy
+or less, gets a 1-up, once.
+
+| Background | 0 | 2 | 4 | 5 |
+|---|---|---|---|---|
+| Spot (x, y) | 1824, 42 | 1856, 122 | 1392, 66 | 480, 32 |
+
+Forced here on background 0: spot moved under the player, energy and boss flag written.
+
+![The hidden 1-up](screens/hidden_1up.png)

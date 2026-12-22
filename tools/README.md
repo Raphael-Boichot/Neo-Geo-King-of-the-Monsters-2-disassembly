@@ -14,4 +14,5 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_bot.lua` | `BOT=1`: seeded random player, `P2=1` for two players |
 | `mame_watchmode.lua` | fast run: logs changes of RAM words (`WORDS`, default the screen mode) with a snapshot |
 | `merge_shots.py` | merges full-size MAME frames for the docs |
+| `scenery.py` | `make scenery`: lists of destructible elements and their items |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |
