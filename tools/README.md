@@ -12,4 +12,6 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `check_repo_consistency.py`, `hooks/pre-push` | checks before a push (`git config core.hooksPath tools/hooks`) |
 | `mame_coverage.sh`, `mame_trace.lua`, `mame_run.lua`, `mame_inputs.lua` | traced and fast MAME runs |
 | `mame_bot.lua` | `BOT=1`: seeded random player, `P2=1` for two players |
+| `mame_watchmode.lua` | fast run: logs changes of RAM words (`WORDS`, default the screen mode) with a snapshot |
+| `merge_shots.py` | merges full-size MAME frames for the docs |
 | `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |

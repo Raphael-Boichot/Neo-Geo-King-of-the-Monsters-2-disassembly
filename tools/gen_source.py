@@ -77,6 +77,15 @@ def code_ptr(t, v):
     return MIN_PTR <= v < LAST_USED and v in t.insn
 
 
+def routine_ptr(t, v):
+    """Same for a value found in data or in an immediate: it must also start a routine (nothing falls into it),
+    or numbers such as the speed $00020000 would be written as labels."""
+    if not code_ptr(t, v):
+        return False
+    prev = t.owner[v - BASE - 1]
+    return prev is None or t.insn[prev].mnemonic in T.STOPPERS or t.insn[prev].mnemonic.startswith('bra')
+
+
 class Gen:
     def __init__(self, rom, t):
         self.rom = rom
@@ -163,20 +172,21 @@ class Gen:
                           ('table' if '(pc, d' in ins.op_str else 'data'))
             for mm in re.finditer(r'#\$([0-9a-f]+)', ins.op_str):
                 v = int(mm.group(1), 16)
-                if mn.endswith('.l') and code_ptr(t, v):
+                if mn.endswith('.l') and routine_ptr(t, v):
                     self.want(v, 'code')
         for tbl, (_, n, _) in t.tables.items():
             self.want(tbl, 'table')
             for i in range(n):
                 self.ptr_longs.add(tbl - BASE + 4 * i)
                 self.want(struct.unpack('>I', self.rom[tbl - BASE + 4 * i:tbl - BASE + 4 * i + 4])[0], 'code')
-        # longs inside data that hold the address of a traced instruction (code pointers, I)
+        # longs inside data that hold the address of a traced routine (code pointers, I); $0000FFxx are pairs of
+        # words (0, small negative number), not the few routines of that page
         for off in range(0x200, PTR_END - 3, 2):
             if any(self.kinds[off + k] != 'D' for k in range(4)) or off in self.ptr_longs or \
                     off + BASE in t.hints.get('number', ()):
                 continue
             v = struct.unpack('>I', self.rom[off:off + 4])[0]
-            if code_ptr(t, v) and (off - 2) not in self.ptr_longs:
+            if routine_ptr(t, v) and not 0xFF00 <= v < 0x10000 and (off - 2) not in self.ptr_longs:
                 self.ptr_longs.add(off)
                 self.want(v, 'code')
         # named instructions that nothing references (dead code, entries reached only from tables) still get their label
@@ -253,7 +263,7 @@ class Gen:
 
         def imm(mm):
             neg, v = mm.group(1), int(mm.group(2), 16)
-            if not neg and mn.endswith('.l') and code_ptr(t, v):
+            if not neg and mn.endswith('.l') and routine_ptr(t, v):
                 return '#' + self.ref(v)
             if not neg and mn.endswith('.l') and v in S.BIOS_CALLS:
                 return '#' + S.BIOS_CALLS[v]

@@ -1,37 +1,37 @@
 | RAM used by the P ROM - generated; names come from symbols/ram.csv and symbols/bios/ram.csv
 
-	.equ	ram_100000,0x100000
-	.equ	ram_100001,0x100001
+	.equ	bToolSelect,0x100000
+	.equ	bDebugSwitches,0x100001
 	.equ	ram_100002,0x100002
-	.equ	ram_100004,0x100004
-	.equ	ram_100006,0x100006
-	.equ	ram_10000A,0x10000A
-	.equ	ram_10000E,0x10000E
-	.equ	ram_100012,0x100012
+	.equ	bCoinSound,0x100004
+	.equ	lHighScore,0x100006
+	.equ	lHighScoreVersus,0x10000A
+	.equ	lScoreP1,0x10000E
+	.equ	lScoreP2,0x100012
 	.equ	ram_100016,0x100016
 	.equ	ram_10001A,0x10001A
 	.equ	ram_10005E,0x10005E
 	.equ	ram_100066,0x100066
 	.equ	ram_10006A,0x10006A
-	.equ	ram_101000,0x101000
-	.equ	ram_101001,0x101001
-	.equ	ram_101002,0x101002
-	.equ	ram_101003,0x101003
-	.equ	ram_101004,0x101004
+	.equ	bVBlankFlag,0x101000
+	.equ	bLateFrame,0x101001
+	.equ	bPauseState,0x101002
+	.equ	bIs50Hz,0x101003
+	.equ	bCountry,0x101004
 	.equ	ram_101005,0x101005
-	.equ	ram_101006,0x101006
+	.equ	wScreenMode,0x101006
 	.equ	ram_101007,0x101007
-	.equ	ram_101008,0x101008
+	.equ	wVBlankCount,0x101008
 	.equ	ram_101009,0x101009
 	.equ	ram_10100A,0x10100A
 	.equ	ram_10100B,0x10100B
 	.equ	ram_10100C,0x10100C
 	.equ	ram_10100D,0x10100D
 	.equ	ram_10100E,0x10100E
-	.equ	ram_10100F,0x10100F
-	.equ	ram_101010,0x101010
-	.equ	ram_101012,0x101012
-	.equ	ram_101014,0x101014
+	.equ	bPaletteLoad,0x10100F
+	.equ	wPaletteSet,0x101010
+	.equ	bStepSetup,0x101012
+	.equ	wStep,0x101014
 	.equ	ram_101015,0x101015
 	.equ	ram_101016,0x101016
 	.equ	ram_101018,0x101018
@@ -51,11 +51,11 @@
 	.equ	ram_101040,0x101040
 	.equ	ram_101044,0x101044
 	.equ	ram_101054,0x101054
-	.equ	ram_101056,0x101056
-	.equ	ram_101058,0x101058
-	.equ	ram_101059,0x101059
+	.equ	wMinFreeTime,0x101056
+	.equ	bCheatState,0x101058
+	.equ	bCheatIndex,0x101059
 	.equ	ram_10105A,0x10105A
-	.equ	ram_10105B,0x10105B
+	.equ	bAutoAnimSpeed,0x10105B
 	.equ	ram_10105C,0x10105C
 	.equ	ram_10105D,0x10105D
 	.equ	ram_10105E,0x10105E
@@ -66,7 +66,7 @@
 	.equ	ram_101066,0x101066
 	.equ	ram_101068,0x101068
 	.equ	ram_10106A,0x10106A
-	.equ	ram_10126A,0x10126A
+	.equ	bVersusMode,0x10126A
 	.equ	ram_10126B,0x10126B
 	.equ	ram_10126C,0x10126C
 	.equ	ram_10126D,0x10126D
@@ -128,24 +128,24 @@
 	.equ	ram_1013B0,0x1013B0
 	.equ	ram_1013B2,0x1013B2
 	.equ	ram_1013B3,0x1013B3
-	.equ	ram_1013B4,0x1013B4
-	.equ	ram_1013B5,0x1013B5
-	.equ	ram_1013B6,0x1013B6
-	.equ	ram_1013B7,0x1013B7
+	.equ	bCreditsP1,0x1013B4
+	.equ	bCreditsP2,0x1013B5
+	.equ	bStateP1,0x1013B6
+	.equ	bStateP2,0x1013B7
 	.equ	ram_1013B8,0x1013B8
 	.equ	ram_1013B9,0x1013B9
-	.equ	ram_1013BA,0x1013BA
-	.equ	ram_1013BC,0x1013BC
+	.equ	wPadPrevP1,0x1013BA
+	.equ	wPadP1,0x1013BC
 	.equ	ram_1013BD,0x1013BD
-	.equ	ram_1013BE,0x1013BE
+	.equ	wPadChangeP1,0x1013BE
 	.equ	ram_1013BF,0x1013BF
-	.equ	ram_1013C0,0x1013C0
-	.equ	ram_1013C2,0x1013C2
-	.equ	ram_1013C4,0x1013C4
+	.equ	wPadRepeatP1,0x1013C0
+	.equ	wPadPrevP2,0x1013C2
+	.equ	wPadP2,0x1013C4
 	.equ	ram_1013C5,0x1013C5
-	.equ	ram_1013C6,0x1013C6
+	.equ	wPadChangeP2,0x1013C6
 	.equ	ram_1013C7,0x1013C7
-	.equ	ram_1013C8,0x1013C8
+	.equ	wPadRepeatP2,0x1013C8
 	.equ	ram_1013CA,0x1013CA
 	.equ	ram_1013CB,0x1013CB
 	.equ	ram_1013CC,0x1013CC
@@ -155,7 +155,7 @@
 	.equ	ram_1013D4,0x1013D4
 	.equ	ram_1013D6,0x1013D6
 	.equ	ram_1013D8,0x1013D8
-	.equ	ram_1013DA,0x1013DA
+	.equ	objPlayer1,0x1013DA
 	.equ	ram_1013DB,0x1013DB
 	.equ	ram_1013DC,0x1013DC
 	.equ	ram_1013DD,0x1013DD
@@ -177,7 +177,7 @@
 	.equ	ram_101439,0x101439
 	.equ	ram_10144A,0x10144A
 	.equ	ram_101458,0x101458
-	.equ	ram_1014DA,0x1014DA
+	.equ	objPlayer2,0x1014DA
 	.equ	ram_1014DB,0x1014DB
 	.equ	ram_1014DC,0x1014DC
 	.equ	ram_1014DD,0x1014DD
@@ -204,7 +204,7 @@
 	.equ	ram_102DDA,0x102DDA
 	.equ	ram_102DDE,0x102DDE
 	.equ	ram_102DE2,0x102DE2
-	.equ	ram_102DE4,0x102DE4
+	.equ	sprPool0,0x102DE4
 	.equ	ram_102E64,0x102E64
 	.equ	ram_102EE4,0x102EE4
 	.equ	ram_102F64,0x102F64
@@ -240,7 +240,7 @@
 	.equ	ram_106F09,0x106F09
 	.equ	ram_106F0A,0x106F0A
 	.equ	ram_106F0C,0x106F0C
-	.equ	ram_106F0E,0x106F0E
+	.equ	wPalFxType,0x106F0E
 	.equ	ram_106F0F,0x106F0F
 	.equ	ram_106F10,0x106F10
 	.equ	ram_106F11,0x106F11
@@ -250,30 +250,30 @@
 	.equ	ram_106F15,0x106F15
 	.equ	ram_106F16,0x106F16
 	.equ	ram_106F17,0x106F17
-	.equ	ram_106F18,0x106F18
-	.equ	ram_107018,0x107018
+	.equ	tPalFx,0x106F18
+	.equ	tPalFxBuffer,0x107018
 	.equ	ram_107618,0x107618
-	.equ	ram_107A18,0x107A18
+	.equ	wTextTask,0x107A18
 	.equ	ram_107A1A,0x107A1A
-	.equ	ram_107A1C,0x107A1C
+	.equ	tTextTasks,0x107A1C
 	.equ	ram_107B5C,0x107B5C
 	.equ	ram_107BDC,0x107BDC
-	.equ	ram_107BDD,0x107BDD
-	.equ	ram_107BDE,0x107BDE
+	.equ	bSoundOff,0x107BDD
+	.equ	wSoundCode,0x107BDE
 	.equ	ram_107BDF,0x107BDF
-	.equ	ram_107BE0,0x107BE0
-	.equ	ram_107BE1,0x107BE1
-	.equ	ram_107BE2,0x107BE2
+	.equ	bSoundWrite,0x107BE0
+	.equ	bSoundRead,0x107BE1
+	.equ	tSoundQueue,0x107BE2
 	.equ	ram_107CE2,0x107CE2
 	.equ	ram_107CE4,0x107CE4
-	.equ	ram_107CE6,0x107CE6
+	.equ	wBackground,0x107CE6
 	.equ	ram_107CE8,0x107CE8
 	.equ	ram_108000,0x108000
 	.equ	ram_1080E8,0x1080E8
 	.equ	ram_1080EA,0x1080EA
-	.equ	ram_1080EC,0x1080EC
+	.equ	lCameraX,0x1080EC
 	.equ	ram_1080EE,0x1080EE
-	.equ	ram_1080F0,0x1080F0
+	.equ	lCameraY,0x1080F0
 	.equ	ram_1080F2,0x1080F2
 	.equ	ram_1080F4,0x1080F4
 	.equ	ram_1080F8,0x1080F8

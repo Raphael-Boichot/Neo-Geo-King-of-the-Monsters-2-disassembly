@@ -1,0 +1,52 @@
+addr,name,tag,note
+100000,bToolSelect,C,debug: lowest set bit = hidden tool opened by Select; the game only clears it
+100001,bDebugSwitches,C,"debug switches, only cleared by the game (docs/debug_switches.md)"
+100004,bCoinSound,C,set by COIN_SOUND
+100006,lHighScore,C,high score of the normal game (BCD)
+10000A,lHighScoreVersus,C,high score of the versus game (BCD)
+10000E,lScoreP1,I,"score of player 1 (BCD), ends at $100012"
+100012,lScoreP2,I,"score of player 2 (BCD), ends at $100016"
+101000,bVBlankFlag,C,"set by the main loop, cleared by the VBlank handler"
+101001,bLateFrame,C,$FF when the VBlank came before the main loop had finished: palette effects are skipped
+101002,bPauseState,C,"bit 7 just opened, bit 6 open, low bits tool number"
+101003,bIs50Hz,C,$FF when bit 3 of REG_LSPCMODE is set (PAL)
+101004,bCountry,C,country code
+101006,wScreenMode,C,index in ScreenModeTable
+101008,wVBlankCount,C,counts VBlanks
+10100F,bPaletteLoad,C,"$FF starts Palette_LoadSet, 0 when done"
+101010,wPaletteSet,C,palette set of the screen
+101012,bStepSetup,C,$FF: run the setup routine of the step
+101014,wStep,C,step of the demo or of the game
+101056,wMinFreeTime,C,lowest free time counted by Main_WaitVBlank
+101058,bCheatState,C,"$FF waiting, $0F code entered, 0 on MVS"
+101059,bCheatIndex,C,buttons of the code entered so far
+10105B,bAutoAnimSpeed,C,"auto-animation speed + 1, 0 stops it"
+10126A,bVersusMode,C,set in the versus game
+1013B4,bCreditsP1,C,AES credits of player 1 (BCD)
+1013B5,bCreditsP2,C,AES credits of player 2 (BCD)
+1013B6,bStateP1,I,$FF not playing
+1013B7,bStateP2,I,$FF not playing
+1013BA,wPadPrevP1,C,BIOS previous inputs of player 1
+1013BC,wPadP1,C,BIOS current inputs of player 1
+1013BE,wPadChangeP1,C,buttons just pressed by player 1
+1013C0,wPadRepeatP1,C,buttons of player 1 with auto-repeat
+1013C2,wPadPrevP2,C,as player 1
+1013C4,wPadP2,C,as player 1
+1013C6,wPadChangeP2,C,as player 1
+1013C8,wPadRepeatP2,C,as player 1
+1013DA,objPlayer1,C,object block of player 1 ($100 bytes)
+1014DA,objPlayer2,C,object block of player 2 ($100 bytes)
+102DE4,sprPool0,C,first $80-byte sprite block
+106F0E,wPalFxType,C,argument of PalFx_Start
+106F18,tPalFx,C,32 palette effects of 8 bytes
+107018,tPalFxBuffer,C,32 palettes waiting for the VBlank copy
+107A18,wTextTask,C,argument of TextTask_Start
+107A1C,tTextTasks,C,16 fix-layer tasks of 20 bytes
+107BDD,bSoundOff,C,set when the demo sound is off: Sound_Request does nothing
+107BDE,wSoundCode,C,argument of Sound_Request
+107BE0,bSoundWrite,C,write index of the sound queue
+107BE1,bSoundRead,C,read index of the sound queue
+107BE2,tSoundQueue,C,sound bytes waiting for the Z80
+107CE6,wBackground,I,number of the current background
+1080EC,lCameraX,I,camera x (16.16)
+1080F0,lCameraY,I,camera y (16.16)

@@ -24,8 +24,10 @@ I inferred, ? doubt) are defined in that repository's
 
 ## Stage 2. Retail names, RAM map, editable tree (L3-L5)
 
-- [ ] Screen modes (table at `$0004D8`), VBlank, tasks and objects, then players and enemies
-- [ ] Work RAM map from `make ram-access`, object fields, soft DIPs
+- [x] Main loop, the 12 screen modes, VBlank, sound queue, palette effects, fix-layer tasks, object and sprite pools
+- [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
+- [ ] Players, enemies, bosses, stages, soft DIPs; sprite drawing and backgrounds in detail
+- [ ] Rest of the work RAM map (`make ram-access`) and of the [object fields](docs/objects.md)
 - [ ] Data typed by its reader; P ROM byte map
 
 ## Stage 3. Other builds
@@ -36,4 +38,4 @@ I inferred, ? doubt) are defined in that repository's
 ## Stage 4. Sound and graphics
 
 - [ ] M1 (Z80) rebuild and sound command map; CD driver `SOUND3.Z80`
-- [ ] S1 and C ROM tile sheets, V samples, unreached tiles, hidden content and debug switches
+- [ ] S1 and C ROM tile sheets, V samples, unreached tiles

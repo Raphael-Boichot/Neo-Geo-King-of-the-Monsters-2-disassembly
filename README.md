@@ -13,16 +13,20 @@ dumps are in [docs/intake.md](docs/intake.md).
 | L0 identical rebuild | done: `make check` gives both SHA-1s | not started | not started | not started (files extracted) |
 | L1 every byte typed | partial: code, data, free split; data not typed by reader | not started | not started | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 17,767<!--f:covered--> addresses run in 3<!--f:coverage_runs--> MAME runs (31.7<!--f:coverage_pct--> % of the traced instructions) | not started | not started | not started |
-| L3 names | not started | not started | not started | not started |
-| L4 RAM names applied | not started (BIOS RAM and registers only) | not started | not started | not started |
+| L3 names | partial: 88<!--f:rom_names--> routines and tables named, tagged C / I | not started | not started | not started |
+| L4 RAM names applied | partial: 51<!--f:ram_names--> names, [object blocks](docs/objects.md) | not started | not started | not started |
 | L5 editable tree | not started (single `src/p1.s`) | not started | not started | not started |
-| L6 understanding | not started | not started | not started | not started |
+| L6 understanding | partial: hidden content | not started | not started | not started |
 
 Every address that ran in MAME was already in the static trace made without the MAME logs (2026-12-22).
 
-The retail program is 55,980<!--f:instructions--> instructions with 8,462<!--f:labels--> labels, all automatic for now.
+The retail program is 55,980<!--f:instructions--> instructions with 8,298<!--f:labels--> labels.
 Each byte is code (237,010<!--f:bytes_code-->), data (657,384<!--f:bytes_data-->) or free `$FF` fill
 (154,182<!--f:bytes_free-->).
+
+Findings so far:
+- [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor and two sprite viewers
+- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
 
 No ROM, CD file or extracted asset is in this repository: they are SNK's. Use your own dumps.
 

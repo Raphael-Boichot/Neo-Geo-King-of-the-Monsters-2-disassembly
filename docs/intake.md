@@ -17,7 +17,7 @@ The cartridge checksums match MAME's `hash/neogeo.xml` (W).
   by the system ROM (tile bank `$B3`), soft DIPs Japan `$040000`, USA `$0401AC`, Europe `$040358`; entries USER
   `$000400`, PLAYER_START `$000A66`, DEMO_END `$000432` (a bare `rts`), COIN_SOUND `$000434`.
 - `a5` holds `$108000` for the whole program (C), as in Sengoku 2.
-- The main loop calls one routine per screen mode through the table at `$0004D8`, indexed by the word at `$101006` (C, `$0004BA`).
+- The main loop calls one routine per screen mode through `ScreenModeTable` (`$0004D8`), indexed by `wScreenMode` (`$101006`) (C, `$0004BA`).
 
 ## Neo Geo CD
 

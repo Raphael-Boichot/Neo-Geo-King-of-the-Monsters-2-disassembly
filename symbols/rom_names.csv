@@ -1,0 +1,89 @@
+addr,name,tag,note
+000400,Game_User,C,"USER entry: a5 = $108000, reads the BIOS request ($10FDAE) into the screen mode, falls into the main loop"
+000432,Game_DemoEnd,C,DEMO_END entry: a bare rts
+000434,Game_CoinSound,C,COIN_SOUND entry: sets bCoinSound
+00043E,Main_WaitVBlank,C,waits for the VBlank flag at $101000 and shows the free time on screen when bit 7 of $100001 is set
+0004A0,Main_Loop,C,"one pass per frame: coin sound, starts, pause and tools, the screen mode routine, palette effects, text tasks"
+0004D8,ScreenModeTable,C,12 routines indexed by wScreenMode; entry 0 is SYSTEM_RETURN
+000508,Coin_PlaySound,C,plays sound $7F when COIN_SOUND was called
+00052E,Pause_Update,C,"AES only: Select pauses the game, or opens the hidden tool chosen by $100000 (forced in MAME)"
+0005F6,PauseToolTable,C,"pause and hidden tools: 0 pause, 1 sound test, 2 palette editor, 7 and 8 sprite viewers, 3-6 empty"
+00061A,Pause_Tool0,C,pause with the PAUSE! text
+00070E,Mode01_Init,C,"clears the switches and the scores, sets the default high scores, returns to the BIOS"
+00074E,DefaultHighScores,C,"default high scores (BCD), each followed by letters and small values (layout I)"
+00079E,VBlank_Handler,C,vector $64
+00083E,Timer_Handler,C,vector $68: acknowledges and returns
+000848,Input_Copy,C,"copies the BIOS joypad bytes to the game, or replays the demo inputs in mode 5"
+0008D6,Palette_LoadSet,C,"4 frames: loads the 256 palettes listed by set $101010 (table $042960, palettes at $080000)"
+00095C,Fix_ClearScreen,C,fills the fix layer
+000A66,Game_PlayerStart,C,PLAYER_START entry
+000B78,Start_Update,C,handles the start buttons kept by PLAYER_START
+000C9E,Player_SpawnWaiting,C,starts the players whose flag is $FF ($1013B6 / $1013B7)
+000F78,Mode02_IntroInit,C,screen seen after it: intro
+001086,Mode03_Intro,C,logo and story (seen in MAME)
+0010A0,Mode06_TitleInit,C,screen seen after it: title
+0011A0,Mode07_Title,C,title screen with the start countdown (seen in MAME)
+001212,Intro_CheatCode,C,"AES only, during the intro: B A B Up B A B Up gives 99 credits (seen in MAME with the AES flag forced)"
+001266,CheatCodeInputs,C,"button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end"
+001270,Mode08_SelectInit,C,screen seen after it: select
+00134A,Mode09_Select,C,"level select (AES), game type and monster select (seen in MAME)"
+001360,Select_Player1,I,player 1 cursor of the monster select
+001692,Mode04_DemoInit,C,screen seen after it: demo
+00174A,Mode05_Demo,C,attract demo: setup and update routines of step wStep
+001784,Mode0A_GameInit,C,screen seen after it: game
+001850,Mode0B_Game,C,"game: setup and update routines of step wStep, other tables in the versus game"
+0018A6,Step_Next,C,asks for the setup of the next step
+0018B2,Step_SetupDone,C,clears bStepSetup
+002FFC,Credits_DrawAES,C,credits of both players on the AES (seen in MAME)
+0030D6,Tool1_SoundTest,C,hidden sound test (forced in MAME)
+0031CA,Tool2_PaletteEditor,C,hidden palette editor (forced in MAME)
+00347E,Tool8_SpriteViewer,C,hidden viewer: steps through the frames of a sprite block (forced in MAME)
+0037C0,Tool7_SpriteViewer,C,hidden viewer of any sprite picture number (forced in MAME)
+003A72,Fix_PrintHex,C,prints word d1 as 4 hex digits at fix address d0
+003D14,Obj_Alloc,C,"finds a free object block in pool d0: a1 = block, d0 = index or -1"
+003D4A,Sprite_Alloc,C,"finds a free $80-byte sprite block in pool d0: a1 = block, d0 = index or -1"
+003D88,ObjPoolTable,C,address and count - 1 of each object pool
+003DB8,SpritePoolTable,C,address and count - 1 of each sprite pool
+003DE8,Math_AngleTo,I,"angle from point (d2,d3) to point (d0,d1)"
+003F44,Math_AngleToVector,C,"angle d0 and speed d1 to d0 = x speed, d1 = y speed (system ROM sine table)"
+003FD4,Bg_GetTerrain,I,reads the fix or background tile under a point and returns its terrain type
+004074,Obj_GetSprite,C,a1 = sprite block number d1 of object a0 in pool d0; d0 = -1 when it has none
+0040FA,Obj_FreeSprite,C,frees sprite block d1 of object a0
+004A48,Video_SetAutoAnim,C,writes the auto-animation speed to REG_LSPCMODE
+004A68,Score_Add,C,"adds the BCD points at $1013CE to player d0, updates the high score"
+005640,Bg_Setup,I,"selects background d0 and sets the camera to d1, d2"
+00621A,SpriteList_Clear,I,empties the draw order list at $1065EA
+006380,SpriteList_Build,I,sorts the active sprite blocks into the draw order list
+0064B4,SpriteList_Draw,I,VBlank part of the sprite drawing
+008660,PalFx_Upload,C,VBlank: copies the palettes changed by the effects to palette RAM
+0086AE,PalFx_Clear,C,stops the 32 palette effects
+0086D0,PalFx_Update,C,"runs the 32 palette effects (fades, flashes)"
+008748,PalFxTable,C,routine of each palette effect type
+008A5A,PalFx_Start,C,starts palette effect $106F0E in a free slot
+008B18,TextTask_Update,C,runs the 16 fix-layer tasks
+008B4A,TextTaskUpdateTable,C,update routine of each fix-layer task type
+008BCA,TextTask_Draw,C,VBlank: draws the fix-layer tasks
+008BFA,TextTaskDrawTable,C,draw routine of each fix-layer task type
+00B082,TextTask_Start,C,starts fix-layer task number $107A18 in a free slot
+00B0D6,Sound_Request,C,queues sound code $107BDE (two bytes when the high byte is not 0)
+00B118,Sound_SendNext,C,VBlank: sends one queued byte to the Z80
+00B140,Card_Load,I,memory card: BIOS card command 2
+00B2A4,Demo_ReplayInputs,C,plays the recorded inputs of the demo; bit 4 of $100001 disables it
+011A54,Player_InitObject,I,links a new object to its owner and copies position and palette
+01ECA6,Obj_SpawnLinked,I,spawns an object of type $2E tied to object a0
+02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
+02AF1E,Obj_GetSpriteOrDie,C,Obj_GetSprite slot 0 of pool 2; deletes the object when it has none
+02AF6E,Obj_Delete,C,frees the sprites and the object
+02AF7C,Obj_Move,C,adds the speeds to the position and copies it to the sprite block
+03A31A,Sprite_InitFromObj,C,clears sprite block a1 and copies the position of object a0
+03B42C,Debug_DrawObject,C,bit 2 of $100001: shows fields of the current enemies in hex (forced in MAME)
+0407E2,DemoSetupTable,C,setup routine of each demo step
+0407FE,DemoUpdateTable,C,update routine of each demo step
+04081A,GameSetupTable,C,setup routine of each game step
+040892,GameUpdateTable,C,update routine of each game step
+04090A,VersusSetupTable,C,setup routines of the versus game
+04093A,VersusUpdateTable,C,update routines of the versus game
+0410D2,DemoInputTable,C,recorded inputs of the demo
+0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
+042960,PaletteSetTable,C,256 palette numbers per screen
+04360E,TextTaskTable,C,setup routine of each fix-layer task
