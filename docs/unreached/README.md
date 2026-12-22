@@ -39,6 +39,8 @@ The first three lines (1,458 tiles) cannot appear without a change of the ROM, s
 326 of them belong to pictures that no action asks for (below). The others have an action that did not play in the runs: some are certainly playable, such as buildings carried
 by a monster. See [animations never played](unused_animations.md).
 
+Which code can show each group: [callers.md](callers.md). The owner's verdicts on unclear content go in [owner_verdicts.csv](owner_verdicts.csv).
+
 ### Updating the lists
 
 `make unused-tiles` writes everything here. After a verification pass, give it the new tile logs (`TILELOG=`):
@@ -61,7 +63,7 @@ Some frames mix tiles of unrelated pictures (12:76, 43:5, 50:4, 58:2): their til
 
 ## Pictures that no action asks for (C)
 
-![Frames that no used picture shows](unused_pictures_1.png)
+![Frames that no used picture shows](unused/unused_pictures_1.png)
 
 *Read from the ROM. The label is the picture number, then its frames.*
 

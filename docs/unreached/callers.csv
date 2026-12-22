@@ -1,0 +1,51 @@
+list,group,tiles,sites,code (* = never executed in coverage/)
+forced_only,01:23,18,3,StepInit_GeonFire $017552; Step_1C_Init $017E24; Step_21_Init $01876E
+forced_only,01:41,28,1,Step_5C_Init $015310
+forced_only,02:41,33,1,Step_5C_Init $015310
+forced_only,04:0B,60,1,Boss_SpawnBubble $029C28
+forced_only,04:18,80,6,Boss_LongArmOpen $028658; Boss_LongArmOpen $0286A2; Boss_LongArmOpen $0286EC; Boss_LongArmOpen $028736; Boss_LongArmOpen $028780; Boss_LongArmOpen $0287CA
+forced_only,04:19,66,0,
+forced_only,04:40,11,1,Behaviour_69_Init $037698*
+forced_only,04:44,20,0,
+forced_only,04:47,17,0,
+forced_only,04:48,12,0,
+forced_only,07:06,24,0,
+forced_only,07:11,64,8,Common_0E_Init $02C8E4; Enemy_11_Init $02CDAE; Enemy_1B_Run $02F2CE; Enemy_1C_Init $02F3CE; Enemy_23_Init $02FE46; Enemy_25_Run $031596; Enemy_4B_Init $034BD2; Enemy_51_Run $035D2A
+forced_only,07:33,190,0,
+forced_only,08:7B,1,2,Enemy_17_Init $02E584; Enemy_53_Init $035DB0
+forced_only,09:38,23,0,
+forced_only,09:7B,33,2,Enemy_17_Init $02E584; Enemy_53_Init $035DB0
+forced_only,0C:68,48,9,Staff_ActWaitAnims $0108C8; Common_0C_Init $02C6D2; Common_0C_Run $02C7FC*; Enemy_18_Init $02E804; Enemy_19_Init $02EBD8; Enemy_21_Init $02F966; Enemy_21_Run $02FA36; Enemy_24_Init $031244; Behaviour_D3_Run $02508E
+forced_only,19:0C,4,5,Player_ChooseAction $0114A2; Step_4D_Init $0143C4; Entry_09_Init $02180A; Behaviour_D3_Run $02518C; Behaviour_E7_Init $02684C*
+forced_only,1A:79,1,6,Staff_PieceInit $010BF8; Enemy_39_Init $033454; Enemy_55_Init $035E0C; Player_NumberMark $011D48; Entry_14_Init $0212D8*; Entry_0D_Init $021E18
+forced_only,23:7A,24,2,Staff_PieceInit $010CA0; Entry_0D_Init $021DBA
+forced_only,23:7B,24,4,Enemy_17_Init $02E584; Enemy_53_Init $035DB0; Step_01_Init $01541E; Step_03_Init $015716
+forced_only,23:7C,24,5,Step_20_Run $01850A; Step_20_Run $0186AA; Step_33_Run $01ACB0; Step_34_Run $01AEDC; Entry_0D_Init $021D22
+forced_only,29:3C,30,7,Step_57_Init $014FC4; Step_34_Init $01AE52; Step_37_Init $01B168; Step_3D_Init $01BA4C; Behaviour_C9_Run $024402*; Behaviour_C9_Run $0244D6*; Behaviour_C9_Run $02467C*
+forced_only,29:4F,27,8,Step_4F_Init $01458C; Step_55_Init $014CA6; Step_04_Init $0159B2; Step_05_Init $015B18*; Step_0B_Init $016502; Step_0D_Init $0167EE; Step_0E_Init $016958*; Step_3F_Init $01BB3E
+forced_only,2D:0A,16,6,Player_ChooseAction $01145C; Step_51_Init $0148A6; Step_11_Init $016F82; SceneryEvent_04_Run $01DB2A; SceneryEvent_0B_Run $01E92A; Fx_04_Init $01F478
+forced_only,2D:40,4,4,Behaviour_69_Init $037698*; Step_58_Init $01509A; Enemy_StartEntry $01C188; Boss_Clone $0283D4*
+forced_only,2D:41,4,2,Behaviour_69_Init $0376B2*; Step_5C_Init $015310
+forced_only,35:0E,2,0,
+forced_only,38:08,9,7,Scenery_StatueUpdate $01DDF0*; SceneryEvent_07_Run $01E082; SceneryEvent_08_Init $01E22E; SceneryEvent_09_Init $01E370; SceneryEvent_09_Run $01E542; SceneryEvent_0A_Run $01E6EA; SceneryEvent_0C_Run $01EAC4
+forced_only,3C:0E,4,0,
+forced_only,3D:0E,3,0,
+forced_only,42:0E,2,0,
+forced_only,49:0E,4,0,
+forced_only,55:0E,5,0,
+forced_only,57:0E,1,0,
+forced_only,5B:0E,6,0,
+forced_only,5E:0E,1,0,
+forced_only,62:0E,2,0,
+forced_only,picture 065,38,0,
+forced_only,picture 17F,28,0,
+forced_only,picture 230,4,0,
+forced_only,picture 249,1,0,
+forced_only,picture 24A,1,0,
+forced_only,picture 266,4,0,
+forced_only,picture 2B5,14,0,
+forced_only,picture 351,48,0,
+forced_only,picture 5FC,188,0,
+unreached_labels,-,1458,0,
+unreached_labels,00:7C,8,4,Step_20_Run $01850A; Step_20_Run $0186AA; Step_33_Run $01ACB0; Step_34_Run $01AEDC
+unreached_labels,background,32,0,

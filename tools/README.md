@@ -19,6 +19,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `stage_scripts.py` | `make stage-scripts`: scripts of the scenes between the fights |
 | `enemies.py` | `make enemies`: behaviours, bosses, enemy types, placed enemies and waves ([docs/enemy_table.md](../docs/enemy_table.md)) |
 | `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles never seen and tiles seen only in forced runs, updated with new tile logs, and their sheets |
+| `unreached_callers.py` | `make unreached-callers`: code that can show each group of unreached tiles ([docs/unreached/callers.md](../docs/unreached/callers.md)) |
 | `unused_pictures.py` | `make unused-pictures`: pictures that no action asks for, and their frames |
 | `layout.py` | rows of the data tables for `gen_source.py`, from `symbols/data_layout.csv` |
 | `unused_actions.py` | `make unused-actions`: animations that no MAME run displayed |
@@ -44,4 +45,4 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |
 | `mame_music_log.lua` | plays one tune alone and logs each note that reaches the YM2610, for `music.py --compare` |
 | `rom_map.py` | `make rom-map`: the byte map of the program |
-| `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (not run here yet) |
+| `ngcd_extract.py`, `spr_match.py` | CD files; `.SPR` tiles against the C ROMs (`make ngcd-files`, `make spr-map`) |

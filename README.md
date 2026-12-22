@@ -1,12 +1,21 @@
 # Neo-Geo-King-of-the-Monsters-2-disassembly
 Disassembly of King of the Monsters 2 Neo Geo game, AES/MVS and NGCD versions, work in progress.
 
-Everything below is machine generated. The layout, tools and method are those of the
-[Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly); the plan is in
-[ROADMAP.md](ROADMAP.md), the working notes in [SKILL.md](SKILL.md), the practical guide in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md), what the
-dumps are in [docs/intake.md](docs/intake.md).
+Everything below is machine generated.
 
-## Status
+## Summary
+The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
+toolchain, pitfalls), and [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md) the practical guide (install, dumps, commands, MAME, traps). What the dumps are:
+[docs/intake.md](docs/intake.md).
+
+This repository and the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly) have a common structure: what both games
+have is in the same place under the same name.
+
+In short: the MVS program is fully named and rebuilt from source. The game hides a sound test, a palette editor, two sprite viewers, a button code for 99 credits,
+a Spanish version, a bad ending, 21 small portraits and 1-ups. Never used: a Statue of Liberty, 27 behaviours of enemies and bosses, and 14 pictures.
+
+## Status (2026-12-22)
+The MVS cartridge and the AES home console run the same program, so they share one column. Levels L0-L6: [SKILL.md](SKILL.md).
 
 | Level | Retail P ROMs (`039-p1.p1`, `039-p2.p2`) | Older revision, prototype | M1, S1, C, V ROMs | NGCD |
 |---|---|---|---|---|
@@ -26,28 +35,34 @@ Each byte is code (237,300<!--f:bytes_code-->), data (657,318<!--f:bytes_data-->
 
 ### Names by tag
 
-C: read in the code or seen in MAME. I: inferred (one name from a public reference is counted here). "Ran": the routine started in a logged MAME run;
+C: confirmed (read in the code or seen in MAME). I: inferred (one name from a public reference is counted here). ?: doubt. "Ran": the routine started in a logged MAME run;
 data and tables do not run, so the last area has none.
 
-| ROM area | C | I | Ran in MAME | Total |
-|---|---|---|---|---|
-| Engine: main loop, game steps, objects, sprites, hits, palettes, texts, card | 254<!--f:tag_eng_c--> | 17<!--f:tag_eng_i--> | 222<!--f:tag_eng_r--> | 271<!--f:tag_eng_n--> |
-| Screens: bonus rounds, story, choice screens, endings, texts | 499<!--f:tag_scr_c--> | 11<!--f:tag_scr_i--> | 477<!--f:tag_scr_r--> | 510<!--f:tag_scr_n--> |
-| Players | 244<!--f:tag_ply_c--> | 7<!--f:tag_ply_i--> | 239<!--f:tag_ply_r--> | 251<!--f:tag_ply_n--> |
-| Waves, scenery and effects | 388<!--f:tag_sce_c--> | 7<!--f:tag_sce_i--> | 324<!--f:tag_sce_r--> | 395<!--f:tag_sce_n--> |
-| Enemies, bosses and items | 443<!--f:tag_ene_c--> | 29<!--f:tag_ene_i--> | 405<!--f:tag_ene_r--> | 472<!--f:tag_ene_n--> |
-| Tables and data | 67<!--f:tag_dat_c--> | 10<!--f:tag_dat_i--> | 0<!--f:tag_dat_r--> | 77<!--f:tag_dat_n--> |
-| **All** | 1,895<!--f:tag_all_c--> | 81<!--f:tag_all_i--> | 1,667<!--f:tag_all_r--> | 1,976<!--f:tag_all_n--> |
+| ROM area | Addresses | C | I | ? | Total | Ran in MAME |
+|---|---|---|---|---|---|---|
+| Engine: main loop, game steps, objects, sprites, hits, palettes, texts, card | $000000-$00B2A3 | 254<!--f:tag_eng_c--> | 17<!--f:tag_eng_i--> | 0<!--f:tag_eng_q--> | 271<!--f:tag_eng_n--> | 222<!--f:tag_eng_r--> |
+| Screens: bonus rounds, story, choice screens, endings, texts | $00B2A4-$0111B5, $03C45C-$03D2D9 | 499<!--f:tag_scr_c--> | 11<!--f:tag_scr_i--> | 0<!--f:tag_scr_q--> | 510<!--f:tag_scr_n--> | 477<!--f:tag_scr_r--> |
+| Players | $0111B6-$01BBF9 | 244<!--f:tag_ply_c--> | 7<!--f:tag_ply_i--> | 0<!--f:tag_ply_q--> | 251<!--f:tag_ply_n--> | 239<!--f:tag_ply_r--> |
+| Waves, scenery and effects | $01BBFA-$0283F1 | 388<!--f:tag_sce_c--> | 7<!--f:tag_sce_i--> | 0<!--f:tag_sce_q--> | 395<!--f:tag_sce_n--> | 324<!--f:tag_sce_r--> |
+| Enemies, bosses and items | $0283F2-$03C45B | 443<!--f:tag_ene_c--> | 29<!--f:tag_ene_i--> | 0<!--f:tag_ene_q--> | 472<!--f:tag_ene_n--> | 405<!--f:tag_ene_r--> |
+| Tables and data | $03D2DA-$0FFFFF | 67<!--f:tag_dat_c--> | 10<!--f:tag_dat_i--> | 0<!--f:tag_dat_q--> | 77<!--f:tag_dat_n--> | 0<!--f:tag_dat_r--> |
+| **All** |  | 1,895<!--f:tag_all_c--> | 81<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
-- [The two endings](docs/endings.md): a bad ending when the time runs out against the last boss in parts
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
-- [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
+- [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
+- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
+- [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place
+- [Objects](docs/objects.md): the object and sprite blocks and what each field holds
+- [Engrish](docs/engrish.md): mistakes in the texts, and the staff names
+
+More pages on this game:
+- [The two endings](docs/endings.md): a bad ending when the time runs out against the last boss in parts
+- [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
 - [Memory card](docs/memory_card.md): what is saved, and how an edited save starts any battle or the ending
 - [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings
-- [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place
 - [Music](docs/music.md): the format of the tunes, checked note by note in MAME, and why there is no hidden tune
 - [Prototype and older revision](docs/prototype.md): what changed before the final game; both have their [own source](builds/README.md), with the same names and a list of every changed line
 - [Battles and backgrounds](docs/screens.md): places, bosses and background numbers
@@ -57,9 +72,6 @@ Findings so far:
 - [Stage scripts](docs/stage_scripts.md): the scenes between the fights, line by line
 - [Dead code](docs/dead_code.md): 90 places that nothing reaches
 - [Grapples](docs/grapples.md): how the winner is chosen
-- [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
-- [Engrish](docs/engrish.md): mistakes in the texts, and the staff names
-- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
 
 ## Program byte map
 ![Program byte map: code, palettes, pictures, backgrounds, free space](docs/rom_map.png)
