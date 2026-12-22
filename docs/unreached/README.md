@@ -1,18 +1,53 @@
 # Unreached sprite tiles (retail program)
 
-Same idea as in the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/tree/main/docs/unreached),
-but read from the program instead of from MAME runs: all tile lists of this game are in known tables. `make unused-tiles` writes everything here.
+Same idea as in the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/tree/main/docs/unreached): two lists,
+kept up to date after every verification pass. Of the 40,639 sprite tiles that are not blank:
 
-| | Tiles |
-|---|---|
-| not blank in the C ROMs | 40,639 |
-| never referenced by a picture or a background | 1,459 ([all of them](../Unreached_tiles.png), [list](unreached_labels.csv)) |
-| of which in frames that no picture shows | 537 ([in context](unreached_in_context_1.png), red frames) |
-| of which in background blocks that no map uses | 7 |
-| of which in no list at all | 915 |
+| List | Tiles | |
+|---|---:|---|
+| **never seen** in any MAME run | 1,498 <!--f:tiles_never--> | [sheet](../Unreached_tiles.png), [list](unreached_labels.csv) |
+| **seen only in forced runs** | 1,251 <!--f:tiles_forced--> | [sheet](../Unreached_tiles_forced_only.png), [list](forced_only.csv) |
 
-Checked against 77 MAME runs, among them every battle fought in full with each monster, all bosses up to the ending, the versus game, the attract mode and the
-Japanese system ROM (`tools/mame_battle.lua`, [conditions](unused_animations.md)). 37,427 tile numbers were displayed and none of them is in the list.
+All the others were displayed in 127 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
+every battle fought in full with each monster, one and two players, all bosses, both endings, the versus game, the attract mode and the Japanese system ROM.
+
+### Never seen (C)
+
+The tile lists of the program are all known, so it also tells why:
+
+| `why` in the list | Tiles | |
+|---|---:|---|
+| `no list` | 914 | nothing in the program refers to them |
+| `unused frame` | 537 | in frames that no picture shows ([in context](unreached_in_context_1.png), red frames) |
+| `unused background block` | 7 | in blocks that no map uses |
+| `not seen` | 40 | used by the program: 32 are crushed ground at places where no monster stepped, 8 are a skipped first frame (below) |
+
+The first three lines (1,458 tiles) cannot appear without a change of the ROM, so they were not forced.
+
+- **A skipped first frame**: a picture whose speed is 1 goes to its second frame before the first one is drawn (`Sprite_Animate`, `$006B70`). Pictures `$19F`, `$334` and `$335`
+  start with a frame that nothing else shows, so its 8 tiles never appear, although the pictures play in every battle.
+- **Ground crushed twice**: crushed ground is the same tile + 1. Once in 127 runs, a tile was crushed again and became tile + 2 (`$00D76`), which no list holds.
+  `Bg_QueueCrush` (`$0054B2`) only looks for the same place in the short queue of changes not yet drawn (I for the cause).
+
+### Seen only in forced runs (C, forced)
+
+| How | Tiles |
+|---|---:|
+| the action was written on its own monster, in its own battle (`tools/mame_force_action.lua`) | 470 |
+| the picture was chosen in the game's hidden sprite viewer (`tools/mame_picture_view.lua`, [hidden tools](../undocumented.md)) | 781 |
+
+326 of them belong to pictures that no action asks for (below). The others have an action that did not play in the runs: some are certainly playable, such as buildings carried
+by a monster. See [animations never played](unused_animations.md).
+
+### Updating the lists
+
+`make unused-tiles` writes everything here. After a verification pass, give it the new tile logs (`TILELOG=`):
+
+```
+make unused-tiles LOGS="--play run1.txt run2.txt --forced 'how it was forced' run3.txt"
+```
+
+A tile seen in a normal or helped run leaves both lists; a tile seen in a forced run moves from the first to the second.
 
 ## What is there (by eye, I)
 
@@ -28,11 +63,15 @@ Some frames mix tiles of unrelated pictures (12:76, 43:5, 50:4, 58:2): their til
 
 ![Frames that no used picture shows](unused_pictures_1.png)
 
-*Read from the ROM, not forced in MAME. The label is the picture number, then its frames.*
+*Read from the ROM. The label is the picture number, then its frames.*
+
+![In the hidden sprite viewer](../screens/unused_pictures_forced.png)
+
+*Forced: chosen in the hidden sprite viewer over the paused first battle. `$5FC`, `$351`, `$65`; `$17F`, `$2B5`, `$230`.*
 
 A sprite can only show the pictures of the lists behind `SpriteActionTables`: `Sprite_SetAction` (`$006C9E`) is the only place that loads them. Of the 1,584 picture
 numbers, 73 have valid frames but are in none of these lists ([list](unused_pictures.csv), `make unused-pictures`). 59 of them only repeat frames that are used. The other 14
-hold 326 tiles that no used picture and no background shows; these tiles are not in the 1,459 above, since a picture refers to them.
+hold 326 tiles that no used picture and no background shows; these tiles are in the forced list, since the hidden viewer can show them.
 
 | Picture | What it shows (by eye, I) | Tiles of its own |
 |---|---|---:|
@@ -70,4 +109,3 @@ One boss action (Famardy, `$26`) and one speed changed too. No picture of the ol
   tile + 1. 16 parts are replaced after an event (`BgPatches`, `$05C912`).
 
 A picture number that the program defines but never asks for still counts as reached here: see [animations never played](unused_animations.md).
-The unused blocks and frames were not forced in MAME.

@@ -76,7 +76,7 @@ relocate: build/p1.bin
 	cp build/reloc/039-p1.p1 build/reloc/039-p2.p2 build/reloc/roms/kotm2/
 
 unused-tiles: build/p1.bin
-	$(PY) tools/unused_tiles.py $< docs/unreached
+	$(PY) tools/unused_tiles.py $< docs/unreached $(LOGS)
 
 unused-pictures: build/p1.bin
 	$(PY) tools/unused_pictures.py $< docs/unreached

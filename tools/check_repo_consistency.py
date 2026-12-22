@@ -183,6 +183,10 @@ def facts():
         F[f'tag_{k}_i'] = sum(t != 'C' for _, t in here)
         F[f'tag_{k}_n'] = len(here)
         F[f'tag_{k}_r'] = sum(f'{a:06X}' in seen for a, _ in here)
+    lists = [open(f'docs/unreached/{n}.csv').read().split('\n')[1:-1] for n in ('unreached_labels', 'forced_only')]
+    F['tiles_never'], F['tiles_forced'] = map(len, lists)
+    if {r[:5] for r in lists[0]} & {r[:5] for r in lists[1]}:
+        bad('facts', 'docs/unreached: a tile is in both lists')
     F['p1_sha1'] = m.group(1)[:8] if m else None
     if HAVE_ROM:
         out = subprocess.run([sys.executable, 'tools/stats.py', A.rom], capture_output=True, text=True).stdout

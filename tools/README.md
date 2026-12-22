@@ -18,13 +18,14 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
 | `stage_scripts.py` | `make stage-scripts`: scripts of the scenes between the fights |
 | `enemies.py` | `make enemies`: behaviours, bosses, enemy types, placed enemies and waves ([docs/enemy_table.md](../docs/enemy_table.md)) |
-| `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles that no list of the program refers to, and their sheets |
+| `unused_tiles.py`, `tile_sheet.py` | `make unused-tiles`: tiles never seen and tiles seen only in forced runs, updated with new tile logs, and their sheets |
 | `unused_pictures.py` | `make unused-pictures`: pictures that no action asks for, and their frames |
 | `layout.py` | rows of the data tables for `gen_source.py`, from `symbols/data_layout.csv` |
 | `unused_actions.py` | `make unused-actions`: animations that no MAME run displayed |
 | `mame_actions.lua` | `ACTLOG`, `ENELOG`: animations and enemy routines played during a run |
 | `mame_battle.lua` | bot that fights the battles to the end, with or without help |
 | `mame_force_action.lua` | shows chosen animations on their own monster (forced) |
+| `mame_picture_view.lua` | shows any picture in the hidden sprite viewer (forced) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |
 | `mame_advance.lua` | goes through the whole game with the debug switches, with pictures of each battle |
 | `compare_builds.py` | `make compare-builds`: enemy delays, places and items that the older revision and the prototype have different |

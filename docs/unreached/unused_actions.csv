@@ -1,9 +1,6 @@
 type,action,picture,frames,note
-00,41,171,3,
 01,41,239,3,
-02,28,10,1,
 02,41,47,3,
-02,61,11,1,
 04,0B,469,2,
 04,18,470,3,
 04,19,471,2,
@@ -16,13 +13,9 @@ type,action,picture,frames,note
 04,48,1351,2,
 04,49,1535,1,
 04,4A,1536,2,
-05,2A,526,2,
 07,06,658,2,
 07,11,628,2,
 07,33,644,4,
-09,20,544,1,
-09,3C,539,2,
-09,3D,545,4,
 0C,68,323,4,
 19,0A,266,2,
 19,0C,267,1,
@@ -35,9 +28,7 @@ type,action,picture,frames,note
 23,7A,706,4,
 23,7B,705,4,
 23,7C,704,4,
-29,25,757,1,
 29,3C,177,1,
-29,3D,244,1,
 29,4F,1368,4,
 2D,0A,984,4,
 2D,40,1567,4,
@@ -69,9 +60,6 @@ type,action,picture,frames,note
 49,0C,1212,1,building carried by a monster
 49,10,1242,1,building carried by a monster
 49,14,1272,1,building carried by a monster
-54,0C,1208,1,building carried by a monster
-54,10,1238,1,building carried by a monster
-54,14,1278,1,building carried by a monster
 55,0C,1210,1,building carried by a monster
 55,10,1240,1,building carried by a monster
 55,14,1270,1,building carried by a monster

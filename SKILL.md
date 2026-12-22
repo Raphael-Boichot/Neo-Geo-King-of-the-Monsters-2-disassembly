@@ -13,7 +13,11 @@ This page only holds what is particular to this game.
 
 - Two P ROMs, 1 MB in all. The C ROM tile numbering is the same as Sengoku 2 (hole at 24576-32767).
 - **The picture tables are complete and regular**, so the unreached tiles are found from the program, not from MAME runs
-  ([docs/unreached](docs/unreached/README.md)). MAME tile logs only check the result.
+  ([docs/unreached](docs/unreached/README.md)). MAME tile logs then split what is left.
+- **Unreached tiles are two lists**, `unreached_labels.csv` (never seen) and `forced_only.csv` (seen only in forced runs). Record `TILELOG=` in every
+  verification run and update both with `make unused-tiles LOGS="--play ... --forced 'how' ..."`. Vary the seeds, and play
+  with two players too: 50 more runs played 16 animations that the first 77 had missed.
+- A script given to `-autoboot_script` has its own globals: write `_G.NAME` to set one that a `dofile`d script reads.
 - The random choices are bits of a mask picked by the frame counter, not a random generator ([docs/grapples.md](docs/grapples.md)).
 - Players, enemies, scenery and items share the same $80-byte objects ([docs/objects.md](docs/objects.md)).
 

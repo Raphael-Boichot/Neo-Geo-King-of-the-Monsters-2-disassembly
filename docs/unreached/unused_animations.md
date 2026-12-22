@@ -13,10 +13,10 @@ Three kinds of evidence are kept apart:
 
 | | Count |
 |---|---|
-| animations asked for by the game in the runs | 1,725 (497 play, 1,228 helped), [list](actions_seen.csv) |
-| animations with a frame that no run displayed | 88, [list](unused_actions.csv) |
-| of which a building carried by a monster | 42 |
-| others | 46 |
+| animations asked for by the game in the runs | 1,741 (500 play, 1,241 helped), [list](actions_seen.csv) |
+| animations with a frame that no run displayed | 76, [list](unused_actions.csv) |
+| of which a building carried by a monster | 39 |
+| others | 37 |
 
 The runs (`tools/mame_battle.lua`): every battle with each monster, not cut short; all bosses beaten up to the ending with each monster; all special
 moves at full power against each boss; versus game; two players; game over; attract mode; European and Japanese system ROM. An earlier count, made with
@@ -37,11 +37,19 @@ Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
   or lying (actions $40 to $4A). No code was found that asks for them.
 - So the boss was probably meant to take the statue and use it (I).
 
-## Buildings carried by a monster (42): probably playable
+## Buildings carried by a monster (39): probably playable
 
 A monster can pick up a building and throw it. The action is then $0C, $10 or $14 plus the number of the monster (code at `$0140A6` and `$0141BC`).
-This was seen for many buildings but not for every pair of building and monster. The 42 left are the same code with another building, so they are not
+This was seen for many buildings but not for every pair of building and monster. The 39 left are the same code with another building, so they are not
 unused (I).
+
+## Famardy swallows the monster (C, helped)
+
+![Famardy swallows Super Geon](../screens/famardy_swallow.png)
+
+A second round of runs (50 more, with two players and with the bad ending) played 16 animations that the first one had missed. The best one: the last boss opens its
+mouth, closes it on the monster, and its hands stay out (Famardy $20, $3C and $3D, monster $41). Seen once, with Super Geon, in the last battle (boss energy set to 1); in another
+run the mouth opened and Atomic Guy was not caught. Cyber Woo $28 and $61 and Aqua Slug $2A played in the games with two players.
 
 ## The other animations not seen
 
@@ -51,15 +59,12 @@ unused (I).
 
 | Type | Actions | What is known |
 |---|---|---|
-| three monsters | $41 | asked for by player action $5C (`$015310`); what starts that action was not found |
-| Cyber Woo | $28, $61 | asked for by code (`$018C46`, `$0191A0`), condition not met in the runs |
+| Atomic Guy, Cyber Woo | $41 | player action $5C (`$015310`): Famardy swallows the monster. Seen with Super Geon only, see above |
 | Clawhead | $24, $2A | $2A exists for the other bosses, where it plays; nothing found for $24 |
 | Huge Frogger | $0B, $18, $19 | nothing found |
-| Aqua Slug | $2A | plays for other bosses |
-| Beetle Master | $06, $11, $33 | $06 and $33 play for other bosses. Not forced: he was not on screen at that moment |
-| Famardy | $20, $3C, $3D | $3C and $3D forced; $20 was not on screen when forced |
+| Beetle Master | $06, $11, $33 | $06 and $33 play for other bosses. Forced in his battle on the second try |
 | small enemies and objects | $0C, $19, $1A, $1D, $23, $48 | not studied; some are asked for by code (`$021D22`, `$021DBA`) |
-| panels | $29: $25, $3C, $3D, $4F | "THE NEXT THING" twice, a fireball. $25 (two players against the computer) does appear on the select screen |
+| panels | $29: $3C, $4F | "THE NEXT THING", a fireball |
 | items | $2D: $0A, $40, $41 | $0A is the 1-up, seen in the earlier forced test |
 
 These can still turn up in a situation that the runs did not reach. Only the statue and the pictures below are shown to be out of reach by the program itself.

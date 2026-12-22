@@ -44,7 +44,7 @@ Findings so far:
 - [The two endings](docs/endings.md): a bad ending when the time runs out against the last boss in parts
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
 - [Animations never played](docs/unreached/unused_animations.md): a Statue of Liberty that works but is placed nowhere, and what the full battles did not show
-- [Unreached tiles](docs/unreached/README.md): 1,459 sprite tiles that nothing in the program shows, [in context](docs/unreached/unreached_in_context_1.png) and the [full list](docs/Unreached_tiles.png)
+- [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [Memory card](docs/memory_card.md): what is saved, and how an edited save starts any battle or the ending
 - [Languages](docs/languages.md): a Spanish version of the game, on the second page of the European operator settings
 - [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place

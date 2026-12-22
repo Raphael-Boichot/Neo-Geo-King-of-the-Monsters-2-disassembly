@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Sprite tiles of the C ROMs that no picture and no background of the program refers to.
+"""The two lists of unreached sprite tiles: never seen in MAME, and seen only in forced runs.
 
-Usage: unused_tiles.py PROGRAM_IN_68000_ORDER OUT_DIR [TILELOG ...]   (run from the repository root)
-Static: every tile list of the program is read (docs/unreached/README.md says how), no MAME run is needed.
-Writes unreached_labels.csv, ../Unreached_tiles.png (grey levels), unused_frames.csv and unreached_in_context_N.png: the frames no picture
-shows that hold tiles nothing else shows, in the ROM palettes, those tiles framed in red.
-A tile log of tools/mame_tiles.lua that holds a tile of unreached_labels.csv is an error: a list is missing.
+Usage: unused_tiles.py PROGRAM_IN_68000_ORDER OUT_DIR [--start] [--play TILELOG ...] [--forced HOW TILELOG ...] ...
+(run from the repository root; make unused-tiles, with LOGS="--play a.txt b.txt --forced 'how it was forced' c.txt" after a verification pass)
+The lists are kept in the repository and only change with new logs of tools/mame_tiles.lua:
+  unreached_labels.csv  tile,why,label: never seen in any run. A tile seen in a --play run leaves both lists, a tile seen in a
+                        --forced run moves to the other one. --start begins again from all the tiles that are not blank.
+  forced_only.csv       tile,label,forced_by: seen only when something was forced
+`why` comes from the program, whose tile lists are all known (docs/unreached/README.md): "no list", "unused frame" and "unused background
+block" are referred to by nothing, so a log that shows one of them is an error; "no action" is in a picture that no action asks for;
+"not seen" is used by the program, but no run showed it. `label` is type:action, or the picture number when it has no action.
+Also writes ../Unreached_tiles.png and ../Unreached_tiles_forced_only.png (grey levels), unused_frames.csv and unreached_in_context_N.png:
+the frames no picture shows that hold tiles nothing else shows, in the ROM palettes, those tiles framed in red.
 """
 import collections
 import csv
@@ -131,7 +137,37 @@ def pixels():
     return np.concatenate(parts)
 
 
-def main(src, out, logs):
+def read_logs(args):
+    """[(how, tiles)] of the command line; how is None for a run where nothing was forced"""
+    out, how, kind = [], None, None
+    for a in args:
+        if a in ('--play', '--forced'):
+            kind, how = a, None
+        elif kind == '--forced' and how is None:
+            how = a
+        elif kind:
+            out.append((how, {int(line.split(',')[0], 16) for line in open(a)}))
+        else:
+            sys.exit(f'{a}: put --play or --forced before the logs')
+    return out
+
+
+def owners(rom, at, size):
+    """tile -> (label, True when an action asks for it): the first type:action that shows it, or its picture"""
+    import unused_pictures as P
+    asked, out = {}, {}
+    for t in range(P.TYPE_COUNT):
+        a = rom.long(P.TYPES + 4 * t)
+        for k in range(128 if a < 0x0580EC else 24):
+            asked.setdefault(rom.word(a + 2 * k), f'{t:02X}:{k:02X}')
+    for p in sorted(range(P.PICTURES), key=lambda p: p not in asked):
+        for n, f, *_ in P.frames(rom, p):
+            for t in tiles_of(rom, at(n, f), size(n)):
+                out.setdefault(t, (asked.get(p, f'picture {p:03X}'), p in asked))
+    return out
+
+
+def main(src, out, *args):
     rom = Rom(open(src, 'rb').read())
     os.makedirs(out, exist_ok=True)
     pix = pixels()
@@ -155,21 +191,47 @@ def main(src, out, logs):
         a = rom.long(PATCHES + 4 * i)
         ground |= tiles_of(rom, a + 4, (rom.word(a) + 1) * (rom.word(a + 2) + 1) * 4)
     crushable = lambda t: t < 0x2000 and rom.word(TERRAIN_FLAGS + 2 * rom[TERRAIN + t]) & 0xF0
-    ground |= {t + 1 for t in ground if crushable(t)}
+    crushed = {t + 1 for t in ground if crushable(t)}
+    ground |= crushed
+    twice = {t + 1 for t in crushed} - ground       # Bg_QueueCrush can queue a tile again before its change is known: tile + 2
     shown |= ground | set(LOGO)
-    rows, order = [], []
-    for t in range(len(pix)):
-        if not blank[t] and t not in shown:
-            why = 'unused frame' if t in listed else 'unused background block' if t in no_map else 'no list'
-            rows.append((f'{t:05X}', why))
-            order.append(t)
-    seen = {int(line.split(',')[0], 16) for log in logs for line in open(log)}
-    with open(f'{out}/unreached_labels.csv', 'w', newline='') as f:
-        w = csv.writer(f, lineterminator='\n')
-        w.writerow(['tile', 'why'])
-        w.writerows(rows)
+    order = [t for t in range(len(pix)) if not blank[t] and t not in shown]
+    # the two lists, updated with the logs
+    owner = owners(rom, at, size)
+    never_csv, forced_csv = f'{out}/unreached_labels.csv', f'{out}/forced_only.csv'
+    if '--start' in args:
+        never, forced = {t for t in range(len(pix)) if not blank[t]}, {}
+    else:
+        never = {int(r['tile'], 16) for r in csv.DictReader(open(never_csv))}
+        forced = {int(r['tile'], 16): r['forced_by'] for r in csv.DictReader(open(forced_csv))}
+    logs = read_logs([a for a in args if a != '--start'])
+    for how, seen in logs:
+        if seen & set(order) - twice:
+            sys.exit(f'{len(seen & set(order) - twice)} tiles seen that nothing refers to: a tile list is missing')
+        if how is None:
+            forced = {t: h for t, h in forced.items() if t not in seen}
+        else:
+            forced.update({t: how for t in seen & never})
+        never -= seen
+
+    def why(t):
+        if t not in shown:
+            return 'unused frame' if t in listed else 'unused background block' if t in no_map else 'no list'
+        return 'not seen' if t in ground or owner.get(t, ('', True))[1] else 'no action'
+
+    label = lambda t: owner[t][0] if t in owner else 'background' if t in ground else ''
+    rows = [(f'{t:05X}', why(t), label(t)) for t in sorted(never)]
     grey = (pix.astype(np.uint16) * 17).astype(np.uint8)
-    Image.fromarray(T.sheet(grey[order])).save(f'{os.path.dirname(out) or "."}/Unreached_tiles.png')
+    top = os.path.dirname(out) or '.'
+    for path, head, body, tiles, sheet in (
+            (never_csv, ['tile', 'why', 'label'], rows, sorted(never), 'Unreached_tiles.png'),
+            (forced_csv, ['tile', 'label', 'forced_by'], [(f'{t:05X}', label(t), forced[t]) for t in sorted(forced)],
+             sorted(forced), 'Unreached_tiles_forced_only.png')):
+        with open(path, 'w', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(head)
+            w.writerows(body)
+        Image.fromarray(T.sheet(grey[tiles])).save(f'{top}/{sheet}')
     # frames no picture shows, that hold at least one tile nothing else shows
     keep = [(n, f) for n, f in unused if any(not blank[t] and t not in shown for t in tiles_of(rom, at(n, f), size(n)))]
     with open(f'{out}/unused_frames.csv', 'w', newline='') as f:
@@ -186,11 +248,10 @@ def main(src, out, logs):
     pages = sheets([(f'{n}:{k}', draw_frame(rom, pix, at(n, k), fits(n), new)) for n, k in keep], f'{out}/unreached_in_context')
     print(f'{pages} pages of frames')
     print(f'pictures show {len(used)} frames; {len(unused)} frames in no picture, {len(keep)} with tiles of their own')
-    count = lambda why: sum(r[1] == why for r in rows)
-    print(f'{int((~blank).sum())} tiles not blank; {len(rows)} never referenced: '
-          f'{count("unused frame")} in unused frames, {count("unused background block")} in unused blocks, {count("no list")} in no list')
-    print(f'tile logs: {len(seen)} tiles seen, {len(seen & set(order))} of them in the list')
+    count = collections.Counter(r[1] for r in rows)
+    print(f'{int((~blank).sum())} tiles not blank; {len(never)} never seen: ' + ', '.join(f'{n} {k}' for k, n in count.most_common()))
+    print(f'{len(forced)} seen only in forced runs: ' + ', '.join(f'{n} {k}' for k, n in collections.Counter(forced.values()).most_common()))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3:])
+    main(*sys.argv[1:])
