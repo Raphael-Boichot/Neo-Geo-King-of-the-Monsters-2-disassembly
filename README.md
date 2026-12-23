@@ -1,4 +1,4 @@
-Neo Geo King of the Monsters 2 disassembly, MVS and (maybe) NGCD versions
+# Neo Geo King of the Monsters 2 disassembly, MVS and (maybe) NGCD versions
 ## Work in progress
 
 ## Because if it's not public, it does not exist
