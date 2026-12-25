@@ -22,9 +22,6 @@ The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo G
 toolchain, pitfalls), and [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md) the practical guide (install, dumps, commands, MAME, traps). What the dumps are:
 [docs/intake.md](docs/intake.md).
 
-This repository and the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly) have a common structure: what both games
-have is in the same place under the same name.
-
 In short: the MVS program is fully named and rebuilt from source. The game hides a sound test, a palette editor, two sprite viewers, a button code for 99 credits,
 a Spanish version, a bad ending, 21 small portraits and 1-ups. Never used: a Statue of Liberty, 27 behaviours of enemies and bosses, and 14 pictures.
 
