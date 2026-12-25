@@ -15,7 +15,7 @@ That's it. As you can see, most are early releases prior to the VS fighting mani
 ## Concerning King of the Monsters 2 specifically
 This game is ridiculously difficult, but I still have a guilty pleasure in getting absolutely obliterated by enemies with ruthless RNG and seemingly infinite health bars, while I go down in two or three hits and run slower than my opponents. So I wanted to dig a little deeper: do I actually stand a chance of surviving for more than a minute this time? (spoiler: no)
 
-Let's get started!
+Let the ultra-violence start!
 
 ## Summary
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
