@@ -1,4 +1,4 @@
--- Films a building that the monster of player 1 knocks down, for tools/collapse_gif.sh, which makes both sides and the GIF.
+-- Films a building that the monster of player 1 knocks down, for tools/collapse_gif.sh, which makes the GIF.
 -- Helped: starts from a save state of tools/save_states.sh, enemies and bosses are taken away, energy and timer are put back.
 -- Env: WHAT=towers (state battle1_1p_boss: the two grey towers as the game places them), or
 --      WHAT=make_statue (first run: the first element of the first city becomes the statue in the emulated ROM, then tools/mame_save_states.lua saves the start of the battle), or

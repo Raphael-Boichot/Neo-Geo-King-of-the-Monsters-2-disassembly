@@ -53,9 +53,10 @@ The prototype (`kotm2p` in MAME) is an earlier build of the cartridge, very clos
 So SNK did soften the game before release. The full comparison: [docs/prototype.md](docs/prototype.md).
 
 ### The Twin Towers fall, the Statue of Liberty is spared
-![Huge Frogger strikes with the Statue of Liberty, in front of the Twin Towers](docs/screens/frogger_statue.gif)
+![The Twin Towers fall](docs/screens/twin_towers.gif) ![Huge Frogger strikes with the Statue of Liberty](docs/screens/frogger_statue.gif)
 
-*Forced: the unused statue pictures shown over Huge Frogger's own, exactly where the game data place them. The grey towers behind him are the Twin Towers.*
+*Left: the Twin Towers, as anybody can destroy them in the game (enemies removed for the film). Right, forced: the unused statue pictures shown over Huge Frogger's own,
+exactly where the game data place them.*
 
 Flattening New York was harmless fun in 1992 (1994 on Neo Geo CD). The two grey towers are in the final game, side by side, worth 1,000 points each, and they sink into the ground in dust and smoke.
 The Statue of Liberty was drawn too, but it is placed nowhere, neither in the cartridge, the prototype nor the CD. It had a big part to play: it seems that Huge Frogger, the boss of this city, was meant to fight with it.
