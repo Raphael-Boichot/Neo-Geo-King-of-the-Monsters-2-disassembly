@@ -30,6 +30,7 @@ itself adapted from the SP-S2 BIOS disassembly (same author).
 | `mame_picture_view.lua` | shows any picture in the hidden sprite viewer (forced) |
 | `mame_type_view.lua`, `type_sheets.py` | every action of a type in the hidden viewer (forced), and the sheets of [docs/characters.md](../docs/characters.md) |
 | `mame_unibios_guide.lua` | plays a list of buttons on the AES driver with the Universe BIOS 4.0, menus included ([docs/unibios_guide.md](../docs/unibios_guide.md)) |
+| `collapse_gif.sh`, `mame_collapse.lua` | films the Twin Towers and the unplaced Statue of Liberty being knocked down, side by side (`docs/screens/towers_statue.gif`); needs the save states |
 | `save_states.sh`, `mame_save_states.lua`, `mame_state_check.lua` | save states at every battle for one and two players, and their check; `MONSTER=0/1/2` chooses the monster ([docs/save_states.md](../docs/save_states.md)) |
 | `mame_grapple.lua` | wins grapples with a boss again and again (helped), to see every pose of a thrown boss ([docs/unreached](../docs/unreached/README.md#unclear-pictures-the-owners-opinion)) |
 | `mame_tiles.lua` | `TILELOG`: sprite tiles displayed during a run |

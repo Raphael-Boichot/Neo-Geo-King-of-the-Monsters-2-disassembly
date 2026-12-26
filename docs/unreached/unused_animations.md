@@ -31,7 +31,9 @@ Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
 
 - Element type 8 of `SceneryTypes` is the statue (sprite type $38). No list of any background uses type 8, in the cartridge, the prototype or the
   Neo Geo CD version (C).
-- With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue works: it stands there, crumbles, and leaves its pedestal (forced).
+- With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue stands there (forced). It disappears and leaves its
+  pedestal when the boss comes, but it can't be knocked down: its hit box is empty, so punches and walking go through it. Given a hit box, it explodes twice and leaves
+  nothing (forced, right side of [this film](../screens/towers_statue.gif), `tools/collapse_gif.sh`).
 - It is the only element with behaviour 6 (`$01DD90`): once a boss is on screen, it changes to the empty pedestal (C).
 - The set of Huge Frogger, the boss of that city, holds nine more pictures of the statue, one with its pedestal and eight without, standing, tilted
   or lying (actions $40 to $4A). No code was found that asks for them.
