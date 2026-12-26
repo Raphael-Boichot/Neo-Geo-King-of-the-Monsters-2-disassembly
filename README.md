@@ -50,20 +50,19 @@ The prototype (`kotm2p` in MAME) is an earlier build of the cartridge, very clos
 | One of the holds | lasts until you press left and right 16 times | lets you go by itself after 80 frames |
 | Hidden 1-ups (the only easier thing) | at any energy | only with 24 points of energy or less |
 
-So SNK did soften the game before release. The full comparison: [docs/prototype.md](docs/prototype.md).
+So the final game is a little easier than this build. The full comparison: [docs/prototype.md](docs/prototype.md).
 
-### The Twin Towers fall, the Statue of Liberty is spared
-![The Twin Towers fall](docs/screens/twin_towers.gif) ![Huge Frogger strikes with the Statue of Liberty](docs/screens/frogger_statue.gif)
+### The Twin Towers fall, the Statue of Liberty never appears
+![The Twin Towers fall](docs/screens/twin_towers.gif) ![Huge Frogger carries the Statue of Liberty](docs/screens/frogger_statue.gif)
 
-*Left: the Twin Towers, as anybody can destroy them in the game (enemies removed for the film). Right, forced: the unused statue pictures shown over Huge Frogger's own,
-exactly where the game data place them.*
+*Left: the towers, as anybody can destroy them in the game. Right, forced: Huge Frogger was given the second sprite that the game never gives him; the program then puts the statue in his hand by itself.
+Enemies were removed for both films.*
 
-Flattening New York was harmless fun in 1992 (1994 on Neo Geo CD). The two grey towers are in the final game, side by side, worth 1,000 points each, and they sink into the ground in dust and smoke.
-The Statue of Liberty was drawn too, but it is placed nowhere, neither in the cartridge, the prototype nor the CD. It had a big part to play: it seems that Huge Frogger, the boss of this city, was meant to fight with it.
-The pictures are all in the cartridge, made to fit his own moves, but nothing starts them.
-Nothing in the program says why. The irony is hard to miss: the symbol was left out, and the towers were left in, to be knocked down for points nine years before 2001.
+Flattening an American city was harmless fun in 1992 (1994 on Neo Geo CD). Two grey towers that look just like the Twin Towers are in the final game, side by side, worth 1,000 points each. They explode, sink in dust and leave fire and flying blocks.
+The Statue of Liberty is in the cartridge too, but it never appears in the game. It is ready as a building, with its own ending (explosions, then nothing left), and placed nowhere. The program also has a list that puts it in the hand of Huge Frogger, the boss of this city, but never uses it.
+Nothing in the program says why. The irony is hard to miss: the statue was left out, and the towers were left in, to be knocked down for points nine years before 2001.
 
-More on the statue: [docs/unreached/unused_animations.md](docs/unreached/unused_animations.md).
+More on the statue, and what is only a guess: [docs/unreached/unused_animations.md](docs/unreached/unused_animations.md).
 
 ## Summary
 The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release. [SKILL.md](SKILL.md) is the working method (levels L0-L6,

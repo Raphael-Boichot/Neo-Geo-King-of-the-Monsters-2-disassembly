@@ -26,49 +26,59 @@ battles ended by the debug switch, was much too high: most of what looked unused
 
 ![In the first city](../screens/statue_of_liberty.png)
 
-*Top: the statue put in the list of the first city (emulated ROM patched), then its two pictures forced on a building: whole, and empty pedestal.
+*Top: the statue put in the list of the first city (emulated ROM patched), then its two pictures forced on a building: whole, and broken pedestal.
 Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
 
 - Element type 8 of `SceneryTypes` is the statue (sprite type $38). No list of any background uses type 8, in the cartridge, the prototype or the
   Neo Geo CD version (C).
-- With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue stands there (forced). It disappears and leaves its
-  pedestal when the boss comes, but it can't be knocked down: its hit box is empty, so punches and walking go through it. Given a hit box, it explodes twice and leaves
-  nothing (forced, `tools/collapse_gif.sh` films it).
-- It is the only element with behaviour 6 (`$01DD90`): once a boss is on screen, it changes to the empty pedestal (C).
-- Read in the code: when that happens it is also marked as hit, so the pedestal should explode at once and be gone.
+- With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue stands there (forced). It can't be knocked down: its hit box is empty, so
+  punches and walking go through it.
+- It is the only element with behaviour 6 (`$01DD90`): once a boss is on screen, it changes to the broken pedestal and is marked as hit (C).
 
-### No frame of the collapse is missing (C)
+### How it ends (C, forced)
 
-Towers have rubble because their steps end with "fall" or "rubble". The statue has its own last step, $0D, which no other element uses: one more explosion, then everything is
-removed. So the statue vanishes because the program says so. All the drawings that use its colours were looked for in the frame lists:
+| | Twin Towers | Statue |
+|---|---|---|
+| steps once hit (`BuildingSteps`) | $08, $0A | $08, $0D; nothing else uses $0D |
+| what they show | three explosions, the tower sinks in dust, fire, four blocks fly off | three explosions, one more, then nothing left |
+| pictures of the blocks (actions $06, $07) | drawn for the two towers only | the empty picture |
+
+Seen in MAME by marking the statue as hit, and by putting an idle stand-in for a boss: then the broken pedestal shows first, under the explosions, and is gone too.
+Giving it a hit box and punching it ends the same way (`tools/collapse_gif.sh statue`).
+
+No other drawing of its collapse was found. All the frames that use its colours:
 
 ![Every drawing of the statue](statue_frames.png)
 
-*Read from the ROM, size:frame.*
+*Read from the ROM, size:frame. 11:33 is not a picture: its tiles were replaced.*
 
-- eight drawings: whole, broken pedestal, two torn off and standing (71:9, 71:10), one lying (33:21), two halves of a swing (7:47, 33:15), and 11:33, whose tiles were replaced;
-- none shows the statue breaking up. Nothing like it is in the tiles that no list uses, nor in the 2,094 tiles that only the CD has (by eye, I).
+Nothing like a collapse is in the tiles that no list uses, nor in the 2,094 tiles that only the CD has (by eye, I).
 
-### What the other drawings are for: Huge Frogger fights with the statue
+### Huge Frogger with the statue in his hand
 
-![Huge Frogger with the statue in his hand](../screens/frogger_statue.gif)
+![Huge Frogger with the statue](../screens/frogger_statue.gif)
 
-*Forced: his sprite and a second one with the statue, at the same place. The places in the hand come from the ROM, nothing was moved (`tools/mame_frogger_statue.lua`).*
+*Forced: he was given a second sprite, once. The program does the rest. Other enemies removed, energy and timer put back (`tools/mame_frogger_statue.lua`).*
 
-The set of Huge Frogger, the boss of that city, holds nine animations of the statue without its pedestal and one of the whole statue ($40 to $44, $46 to $4A).
-They are made to be shown over his own animations, with the same number of frames and the same speed (C):
+Read in the code and seen in MAME (C):
 
-| Statue | Huge Frogger | Frames x speed |
-|---|---|---|
-| $40 | $00 stands | 4 x 9 |
-| $41 | $01 walks | 8 x 8 |
-| $42 | $02 jumps | 2 x 5 |
-| $48 | $18 strikes, never played either | 8 x 2 |
-| $49, $4A | $2C, $2B turns round | 4 x 6 |
+- the set of Huge Frogger, the boss of the first city, holds pictures of the statue without its pedestal ($40 to $43, $46 to $4A), and one of the whole statue ($44);
+- a boss can have a second sprite. `Boss_SetPicture` gives it the picture that `BossPartPictures` (`$03B514`) lists for the picture of the body. For Huge Frogger, these are
+  the pictures of the statue, or the empty picture $45:
 
-$43, $46 and $47 fit several of his animations. The gaps in the statue of $47 are where the hand would be (I). His strike $18 has the white arc of a blow,
-and the statue $48 lies exactly under it: it was a club.
-So the plan was: the boss comes, the statue is torn off its pedestal, and he fights with it. No code that starts this was found, in the cartridge or the prototype.
+| Huge Frogger | Statue |
+|---|---|
+| $00 stands, $01 walks, $02 and $03 jumps and lands | $40, $41, $42, $43 |
+| $18, $19: two blows that never played | $48, $47 |
+| $2B, $2C turns round | $49, $4A |
+| $2F | $46 |
+
+- `Enemy_StartEntry` (`$01C0F8`) makes this second sprite for Aqua Slug, Beetle Master and Lavicus, not for Huge Frogger. No other code that makes it for him was found, so the
+  statue never shows. The table is the same in the prototype;
+- with a second sprite, he carries the statue when he stands, walks, jumps and turns, and it is gone during his other moves, as the table says.
+
+Not known: why it was left out, and how he was to get the statue. That he was to take it from the pedestal when he arrives, and to strike with it, is a guess from the
+pictures and from behaviour 6 (I).
 
 ## Buildings carried by a monster (39): probably playable
 
@@ -100,7 +110,7 @@ have played since.*
 | Type | Actions | What is known |
 |---|---|---|
 | Clawhead | $24, $2A | $2A exists for the other bosses, where it plays; nothing found for $24 |
-| Huge Frogger | $0B, $18, $19 | $18 is the strike with the statue (above); nothing found for the others |
+| Huge Frogger | $0B, $18, $19 | $18 and $19 have a picture of the statue that goes with them (above); nothing found for $0B |
 | Beetle Master | $06, $11, $33 | $06 and $33 play for other bosses. Forced in his battle on the second try |
 | small enemies and objects | $0C, $19, $1A, $1D, $23, $48 | not studied; some are asked for by code (`$021D22`, `$021DBA`) |
 | panels | $29: $3C, $4F | "THE NEXT THING" in colour (its grey copy, $3D, is shown), a fireball |

@@ -26,7 +26,7 @@ takes the steps of its picture in `BuildingSteps` instead. When it leaves the sc
 | 03 | turret | during a boss battle, every 35 seconds: comes up and fires at a player, faster at the higher difficulties |
 | 04 | cliff | three parts that break one by one, with items 7, 8 and 7; the background and the [high ground](drawing.md) change |
 | 05 | bubbles | on the sea bed, at random every 8 to 10 seconds |
-| 06 | empty pedestal | the statue disappears when a boss is there; only the [unplaced statue](unreached/unused_animations.md) has it |
+| 06 | broken pedestal | once a boss is there, the statue changes to its pedestal and explodes; only the [unplaced statue](unreached/unused_animations.md) has it |
 | 07 | column of smoke | lava zone, every 10 seconds: shakes the screen and throws 5 balls of fire, which fall on marks on the ground |
 | 08 | explosions | three explosions, then the next step |
 | 09 | rubble | explosion, rubble, the item, four pieces of debris that bounce once |
@@ -35,7 +35,7 @@ takes the steps of its picture in `BuildingSteps` instead. When it leaves the sc
 | 0C | gripped building | started by a monster that grips the building (player step $4D): explosions, rubble when it lets go, the item |
 | 0D | nothing left | one explosion and no rubble; only the unplaced statue has it |
 
-All of them ran in MAME except $06 and $0D, the two of the statue.
+All of them ran in MAME, $06 and $0D only in forced runs: they belong to the unplaced statue.
 
 ## Items
 
