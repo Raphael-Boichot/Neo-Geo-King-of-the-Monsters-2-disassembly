@@ -230,7 +230,7 @@ F3,grip,Eifflelyte slams the held monster on the ground on both sides,C
 F4,grip,"Beetle Master throws the held monster, which turns purple",C
 F5,grip,"Lavicus lifts the held monster, spits it in the lava and dives",C
 F6,grip,Eifflelyte's head sucks the held monster until it breaks free,I
-F7,grip,Famardy turns red and hits with a long arm from its open belly,C
+F7,grip,"Famardy turns red and throws a long arm from its open mouth; the monster caught is swallowed and loses a life, whatever its energy",C
 F8,grip,Famardy hits with a long arm from its mouth,C
 FB,boss,"Eifflelyte destroyed: explosions, then two of the parts fly off",C
 FC,boss,Huge Frogger of battle 1 with little energy: walks off with the text HURRY UP!,C

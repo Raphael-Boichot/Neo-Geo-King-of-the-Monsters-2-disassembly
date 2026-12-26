@@ -14,4 +14,4 @@ BATTLE=1 NAME=statue BG=0 OUT=$W/log.txt LAST=1000000 STEP=1000000 film make_sta
 STATE=statue_start film statue "$W/sta"
 wait
 ffmpeg -y -loglevel error -framerate 20 -pattern_type glob -i "$W/towers/f_*.png" -framerate 20 -pattern_type glob -i "$W/statue/f_*.png" -filter_complex \
-  "[0]pad=328:224:0:0:white[a];[a][1]hstack=shortest=1,split[b][c];[b]palettegen=max_colors=255[p];[c][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 "$2"
+  "[0]pad=328:224:0:0:white[a];[a][1]hstack=shortest=1,split[b][c];[b]palettegen=max_colors=64[p];[c][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 "$2"

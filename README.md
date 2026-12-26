@@ -32,7 +32,7 @@ It is not just you: the program really is written against you. The numbers below
   - If the boss holds you, again only your first press counts, but it works on 8 frames out of 32 (1 chance in 4). Mashing does nothing at all. The boss has no button to press: after 60 frames, it throws you.
   - If you win two throws in a row, you *always* lose the next one. The only mercy: after three losses in a row, the next one is yours if you press a button.
   - So Huge Frogger, who dies in 8 throws, can't be beaten by throws alone: they would cost you at least 3 throws, 66 points, more than your biggest life bar.
-  - The last boss, Famardy, can't be grabbed. He can swallow you, though, and that kills you whatever your energy.
+  - The last boss, Famardy, can't be grabbed. He can swallow you, though: when he has less than 200 points left, he may turn red and throw a long arm out of his mouth. If it catches you, you lose a life, whatever your energy.
 - **Your special moves take forever.** Hold the button for 116 or 117 frames (nearly 2 seconds) without walking. One frame less gives nothing, one hit taken and you start again, and if you hold for too long (about 390 frames) the charge is lost. The bosses charge nothing: most of their shots leave 24 to 63 frames after they decide to fire.
 - **Almost everything is faster than you.** You walk at 2.1 to 2.6 pixels per frame. Bosses walk at 2.5 to 3.1 and go up to 4.1 when they run, leap at 5.5 and dive at 7 to 8. Their shots fly at 6 to 8 pixels per frame and cross the whole screen in less than a second.
 - **They react like machines, because they are.** A boss looks at what you are doing every 1 to 6 frames. Nobody has reflexes like that.
@@ -60,6 +60,13 @@ So SNK did soften the game before release. The full comparison: [docs/prototype.
 Flattening New York was harmless fun in 1992 (1994 on Neo Geo CD). The two grey towers are in the final game, side by side, worth 1,000 points each, and they sink into the ground in dust and smoke.
 The Statue of Liberty was drawn too, with its own explosion, but it is placed nowhere, neither in the cartridge, the prototype nor the CD. Even when put back it can't be hit: punches go straight through, so it had to be made solid for this film.
 Nothing in the program says why. The irony is hard to miss: the symbol was left out, and the towers were left in, to be knocked down for points nine years before 2001.
+
+The statue had a bigger part to play: Huge Frogger, the boss of this city, was meant to fight with it. The pictures are all in the cartridge, made to fit his own moves, but nothing starts them:
+
+![Huge Frogger strikes with the Statue of Liberty](docs/screens/frogger_statue.gif)
+
+*Forced: the unused statue pictures shown over his own, exactly where the game data place them.*
+
 More on the statue: [docs/unreached/unused_animations.md](docs/unreached/unused_animations.md).
 
 ## Summary

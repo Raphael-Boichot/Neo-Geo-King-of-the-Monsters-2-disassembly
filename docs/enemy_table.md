@@ -240,8 +240,8 @@ routine writes it. **never**: the retail game has no way to start it (I, code re
 | F4 | grip | Beetle Master throws the held monster, which turns purple | C | yes | Beetle Master |
 | F5 | grip | Lavicus lifts the held monster, spits it in the lava and dives | C |  | Lavicus |
 | F6 | grip | Eifflelyte's head sucks the held monster until it breaks free | I | yes | code |
-| F7 | grip | Famardy turns red and hits with a long arm from its open belly | C |  | Famardy |
-| F8 | grip | Famardy hits with a long arm from its mouth | C |  | Famardy |
+| F7 | grip | Famardy turns red and throws a long arm from its open mouth; the monster caught is swallowed and loses a life, whatever its energy | C | yes | Famardy |
+| F8 | grip | Famardy hits with a long arm from its mouth | C | yes | Famardy |
 | FB | boss | Eifflelyte destroyed: explosions, then two of the parts fly off | C | yes | code |
 | FC | boss | Huge Frogger of battle 1 with little energy: walks off with the text HURRY UP! | C | yes | code |
 | FD | boss | loses its extra sprites | I |  | **never** |
@@ -262,8 +262,8 @@ Energy and pace per difficulty (0 to 7): a new reaction to the player is looked 
 | Lavicus | 8 | 256 | 49 / 52 | 4, 3, 2, 1, 1, 1, 1, 1 |
 | Famardy | 9 | 320 | 40 / 40 | 4, 3, 2, 1, 1, 1, 1, 1 |
 
-Moves by energy. A boss draws one of 8 sequences at random; the window slides from the last ones (much energy) to the first ones
-(no energy left), so its first lines are the moves of the end of the fight.
+Moves by energy. A boss draws one of 8 sequences at random; the window slides from the first ones (much energy) to the last ones
+(little energy), so its last lines are the moves of the end of the fight.
 
 ### Type 0: Clawhead (battle 3, Grand Canyon, versus game)
 

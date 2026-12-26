@@ -243,8 +243,8 @@ def main(src, out):
         energy = sorted({int.from_bytes(r[12:14], 'big') for r in rows})
         react = [int.from_bytes(r[10:12], 'big') for r in rows]
         lines.append(f"| {name} | {t} | {', '.join(map(str, energy))} | {rows[0][0]} / {rows[7][0]} | {', '.join(map(str, react))} |")
-    lines += ['', 'Moves by energy. A boss draws one of 8 sequences at random; the window slides from the last ones (much energy) to the first ones',
-              '(no energy left), so its first lines are the moves of the end of the fight.', '']
+    lines += ['', 'Moves by energy. A boss draws one of 8 sequences at random; the window slides from the first ones (much energy) to the last ones',
+              '(little energy), so its last lines are the moves of the end of the fight.', '']
     for n in range(15):
         t = rom.type(n)
         if n not in where:
