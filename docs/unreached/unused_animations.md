@@ -33,7 +33,7 @@ Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
   Neo Geo CD version (C).
 - With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue stands there (forced). It disappears and leaves its
   pedestal when the boss comes, but it can't be knocked down: its hit box is empty, so punches and walking go through it. Given a hit box, it explodes twice and leaves
-  nothing (forced, right side of [this film](../screens/towers_statue.gif), `tools/collapse_gif.sh`).
+  nothing (forced, `tools/collapse_gif.sh` films it).
 - It is the only element with behaviour 6 (`$01DD90`): once a boss is on screen, it changes to the empty pedestal (C).
 - Read in the code: when that happens it is also marked as hit, so the pedestal should explode at once and be gone.
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes docs/screens/towers_statue.gif: the towers (left) and the unplaced statue (right) knocked down, at the speed of the game.
+# Makes a GIF: the towers (left) and the unplaced statue (right) knocked down, at the speed of the game.
 # Usage: collapse_gif.sh STATES OUT.gif     (from the repository root; STATES: directory of tools/save_states.sh, with sta/; needs ffmpeg)
 set -e
 [ $# = 2 ] || { sed -n 2,3p "$0"; exit 1; }
