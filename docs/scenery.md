@@ -44,10 +44,10 @@ All of them ran in MAME, $06 and $0D only in forced runs: they belong to the unp
 | Item | Effect (I) |
 |---|---|
 | 1 | P: power level +1, up to 2; 1000 points if already at 2 |
-| 2 | power down: back to level 0 |
+| 2 | power down: back to level 0; already at level 0, it becomes item 9 |
 | 3, 4, 5 | energy +8, +24, +40 (500 points if the energy is full) |
 | 6, 7, 8 | 100, 500, 1000 points |
-| 9 | not understood yet |
+| 9 | bomb: the item explodes several times (`Item_09_Effect`, `$03686C`: behaviour $0F). Its damage was not measured |
 | $0A | 1-up (picture C) |
 | $0B to $1A | random box: one of 16 items from a table |
 | $20 to $34 | the hidden portraits, see [undocumented contents](undocumented.md) |

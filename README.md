@@ -109,7 +109,7 @@ data and tables do not run, so that area has none. How they were checked: [SKILL
 | Sound program (Z80) | $0000-$6A37 of the M1 ROM | 94<!--f:tag_snd_c--> | 0<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 94<!--f:tag_snd_n--> | |
 
 Findings so far:
-- [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a button combination that inflates the monster, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
 - [Universe BIOS 4.0 guide](docs/unibios_guide.md): hidden tools, debug switches, level select, languages and 99 credits, with a picture of each step
 - [Characters](docs/characters.md): a sheet of frames for each monster, boss and enemy, taken in the hidden viewer of the game
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)

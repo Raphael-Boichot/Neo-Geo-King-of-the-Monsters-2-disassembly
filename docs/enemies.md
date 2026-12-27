@@ -32,7 +32,7 @@ After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, f
 
 | Boss | When | What |
 |---|---|---|
-| Huge Frogger, first meeting in battle 1 | energy under 100 (I) | $FC: leaves with the text HURRY UP! |
+| Huge Frogger, first meeting in battle 1 | energy under 100, or two knock-downs (`$0281EE`) (I) | $FC: leaves with the text HURRY UP! |
 | small Eifflelyte, first meeting in battle 2 | energy 0 (it has 4) | $D8: shines white and grows; after three steps it has its 128 points |
 | Eifflelyte | energy 0 | $FE, then its head goes on alone with 32 points |
 | Eifflelyte's head | 4 or less, once | $D3: bursts and comes back as **two heads** |

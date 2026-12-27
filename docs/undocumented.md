@@ -14,6 +14,17 @@ The game then starts with 99 credits for each player instead of 3 and 4. A sound
 
 ![Level select, then 99 credits](screens/credits_99.png)
 
+## Inflated monster during the fall (C)
+
+Hold **Down + A + B + C + D**, and nothing else, during the fall at the start of the hide-out (battle 7). The monster inflates like a balloon, with sound $1A23.
+
+- `Step_48_Run` (`$013866`) reads the pad once, when the falling monster passes a fixed height: it must be exactly $F2. Without Down or without D, nothing happens.
+- Seen in MAME with real inputs for Super Geon, from a save state. Atomic Guy and Cyber Woo inflate too (forced: monster number written in RAM).
+- The same code runs for the fall in the desert (read only, not played). It leaves out the water stage.
+- The picture is not special to this code: it is the one of a monster hit by a bubble ($CC, Aqua Slug and Famardy; seen in MAME with Famardy, forced).
+
+![Super Geon inflates during the fall](screens/fall_inflated.png)
+
 ## A bad ending (C, helped)
 
 Let the time run out while the last boss is in 15 parts, and the Earth is lost: "PEACE EXISTS AT LAST. THE END?" See [the two endings](endings.md).

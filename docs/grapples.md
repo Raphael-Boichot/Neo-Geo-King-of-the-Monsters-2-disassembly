@@ -5,7 +5,7 @@ mask, chosen by the frame counter.
 
 1. **Who holds?** 16 frames out of 32 (mask `$041020`) (I).
 2. **The holder presses A or B.** The throw works on some frames out of 32, set by the difficulty; otherwise the grapple is reversed (I).
-3. **The held player presses A or B.** Only the first press counts. It works on 8 frames out of 32 at any difficulty (I).
+3. **The held player presses A, B or C** (mask $70, `$017034`). Only the first press counts. It works on 8 frames out of 32 at any difficulty (I).
 
 | Difficulty (1 to 8) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
