@@ -55,3 +55,19 @@ All of them ran in MAME, $06 and $0D only in forced runs: they belong to the unp
 The maximum energy is 48, 56 or 64 at power level 0, 1 or 2 (`EnergyMaxByLevel`, `$04CE06`).
 
 Enemies have the same kind of lists (`EnemyLists`, `$049CF8`); byte 6 of their type (`EnemyTypes`, `$04CE0E`) is the item they drop.
+
+## "Press the button in a timely manner when landing" (C)
+
+At the end of the fall in the hide-out, the moment of the press decides what drops (`Step_48_Run`, `$013902` to `$013A10`). Tested frame by frame in
+MAME with real inputs:
+
+| First press of A, B or C | Result |
+|---|---|
+| in the last 2 frames before the ground | lands on its feet, and a 1-up drops ($0A) |
+| in the 4 frames before those | falls on its back, and a 1000-point item drops ($08) |
+| earlier, later or never | falls on its back, no item |
+
+Only the first press below height $80 counts (about the last 11 frames); presses before that are ignored. D does nothing. The desert fall
+runs the same code (read only, not played); the water stage has no reward.
+
+![Press in the last 2 frames (top), just before (bottom)](screens/landing_1up.png)
