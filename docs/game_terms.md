@@ -84,7 +84,7 @@ The first six are aliens, the others belong to the humans, who fight both sides.
 | Select pauses the game | C, [menus](menus.md) |
 | Button D is not used | C for normal play. It is used by one [button combination](codes.md) and by the debug tools |
 | In a grapple, press A or B again and again | only the first press counts (C, [grapples](grapples.md)) |
-| Held by an enemy, move the joystick quickly in all directions; on the ground, press A again and again to get up sooner | not checked. In a grapple only the buttons A, B and C are read |
+| Held by an enemy, move the joystick quickly in all directions; on the ground, press A again and again to get up sooner | getting up was not checked. In a grapple only A, B and C are read. One hold of the [prototype](prototype.md) ends after 16 presses of left and right; in the final game it ends by itself after 80 frames |
 | Up to 3 continues for each player | C: 4 credits, minus the one in use |
 | Levels EASY, NORMAL, HARD, MVS | C |
 | Versus game: 3 wins out of 5, by day, at dusk and at night; a draw when the time is out | not checked |

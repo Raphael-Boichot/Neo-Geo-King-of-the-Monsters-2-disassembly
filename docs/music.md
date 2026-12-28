@@ -3,7 +3,7 @@
 Tags: C read in the code or seen in MAME, I inferred. The player is `PlayMusic` and `Track_ReadByte` in [m1/m1.asm](../m1/m1.asm). The list of the tunes is in
 [music_table.md](music_table.md) (`make music`). No note is stored in this repository; `python3 tools/music.py roms/mvs/039-m1.m1 --dump 21` prints a tune from your dump.
 
-**How it was checked (C):** all 35 tunes and the internal tune `$5F` can be walked to their end without one byte that the format does not explain. The tunes `$20` to `$49` were
+**How it was checked (C):** all 35 tunes and the tune `$5F` (jingle of the NEO-GEO logo, asked for by the system ROM) can be walked to their end without one byte that the format does not explain. The tunes `$20` to `$49` were
 then played in MAME for 25 seconds each, alone after a reset: 14,480 of the 14,493 notes that the sound chip received fall at the computed time (within 0.03 s), and 6,172 of
 6,175 drum samples are the computed ones. 9 of the 13 misses are one leftover note of the reset on FM channel 4; the other 4 (tune `$2B`) are not explained. After a change of tempo the times were not compared.
 

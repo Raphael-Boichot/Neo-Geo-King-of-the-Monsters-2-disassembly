@@ -24,8 +24,9 @@ The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo G
 toolchain, pitfalls), and [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md) the practical guide (install, dumps, commands, MAME, traps). What the dumps are:
 [docs/intake.md](docs/intake.md).
 
-In short: the MVS program is fully named and rebuilt from source. The game hides a sound test, a palette editor, two sprite viewers, a button code for 99 credits,
-a Spanish version, a bad ending, 21 small portraits and 1-ups. Never used: a Statue of Liberty, 27 behaviours of enemies and bosses, and 14 pictures.
+In short: the cartridge program is fully named and rebuilt from source. **Hidden** (no mode of the game reaches it): a sound test, a palette editor, two sprite viewers and eight debug
+switches; a Statue of Liberty, 27 behaviours of enemies and bosses and 14 pictures were left unused. **Secrets that a player can find**: a button code for 99 credits, a monster that inflates, a bad ending,
+21 small portraits and 1-ups. Not done: the Neo Geo CD version.
 
 ## Status (2026-12-22)
 The MVS cartridge and the AES home console run the same program, so they share one column. Levels L0-L6: [SKILL.md](SKILL.md).
@@ -64,13 +65,16 @@ data and tables do not run, so that area has none. How they were checked: [SKILL
 | Sound program (Z80) | $0000-$6A37 of the M1 ROM | 100<!--f:tag_snd_c--> | 3<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 103<!--f:tag_snd_n--> | |
 
 Findings so far:
-- [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a button combination that inflates the monster, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Undocumented contents](docs/undocumented.md): a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Codes](docs/codes.md): 99 credits on the AES, and a button combination that inflates the monster
+- [Menus](docs/menus.md): every screen that a player or an operator can reach, on the AES and on the MVS
+- [Names](docs/game_terms.md): what SNK's Japanese manual calls the moves, the items and twelve small enemies
 - [Universe BIOS 4.0 guide](docs/unibios_guide.md): hidden tools, debug switches, level select, languages and 99 credits, with a picture of each step
 - [Characters](docs/characters.md): a sheet of frames for each monster, boss and enemy, taken in the hidden viewer of the game
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
 - [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
-- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
+- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`, and the byte that opens the hidden tools
 - [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place
 - [Objects](docs/objects.md): the object and sprite blocks and what each field holds
 - [Engrish](docs/engrish.md): mistakes in the texts, and the staff names

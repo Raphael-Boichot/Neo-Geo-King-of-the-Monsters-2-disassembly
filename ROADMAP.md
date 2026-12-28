@@ -47,7 +47,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 ### Stage 2. MVS P ROM: names, RAM, editable tree (L3-L5): done (2026-12-22)
 
 - [x] Main loop, the 12 screen modes, VBlank, sound queue, palette effects, fix-layer tasks, object and sprite pools
-- [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md))
+- [x] Hidden tools and debug switches ([docs/undocumented.md](docs/undocumented.md), [docs/debug_switches.md](docs/debug_switches.md)); genuine [menus](docs/menus.md) and [codes](docs/codes.md) apart
 - [x] Soft DIPs and languages ([docs/languages.md](docs/languages.md)); behaviours of players, enemies, bosses and scenery by table number
 - [x] What each numbered behaviour of enemies and bosses does, enemy records and waves ([docs/enemies.md](docs/enemies.md), `make enemies`)
 - [x] Sprite drawing, backgrounds, camera, kinds of ground ([docs/drawing.md](docs/drawing.md)); behaviours of the scenery ([docs/scenery.md](docs/scenery.md))
