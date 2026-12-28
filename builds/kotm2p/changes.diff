@@ -1,4 +1,4 @@
-Retail program (-) to prototype (+), without comments: made by tools/port.py from src/ and builds/kotm2p/src/
+Main version (-) to prototype (+), without comments: made by tools/port.py from src/ and builds/kotm2p/src/
 --- src/bonus_story.s
 +++ builds/kotm2p/src/bonus_story.s
 @@ -859,10 +859,10 @@

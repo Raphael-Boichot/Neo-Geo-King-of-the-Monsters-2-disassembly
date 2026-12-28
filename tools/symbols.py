@@ -14,8 +14,11 @@ MAME (the docs say MAME when it ran), I = inferred, ? = doubt.
 import csv
 import os
 
-# tools/port.py sets KOTM2_SYMBOLS to write the source of the older revision and of the prototype
-ROOT = os.environ.get('KOTM2_SYMBOLS') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'symbols')
+import config
+
+# GAME_SYMBOLS: names of another build of the same game (older revision, prototype)
+ROOT = os.environ.get('GAME_SYMBOLS') or os.path.join(config.ROOT, 'symbols')
+SHARED = os.path.join(config.REPO, 'symbols')     # bios/ is the same for every version of the game
 
 
 NOTES = {}      # address -> (tag, note) of every loaded name
@@ -24,6 +27,8 @@ NOTES = {}      # address -> (tag, note) of every loaded name
 def load(name):
     rows = {}
     path = os.path.join(ROOT, name)
+    if not os.path.exists(path) and name.startswith('bios/'):
+        path = os.path.join(SHARED, name)
     if not os.path.exists(path):
         return rows
     names = set()
@@ -174,7 +179,10 @@ COMMENTS = load_comments('comments.csv')
 
 def load_constants(name):
     """symbols/constants.csv: name,value,note - the few ROM addresses that the tools themselves need."""
-    with open(os.path.join(ROOT, name), newline='') as f:
+    path = os.path.join(ROOT, name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline='') as f:
         return {r['name']: int(r['value'], 16) for r in csv.DictReader(f)}
 
 
@@ -192,4 +200,4 @@ def load_auto(name):
 
 
 AUTO_NAMES = load_auto('auto_names.csv')
-AUTO_SUFFIX = os.environ.get('KOTM2_SUFFIX', '')       # end of the automatic labels that have no retail counterpart
+AUTO_SUFFIX = os.environ.get('GAME_SUFFIX', '')       # end of the automatic labels that have no retail counterpart

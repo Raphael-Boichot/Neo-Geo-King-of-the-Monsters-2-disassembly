@@ -1,4 +1,4 @@
-Retail program (-) to older revision (+), without comments: made by tools/port.py from src/ and builds/kotm2a/src/
+Main version (-) to older revision (+), without comments: made by tools/port.py from src/ and builds/kotm2a/src/
 --- src/bonus_story.s
 +++ builds/kotm2a/src/bonus_story.s
 @@ -859,10 +859,10 @@

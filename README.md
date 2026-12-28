@@ -80,7 +80,7 @@ The MVS cartridge and the AES home console run the same program, so they share o
 | L0 identical rebuild | done: `make check` gives both SHA-1s | done: `make builds-check`, [builds/](builds/README.md) | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
 | L1 every byte typed | done: code, data, free split; [pointer tables](symbols/pointers.csv) typed; all the data written as [tables and texts](symbols/data_layout.csv) | done, from the retail tables | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 48,518<!--f:covered--> addresses run in 8<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (86.5<!--f:coverage_pct--> % of the traced instructions) | traced (0 unresolved jumps); played in MAME but not logged | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | done: every routine named; 1,976<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 94 names | not started |
+| L3 names | done: every routine named; 1,976<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 103 names | not started |
 | L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | done: same RAM names and addresses | not started | not started |
 | L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | partial: split source, not moved | not started | not started |
 | L6 understanding | partial: hidden content, enemies and bosses, [drawing](docs/drawing.md), scenery, scenes between the fights | not started | partial: sound codes, music, unused samples and instruments | not started |
@@ -106,7 +106,7 @@ data and tables do not run, so that area has none. How they were checked: [SKILL
 | Tables and data | $03D2DA-$0FFFFF | 76<!--f:tag_dat_c--> | 1<!--f:tag_dat_i--> | 0<!--f:tag_dat_q--> | 77<!--f:tag_dat_n--> | 0<!--f:tag_dat_r--> |
 | **All of the 68000 program** |  | 1,975<!--f:tag_all_c--> | 1<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
 | Work RAM | $100000-$10FFFF | 325<!--f:tag_ram_c--> | 0<!--f:tag_ram_i--> | 0<!--f:tag_ram_q--> | 325<!--f:tag_ram_n--> | |
-| Sound program (Z80) | $0000-$6A37 of the M1 ROM | 94<!--f:tag_snd_c--> | 0<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 94<!--f:tag_snd_n--> | |
+| Sound program (Z80) | $0000-$6A37 of the M1 ROM | 100<!--f:tag_snd_c--> | 3<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 103<!--f:tag_snd_n--> | |
 
 Findings so far:
 - [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a button combination that inflates the monster, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups

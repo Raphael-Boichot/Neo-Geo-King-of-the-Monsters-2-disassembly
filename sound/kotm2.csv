@@ -1,0 +1,11 @@
+addr,name,tag,note
+0C40,Cmd02_LogoTune,C,"plays tune $5F, the jingle of the NEO-GEO logo: the system ROM sends $02 for its logo screen (SP-S2, $C1802E)"
+0EAB,Cmd05_StopMusic,C,stops the music and refuses it until $07 or $08
+0EC0,Cmd06_StopEffects,C,stops the effects and refuses them until $07 or $09
+0ED1,Cmd07_AllowAll,C,music and effects play again
+0EDD,Cmd08_AllowMusic,C,
+0EE7,Cmd09_AllowEffects,C,
+0F25,Cmd0B_VibratoBOn,I,same flag as Music4C_VibratoBOn
+0F31,Cmd0C_VibratoBOff,I,
+0F5B,Cmd0D_ClearEffectState,I,clears the state of the effect channels
+0F7E,Cmd0E_Tempo,C,next byte = tempo of the music

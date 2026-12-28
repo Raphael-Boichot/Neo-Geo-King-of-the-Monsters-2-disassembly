@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Music data of the M1 ROM: walks every tune and writes a table without the notes (docs/music_table.md).
 
-Usage: music.py roms/mvs/039-m1.m1 docs/music_table.md     (make music)
-       music.py roms/mvs/039-m1.m1 --dump CODE             prints one tune, event by event (hexadecimal code, e.g. 28)
-       music.py roms/mvs/039-m1.m1 --compare CODE=LOG ...  compares with the key ons logged by tools/mame_music_log.lua
+Usage: music.py <M1 ROM> docs/music_table.md     (make music)
+       music.py <M1 ROM> --dump CODE             prints one tune, event by event (hexadecimal code, e.g. 28)
+       music.py <M1 ROM> --compare CODE=LOG ...  compares with the key ons logged by tools/mame_music_log.lua
 The format is explained in docs/music.md. The walk is also a check: it stops on a byte that the format does not allow, and says which bytes
 of the music area no tune reads.
 """
@@ -12,8 +12,13 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MUSIC_TABLE, MUSIC_BANKS, DATA, EFFECT_BANK = 0x40D4, 0x2C10, 0x6A37, 0x5411
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config    # noqa: E402
+
+SOUND = config.game('sound', 'music.py')
+MUSIC_TABLE, EFFECT_BANK = (config.number(SOUND.get(k, 0)) for k in ('music_table', 'effect_bank'))
+MUSIC_BANKS = config.number(SOUND['music_banks']) if 'music_banks' in SOUND else None     # the drivers "by Mr.Pac" have no second position
+MUSIC = config.sound_data(SOUND)                                                          # [(first byte, end)] of the music data
 CHANNELS = ['FM 1', 'FM 2', 'FM 3', 'FM 4'] + [f'ADPCM-A {n}' for n in range(1, 7)] + ['ADPCM-B']
 # opcode: (name, bytes that follow). Names are those of docs/music.md; opcodes that are absent do nothing.
 OPCODES = {
@@ -33,7 +38,7 @@ class Tune:
     def __init__(self, rom, code):
         self.code, i = code, code - 0x20
         a = rom[MUSIC_TABLE + 2 * i] | rom[MUSIC_TABLE + 2 * i + 1] << 8
-        self.shift = 0x8000 if rom[MUSIC_BANKS + i] else 0       # second position of the ROM windows
+        self.shift = 0x8000 if MUSIC_BANKS and rom[MUSIC_BANKS + i] else 0       # second position of the ROM windows
         self.rom, self.address = rom, a
         self.read = set()
         head = self.bytes(a, 49)
@@ -52,7 +57,7 @@ class Tune:
     def walk(self, k, limit=400000):
         """(time in ticks, address, text, values) of each event of track k, until it stops, or comes back to a place in the same state"""
         pc, start, t = self.tracks[k], self.tracks[k], 0
-        loops, calls, seen = [], [], {}
+        loops, calls, seen, visits = [], [], {}, {}
         while True:
             state = (pc, tuple(map(tuple, loops)), tuple(calls))
             if state in seen:
@@ -60,7 +65,8 @@ class Tune:
                 return
             seen[state] = t
             if t > limit:
-                raise ValueError(f'${self.code:02X} {CHANNELS[k]}: no end')
+                yield t, pc, 'nothing: cut there, a repeat 256 times inside others', ()
+                return
             at, op = pc, self.bytes(pc, 1)[0]
             pc += 1
             if op < 0x31:                                       # a length, then a note or a rest
@@ -89,7 +95,8 @@ class Tune:
                     loops.append([v[0], pc])
                 elif name == 'end of repeat':
                     if not loops:
-                        raise ValueError(f'${self.code:02X} {CHANNELS[k]}: end of repeat without a start at ${at:04X}')
+                        yield t, at, 'end of repeat without a start', ()          # a fault of the tune: the driver would read an empty slot
+                        return
                     loops[-1][0] -= 1
                     if loops[-1][0] & 0xFF:
                         pc = loops[-1][1]
@@ -102,6 +109,12 @@ class Tune:
                     pc = calls.pop()
                 elif name == 'jump':
                     pc = v[0] | v[1] << 8
+                    # a passage left open (repeat without its end, call without its return) is piled up again at each pass: same place, same top
+                    key = (pc, *map(tuple, loops[-1:]), *calls[-1:])
+                    visits.setdefault(key, []).append(t)
+                    if len(visits[key]) > 2 and len(loops) + len(calls) > 2:
+                        yield visits[key][1], pc, 'loops', (visits[key][0],)
+                        return
                 elif name == 'restart track':
                     pc = start
                 elif name in ('end of tune', 'halt', 'other tune', 'end of small sequence', 'end of SSG effect'):
@@ -113,7 +126,7 @@ def seconds(tune, ticks):
 
 
 def tunes(rom):
-    for code in list(range(0x20, 0x4A)) + [0x5F]:
+    for code in range(0x20, 0x60):
         i = code - 0x20
         if rom[MUSIC_TABLE + 2 * i] | rom[MUSIC_TABLE + 2 * i + 1]:
             yield Tune(rom, code)
@@ -164,26 +177,33 @@ def compare(rom, tune, path):
 
 
 def unread(rom):
-    """runs of bytes between the first tune and the end of the ROM that no tune reads"""
+    """runs of bytes of the music data that no tune reads"""
     used = set()
     for tune in tunes(rom):
         for k in range(11):                                       # a track that is off still has a short dummy
-            for _ in tune.walk(k):
-                pass
+            try:
+                for _ in tune.walk(k):
+                    pass
+            except ValueError as e:
+                if tune.on[k]:
+                    print(f'CHECK: {e}')
         used |= tune.read
     runs, start = [], None
-    for o in range(DATA, len(rom) + 1):
-        free = o < len(rom) and o not in used
-        if free and start is None:
-            start = o
-        if not free and start is not None:
-            runs.append((start, rom[start:o]))
-            start = None
+    for first, end in MUSIC:
+        end = min(end, len(rom))
+        for o in range(first, end + 1):
+            free = o < end and o not in used
+            if free and start is None:
+                start = o
+            if not free and start is not None:
+                runs.append((start, rom[start:o]))
+                start = None
     return used, runs
 
 
 def page(rom):
-    asked = {r['code']: r for r in csv.DictReader(open(os.path.join(ROOT, 'docs', 'sound_commands.csv')))}
+    path = os.path.join(config.ROOT, 'docs', 'sound_commands.csv')        # columns code,requested: written by hand, when the requests are known
+    asked = {r['code']: r for r in csv.DictReader(open(path))} if os.path.exists(path) else {}
     out = ['# Tunes of the sound ROM', '',
            'Written by `tools/music.py` (`make music`) from the M1 ROM; the format is explained in [music.md](music.md). No note is copied here.', '',
            '"Asked by" says who requests the tune: `seen` = seen in a MAME run, `in the code` = found in the 68000 program.',
@@ -195,7 +215,10 @@ def page(rom):
         for k in range(11):
             if not tune.on[k]:
                 continue
-            events = list(tune.walk(k))
+            try:
+                events = list(tune.walk(k))
+            except ValueError:                                    # reported by unread()
+                continue
             mine = [e for e in events if e[2] == 'note']
             if not mine:
                 continue
@@ -224,7 +247,7 @@ def page(rom):
     tails = [r for r in runs if len(r[1]) == 4 and r[1][1:] == bytes((0x40, 0, 0x40))]
     rest = [r for r in runs if r not in tails]
     out += ['', '## Bytes that no tune reads', '',
-            f'The tunes read {len(used):,} different bytes from `${DATA:04X}`. The rest of the ROM is:', '',
+            f'The tunes read {len(used):,} different bytes from `${MUSIC[0][0]:04X}`. The rest of the ROM is:', '',
             f'- {len(tails)} endings of 4 bytes (a rest and "end of tune") behind a jump, that the player never reaches']
     for o, b in rest:
         pieces = [(m.start() + o, m.end() + o - 1, m.group()) for m in re.finditer(rb'\x00{64,}|\xff{64,}|(?:(?!\x00{64}|\xff{64}).)+', b, re.S)]
@@ -235,6 +258,8 @@ def page(rom):
 
 
 if __name__ == '__main__':
+    if SOUND.get('format') == 'text':                             # Alpha Denshi driver: another tool, same arguments
+        os.execv(sys.executable, [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music_text.py'), *sys.argv[1:]])
     rom = open(sys.argv[1], 'rb').read()
     if sys.argv[2] == '--dump':
         tune = Tune(rom, int(sys.argv[3], 16))

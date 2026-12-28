@@ -12,9 +12,8 @@ local vaddr, vmod = 0, 1
 local scb1 = {}
 local seen = {}
 local dirty = {}
--- Tile numbers as the hardware sees them (MAME's sprite region, 6 MB = 49,152 tiles , same layout as Sengoku 2):
--- 0-16383 = first MB of C1/C2, 16384-24575 = C3/C4, 24576-32767 = empty, 32768-49151 = second MB of
--- C1/C2 (read from MAME's region :cslot1:sprites). A number in the empty part, or above, is not logged.
+-- Tile numbers as the hardware sees them (MAME's region :cslot1:sprites). TILES_IN_ROM, TILES_HOLE_LO and
+-- TILES_HOLE_HI are set from game.json by tools/mame.py; the defaults are those of King of the Monsters 2 and Sengoku 2. A number in the empty part, or above, is not logged.
 local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "49152")
 local hole_lo, hole_hi = tonumber(os.getenv("TILES_HOLE_LO") or "24576"), tonumber(os.getenv("TILES_HOLE_HI") or "32767")
 local outside = 0

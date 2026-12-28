@@ -1,0 +1,124 @@
+{
+ "title": "King of the Monsters 2 - The Next Thing",
+ "set": "kotm2",
+ "program": [
+  [
+   "039-p1.p1",
+   "80000"
+  ],
+  [
+   "039-p2.p2",
+   "80000"
+  ]
+ ],
+ "banks": [],
+ "graphics": {
+  "fix": "039-s1.s1",
+  "sprites": [
+   [
+    "0",
+    "039-c1.c1",
+    "039-c2.c2",
+    "0",
+    "100000"
+   ],
+   [
+    "4000",
+    "039-c3.c3",
+    "039-c4.c4",
+    "0",
+    "80000"
+   ],
+   [
+    "8000",
+    "039-c1.c1",
+    "039-c2.c2",
+    "100000",
+    "100000"
+   ]
+  ]
+ },
+ "samples": [
+  [
+   "039-v2.v2",
+   "200000"
+  ],
+  [
+   "039-v4.v4",
+   "100000"
+  ]
+ ],
+ "ngh": "0039",
+ "a5_base": "108000",
+ "foreign_a5": [
+  [
+   "040728",
+   "0407A2"
+  ]
+ ],
+ "last_used": "0FEDB0",
+ "pointer_scan_end": "05CDA6",
+ "fill_below": 0,
+ "builds": {
+  "kotm2a": {
+   "title": "older revision",
+   "set": "kotm2a",
+   "suffix": "a",
+   "program": [
+    [
+     "kotm2a/039_p1.p1",
+     "80000"
+    ],
+    [
+     "039-p2.p2",
+     "80000"
+    ]
+   ]
+  },
+  "kotm2p": {
+   "title": "prototype",
+   "set": "kotm2p",
+   "suffix": "p",
+   "program": [
+    [
+     "kotm2p/proto_039-p2.p2",
+     "80000"
+    ],
+    [
+     "kotm2p/proto_039-p1.p1",
+     "80000"
+    ]
+   ],
+   "interleaved": true
+  }
+ },
+ "sound": {
+  "rom": "039-m1.m1",
+  "system_commands": [
+   "0BC4",
+   28
+  ],
+  "music_opcodes": [
+   "2510",
+   48
+  ],
+  "checksum_return": "0FC5",
+  "dead": [
+   "02F8",
+   "04A8",
+   "082A",
+   "0921",
+   "0D97",
+   "0F3B",
+   "0F54",
+   "0F6A",
+   "1794",
+   "1AD8",
+   "1D10"
+  ],
+  "data": "6A37",
+  "music_table": "40D4",
+  "music_banks": "2C10",
+  "effect_bank": "5411"
+ }
+}
