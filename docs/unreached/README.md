@@ -5,12 +5,12 @@ kept up to date after every verification pass. Of the 40,639 sprite tiles that a
 
 | List | Tiles | |
 |---|---:|---|
-| **never seen** in any MAME run | 1,498 <!--f:tiles_never--> | [list](unreached_labels.csv), drawn on the two sheets below |
-| **seen only in forced runs** | 1,251 <!--f:tiles_forced--> | [sheet](../pictures/unreached_forced_only.png), [list](forced_only.csv) |
+| **never seen** in any MAME run | 1,497 <!--f:tiles_never--> | [list](unreached_labels.csv), drawn on the two sheets below |
+| **seen only in forced runs** | 1,172 <!--f:tiles_forced--> | [sheet](../pictures/unreached_forced_only.png), [list](forced_only.csv) |
 
 The [character sheets](../characters.md) (44 types filmed in the hidden viewer) added nothing to either list.
 
-All the others were displayed in 161 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
+All the others were displayed in 182 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
 every battle fought in full with each monster, one and two players, all bosses, both endings, the versus game, the attract mode and the Japanese system ROM.
 
 ### The two sheets of the unused graphics
@@ -23,7 +23,7 @@ every battle fought in full with each monster, one and two players, all bosses, 
 ![Unused graphics in colour](../pictures/unused_colour.png)
 
 They hold what the program itself shows to be out of reach: the pictures that no action asks for, the Statue of Liberty, the frames that no picture shows, then the tiles that nothing refers to
-(titles in hexadecimal). The 40 tiles `not seen` below are not there, since the game uses them. What each picture shows was named by eye (I).
+(titles in hexadecimal). The 39 tiles `not seen` below are not there, since the game uses them. What each picture shows was named by eye (I).
 
 **Palettes:** a frame gives the hardware palette of each tile (C), but its 16 colours change with the screen. The most frequent ones are drawn, so every palette is marked inferred (I).
 Tiles without a frame have no palette at all: they take the one of the used tile with the nearest number, which is only a guess.
@@ -37,24 +37,29 @@ The tile lists of the program are all known, so it also tells why:
 | `no list` | 914 | nothing in the program refers to them |
 | `unused frame` | 537 | in frames that no picture shows ([in context](unreached_in_context_1.png), red frames) |
 | `unused background block` | 7 | in blocks that no map uses |
-| `not seen` | 40 | used by the program: 32 are crushed ground at places where no monster stepped, 8 are a skipped first frame (below) |
+| `not seen` | 39 | used by the program: 31 are crushed ground at places where no monster stepped, 8 are a skipped first frame (below) |
 
 The first three lines (1,458 tiles) cannot appear without a change of the ROM, so they were not forced.
 
 - **A skipped first frame**: a picture whose speed is 1 goes to its second frame before the first one is drawn (`Sprite_Animate`, `$006B70`). Pictures `$19F`, `$334` and `$335`
   start with a frame that nothing else shows, so its 8 tiles never appear, although the pictures play in every battle.
-- **Ground crushed twice**: crushed ground is the same tile + 1. Once in 161 runs, a tile was crushed again and became tile + 2 (`$00D76`), which no list holds.
+- **Ground crushed twice**: crushed ground is the same tile + 1. Once in the first 161 runs, a tile was crushed again and became tile + 2 (`$00D76`), which no list holds.
   `Bg_QueueCrush` (`$0054B2`) only looks for the same place in the short queue of changes not yet drawn (I for the cause).
 
 ### Seen only in forced runs (C, forced)
 
 | How | Tiles |
 |---|---:|
-| the action was written on its own monster, in its own battle (`tools/mame_force_action.lua`) | 470 |
-| the picture was chosen in the game's hidden sprite viewer (`tools/mame_picture_view.lua`, [hidden tools](../undocumented.md)) | 781 |
+| the action was written on its own monster, in its own battle (`tools/mame_force_action.lua`) | 407 |
+| the picture was chosen in the game's hidden sprite viewer (`tools/mame_picture_view.lua`, [hidden tools](../undocumented.md)) | 765 |
 
 326 of them belong to pictures that no action asks for (below). The others have an action that did not play in the runs: some are certainly playable, such as buildings carried
 by a monster. See [animations never played](unused_animations.md).
+
+**Numbers above the ROM** (checked 2026-12-28, 21 runs): the video chip ignores the bits of a tile number above the C ROMs, and the tile logs now do the same. The program's own lists
+never use such bits (C). They only appear for a few frames when the screen changes (when a battle is set up, for example), in left-over data of the video RAM: no tile of the two lists is among them. The same left-over data holds
+`$0AAA0` to `$0AAA2` when Cyber Woo is chosen: not counted as seen. The new seeds showed one more crushed ground tile and 79 tiles that had only been seen forced
+(the 1-up, a building, monsters in Famardy's mouth).
 
 Which code can show each group: [callers.md](callers.md). The owner's verdicts on unclear content go in [owner_verdicts.csv](owner_verdicts.csv).
 

@@ -13,10 +13,10 @@ Three kinds of evidence are kept apart:
 
 | | Count |
 |---|---|
-| animations asked for by the game in the runs | 1,743 (500 play, 1,243 helped), [list](actions_seen.csv) |
-| animations with a frame that no run displayed | 74, [list](unused_actions.csv) |
+| animations asked for by the game in the runs | 1,744 (500 play, 1,244 helped), [list](actions_seen.csv) |
+| animations with a frame that no run displayed | 73, [list](unused_actions.csv) |
 | of which a building carried by a monster | 39 |
-| others | 35 |
+| others | 34 |
 
 The runs (`tools/mame_battle.lua`): every battle with each monster, not cut short; all bosses beaten up to the ending with each monster; all special
 moves at full power against each boss; versus game; two players; game over; attract mode; European and Japanese system ROM. An earlier count, made with
@@ -114,7 +114,7 @@ have played since.*
 | Beetle Master | $06, $11, $33 | $06 and $33 play for other bosses. Forced in his battle on the second try |
 | small enemies and objects | $0C, $19, $1A, $1D, $23, $48 | not studied; some are asked for by code (`$021D22`, `$021DBA`) |
 | panels | $29: $3C, $4F | "THE NEXT THING" in colour (its grey copy, $3D, is shown), a fireball |
-| items | $2D: $0A, $40, $41 | $0A is the 1-up, seen in the earlier forced test |
+| items | $2D: $40, $41 | the 1-up, $0A, has played since |
 
 These can still turn up in a situation that the runs did not reach. Only the statue and the pictures below are shown to be out of reach by the program itself.
 

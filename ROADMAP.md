@@ -32,7 +32,7 @@ The levels are defined in [SKILL.md](SKILL.md). `done` only when the test holds 
 | P1, P2, retail | done: `make source check` | done: 0 bytes untyped (`make stats`) | partial: 0 unresolved jumps, 7,543 of the 56,061 traced instructions never seen running | done: no routine without a name | done: every address used, except the base of `a5` | done: moved build played like the original in MAME (2026-12-22) | partial: see "Left on purpose" |
 | P1, P2, older revision and prototype | done: `make builds-source builds-check` | done, from the retail tables | partial: 0 unresolved jumps, not run as a whole | done, the retail names | done, the retail names | not tried | [what changed](docs/prototype.md) |
 | M1 (Z80) | done: `make m1-source m1-check` | partial: [the music data](docs/music.md) is decoded, not every table has its rows | code traced; [the sound codes](docs/sound.md) played in MAME | partial: 103 names, 3 of them inferred | partial: memory of the music player | not tried | sound codes, music, samples never played |
-| S1, C (graphics) | done: `make gfx-source gfx-check` | done: [tiles](docs/graphics.md) | | | | | partial: 1,498 tiles never seen, [listed](docs/unreached/README.md) |
+| S1, C (graphics) | done: `make gfx-source gfx-check` | done: [tiles](docs/graphics.md) | | | | | partial: 1,497 tiles never seen, [listed](docs/unreached/README.md) |
 | V (samples) | done: `make samples-source samples-check` | done: every sample has its bounds (`m1/samples.csv`) | | | | | [three never played](docs/sound.md) |
 | Neo Geo CD | waits for the owner's go; the files are extracted | | | | | | |
 
@@ -41,7 +41,7 @@ The levels are defined in [SKILL.md](SKILL.md). `done` only when the test holds 
 Closed subjects: nobody goes back to them without a question from the owner.
 
 - **Code never seen running** (7,543 instructions): the [hidden tools](docs/undocumented.md), [dead code](docs/dead_code.md) and rare branches. Read, not played.
-- **27 behaviours, 14 pictures and 1,498 tiles that no run showed**: listed with pictures. Why they were dropped is not in the program.
+- **27 behaviours, 14 pictures and 1,497 tiles that no run showed**: listed with pictures. Why they were dropped is not in the program.
 - **3 names of the sound program tagged I**: two vibrato switches and one that clears the effect channels.
 - **What SNK's manual says and the program does not do**: written side by side in [names](docs/game_terms.md).
 - **The older revision and the prototype** have no moved build of their own: their differences from retail are listed line by line.
