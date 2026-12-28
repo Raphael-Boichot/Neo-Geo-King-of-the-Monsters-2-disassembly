@@ -23,6 +23,29 @@ Measured at intake: [docs/intake.md](docs/intake.md) has the sizes, the header a
 - NGCD track 1: `039_P1.PRG` and `039_P2.PRG` are a reworked build of the program. `039_S1.FIX` is the S1 byte for byte. All the cartridge tiles are in the
   `.SPR` files, with 2,094 more.
 
+## Levels, with their evidence
+
+The levels are defined in [SKILL.md](SKILL.md). `done` only when the test holds in full; otherwise what is left, with a count.
+
+| ROM | L0 identical | L1 bytes typed | L2 traced and run | L3 names | L4 RAM and fields | L5 can be moved | L6 reference |
+|---|---|---|---|---|---|---|---|
+| P1, P2, retail | done: `make source check` | done: 0 bytes untyped (`make stats`) | partial: 0 unresolved jumps, 7,543 of the 56,061 traced instructions never seen running | done: no routine without a name | done: every address used, except the base of `a5` | done: moved build played like the original in MAME (2026-12-22) | partial: see "Left on purpose" |
+| P1, P2, older revision and prototype | done: `make builds-source builds-check` | done, from the retail tables | partial: 0 unresolved jumps, not run as a whole | done, the retail names | done, the retail names | not tried | [what changed](docs/prototype.md) |
+| M1 (Z80) | done: `make m1-source m1-check` | partial: [the music data](docs/music.md) is decoded, not every table has its rows | code traced; [the sound codes](docs/sound.md) played in MAME | partial: 103 names, 3 of them inferred | partial: memory of the music player | not tried | sound codes, music, samples never played |
+| S1, C (graphics) | done: `make gfx-source gfx-check` | done: [tiles](docs/graphics.md) | | | | | partial: 1,498 tiles never seen, [listed](docs/unreached/README.md) |
+| V (samples) | done: `make samples-source samples-check` | done: every sample has its bounds (`m1/samples.csv`) | | | | | [three never played](docs/sound.md) |
+| Neo Geo CD | waits for the owner's go; the files are extracted | | | | | | |
+
+## Left on purpose
+
+Closed subjects: nobody goes back to them without a question from the owner.
+
+- **Code never seen running** (7,543 instructions): the [hidden tools](docs/undocumented.md), [dead code](docs/dead_code.md) and rare branches. Read, not played.
+- **27 behaviours, 14 pictures and 1,498 tiles that no run showed**: listed with pictures. Why they were dropped is not in the program.
+- **3 names of the sound program tagged I**: two vibrato switches and one that clears the effect channels.
+- **What SNK's manual says and the program does not do**: written side by side in [names](docs/game_terms.md).
+- **The older revision and the prototype** have no moved build of their own: their differences from retail are listed line by line.
+
 ## Stages
 
 Each stage ends with a measurable result and a status line in the README. Levels are per component: never one percentage for the whole game.
@@ -31,7 +54,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 - [x] Dumps identified against MAME's list ([docs/intake.md](docs/intake.md), `roms.sha1`)
 - [x] CD data track extracted (`make ngcd-files`, `ngcd/files.csv`)
-- [x] Tools copied from Sengoku 2 and adapted
+- [x] Tools copied from Sengoku 2 and adapted; since 2026-12-28 they are those of the kit shared by the series, plus the ones of this game ([tools](tools/README.md))
 - [x] Every sprite tile of the CD compared with the cartridge (`make spr-map`)
 
 ### Stage 1. MVS P ROM: rebuild and trace (L0-L2): done (2026-12-22)
@@ -55,7 +78,7 @@ Each stage ends with a measurable result and a status line in the README. Levels
 - [x] Work RAM map (`make ram-access`), every address used by the code named
 - [x] Fields of the [objects and sprites](docs/objects.md)
 - [x] P ROM byte map ([docs/rom_map.png](docs/rom_map.png))
-- [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate`)
+- [x] Source split into files (`symbols/modules.csv`), pointer tables (`symbols/pointers.csv`), moved build compared with the original (`make relocate-mame`)
 - [x] Animation, picture, background, scenery and enemy data written as tables (`symbols/data_layout.csv`), then the texts with their commands and the small tables: 100 % of the data bytes
 
 ### Stage 3. MVS other ROMs, other builds and understanding: done
@@ -78,19 +101,13 @@ Each stage ends with a measurable result and a status line in the README. Levels
 
 Planned in the [Sengoku 2 roadmap](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/blob/main/ROADMAP.md); this game can be a second example.
 
-## Next steps, by payoff
+## Next steps
 
-Side work already done on Sengoku 2, one pass at a time, each on the owner's go (2026-12-22):
+Done since the stages above: lists of unreached tiles, forced checks, [sheets of frames](docs/characters.md), [Universe BIOS guides](docs/unibios_guide.md),
+[save states](docs/save_states.md), the owner's verdicts ([owner_verdicts.csv](docs/unreached/owner_verdicts.csv)), and on 2026-12-28 the alignment with the shared kit of the
+series: same tools, same pages, same style of names, [genuine](docs/menus.md) apart from [hidden](docs/undocumented.md).
 
-1. [x] Two lists of unreached tiles ([docs/unreached](docs/unreached/README.md))
-2. [x] Forced checks in MAME of the routines still tagged I (`tools/mame_force.lua`, method in [SKILL.md](SKILL.md))
-3. [x] Names by tag: README table for the program, the work RAM and the sound program; no name is left tagged I
-4. [x] One sheet of frames per character, boss and enemy ([docs/characters.md](docs/characters.md), `docs/characters/sheets/`)
-5. [x] Universe BIOS 4.0 guides, a screenshot per step ([docs/unibios_guide.md](docs/unibios_guide.md), `docs/guide/`)
-6. [x] Save states at every battle, for one and two players ([docs/save_states.md](docs/save_states.md), `tools/save_states.sh`)
-7. [x] Owner's verdicts on unclear content ([owner_verdicts.csv](docs/unreached/owner_verdicts.csv))
-
-Then the Neo Geo CD version (Stage 4).
+Next: the Neo Geo CD version (Stage 4).
 
 ## Open questions for the owner
 
@@ -102,4 +119,4 @@ Then the Neo Geo CD version (Stage 4).
 - Every claim tagged C / W / I / ?; forced runs said to be forced; recompute a number before quoting it.
 - Regenerate, rebuild and `make consistency` before every commit; this file and the README status table move together.
 - Public references only (SNK ROMs, NeoGeoDev wiki, MAME, the owner's repositories). No disassembly of the Universe BIOS.
-- Common structure with Sengoku 2 (agreed 2026-12-22): a page or a tool that both repositories have keeps the same name and place.
+- Common structure with the other games of the series: a page or a tool that several repositories have keeps the same name and place.

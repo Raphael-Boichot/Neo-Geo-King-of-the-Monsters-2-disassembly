@@ -22,7 +22,7 @@ There are two planes, without the fix layer. Each column is a chain of 32 tiles,
 | Plane | Hardware sprites | Columns | Copy in RAM |
 |---|---|---|---|
 | back | 1 to 32 | 32 | `tBg2Tiles` |
-| front | 33 to 96 | 64 (1,024 pixels) | `aBgTiles` |
+| front | 33 to 96 | 64 (1,024 pixels) | no name: it ends where `tBg2Tiles` starts |
 
 - A background is a map of screens of 320 x 256 pixels (`Bg_Map1` for the front, `Bg_Map2` for the back, $100 bytes per background: 8 screens wide).
   A screen is 20 x 16 tiles in `Bg_Blocks`, 4 bytes per tile.

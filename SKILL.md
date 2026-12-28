@@ -5,8 +5,8 @@ description: Work on the King of the Monsters 2 (Neo Geo) disassembly - what dif
 
 # King of the Monsters 2: working notes
 
-Same sections as the [SKILL.md of the Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/blob/main/SKILL.md), which
-holds the full method: read it first. This page only holds what is particular to this game.
+The method is the one of the kit shared by the eight games of the series; the [SKILL.md of Sengoku 2](https://github.com/Raphael-Boichot/Neo-Geo-Sengoku-2-disassembly/blob/main/SKILL.md)
+explains it at length. This page holds the rules in short and what is particular to this game.
 
 ## Inputs (ask for them, never commit them)
 
@@ -21,8 +21,21 @@ The MAME `kotm2`, `kotm2a` and `kotm2p` sets, the system ROMs and track 1 of the
 | L2 | code proven by recursive descent (0 unresolved indirect jumps) and run in MAME | trace + `coverage/*.txt` |
 | L3 | every routine and table named, tagged C / W / I / ? | `symbols/*.csv` |
 | L4 | RAM, registers and object fields named in the source | `make ram-access` |
-| L5 | editable tree: modules, no numeric ROM address, relocation run in MAME | `make relocate` |
+| L5 | editable tree: modules, no numeric ROM address, relocation run in MAME | `make relocate-mame` |
 | L6 | understanding: written reference per subsystem | `docs/` |
+
+State of each ROM: [ROADMAP.md](ROADMAP.md).
+
+## Names
+
+- Program: `Subject_WhatItDoes` (`Player_Jump`, `Palette_LoadSet`), British spelling, the same subject words in every game of the series.
+- RAM: a letter for the size, then the name: `b` byte, `w` word, `l` long, `t` table or block (`bFightState`, `lCameraX`, `tBgQueue`).
+- SNK's own words first: [docs/game_terms.md](docs/game_terms.md). No invented names.
+
+## Hidden or genuine
+
+What can be reached in at least one mode, home (AES) or arcade (MVS), is genuine: [menus](docs/menus.md), [codes](docs/codes.md). Hidden means reachable in neither:
+[debug switches](docs/debug_switches.md), [undocumented contents](docs/undocumented.md).
 
 ## MVS facts
 
@@ -101,10 +114,15 @@ Debugger traps:
 
 ## Data as tables (L1)
 
+- `game.json` describes the ROMs, `tools/layout_game.py` the layouts that only this game has and `game.mk` its own make targets.
+- Do not run `make samples-table`: it would replace `m1/samples.csv`, which has notes written by hand.
 - `symbols/data_layout.csv` gives the row of each data table and `tools/layout.py` writes it. All the data bytes are typed.
 
 ## Discipline
 
 - Never call something unused from battles cut short, and change RAM in context (right monster, right stage). Pages say normal play, helped or forced.
-- `make source`, `make builds-source`, all the `*-check` targets and `make consistency` before a commit; then push to `main` (owner's rule for this project).
-- Look at what is new in the Sengoku 2 repository before a new stage, and keep the structure of the two repositories the same.
+- After a change: the `make` targets that depend on the files changed, then `make consistency` once before a commit. Do not run a check again when nothing it reads has changed.
+- `make doubtful` must say 0 to read: each doubtful number gets a line with its reason in `tools/hints.txt`.
+- Push only on the owner's order.
+- When a subject is done, close it ("Left on purpose" in [ROADMAP.md](ROADMAP.md)): no new pass without a question.
+- Keep the structure of the repositories of the series the same. A change to a shared tool goes back to the kit.

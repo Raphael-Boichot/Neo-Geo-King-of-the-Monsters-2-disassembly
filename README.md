@@ -20,15 +20,33 @@ Let the ultra-violence start!
 Why it is so unfair, how the prototype differs, and what became of the Twin Towers and the Statue of Liberty: [elements of gameplay and trivia](docs/gameplay_and_trivia.md).
 
 ## Summary
-The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
-toolchain, pitfalls), and [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md) the practical guide (install, dumps, commands, MAME, traps). What the dumps are:
-[docs/intake.md](docs/intake.md).
+King of the Monsters 2 - The Next Thing is an SNK game of 1992 for the Neo Geo. This repository holds the source code of its program, recovered from the cartridge: every routine has a
+name, and the source gives back exactly the bytes of the original ROMs. No game file is included: you need your own dumps.
 
 In short: the cartridge program is fully named and rebuilt from source. **Hidden** (no mode of the game reaches it): a sound test, a palette editor, two sprite viewers and eight debug
 switches; a Statue of Liberty, 27 behaviours of enemies and bosses and 14 pictures were left unused. **Secrets that a player can find**: a button code for 99 credits, a monster that inflates, a bad ending,
-21 small portraits and 1-ups. Not done: the Neo Geo CD version.
+21 small portraits and 1-ups. **Not done**: the Neo Geo CD version, and [what was left on purpose](ROADMAP.md#left-on-purpose).
 
-## Status (2026-12-22)
+## Rebuild it
+
+On Debian or Ubuntu, with the MAME `kotm2` set unzipped in `roms/mvs/`:
+
+```sh
+sudo apt-get install -y binutils-m68k-linux-gnu z80asm python3-pil python3-numpy && pip install capstone
+make source check        # program: writes src/, assembles it, compares with the original
+make m1-source m1-check gfx-source gfx-check samples-source samples-check
+```
+
+Each check prints `OK` when the ROM is identical. The rest (older revision, prototype, MAME) is in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md).
+
+| To read | |
+|---|---|
+| `src/`, `m1/m1.asm` | the program and the sound program |
+| [docs/intake.md](docs/intake.md) | what the dumps are |
+| [ROADMAP.md](ROADMAP.md) | plan, state of each ROM, what is left |
+| [SKILL.md](SKILL.md) | the working method, levels L0 to L6, pitfalls |
+
+## Status (2026-12-28)
 The MVS cartridge and the AES home console run the same program, so they share one column. Levels L0-L6: [SKILL.md](SKILL.md).
 
 | Level | Retail P ROMs (`039-p1.p1`, `039-p2.p2`) | Older revision, prototype | M1, S1, C, V ROMs | NGCD |
@@ -91,6 +109,7 @@ More pages on this game:
 - [Save states](docs/save_states.md): a script that makes one at every battle and boss, for one and two players
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers
+- [Graphics](docs/graphics.md): the ROMs, tile numbers, palettes, and the pages about pictures
 - [How the picture is made](docs/drawing.md): sprites, backgrounds, camera, and the ground: lava, sand pits, high ground
 - [Stage scripts](docs/stage_scripts.md): the scenes between the fights, line by line
 - [Dead code](docs/dead_code.md): 90 places that nothing reaches

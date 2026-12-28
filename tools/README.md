@@ -25,7 +25,7 @@ repository and the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Ne
 | `samples.py` | V ROMs cut along `m1/samples.csv`, with WAV copies, and back (`make samples-source`, `make samples-check`) |
 | `mame_blockcov.lua` | fast coverage: one breakpoint per instruction, same result as the full trace, about 40 times faster |
 | `port.py` | source of the older revision and the prototype: aligns them with the retail program, moves the names, rebuilds, lists the changes (`make builds-source`) |
-| `relocate.py` | test build with every module moved by 16 bytes, to find addresses left as numbers (`make relocate`) |
+| `relocate.py` | test build with every module moved by 16 bytes, to find addresses left as numbers (`make relocate`, `make relocate-mame`) |
 | `mame_romreads.lua` | logs every program word read as data, with the instruction that reads it |
 | `mame_sound_test.lua` | plays a list of sound codes one by one and logs the notes, samples and length of each |
 | `mame_music_log.lua` | plays one tune alone and logs each note that reaches the YM2610, for `music.py --compare` |
