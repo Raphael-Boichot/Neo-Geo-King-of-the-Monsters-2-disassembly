@@ -72,7 +72,7 @@ Findings so far:
 - [Universe BIOS 4.0 guide](docs/unibios_guide.md): hidden tools, debug switches, level select, languages and 99 credits, with a picture of each step
 - [Characters](docs/characters.md): a sheet of frames for each monster, boss and enemy, taken in the hidden viewer of the game
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
-- [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
+- [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles never seen, drawn [in colour](docs/pictures/unused_colour.png) and [raw](docs/pictures/unused_raw.png), and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/pictures/unreached_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
 - [Debug switches](docs/debug_switches.md): the eight bits of `$100001`, and the byte that opens the hidden tools
 - [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place

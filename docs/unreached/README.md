@@ -5,13 +5,28 @@ kept up to date after every verification pass. Of the 40,639 sprite tiles that a
 
 | List | Tiles | |
 |---|---:|---|
-| **never seen** in any MAME run | 1,498 <!--f:tiles_never--> | [sheet](../Unreached_tiles.png), [list](unreached_labels.csv) |
-| **seen only in forced runs** | 1,251 <!--f:tiles_forced--> | [sheet](../Unreached_tiles_forced_only.png), [list](forced_only.csv) |
+| **never seen** in any MAME run | 1,498 <!--f:tiles_never--> | [list](unreached_labels.csv), drawn on the two sheets below |
+| **seen only in forced runs** | 1,251 <!--f:tiles_forced--> | [sheet](../pictures/unreached_forced_only.png), [list](forced_only.csv) |
 
 The [character sheets](../characters.md) (44 types filmed in the hidden viewer) added nothing to either list.
 
 All the others were displayed in 161 runs where nothing was forced on the screen (normal play, or helped: energy refilled, weaker bosses, battle chosen):
 every battle fought in full with each monster, one and two players, all bosses, both endings, the versus game, the attract mode and the Japanese system ROM.
+
+### The two sheets of the unused graphics
+
+`make unused` draws them outside the game, so that no background or other sprite hides anything:
+
+- [raw](../pictures/unused_raw.png): the tiles in the order of the ROM, in grey;
+- [in colour](../pictures/unused_colour.png): the same graphics assembled as the frames of the program say.
+
+![Unused graphics in colour](../pictures/unused_colour.png)
+
+They hold what the program itself shows to be out of reach: the pictures that no action asks for, the Statue of Liberty, the frames that no picture shows, then the tiles that nothing refers to
+(titles in hexadecimal). The 40 tiles `not seen` below are not there, since the game uses them. What each picture shows was named by eye (I).
+
+**Palettes:** a frame gives the hardware palette of each tile (C), but its 16 colours change with the screen. The most frequent ones are drawn, so every palette is marked inferred (I).
+Tiles without a frame have no palette at all: they take the one of the used tile with the nearest number, which is only a guess.
 
 ### Never seen (C)
 

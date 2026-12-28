@@ -44,7 +44,7 @@ repository and the [Sengoku 2 disassembly](https://github.com/Raphael-Boichot/Ne
 
 | Tool | What it does |
 |---|---|
-| `layout_game.py`, `check_game.py`, `../game.mk` | what the kit reads for this game only: record formats of the data tables, checks, targets of the Makefile |
+| `layout_game.py`, `check_game.py`, `unused_game.py`, `../game.mk` | what the kit reads for this game only: record formats of the data tables, checks, frames of the unused graphics, targets of the Makefile |
 | `mame_watchmode.lua` | fast run: logs changes of RAM words (`WORDS`, default the screen mode) with a snapshot |
 | `dead_code.py` | `make dead-code`: code that nothing reaches |
 | `scenery.py` | `make scenery`: lists of destructible elements and their items |
