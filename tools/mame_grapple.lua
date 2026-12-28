@@ -8,7 +8,7 @@ local scr = manager.machine.screens[":screen"]
 if os.getenv("TILELOG") then dofile("tools/mame_tiles.lua") end
 local F = {}
 for _, p in pairs(manager.machine.ioport.ports) do for n, f in pairs(p.fields) do F[n] = f end end
-local TABLES = 0x055358                   -- SpriteActionTables
+local TABLES = 0x055358                   -- Sprite_ActionTables
 local P1, n, last, shots = 0x1013DA, 0, tonumber(os.getenv("FRAMES") or "12000"), tonumber(os.getenv("SHOTS") or "0")
 local count, order, throws, before = {}, {}, 0, 0
 local function set(k, v) F["P1 " .. k]:set_value(v and 1 or 0) end

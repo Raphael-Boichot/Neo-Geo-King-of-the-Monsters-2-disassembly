@@ -2,7 +2,7 @@
 """Pictures that have frames in the program but that no action of any sprite type asks for.
 
 Usage: unused_pictures.py PROGRAM_IN_68000_ORDER OUT_DIR   (run from the repository root; make unused-pictures)
-A sprite only shows the pictures of the lists behind SpriteActionTables (Sprite_SetAction, $006C9E, is the only place that loads them).
+A sprite only shows the pictures of the lists behind Sprite_ActionTables (Sprite_SetAction, $006C9E, is the only place that loads them).
 Writes unused_pictures.csv (every such picture, with the pictures just before and after it that are used, and the number of tiles that nothing
 else shows) and unused/unused_pictures_N.png: the frames that no used picture shows, in the ROM palettes.
 """
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unused_tiles as U  # noqa: E402
 
 TYPES, TYPE_COUNT, LISTS, LISTS_END = 0x055358, 101, 0x0554EC, 0x058ADC
-PICTURES = 0x630                            # PictureSpeeds has one byte for each
+PICTURES = 0x630                            # Sprite_PictureSpeeds has one byte for each
 
 
 def frames(rom, picture):

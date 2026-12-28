@@ -8,7 +8,7 @@ these switches itself in the code traced so far. Checked 2026-12-22 on the MVS d
 During the intro (KING OF THE MONSTERS logo and story, screen mode 3), press **B, A, B, Up, B, A, B, Up** on either pad.
 The game then starts with 99 credits for each player instead of 3 and 4. A sound confirms it (code read).
 
-- `Intro_CheatCode` compares the buttons just pressed with `CheatCodeInputs`; a wrong button starts the code again.
+- `Intro_CheatCode` compares the buttons just pressed with `Intro_CheatCodeInputs`; a wrong button starts the code again.
 - It is on the AES only: `bCheatState` is cleared on the MVS.
 - Seen too on MAME's AES driver with nothing forced ([guide](unibios_guide.md#99-credits)). Not tried on a real AES.
 
@@ -68,7 +68,7 @@ The M1 ROM holds `ABCDEFGHOJKLMNOPQRSTU` (an O for the I) at `$FEDE`, where the 
 
 ## Hidden portraits (C, forced)
 
-Backgrounds 0 to 6 each have one secret spot, 8 pixels wide and high (`HiddenPortraitSpots`, `$042594`). A player in the victory pose (action
+Backgrounds 0 to 6 each have one secret spot, 8 pixels wide and high (`HiddenPortrait_Spots`, `$042594`). A player in the victory pose (action
 $33, taken after some attacks that hit) on that spot makes a small face appear, once per stage. The face depends on the stage and on the monster:
 item $20 + 4 x background + monster. They give 1 point or nothing, except (code read) $2C (666 points and energy), $2D (69 points) and $32
 (1 point and energy).
@@ -85,7 +85,7 @@ in memory. The real spots were not reached in play.
 
 ## Hidden 1-ups (C, forced)
 
-In four backgrounds (American city, French city, desert, lava zone), a player who jumps straight up within 8 pixels of a spot (`HiddenItemSpots`, `$040976`) during the boss, with 24 energy
+In four backgrounds (American city, French city, desert, lava zone), a player who jumps straight up within 8 pixels of a spot (`HiddenItem_Spots`, `$040976`) during the boss, with 24 energy
 or less, gets a 1-up, once.
 
 | Background | 0 | 2 | 4 | 5 |

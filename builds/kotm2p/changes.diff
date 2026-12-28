@@ -3,13 +3,13 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 +++ builds/kotm2p/src/bonus_story.s
 @@ -859,10 +859,10 @@
  	beq.w	loc_00BFD2
- 	tst.b	(objPlayer1-A5_BASE,a5)
+ 	tst.b	(tObjPlayer1-A5_BASE,a5)
 -	beq.w	loc_00C016
 +	beq.w	loc_00C01C
  loc_00BFD2:
  	tst.b	(bStateP2-A5_BASE,a5)
  	beq.w	loc_00BFE2
- 	tst.b	(objPlayer2-A5_BASE,a5)
+ 	tst.b	(tObjPlayer2-A5_BASE,a5)
 -	beq.w	loc_00C016
 +	beq.w	loc_00C01C
  loc_00BFE2:
@@ -411,15 +411,15 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
  	tst.b	(bStateP2-A5_BASE,a5)
 -	beq.w	loc_00205C
 +	beq.w	loc_0020BC
- 	tst.b	(objPlayer2-A5_BASE,a5)
+ 	tst.b	(tObjPlayer2-A5_BASE,a5)
  	beq.w	loc_002100
 -loc_00205C:
--	tst.b	(objPlayer1-A5_BASE,a5)
+-	tst.b	(tObjPlayer1-A5_BASE,a5)
 -	beq.w	loc_00206E
 -	cmpi.w	#0x32,(wActionP1-A5_BASE,a5)
 -	beq.w	loc_002106
 -loc_00206E:
--	tst.b	(objPlayer2-A5_BASE,a5)
+-	tst.b	(tObjPlayer2-A5_BASE,a5)
 -	beq.w	loc_002080
 -	cmpi.w	#0x32,(wActionP2-A5_BASE,a5)
 -	beq.w	loc_002106
@@ -441,16 +441,16 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 @@ -617,7 +589,4 @@
  	jsr	(Select_Player1).l
  loc_002106:
--	move.b	(objPlayer1-A5_BASE,a5),d0
--	or.b	(objPlayer2-A5_BASE,a5),d0
+-	move.b	(tObjPlayer1-A5_BASE,a5),d0
+-	or.b	(tObjPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_002116
  	jsr	(Battle_Update,pc)
  loc_002116:
 @@ -1049,7 +1018,4 @@
  loc_00279A:
  	jsr	(Select_Player1).l
--	move.b	(objPlayer1-A5_BASE,a5),d0
--	or.b	(objPlayer2-A5_BASE,a5),d0
+-	move.b	(tObjPlayer1-A5_BASE,a5),d0
+-	or.b	(tObjPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_0027B0
  	jsr	(Battle_Update,pc)
  loc_0027B0:
@@ -732,7 +732,7 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
  Boss_70_Init:
  	jsr	(Boss_MoveSprites).l
 @@ -11190,6 +11098,4 @@
- 	lea.l	(BossPartDepths,pc),a2
+ 	lea.l	(Boss_PartDepths,pc),a2
  loc_03AAB6:
 -	tst.b	0x30(a0)
 -	bmi.w	loc_03AADC
@@ -749,37 +749,37 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 @@ -101,11 +101,7 @@
  	add.w	d0,d0
  	add.w	d0,d0
--	lea.l	(PauseToolTable).l,a3
+-	lea.l	(Pause_ToolTable).l,a3
 -	movea.l	(a3,d0.w),a0
-+	movea.l	(PauseToolTable,pc,d0.w),a0
++	movea.l	(Pause_ToolTable,pc,d0.w),a0
  	jsr	(a0)
  	move.w	#0xFFFF,(wMinFreeTime-A5_BASE,a5)
--	move.b	(objPlayer1-A5_BASE,a5),d0
--	or.b	(objPlayer2-A5_BASE,a5),d0
+-	move.b	(tObjPlayer1-A5_BASE,a5),d0
+-	or.b	(tObjPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_0005F4
  	jsr	(Video_SetAutoAnim).l
  	bra.w	loc_0005F4
 @@ -128,7 +124,4 @@
  	ori.b	#0xC0,d0
  	move.b	d0,(bPauseState-A5_BASE,a5)
--	move.b	(objPlayer1-A5_BASE,a5),d0
--	or.b	(objPlayer2-A5_BASE,a5),d0
+-	move.b	(tObjPlayer1-A5_BASE,a5),d0
+-	or.b	(tObjPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_0005E2
  	move.b	(bAutoAnimSpeed-A5_BASE,a5),d0
  	clr.b	(bAutoAnimSpeed-A5_BASE,a5)
 @@ -161,7 +154,4 @@
  loc_00062C:
  	clr.b	(bPauseState-A5_BASE,a5)
--	move.b	(objPlayer1-A5_BASE,a5),d0
--	or.b	(objPlayer2-A5_BASE,a5),d0
+-	move.b	(tObjPlayer1-A5_BASE,a5),d0
+-	or.b	(tObjPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_000696
  	jsr	(Video_SetAutoAnim).l
  	bra.w	loc_000696
 @@ -171,12 +161,8 @@
  	move.w	#0x63,(wSoundCode-A5_BASE,a5)
  	jsr	(Sound_Request).l
--	move.b	(objPlayer1-A5_BASE,a5),d0
--	or.b	(objPlayer2-A5_BASE,a5),d0
+-	move.b	(tObjPlayer1-A5_BASE,a5),d0
+-	or.b	(tObjPlayer2-A5_BASE,a5),d0
 -	beq.w	loc_000678
  	move.b	(bAutoAnimSpeed-A5_BASE,a5),d0
  	clr.b	(bAutoAnimSpeed-A5_BASE,a5)
@@ -799,12 +799,12 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 @@ -2514,19 +2514,10 @@
  	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a3
  	moveq	#0x0,d0
--	lea.l	(objPlayer1-A5_BASE,a5),a2
+-	lea.l	(tObjPlayer1-A5_BASE,a5),a2
 -	lea.l	(bStateP1-A5_BASE,a5),a1
  	cmpi.b	#0x1,0x5(a0)
  	bne.w	loc_00A6D6
  	moveq	#0x1,d0
--	lea.l	(objPlayer2-A5_BASE,a5),a2
+-	lea.l	(tObjPlayer2-A5_BASE,a5),a2
 -	lea.l	(bStateP2-A5_BASE,a5),a1
  loc_00A6D6:
  	cmpi.b	#0x1,(a3,d0.w)
@@ -834,12 +834,12 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 -loc_00A9AE:
 -	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a3
 -	moveq	#0x0,d0
--	lea.l	(objPlayer1-A5_BASE,a5),a2
+-	lea.l	(tObjPlayer1-A5_BASE,a5),a2
 -	lea.l	(bStateP1-A5_BASE,a5),a1
 -	cmpi.b	#0x1,0x5(a0)
 -	bne.w	loc_00A9D0
 -	moveq	#0x1,d0
--	lea.l	(objPlayer2-A5_BASE,a5),a2
+-	lea.l	(tObjPlayer2-A5_BASE,a5),a2
 -	lea.l	(bStateP2-A5_BASE,a5),a1
 -loc_00A9D0:
 -	cmpi.b	#0x1,(a3,d0.w)
@@ -920,7 +920,7 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
  	cmpi.w	#0x18,0x4(a0)
  	beq.w	loc_011954
 @@ -1085,11 +1086,4 @@
- 	tst.b	(objPlayer1-A5_BASE,a5)
+ 	tst.b	(tObjPlayer1-A5_BASE,a5)
  	bne.w	loc_012024
 -	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)
 -	beq.w	loc_0120F0
@@ -932,7 +932,7 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
  	andi.w	#0xFFFC,d2
  	bra.w	loc_0120F0
 @@ -1154,11 +1148,4 @@
- 	tst.b	(objPlayer2-A5_BASE,a5)
+ 	tst.b	(tObjPlayer2-A5_BASE,a5)
  	bne.w	loc_012126
 -	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)
 -	beq.w	loc_0121F2
@@ -949,13 +949,13 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 -StageCmd_18_WaitTimer:
 -	tst.b	(wStepVar2-A5_BASE,a5)
 -	beq.w	loc_012960
--	tst.b	(objPlayer1-A5_BASE,a5)
+-	tst.b	(tObjPlayer1-A5_BASE,a5)
 -	beq.w	loc_01294C
 -	tst.b	(bBlinkP1-A5_BASE,a5)
 -	bne.w	loc_01294C
 -	clr.b	(bInvincibleP1-A5_BASE,a5)
 -loc_01294C:
--	tst.b	(objPlayer2-A5_BASE,a5)
+-	tst.b	(tObjPlayer2-A5_BASE,a5)
 -	beq.w	loc_012960
 -	tst.b	(bBlinkP2-A5_BASE,a5)
 -	bne.w	loc_012960
@@ -1109,7 +1109,7 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
 -	beq.w	loc_01FC1A
 -	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)
 -	beq.w	loc_01FC1A
- 	tst.b	(objPlayer1-A5_BASE,a5)
+ 	tst.b	(tObjPlayer1-A5_BASE,a5)
 -	bne.w	loc_01FA72
 -	cmpi.b	#0x1,(BIOS_PLAYER_MOD1-A5_BASE,a5)
 -	bne.w	loc_01FA8C
@@ -1123,7 +1123,7 @@ Main version (-) to prototype (+), without comments: made by tools/port.py from 
  	tst.b	(bSprite0P1-A5_BASE,a5)
  	bpl.w	loc_01FC1A
  loc_01FA8C:
- 	tst.b	(objPlayer2-A5_BASE,a5)
+ 	tst.b	(tObjPlayer2-A5_BASE,a5)
 -	bne.w	loc_01FAA2
 -	cmpi.b	#0x1,(BIOS_PLAYER_MOD2-A5_BASE,a5)
 -	bne.w	loc_01FABC

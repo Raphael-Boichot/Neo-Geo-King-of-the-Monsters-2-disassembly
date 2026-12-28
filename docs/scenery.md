@@ -4,10 +4,10 @@ Tags: C read in the code and seen in MAME, I inferred or only read in the code. 
 
 ## The lists (C)
 
-- `SceneryLists` (`$04BA28`): for each of the 9 backgrounds, an index and a data block. The index has one word per 16-pixel step of the
+- `Scenery_Lists` (`$04BA28`): for each of the 9 backgrounds, an index and a data block. The index has one word per 16-pixel step of the
   scroll (`$101060`): the offset of the list to load at that step.
 - A list is a run of 6-byte records (type, x, y), ended by `$FFFF`. Bit 15 of the type keeps the element until it is behind the scroll (I).
-- `SceneryTypes` (`$052A22`): 85 types of 4 bytes: owner, picture, setup script, behaviour script.
+- `Scenery_Types` (`$052A22`): 85 types of 4 bytes: owner, picture, setup script, behaviour script.
 - The setup script gives the item (value minus 3), the behaviour script gives the event.
 
 Checked in four random runs with invincibility on (12,000 frames each): every item that came from scenery, on backgrounds 0 and 7, was the item
@@ -16,7 +16,7 @@ and the position of the table. The other backgrounds are only read in the code.
 ## How an element works (C)
 
 An element that comes near the screen (`Scenery_PlaceNear`) becomes an object of pool 3. It runs its setup script, then its behaviour script. Once hit, it
-takes the steps of its picture in `BuildingSteps` instead. When it leaves the screen it goes back to the waiting list.
+takes the steps of its picture in `Scenery_BuildingSteps` instead. When it leaves the screen it goes back to the waiting list.
 
 | $ | Behaviour | What the code does |
 |---|---|---|
@@ -39,7 +39,7 @@ All of them ran in MAME, $06 and $0D only in forced runs: they belong to the unp
 
 ## Items
 
-`ItemEffects` (`$02FF04`) gives the routine of each item and `ItemScores` (`$03015C`) its points.
+`Item_EffectTable` (`$02FF04`) gives the routine of each item and `Item_Scores` (`$03015C`) its points.
 
 | Item | Effect (I) |
 |---|---|
@@ -52,9 +52,9 @@ All of them ran in MAME, $06 and $0D only in forced runs: they belong to the unp
 | $0B to $1A | random box: one of 16 items from a table |
 | $20 to $34 | the hidden portraits, see [undocumented contents](undocumented.md) |
 
-The maximum energy is 48, 56 or 64 at power level 0, 1 or 2 (`EnergyMaxByLevel`, `$04CE06`).
+The maximum energy is 48, 56 or 64 at power level 0, 1 or 2 (`Player_EnergyMaxByLevel`, `$04CE06`).
 
-Enemies have the same kind of lists (`EnemyLists`, `$049CF8`); byte 6 of their type (`EnemyTypes`, `$04CE0E`) is the item they drop.
+Enemies have the same kind of lists (`Enemy_Lists`, `$049CF8`); byte 6 of their type (`Enemy_Types`, `$04CE0E`) is the item they drop.
 
 ## "Press the button in a timely manner when landing" (C)
 

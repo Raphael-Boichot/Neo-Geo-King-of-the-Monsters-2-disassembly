@@ -1,4 +1,4 @@
--- Films Huge Frogger with the Statue of Liberty, for docs/screens/frogger_statue.gif. The table BossPartPictures of the program gives his second sprite the
+-- Films Huge Frogger with the Statue of Liberty, for docs/screens/frogger_statue.gif. The table Boss_PartPictures of the program gives his second sprite the
 -- pictures of the statue that go with his own (stands $00: $40, walks $01: $41, ...), but the game never gives him a second sprite.
 -- Forced: this script takes a free sprite block for it, once (+$31 of the boss = its number, as for the bosses that have one). From then on, only the program chooses the
 -- pictures, the places and the depth. Helped: the other enemies are taken away, energy and timer are put back, the player only walks to one line.

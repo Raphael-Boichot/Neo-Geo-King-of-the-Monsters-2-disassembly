@@ -23,7 +23,7 @@ loc_01BC36:
 	rts	| 01BC36
 | Enemy_SpawnColumn [C] creates the enemies listed for the current stage column
 Enemy_SpawnColumn:
-	lea.l	(EnemyLists).l,a3	| 01BC38
+	lea.l	(Enemy_Lists).l,a3	| 01BC38
 	move.w	(wBackground-A5_BASE,a5),d0	| 01BC3E
 	lsl.w	#0x3,d0	| 01BC42
 	movea.l	0x4(a3,d0.w),a4	| 01BC44
@@ -57,7 +57,7 @@ loc_01BC58:
 	move.l	#0xFFFFFFFF,0x30(a1)	| 01BCB0
 	move.l	#0xFFFFFFFF,0x34(a1)	| 01BCB8
 	move.w	(a4)+,d0	| 01BCC0
-	lea.l	(EnemyTypes).l,a3	| 01BCC2
+	lea.l	(Enemy_Types).l,a3	| 01BCC2
 	lsl.w	#0x3,d0	| 01BCC8
 	clr.w	0x4(a1)	| 01BCCA
 	clr.b	0x27(a1)	| 01BCCE
@@ -132,7 +132,7 @@ loc_01BDBC:
 	rts	| 01BDC0
 | Enemy_SpawnWave [C] creates the enemies of the next step of the wave list
 Enemy_SpawnWave:
-	lea.l	(EnemyWaves).l,a3	| 01BDC2
+	lea.l	(Enemy_Waves).l,a3	| 01BDC2
 	move.w	(wWaveList-A5_BASE,a5),d0	| 01BDC8
 	lsl.w	#0x3,d0	| 01BDCC
 	movea.l	0x4(a3,d0.w),a4	| 01BDCE
@@ -166,7 +166,7 @@ loc_01BDE2:
 	move.l	#0xFFFFFFFF,0x30(a1)	| 01BE3A
 	move.l	#0xFFFFFFFF,0x34(a1)	| 01BE42
 	move.w	(a4)+,d0	| 01BE4A
-	lea.l	(EnemyTypes).l,a3	| 01BE4C
+	lea.l	(Enemy_Types).l,a3	| 01BE4C
 	lsl.w	#0x3,d0	| 01BE52
 	clr.w	0x4(a1)	| 01BE54
 	clr.b	0x27(a1)	| 01BE58
@@ -238,7 +238,7 @@ loc_01BF3A:
 	rts	| 01BF3A
 | Enemy_PoolUpdate [C] runs the 16 objects of pool 2 and lifts the waits when they are gone
 Enemy_PoolUpdate:
-	lea.l	(objPool2-A5_BASE,a5),a0	| 01BF3C
+	lea.l	(tObjPool2-A5_BASE,a5),a0	| 01BF3C
 	clr.w	d6	| 01BF40
 	clr.w	d5	| 01BF42
 	moveq	#0xF,d7	| 01BF44
@@ -369,7 +369,7 @@ loc_01C0F6:
 	rts	| 01C0F6
 | Enemy_StartEntry [C] way-in script +$4A and first sprites
 Enemy_StartEntry:
-	lea.l	(EnemyEntryScripts).l,a3	| 01C0F8
+	lea.l	(Enemy_EntryScripts).l,a3	| 01C0F8
 	moveq	#0x0,d0	| 01C0FE
 	move.b	0x4A(a0),d0	| 01C100
 	lsl.w	#0x3,d0	| 01C104
@@ -462,7 +462,7 @@ Enemy_TakeHit:
 	tst.b	0x5F(a0)	| 01C250
 	bne.w	loc_01C386	| 01C254
 loc_01C258:
-	lea.l	(EnemyHitReactions,pc),a3	| 01C258
+	lea.l	(Enemy_HitReactions,pc),a3	| 01C258
 	moveq	#0x0,d0	| 01C25C
 	move.b	0x2(a0),d0	| 01C25E
 	subi.w	#0xA,d0	| 01C262
@@ -525,7 +525,7 @@ loc_01C31E:
 	moveq	#0x2,d0	| 01C32C
 loc_01C32E:
 	move.w	d0,d1	| 01C32E
-	lea.l	(BossHitReactions2,pc),a3	| 01C330
+	lea.l	(Boss_HitReactions2,pc),a3	| 01C330
 	add.w	d1,d1	| 01C334
 	add.w	d1,d1	| 01C336
 	movea.l	(a3,d1.w),a3	| 01C338
@@ -534,7 +534,7 @@ loc_01C32E:
 	add.w	d1,d1	| 01C342
 	move.w	(a3,d1.w),0x56(a0)	| 01C344
 loc_01C34A:
-	lea.l	(BossHitReactions,pc),a3	| 01C34A
+	lea.l	(Boss_HitReactions,pc),a3	| 01C34A
 	add.w	d0,d0	| 01C34E
 	add.w	d0,d0	| 01C350
 	movea.l	(a3,d0.w),a3	| 01C352
@@ -636,7 +636,7 @@ loc_01C47C:
 	andi.w	#0x7,d0	| 01C48C
 	add.w	d0,d0	| 01C490
 	addq.b	#0x1,0x27(a0)	| 01C492
-	lea.l	(EnemyMoveSets).l,a3	| 01C496
+	lea.l	(Enemy_MoveSets).l,a3	| 01C496
 	moveq	#0x0,d1	| 01C49C
 	move.b	0x46(a0),d1	| 01C49E
 	tst.b	0x6F(a0)	| 01C4A2
@@ -648,7 +648,7 @@ loc_01C4B2:
 loc_01C4B6:
 	add.w	d1,d1	| 01C4B6
 	adda.w	d1,a3	| 01C4B8
-	lea.l	(BossMoves).l,a4	| 01C4BA
+	lea.l	(Boss_Moves).l,a4	| 01C4BA
 	cmpi.b	#0x6,0x2(a0)	| 01C4C0
 	bne.w	loc_01C4D2	| 01C4C6
 	tst.b	0x6F(a0)	| 01C4CA
@@ -658,7 +658,7 @@ loc_01C4D2:
 	beq.w	loc_01C4E4	| 01C4D8
 loc_01C4DC:
 	addq.w	#0x1,a3	| 01C4DC
-	lea.l	(BossGripMoves).l,a4	| 01C4DE
+	lea.l	(Boss_GripMoves).l,a4	| 01C4DE
 loc_01C4E4:
 	moveq	#0x0,d1	| 01C4E4
 	move.b	(0.w,a3),d1	| 01C4E6
@@ -672,7 +672,7 @@ loc_01C4E4:
 	add.w	d1,d1	| 01C504
 loc_01C506:
 	lsr.w	#0x3,d1	| 01C506
-	lea.l	(BossEnergyPhase).l,a3	| 01C508
+	lea.l	(Boss_EnergyPhase).l,a3	| 01C508
 	moveq	#0x0,d2	| 01C50E
 	move.b	0x2(a0),d2	| 01C510
 	subq.w	#0x3,d2	| 01C514
@@ -686,7 +686,7 @@ loc_01C506:
 	move.w	(a4,d0.w),d0	| 01C528
 	move.w	d0,0x44(a0)	| 01C52C
 	lsl.w	#0x3,d0	| 01C530
-	lea.l	(BehaviourSequences).l,a4	| 01C532
+	lea.l	(Behaviour_Sequences).l,a4	| 01C532
 	adda.w	d0,a4	| 01C538
 	lea.l	0x28(a0),a3	| 01C53A
 	move.l	(a4)+,(a3)+	| 01C53E
@@ -697,16 +697,16 @@ loc_01C546:
 loc_01C548:
 	tst.b	0x4D(a0)	| 01C548
 	beq.w	loc_01C5AA	| 01C54C
-	lea.l	(EnemyMoveSets).l,a3	| 01C550
+	lea.l	(Enemy_MoveSets).l,a3	| 01C550
 	moveq	#0x0,d1	| 01C556
 	move.b	0x46(a0),d1	| 01C558
 	add.w	d1,d1	| 01C55C
 	adda.w	d1,a3	| 01C55E
-	lea.l	(EnemyMoves).l,a4	| 01C560
+	lea.l	(Enemy_Moves).l,a4	| 01C560
 	btst.b	#0x2,0x22(a0)	| 01C566
 	beq.w	loc_01C578	| 01C56C
 	addq.w	#0x1,a3	| 01C570
-	lea.l	(EnemyGripMoves).l,a4	| 01C572
+	lea.l	(Enemy_GripMoves).l,a4	| 01C572
 loc_01C578:
 	moveq	#0x0,d1	| 01C578
 	move.b	(0.w,a3),d1	| 01C57A
@@ -717,7 +717,7 @@ loc_01C578:
 	add.w	d0,d0	| 01C58A
 	move.w	(a4,d0.w),d0	| 01C58C
 	lsl.w	#0x3,d0	| 01C590
-	lea.l	(BehaviourSequences).l,a4	| 01C592
+	lea.l	(Behaviour_Sequences).l,a4	| 01C592
 	adda.w	d0,a4	| 01C598
 	lea.l	0x28(a0),a3	| 01C59A
 	move.l	(a4)+,(a3)+	| 01C59E
@@ -749,7 +749,7 @@ Enemy_BlowUpAll:
 	tst.b	(bBlowUpEnemies-A5_BASE,a5)	| 01C5D4
 	beq.w	loc_01C62C	| 01C5D8
 	move.l	a0,-(a7)	| 01C5DC
-	lea.l	(objPool2-A5_BASE,a5),a0	| 01C5DE
+	lea.l	(tObjPool2-A5_BASE,a5),a0	| 01C5DE
 	moveq	#0xF,d7	| 01C5E2
 loc_01C5E4:
 	tst.b	(0.w,a0)	| 01C5E4
@@ -785,7 +785,7 @@ loc_01C642:
 	move.b	(a2)+,d1	| 01C646
 	bmi.w	loc_01C660	| 01C648
 	lsl.w	#0x7,d1	| 01C64C
-	lea.l	(sprPool2-A5_BASE,a5),a1	| 01C64E
+	lea.l	(tSprPool2-A5_BASE,a5),a1	| 01C64E
 	adda.w	d1,a1	| 01C652
 	bset.b	#0x0,0x4C(a1)	| 01C654
 	bset.b	#0x1,0x4C(a1)	| 01C65A
@@ -796,7 +796,7 @@ loc_01C660:
 Enemy_ScrollTimeout:
 	cmpi.w	#0x7FFF,(wScrollMaxX-A5_BASE,a5)	| 01C666
 	beq.w	loc_01C6A4	| 01C66C
-	lea.l	(objPool2-A5_BASE,a5),a0	| 01C670
+	lea.l	(tObjPool2-A5_BASE,a5),a0	| 01C670
 	clr.w	d6	| 01C674
 	moveq	#0xF,d7	| 01C676
 loc_01C678:
@@ -822,7 +822,7 @@ HiddenPortrait_Check:
 	bne.w	loc_01C782	| 01C6AE
 	cmpi.w	#0x7,(wBackground-A5_BASE,a5)	| 01C6B2
 	bge.w	loc_01C782	| 01C6B8
-	lea.l	(HiddenPortraitSpots).l,a3	| 01C6BC
+	lea.l	(HiddenPortrait_Spots).l,a3	| 01C6BC
 	move.w	(wBackground-A5_BASE,a5),d4	| 01C6C2
 	add.w	d4,d4	| 01C6C6
 	add.w	d4,d4	| 01C6C8
@@ -832,7 +832,7 @@ HiddenPortrait_Check:
 	move.w	d2,d3	| 01C6D4
 	addq.w	#0x8,d1	| 01C6D6
 	addq.w	#0x8,d3	| 01C6D8
-	lea.l	(objPlayer1-A5_BASE,a5),a1	| 01C6DA
+	lea.l	(tObjPlayer1-A5_BASE,a5),a1	| 01C6DA
 	cmp.w	0xA(a1),d0	| 01C6DE
 	bgt.w	loc_01C730	| 01C6E2
 	cmp.w	0xA(a1),d1	| 01C6E6
@@ -853,7 +853,7 @@ HiddenPortrait_Check:
 	dc.w	0x1B7C,0xFFFF,0xEF05	| 01C726: move.b #$ff, -$10fb(a5)
 	bra.w	loc_01C782	| 01C72C
 loc_01C730:
-	lea.l	(objPlayer2-A5_BASE,a5),a1	| 01C730
+	lea.l	(tObjPlayer2-A5_BASE,a5),a1	| 01C730
 	cmp.w	0xA(a1),d0	| 01C734
 	bgt.w	loc_01C782	| 01C738
 	cmp.w	0xA(a1),d1	| 01C73C
@@ -887,8 +887,8 @@ Behaviour_74_Init:
 Behaviour_74_Run:
 	move.b	#0xFF,0x50(a0)	| 01C79C
 	rts	| 01C7A2
-| BossHitReactions [C] bytes: behaviour of a boss after each kind of hit
-BossHitReactions:
+| Boss_HitReactions [C] bytes: behaviour of a boss after each kind of hit
+Boss_HitReactions:
 	dc.l	dat_01C7DC
 	dc.l	dat_01C844
 	dc.l	dat_01C8AC
@@ -896,8 +896,8 @@ BossHitReactions:
 	dc.l	dat_01C91C
 	dc.l	dat_01C924
 	dc.l	dat_01C934
-| BossHitReactions2 [C] as BossHitReactions, second set
-BossHitReactions2:
+| Boss_HitReactions2 [C] as Boss_HitReactions, second set
+Boss_HitReactions2:
 	dc.l	dat_01CACC
 	dc.l	dat_01CAE6
 	dc.l	dat_01CB00
@@ -945,9 +945,9 @@ dat_01C934:
 	dc.l	0xA9AAA500,0x00000000,0xAAA50000,0x00000000
 	dc.l	0xABA5A600,0x00000000,0xACA5A600,0x00000000
 	dc.l	0x00000000,0x00000000,0x00000000,0x00000000
-| EnemyHitReactions [C] 8 bytes per enemy type - $0A: behaviours once destroyed
+| Enemy_HitReactions [C] 8 bytes per enemy type - $0A: behaviours once destroyed
 | row [C]: longs (read at $01C26E)
-EnemyHitReactions:
+Enemy_HitReactions:
 	dc.l	0x7E000000,0x00000000,0x7E000000,0x00000000
 	dc.l	0x60000000,0x00000000,0x7E000000,0x00000000
 	dc.l	0x7E000000,0x00000000,0x6F000000,0x00000000
@@ -988,7 +988,7 @@ Scenery_SpawnColumn:
 	rts	| 01CB38
 | Scenery_QueueColumn [C] puts the scenery of the current stage column in tSceneryWaiting
 Scenery_QueueColumn:
-	lea.l	(SceneryLists).l,a3	| 01CB3A
+	lea.l	(Scenery_Lists).l,a3	| 01CB3A
 	move.w	(wBackground-A5_BASE,a5),d0	| 01CB40
 	lsl.w	#0x3,d0	| 01CB44
 	movea.l	0x4(a3,d0.w),a4	| 01CB46
@@ -1059,7 +1059,7 @@ loc_01CBCA:
 	move.l	#0xFFFFFFFF,0x34(a1)	| 01CC0E
 	move.w	0x6(a0),d0	| 01CC16
 	andi.w	#0x7FFF,d0	| 01CC1A
-	lea.l	(SceneryTypes).l,a3	| 01CC1E
+	lea.l	(Scenery_Types).l,a3	| 01CC1E
 	add.w	d0,d0	| 01CC24
 	add.w	d0,d0	| 01CC26
 	clr.w	0x4(a1)	| 01CC28
@@ -1114,7 +1114,7 @@ Scenery_Update:
 	tst.b	(bLateFrame-A5_BASE,a5)	| 01CCE0
 	bne.w	loc_01CD0A	| 01CCE4
 	jsr	(Scenery_PlaceNear,pc)	| 01CCE8
-	lea.l	(objPool3-A5_BASE,a5),a0	| 01CCEC
+	lea.l	(tObjPool3-A5_BASE,a5),a0	| 01CCEC
 	moveq	#0xF,d7	| 01CCF0
 loc_01CCF2:
 	tst.b	(0.w,a0)	| 01CCF2
@@ -1166,7 +1166,7 @@ loc_01CD80:
 	rts	| 01CD80
 | Scenery_StartSetup [C] set-up script +$4A and first sprite
 Scenery_StartSetup:
-	lea.l	(ScenerySetupScripts).l,a3	| 01CD82
+	lea.l	(Scenery_SetupScripts).l,a3	| 01CD82
 	moveq	#0x0,d0	| 01CD88
 	move.b	0x4A(a0),d0	| 01CD8A
 	lsl.w	#0x3,d0	| 01CD8E
@@ -1182,7 +1182,7 @@ Scenery_StartSetup:
 	clr.b	0x4A(a1)	| 01CDB2
 	moveq	#0x0,d0	| 01CDB6
 	move.b	0x2(a1),d0	| 01CDB8
-	lea.l	(SceneryDepths).l,a3	| 01CDBC
+	lea.l	(Scenery_Depths).l,a3	| 01CDBC
 	move.b	-0x30(a3,d0.w),d0	| 01CDC2
 	ext.w	d0	| 01CDC6
 	move.w	d0,0x46(a1)	| 01CDC8
@@ -1194,7 +1194,7 @@ loc_01CDE0:
 	rts	| 01CDE0
 | Scenery_StartBehaviour [C] behaviour script +$46
 Scenery_StartBehaviour:
-	lea.l	(SceneryBehaviourScripts).l,a3	| 01CDE2
+	lea.l	(Scenery_BehaviourScripts).l,a3	| 01CDE2
 	moveq	#0x0,d0	| 01CDE8
 	move.b	0x46(a0),d0	| 01CDEA
 	lsl.w	#0x3,d0	| 01CDEE
@@ -1203,11 +1203,11 @@ Scenery_StartBehaviour:
 	move.l	(a3)+,0x2C(a0)	| 01CDF6
 	clr.b	0x4D(a0)	| 01CDFA
 	rts	| 01CDFE
-| Scenery_CheckHit [C] once hit: steps of BuildingSteps
+| Scenery_CheckHit [C] once hit: steps of Scenery_BuildingSteps
 Scenery_CheckHit:
 	btst.b	#0x1,0x22(a0)	| 01CE00
 	beq.w	loc_01CE36	| 01CE06
-	lea.l	(BuildingSteps,pc),a3	| 01CE0A
+	lea.l	(Scenery_BuildingSteps,pc),a3	| 01CE0A
 	moveq	#0x0,d0	| 01CE0E
 	move.b	0x2(a0),d0	| 01CE10
 	subi.w	#0x30,d0	| 01CE14
@@ -1305,9 +1305,9 @@ loc_01CF28:
 	move.b	#0xFF,0x51(a0)	| 01CF32
 loc_01CF38:
 	rts	| 01CF38
-| BuildingSteps [C] 8 bytes per building type, copied to object +$28
+| Scenery_BuildingSteps [C] 8 bytes per building type, copied to object +$28
 | row [C]: steps of each building type (object +$28)
-BuildingSteps:
+Scenery_BuildingSteps:
 	dc.b	0x0B,0x00,0x00,0x00,0x00,0x00,0x00,0x00	| #30
 	dc.b	0x08,0x09,0x00,0x00,0x00,0x00,0x00,0x00	| #31
 	dc.b	0x08,0x09,0x00,0x00,0x00,0x00,0x00,0x00	| #32
@@ -1944,7 +1944,7 @@ loc_01D7FE:
 	cmpi.w	#0x0,0x74(a0)	| 01D806
 	ble.w	loc_01D864	| 01D80C
 	moveq	#0x0,d0	| 01D810
-	lea.l	(DoorEnemies).l,a3	| 01D812
+	lea.l	(Scenery_DoorEnemies).l,a3	| 01D812
 	tst.w	0x72(a0)	| 01D818
 	bne.w	loc_01D824	| 01D81C
 	move.w	0x74(a0),d0	| 01D820
@@ -2051,7 +2051,7 @@ loc_01D98E:
 	bgt.w	loc_01DA78	| 01D992
 	movea.l	a1,a4	| 01D996
 	moveq	#0x0,d0	| 01D998
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01D99A
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01D99A
 	beq.w	loc_01D9C2	| 01D99E
 	move.w	(wActionP1-A5_BASE,a5),d1	| 01D9A2
 	cmpi.w	#0x3,d1	| 01D9A6
@@ -2062,7 +2062,7 @@ loc_01D98E:
 	beq.w	loc_01D9C2	| 01D9BA
 	ori.w	#0x1,d0	| 01D9BE
 loc_01D9C2:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 01D9C2
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 01D9C2
 	beq.w	loc_01D9EA	| 01D9C6
 	move.w	(wActionP2-A5_BASE,a5),d0	| 01D9CA
 	cmpi.w	#0x3,d0	| 01D9CE
@@ -2077,12 +2077,12 @@ loc_01D9EA:
 	beq.w	loc_01DA60	| 01D9EC
 	subq.w	#0x1,d0	| 01D9F0
 	bne.w	loc_01D9FE	| 01D9F2
-	lea.l	(objPlayer1-A5_BASE,a5),a1	| 01D9F6
+	lea.l	(tObjPlayer1-A5_BASE,a5),a1	| 01D9F6
 	bra.w	loc_01DA12	| 01D9FA
 loc_01D9FE:
 	subq.w	#0x1,d0	| 01D9FE
 	bne.w	loc_01DA0C	| 01DA00
-	lea.l	(objPlayer2-A5_BASE,a5),a1	| 01DA04
+	lea.l	(tObjPlayer2-A5_BASE,a5),a1	| 01DA04
 	bra.w	loc_01DA12	| 01DA08
 loc_01DA0C:
 	jsr	(Player_Nearest).l	| 01DA0C
@@ -2769,7 +2769,7 @@ loc_01E398:
 	move.b	0x2(a0),d1	| 01E3AA
 	subi.w	#0x30,d1	| 01E3AE
 	lsl.w	#0x3,d1	| 01E3B2
-	lea.l	(SceneryBlastOffsets).l,a3	| 01E3B4
+	lea.l	(Scenery_BlastOffsets).l,a3	| 01E3B4
 	move.b	(a3,d1.w),d0	| 01E3BA
 	move.b	0x1(a3,d1.w),d1	| 01E3BE
 	ext.w	d0	| 01E3C2
@@ -3342,7 +3342,7 @@ SceneryEvent_0D_Init:
 	move.b	0x2(a0),d1	| 01EB6E
 	subi.w	#0x30,d1	| 01EB72
 	lsl.w	#0x3,d1	| 01EB76
-	lea.l	(SceneryBlastOffsets).l,a3	| 01EB78
+	lea.l	(Scenery_BlastOffsets).l,a3	| 01EB78
 	move.b	(a3,d1.w),d0	| 01EB7E
 	move.b	0x1(a3,d1.w),d1	| 01EB82
 	ext.w	d0	| 01EB86
@@ -3378,7 +3378,7 @@ loc_01EBDC:
 Fx_UpdateAll:
 	tst.b	(bLateFrame-A5_BASE,a5)	| 01EBDE
 	bne.w	loc_01EC04	| 01EBE2
-	lea.l	(objPool4-A5_BASE,a5),a0	| 01EBE6
+	lea.l	(tObjPool4-A5_BASE,a5),a0	| 01EBE6
 	moveq	#0xF,d7	| 01EBEA
 loc_01EBEC:
 	tst.b	(0.w,a0)	| 01EBEC
@@ -4423,7 +4423,7 @@ loc_01F9F4:
 	bgt.w	loc_01FA0C	| 01FA04
 	clr.w	0x72(a0)	| 01FA08
 loc_01FA0C:
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 01FA0C
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 01FA0C
 	tst.b	(0.w,a3)	| 01FA10
 	beq.w	loc_01FA2A	| 01FA14
 	move.l	a0,0x38(a3)	| 01FA18
@@ -4431,7 +4431,7 @@ loc_01FA0C:
 	moveq	#0x40,d0	| 01FA22
 	jsr	(Player_ResultPose).l	| 01FA24
 loc_01FA2A:
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 01FA2A
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 01FA2A
 	tst.b	(0.w,a3)	| 01FA2E
 	beq.w	loc_01FA48	| 01FA32
 	move.l	a0,0x38(a3)	| 01FA36
@@ -4443,7 +4443,7 @@ loc_01FA48:
 	beq.w	loc_01FC1A	| 01FA4E
 	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 01FA52
 	beq.w	loc_01FC1A	| 01FA58
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01FA5C
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01FA5C
 	bne.w	loc_01FA72	| 01FA60
 	cmpi.b	#0x1,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 01FA64
 	bne.w	loc_01FA8C	| 01FA6A
@@ -4456,7 +4456,7 @@ loc_01FA72:
 	tst.b	(bSprite0P1-A5_BASE,a5)	| 01FA84
 	bpl.w	loc_01FC1A	| 01FA88
 loc_01FA8C:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 01FA8C
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 01FA8C
 	bne.w	loc_01FAA2	| 01FA90
 	cmpi.b	#0x1,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 01FA94
 	bne.w	loc_01FABC	| 01FA9A
@@ -4506,13 +4506,13 @@ loc_01FB36:
 	move.w	#0x3C0,d1	| 01FB66
 	move.w	#0x200,d2	| 01FB6A
 	jsr	(Bg_Restart).l	| 01FB6E
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01FB74
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01FB74
 	beq.w	loc_01FB8E	| 01FB78
 	move.w	#0x2F,(wActionP1-A5_BASE,a5)	| 01FB7C
 	move.b	#0xFF,(bActionStartP1-A5_BASE,a5)	| 01FB82
 	addi.w	#0x140,(lPlayer1X-A5_BASE,a5)	| 01FB88
 loc_01FB8E:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 01FB8E
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 01FB8E
 	beq.w	loc_01FBA8	| 01FB92
 	move.w	#0x2F,(wActionP2-A5_BASE,a5)	| 01FB96
 	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 01FB9C
@@ -4728,7 +4728,7 @@ loc_01FE18:
 	move.b	d0,0x30(a0)	| 01FE66
 	jsr	(Fx_InitSprite).l	| 01FE6A
 	move.w	#0x5,0x4(a1)	| 01FE70
-	lea.l	(SmallBlastOffsets).l,a3	| 01FE76
+	lea.l	(Scenery_SmallBlastOffsets).l,a3	| 01FE76
 	moveq	#0x0,d1	| 01FE7C
 	move.b	0x2(a0),d1	| 01FE7E
 	subi.w	#0x30,d1	| 01FE82
@@ -4738,7 +4738,7 @@ loc_01FE8E:
 	cmpi.w	#0x1C,d1	| 01FE8E
 	bne.w	loc_01FEA2	| 01FE92
 	lsl.w	#0x3,d1	| 01FE96
-	lea.l	(SceneryBlastOffsets).l,a3	| 01FE98
+	lea.l	(Scenery_BlastOffsets).l,a3	| 01FE98
 	bra.w	loc_01FEAA	| 01FE9E
 loc_01FEA2:
 	moveq	#0x3,d1	| 01FEA2
@@ -6317,13 +6317,13 @@ Entry_21_Init:
 	clr.l	0x74(a0)	| 02144A
 	clr.l	0x78(a0)	| 02144E
 	clr.l	0x7C(a0)	| 021452
-	tst.b	(objPlayer1).l	| 021456
+	tst.b	(tObjPlayer1).l	| 021456
 	beq.w	loc_021472	| 02145C
-	lea.l	(objPlayer1).l,a3	| 021460
+	lea.l	(tObjPlayer1).l,a3	| 021460
 	move.w	0xA(a3),0xA(a0)	| 021466
 	move.w	0xE(a3),0xE(a0)	| 02146C
 loc_021472:
-	tst.b	(objPlayer2).l	| 021472
+	tst.b	(tObjPlayer2).l	| 021472
 	beq.w	loc_0214AC	| 021478
 	moveq	#0x49,d7	| 02147C
 	moveq	#0xA,d6	| 02147E
@@ -6332,7 +6332,7 @@ loc_021472:
 	jsr	(Enemy_SpawnTyped).l	| 021484
 	tst.w	d0	| 02148A
 	bne.w	loc_0214AC	| 02148C
-	lea.l	(objPlayer2).l,a3	| 021490
+	lea.l	(tObjPlayer2).l,a3	| 021490
 	move.w	0xA(a3),0xA(a2)	| 021496
 	move.w	0xE(a3),0xE(a2)	| 02149C
 	bra.w	loc_0214AC	| 0214A2
@@ -10908,7 +10908,7 @@ loc_0258B2:
 	jsr	(TextTask_Start).l	| 0258F8
 loc_0258FE:
 	moveq	#0x0,d0	| 0258FE
-	lea.l	(EifflelyteGrowthEnergy).l,a3	| 025900
+	lea.l	(Eifflelyte_GrowthEnergy).l,a3	| 025900
 	move.b	0x6F(a0),d0	| 025906
 	add.w	d0,d0	| 02590A
 	move.w	(a3,d0.w),0x3C(a0)	| 02590C
@@ -13374,7 +13374,7 @@ loc_027DA2:
 	moveq	#0x2,d0	| 027DE0
 	moveq	#0x0,d1	| 027DE2
 	jsr	(Obj_GetSprite).l	| 027DE4
-	lea.l	(BossGripOffsets,pc),a3	| 027DEA
+	lea.l	(Boss_GripOffsets,pc),a3	| 027DEA
 	moveq	#0x0,d0	| 027DEE
 	move.b	0x2(a0),d0	| 027DF0
 	subq.w	#0x3,d0	| 027DF4
@@ -13427,7 +13427,7 @@ loc_027E60:
 	moveq	#0x2,d0	| 027E9E
 	moveq	#0x0,d1	| 027EA0
 	jsr	(Obj_GetSprite).l	| 027EA2
-	lea.l	(BossGripOffsets,pc),a3	| 027EA8
+	lea.l	(Boss_GripOffsets,pc),a3	| 027EA8
 	moveq	#0x0,d0	| 027EAC
 	move.b	0x2(a0),d0	| 027EAE
 	subq.w	#0x3,d0	| 027EB2
@@ -13624,7 +13624,7 @@ Boss_FallsInHole:
 	dc.w	0x117C,0xFFFF,0x0051	| 028158: move.b #$ff, $51(a0)
 loc_02815E:
 	rts	| 02815E
-| Boss_CheckEnergy [C] energy 0: $FE, or $FB for the head of Eifflelyte; else BossLowEnergy
+| Boss_CheckEnergy [C] energy 0: $FE, or $FB for the head of Eifflelyte; else Boss_LowEnergyTable
 Boss_CheckEnergy:
 	cmpi.w	#0x0,0x3C(a0)	| 028160
 	bgt.w	loc_0281B8	| 028166
@@ -13646,7 +13646,7 @@ loc_02819E:
 	dc.w	0x117C,0xFFFF,0x0051	| 0281AE: move.b #$ff, $51(a0)
 	bra.w	loc_0281CE	| 0281B4
 loc_0281B8:
-	lea.l	(BossLowEnergy,pc),a3	| 0281B8
+	lea.l	(Boss_LowEnergyTable,pc),a3	| 0281B8
 	moveq	#0x0,d0	| 0281BC
 	move.b	0x2(a0),d0	| 0281BE
 	subq.w	#0x3,d0	| 0281C2
@@ -13656,8 +13656,8 @@ loc_0281B8:
 	jsr	(a3)	| 0281CC
 loc_0281CE:
 	rts	| 0281CE
-| BossLowEnergy [C] 7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master
-BossLowEnergy:
+| Boss_LowEnergyTable [C] 7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master
+Boss_LowEnergyTable:
 	dc.l	loc_0281EC
 	dc.l	loc_0281EE
 	dc.l	loc_02821C

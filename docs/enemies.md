@@ -28,7 +28,7 @@ routine that writes a behaviour number; the same search finds a start for each o
 
 ![Beetle Master and Eifflelyte split in two](screens/boss_splits.png)
 
-After each hit, one routine per boss (`BossLowEnergy`) looks at the energy (C, forced here by lowering the energy or starting the behaviour):
+After each hit, one routine per boss (`Boss_LowEnergyTable`) looks at the energy (C, forced here by lowering the energy or starting the behaviour):
 
 | Boss | When | What |
 |---|---|---|
@@ -50,14 +50,14 @@ Clawhead, Aqua Slug and Lavicus do nothing of the kind.
 
 ## How a boss chooses
 
-1. An enemy number (`EnemyTypes`, 8 bytes) gives the side (8 boss, 4 enemy), the type, a palette, the entry, the set of moves, the set of
+1. An enemy number (`Enemy_Types`, 8 bytes) gives the side (8 boss, 4 enemy), the type, a palette, the entry, the set of moves, the set of
    reactions (bosses) and the item left behind.
-2. The entry is a sequence of up to 8 ways in (`EnemyEntryScripts`), which have a table of their own: see below.
-3. Then the program draws a sequence of behaviours (`BehaviourSequences`, 393 of them) from the set of moves. A boss has 32, and 8 are open at a
-   time: `BossEnergyPhase` slides that window with the energy, so the moves change as the boss gets weaker. An enemy takes its 16 in turn.
-4. While a boss holds a monster (wrestling, $B0), another set is used (`BossGripMoves`): the throws $F0 to $F6.
+2. The entry is a sequence of up to 8 ways in (`Enemy_EntryScripts`), which have a table of their own: see below.
+3. Then the program draws a sequence of behaviours (`Behaviour_Sequences`, 393 of them) from the set of moves. A boss has 32, and 8 are open at a
+   time: `Boss_EnergyPhase` slides that window with the energy, so the moves change as the boss gets weaker. An enemy takes its 16 in turn.
+4. While a boss holds a monster (wrestling, $B0), another set is used (`Boss_GripMoves`): the throws $F0 to $F6.
 5. In between, every 1 to 10 frames depending on the boss and the difficulty, a boss looks at what the player is doing (16 situations) and may
-   drop its sequence for a reaction (`BossReactions`). This is why the last difficulties look as if the boss reads the buttons.
+   drop its sequence for a reaction (`Boss_Reactions`). This is why the last difficulties look as if the boss reads the buttons.
 
 The energy of a boss is the same at every difficulty; only its speed and the pace of its reactions change (see the table of the bosses).
 
@@ -86,21 +86,21 @@ the nine ran in the logged battles. $21 would have put an enemy on each player a
 
 ## Placed enemies and waves
 
-`EnemyLists` gives for each background, per column of 16 pixels, records of three words: enemy number, x, y (bit 15 of x: looks to the
+`Enemy_Lists` gives for each background, per column of 16 pixels, records of three words: enemy number, x, y (bit 15 of x: looks to the
 right). A number of $FFF6 or more is an order:
 
 | Word | Order |
 |---|---|
 | $FFFF | end |
 | $FFFE / $FFFD | start / stop the waves |
-| $FFFC n | read the wave list n (`EnemyWaves`) |
+| $FFFC n | read the wave list n (`Enemy_Waves`) |
 | $FFFB n | wait n frames |
 | $FFFA | hold the scrolling |
 | $FFF9 | wait until the enemies are gone, then free the scrolling |
 | $FFF8 | start the list again |
 | $FFF7 / $FFF6 | wait until the enemies / all objects are gone |
 
-Buildings and eggs also let enemies out (`DoorEnemies`, `EggEnemies`).
+Buildings and eggs also let enemies out (`Scenery_DoorEnemies`, `Egg_Enemies`).
 
 ## How the behaviours were checked
 

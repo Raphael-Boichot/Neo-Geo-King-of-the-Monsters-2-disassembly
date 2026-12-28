@@ -1,7 +1,7 @@
 # Objects and sprites
 
 Players, enemies, scenery and effects are objects of $80 bytes; each picture they show is a sprite block of $80 bytes. Both come from pools
-(`ObjPoolTable`, `SpritePoolTable`); the first byte is not zero when a block is in use. Tags: C read in the code (the lines marked with "MAME"
+(`Obj_PoolTable`, `Sprite_PoolTable`); the first byte is not zero when a block is in use. Tags: C read in the code (the lines marked with "MAME"
 were also checked while the game ran), I inferred. How the pictures reach the screen: [drawing.md](drawing.md).
 
 | Object pool | Address | Count | | Sprite pool | Address | Count |
@@ -57,10 +57,10 @@ were also checked while the game ran), I inferred. How the pictures reach the sc
 | Field | Meaning |
 |---|---|
 | +$40, +$42 | boss: picture, picture to put back after turning round |
-| +$44 | number of the running sequence (`BehaviourSequences`) |
+| +$44 | number of the running sequence (`Behaviour_Sequences`) |
 | +$46, +$5A | set of moves; second set, used by the head of Eifflelyte and by Famardy (+$5A is the item for the others) |
-| +$48 | boss: set of answers to what the player does (`BossReactions`) |
-| +$4A | way-in script (`EnemyEntryScripts`) |
+| +$48 | boss: set of answers to what the player does (`Boss_Reactions`) |
+| +$4A | way-in script (`Enemy_EntryScripts`) |
 | +$4C | $FF until the way in is over: not in the way of the camera, cannot be hit |
 | +$4D, +$50 | ask for the next sequence, for the next behaviour of the sequence |
 | +$4E | boss: already answering |
@@ -79,7 +79,7 @@ were also checked while the game ran), I inferred. How the pictures reach the sc
 | +$79 | boss: $FE while it turns round |
 
 The table at `$03DADA` was named "hit reactions" in the first notes. It holds the 41 **ways in** (`Entry_00_Init` to `Entry_28_Run`): how a boss or an
-enemy arrives. The behaviours after a hit are normal behaviours, from `EnemyHitReactions` and `BossHitReactions`.
+enemy arrives. The behaviours after a hit are normal behaviours, from `Enemy_HitReactions` and `Boss_HitReactions`.
 
 ## Scenery (C)
 

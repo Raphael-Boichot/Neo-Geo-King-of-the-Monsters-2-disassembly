@@ -1,6 +1,6 @@
 # Animations the game never plays (retail program, 2026-12-22)
 
-An animation is a pair (type, action) of a sprite block. `SpriteActionTables` (`$055358`) gives one table of picture numbers per type: 0 to 2 the
+An animation is a pair (type, action) of a sprite block. `Sprite_ActionTables` (`$055358`) gives one table of picture numbers per type: 0 to 2 the
 three monsters, 3 to 9 the bosses, $30 and more the buildings. `Sprite_SetAction` (`$006C9E`) reads it (C).
 
 Three kinds of evidence are kept apart:
@@ -29,7 +29,7 @@ battles ended by the debug switch, was much too high: most of what looked unused
 *Top: the statue put in the list of the first city (emulated ROM patched), then its two pictures forced on a building: whole, and broken pedestal.
 Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
 
-- Element type 8 of `SceneryTypes` is the statue (sprite type $38). No list of any background uses type 8, in the cartridge, the prototype or the
+- Element type 8 of `Scenery_Types` is the statue (sprite type $38). No list of any background uses type 8, in the cartridge, the prototype or the
   Neo Geo CD version (C).
 - With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue stands there (forced). It can't be knocked down: its hit box is empty, so
   punches and walking go through it.
@@ -39,7 +39,7 @@ Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
 
 | | Twin Towers | Statue |
 |---|---|---|
-| steps once hit (`BuildingSteps`) | $08, $0A | $08, $0D; nothing else uses $0D |
+| steps once hit (`Scenery_BuildingSteps`) | $08, $0A | $08, $0D; nothing else uses $0D |
 | what they show | three explosions, the tower sinks in dust, fire, four blocks fly off | three explosions, one more, then nothing left |
 | pictures of the blocks (actions $06, $07) | drawn for the two towers only | the empty picture |
 
@@ -63,7 +63,7 @@ Nothing like a collapse is in the tiles that no list uses, nor in the 2,094 tile
 Read in the code and seen in MAME (C):
 
 - the set of Huge Frogger, the boss of the first city, holds pictures of the statue without its pedestal ($40 to $43, $46 to $4A), and one of the whole statue ($44);
-- a boss can have a second sprite. `Boss_SetPicture` gives it the picture that `BossPartPictures` (`$03B514`) lists for the picture of the body. For Huge Frogger, these are
+- a boss can have a second sprite. `Boss_SetPicture` gives it the picture that `Boss_PartPictures` (`$03B514`) lists for the picture of the body. For Huge Frogger, these are
   the pictures of the statue, or the empty picture $45:
 
 | Huge Frogger | Statue |

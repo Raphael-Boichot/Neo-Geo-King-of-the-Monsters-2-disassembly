@@ -100,5 +100,5 @@ From `make compare-builds`. Items: `$04` energy +24, `$06` to `$08` points, `$0B
 | item of enemy $10D | $0F | $0C |
 | item of enemy $141 | $08 | $11 |
 
-Same tables: GrappleMaskByDifficulty, GrappleMasks, boss and enemy settings, HiddenItemSpots, SceneryTypes, ItemScores
+Same tables: Grapple_MaskByDifficulty, Grapple_Masks, boss and enemy settings, HiddenItem_Spots, Scenery_Types, Item_Scores
 Different tables: none

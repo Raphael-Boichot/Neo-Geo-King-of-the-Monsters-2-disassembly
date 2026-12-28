@@ -75,7 +75,7 @@ Boss_JumpSpeeds:
 	moveq	#0x2,d0	| 0281BA
 	moveq	#0x0,d1	| 0281BC
 	jsr	(Obj_GetSprite).l	| 0281BE
-	lea.l	(BossStats).l,a3	| 0281C4
+	lea.l	(Boss_Stats).l,a3	| 0281C4
 	moveq	#0x0,d0	| 0281CA
 	move.b	0x2(a0),d0	| 0281CC
 	subq.w	#0x3,d0	| 0281D0
@@ -94,9 +94,9 @@ loc_02851A:
 	move.l	0x2(a3,d0.w),0x3C(a1)	| 0281FC
 	move.l	0x6(a3,d0.w),0x1E(a0)	| 028202
 	rts	| 028208
-| Boss_LoadStats [C] speed, energy and damage of a boss for the difficulty (BossStats)
+| Boss_LoadStats [C] speed, energy and damage of a boss for the difficulty (Boss_Stats)
 Boss_LoadStats:
-	lea.l	(BossStats).l,a3	| 02820A
+	lea.l	(Boss_Stats).l,a3	| 02820A
 	moveq	#0x0,d0	| 028210
 	move.b	0x2(a1),d0	| 028212
 	subq.w	#0x3,d0	| 028216
@@ -1706,7 +1706,7 @@ Boss_AskBlowUp:
 	rts	| 0298B2
 | Enemy_CountActive [C] d0 = number of enemies in the game
 Enemy_CountActive:
-	lea.l	(objPool2-A5_BASE,a5),a1	| 0298B4
+	lea.l	(tObjPool2-A5_BASE,a5),a1	| 0298B4
 	moveq	#0xF,d1	| 0298B8
 	moveq	#0x0,d0	| 0298BA
 loc_029BDA:
@@ -1816,9 +1816,9 @@ dat_029D2E:
 	dc.l	loc_029ABA
 	dc.l	loc_029AE2
 	dc.l	loc_029B7E
-| BossGripOffsets [C] 32 bytes per boss: x, height added to its position (code at $027AAA)
+| Boss_GripOffsets [C] 32 bytes per boss: x, height added to its position (code at $027AAA)
 | row [I]: x, height of the held monster: 8 pairs per boss
-BossGripOffsets:
+Boss_GripOffsets:
 	dc.w	15,47,-16,15,23,15,0,31
 	dc.w	0,79,31,55,15,15,-16,47
 	dc.w	15,47,-16,15,23,15,0,31
@@ -1847,9 +1847,9 @@ BossGripOffsets:
 	dc.w	-24,63,63,55,63,-24,15,15
 	dc.w	-48,0,31,47,95,-8,-16,-16
 	dc.w	31,79,-40,31,0,95,47,23
-| BossStats [C] 128 bytes per boss, 16 per difficulty
+| Boss_Stats [C] 128 bytes per boss, 16 per difficulty
 | row [C]: 8 difficulty rows per boss: speed, flag, gravity, x speed, delay, energy, timer (I for the names)
-BossStats:
+Boss_Stats:
 	dc.b	0x30,0x00 ; dc.l	0x00068000,0x00004000 ; dc.w	0x0007,0x00C0,0x0001
 	dc.b	0x30,0x00 ; dc.l	0x00068000,0x00004000 ; dc.w	0x0006,0x00C0,0x0001
 	dc.b	0x30,0x00 ; dc.l	0x00068000,0x00004000 ; dc.w	0x0005,0x00C0,0x0001
@@ -1906,9 +1906,9 @@ BossStats:
 	dc.b	0x28,0x00 ; dc.l	0x00068000,0x00004000 ; dc.w	0x0001,0x0140,0x0001
 	dc.b	0x28,0x00 ; dc.l	0x00068000,0x00004000 ; dc.w	0x0001,0x0140,0x0001
 	dc.b	0x28,0x00 ; dc.l	0x00068000,0x00004000 ; dc.w	0x0001,0x0140,0x0001
-| EifflelyteGrowthEnergy [C] energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)
+| Eifflelyte_GrowthEnergy [C] energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)
 | row [C]: words (read at $0255CC)
-EifflelyteGrowthEnergy:
+Eifflelyte_GrowthEnergy:
 	dc.w	0x0080,0x0004,0x0004,0x0004,0xFFCC,0x0049,0xFFDA,0x0062
 	dc.w	0xFFB2,0x0036,0xFFE9,0x003D,0xFFBB,0x0070,0xFFF0,0x0020
 	dc.w	0xFFE5,0x0009,0xFFBD,0x001A
@@ -2914,7 +2914,7 @@ loc_02B356:
 	rts	| 02B038
 | Enemy_TargetHidden [C] dead code: d0 = 0 when the target a3 has a sprite
 Enemy_TargetHidden:
-	cmpa.l	#objPlayer1,a3	| 02B03A
+	cmpa.l	#tObjPlayer1,a3	| 02B03A
 	bne.w	loc_02B386	| 02B040
 	movea.l	a0,a4	| 02B044
 	movea.l	a3,a0	| 02B046
@@ -3103,41 +3103,41 @@ Bomber_ChooseTarget:
 	jsr	(Obj_IsRightHalf).l	| 02B28E
 	tst.w	d0	| 02B294
 	bne.w	loc_02B5D0	| 02B296
-	lea.l	(objPlayer2).l,a3	| 02B29A
+	lea.l	(tObjPlayer2).l,a3	| 02B29A
 	move.w	0xA(a3),d0	| 02B2A0
 	cmp.w	(lPlayer1X).l,d0	| 02B2A4
 	bcc.w	loc_02B5E4	| 02B2AA
 	bra.w	loc_02B61E	| 02B2AE
 loc_02B5D0:
-	lea.l	(objPlayer2).l,a3	| 02B2B2
+	lea.l	(tObjPlayer2).l,a3	| 02B2B2
 	move.w	0xA(a3),d0	| 02B2B8
 	cmp.w	(lPlayer1X).l,d0	| 02B2BC
 	bcc.w	loc_02B61E	| 02B2C2
 loc_02B5E4:
-	lea.l	(objPlayer2).l,a3	| 02B2C6
+	lea.l	(tObjPlayer2).l,a3	| 02B2C6
 	tst.b	(0.w,a3)	| 02B2CC
 	beq.w	loc_02B5FE	| 02B2D0
-	move.l	#objPlayer2,0x6A(a0)	| 02B2D4
+	move.l	#tObjPlayer2,0x6A(a0)	| 02B2D4
 	bra.w	loc_02B652	| 02B2DC
 loc_02B5FE:
-	lea.l	(objPlayer1).l,a3	| 02B2E0
+	lea.l	(tObjPlayer1).l,a3	| 02B2E0
 	tst.b	(0.w,a3)	| 02B2E6
 	bne.w	loc_02B61E	| 02B2EA
-	lea.l	(objPlayer2).l,a3	| 02B2EE
-	move.l	#objPlayer2,0x6A(a0)	| 02B2F4
+	lea.l	(tObjPlayer2).l,a3	| 02B2EE
+	move.l	#tObjPlayer2,0x6A(a0)	| 02B2F4
 	bra.w	loc_02B652	| 02B2FC
 loc_02B61E:
-	lea.l	(objPlayer1).l,a3	| 02B300
+	lea.l	(tObjPlayer1).l,a3	| 02B300
 	tst.b	(0.w,a3)	| 02B306
 	beq.w	loc_02B638	| 02B30A
-	move.l	#objPlayer1,0x6A(a0)	| 02B30E
+	move.l	#tObjPlayer1,0x6A(a0)	| 02B30E
 	bra.w	loc_02B652	| 02B316
 loc_02B638:
-	lea.l	(objPlayer2).l,a3	| 02B31A
+	lea.l	(tObjPlayer2).l,a3	| 02B31A
 	tst.b	(0.w,a3)	| 02B320
 	bne.b	loc_02B5E4	| 02B324
-	lea.l	(objPlayer1).l,a3	| 02B326
-	move.l	#objPlayer1,0x6A(a0)	| 02B32C
+	lea.l	(tObjPlayer1).l,a3	| 02B326
+	move.l	#tObjPlayer1,0x6A(a0)	| 02B32C
 loc_02B652:
 	rts	| 02B334
 | Obj_Fall [C] height + speed; d0 = 0 when the ground is reached
@@ -6353,14 +6353,14 @@ loc_02E6A0:
 	move.w	0xE(a3),0xE(a0)	| 02E39E
 	bra.w	loc_02E73E	| 02E3A4
 loc_02E6C6:
-	cmpa.l	#objPlayer1,a3	| 02E3A8
+	cmpa.l	#tObjPlayer1,a3	| 02E3A8
 	beq.w	loc_02E6E2	| 02E3AE
-	lea.l	(objPlayer1).l,a3	| 02E3B2
+	lea.l	(tObjPlayer1).l,a3	| 02E3B2
 	tst.b	(0.w,a3)	| 02E3B8
 	beq.w	loc_02E700	| 02E3BC
 	bra.w	loc_02E6F0	| 02E3C0
 loc_02E6E2:
-	lea.l	(objPlayer2).l,a3	| 02E3C4
+	lea.l	(tObjPlayer2).l,a3	| 02E3C4
 	tst.b	(0.w,a3)	| 02E3CA
 	beq.w	loc_02E700	| 02E3CE
 loc_02E6F0:
@@ -6853,18 +6853,18 @@ loc_02EE58:
 	move.w	#0xC0,0x76(a0)	| 02EB4C
 	clr.w	0x78(a0)	| 02EB52
 	clr.w	0x7A(a0)	| 02EB56
-	move.b	(objPlayer1).l,d0	| 02EB5A
-	or.b	(objPlayer2).l,d0	| 02EB60
+	move.b	(tObjPlayer1).l,d0	| 02EB5A
+	or.b	(tObjPlayer2).l,d0	| 02EB60
 	bne.w	loc_02EE9E	| 02EB66
 	move.w	#0xFFFF,0x70(a0)	| 02EB6A
 	clr.l	0x72(a0)	| 02EB70
 	clr.w	0x76(a0)	| 02EB74
 	move.l	#0xFFFFFFFF,0x78(a0)	| 02EB78
 loc_02EE9E:
-	tst.b	(objPlayer1).l	| 02EB80
+	tst.b	(tObjPlayer1).l	| 02EB80
 	beq.w	loc_02EEE8	| 02EB86
 	movea.l	a0,a4	| 02EB8A
-	lea.l	(objPlayer1).l,a0	| 02EB8C
+	lea.l	(tObjPlayer1).l,a0	| 02EB8C
 	moveq	#0x0,d0	| 02EB92
 	moveq	#0x0,d1	| 02EB94
 	jsr	(Obj_GetSprite).l	| 02EB96
@@ -6875,15 +6875,15 @@ loc_02EE9E:
 	bne.w	loc_02EEE8	| 02EBA8
 	move.w	(lPlayer1X).l,0x7C(a0)	| 02EBAC
 	move.w	(lPlayer1Y).l,0x7E(a0)	| 02EBB4
-	move.l	#objPlayer1,0x6A(a0)	| 02EBBC
+	move.l	#tObjPlayer1,0x6A(a0)	| 02EBBC
 	bra.w	loc_02EF4A	| 02EBC4
 loc_02EEE6:
 	movea.l	a4,a0	| 02EBC8
 loc_02EEE8:
-	tst.b	(objPlayer2).l	| 02EBCA
+	tst.b	(tObjPlayer2).l	| 02EBCA
 	beq.w	loc_02EF32	| 02EBD0
 	movea.l	a0,a4	| 02EBD4
-	lea.l	(objPlayer2).l,a0	| 02EBD6
+	lea.l	(tObjPlayer2).l,a0	| 02EBD6
 	moveq	#0x1,d0	| 02EBDC
 	moveq	#0x0,d1	| 02EBDE
 	jsr	(Obj_GetSprite).l	| 02EBE0
@@ -6894,14 +6894,14 @@ loc_02EEE8:
 	bne.w	loc_02EF32	| 02EBF2
 	move.w	(lPlayer2X).l,0x7C(a0)	| 02EBF6
 	move.w	(lPlayer2Y).l,0x7E(a0)	| 02EBFE
-	move.l	#objPlayer2,0x6A(a0)	| 02EC06
+	move.l	#tObjPlayer2,0x6A(a0)	| 02EC06
 	bra.w	loc_02EF4A	| 02EC0E
 loc_02EF30:
 	movea.l	a4,a0	| 02EC12
 loc_02EF32:
 	move.w	(lPlayer1X).l,0x7C(a0)	| 02EC14
 	move.w	(lPlayer1Y).l,0x7E(a0)	| 02EC1C
-	move.l	#objPlayer1,0x6A(a0)	| 02EC24
+	move.l	#tObjPlayer1,0x6A(a0)	| 02EC24
 loc_02EF4A:
 	jsr	(Obj_SetVelocity).l	| 02EC2C
 	jsr	(Obj_GetSpriteOrDie,pc)	| 02EC32
@@ -7334,17 +7334,17 @@ loc_02F59A:
 	jsr	(Random_FromVBlank).l	| 02F288
 	andi.w	#0x1,d0	| 02F28E
 	beq.w	loc_02F5C8	| 02F292
-	tst.b	(objPlayer1).l	| 02F296
+	tst.b	(tObjPlayer1).l	| 02F296
 	beq.w	loc_02F5C8	| 02F29C
-	lea.l	(objPlayer1).l,a1	| 02F2A0
+	lea.l	(tObjPlayer1).l,a1	| 02F2A0
 	bra.w	loc_02F5E2	| 02F2A6
 loc_02F5C8:
-	tst.b	(objPlayer2).l	| 02F2AA
+	tst.b	(tObjPlayer2).l	| 02F2AA
 	beq.w	loc_02F5DC	| 02F2B0
-	lea.l	(objPlayer2).l,a1	| 02F2B4
+	lea.l	(tObjPlayer2).l,a1	| 02F2B4
 	bra.w	loc_02F5E2	| 02F2BA
 loc_02F5DC:
-	lea.l	(objPlayer1).l,a1	| 02F2BE
+	lea.l	(tObjPlayer1).l,a1	| 02F2BE
 loc_02F5E2:
 	move.l	a1,0x6A(a0)	| 02F2C4
 	jsr	(Enemy_AngleToTarget).l	| 02F2C8
@@ -7718,7 +7718,7 @@ Enemy_22_Init:
 	clr.w	0x5A(a0)	| 02F8A6
 loc_02FBC8:
 	clr.l	0x70(a0)	| 02F8AA
-	lea.l	(objPlayer1).l,a3	| 02F8AE
+	lea.l	(tObjPlayer1).l,a3	| 02F8AE
 	move.w	#0xF0,d0	| 02F8B4
 	and.b	0x3F(a3),d0	| 02F8B8
 	bne.w	loc_02FBEE	| 02F8BC
@@ -7732,7 +7732,7 @@ loc_02FBEE:
 	moveq	#0x0,d1	| 02F8D8
 	jsr	(Obj_FreeSprite).l	| 02F8DA
 loc_02FBFE:
-	lea.l	(objPlayer2).l,a3	| 02F8E0
+	lea.l	(tObjPlayer2).l,a3	| 02F8E0
 	move.w	#0xF0,d0	| 02F8E6
 	and.b	0x3F(a3),d0	| 02F8EA
 	bne.w	loc_02FC20	| 02F8EE
@@ -7746,7 +7746,7 @@ loc_02FC26:
 	btst.b	#0x0,0x70(a0)	| 02F908
 	bne.w	loc_02FC4E	| 02F90E
 	jsr	(Obj_GetSpriteOrDie).l	| 02F912
-	lea.l	(objPlayer1).l,a4	| 02F918
+	lea.l	(tObjPlayer1).l,a4	| 02F918
 	move.w	0xA(a4),0x1C(a1)	| 02F91E
 	move.w	0xE(a4),0x20(a1)	| 02F924
 	move.w	0x12(a4),0x24(a1)	| 02F92A
@@ -7761,7 +7761,7 @@ loc_02FC4E:
 	move.w	#0x4,0x46(a1)	| 02F94E
 	move.b	d0,0x31(a0)	| 02F954
 	move.w	#0x10,0x4(a1)	| 02F958
-	lea.l	(objPlayer2).l,a4	| 02F95E
+	lea.l	(tObjPlayer2).l,a4	| 02F95E
 	move.w	0xA(a4),0x1C(a1)	| 02F964
 	move.w	0xE(a4),0x20(a1)	| 02F96A
 	move.w	0x12(a4),0x24(a1)	| 02F970
@@ -7778,12 +7778,12 @@ Enemy_22_Run:
 	beq.w	loc_02FDDE	| 02F98C
 	btst.b	#0x0,0x70(a0)	| 02F990
 	bne.w	loc_02FCCA	| 02F996
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 02F99A
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 02F99A
 	tst.w	0x3C(a3)	| 02F99E
 	bne.w	loc_02FCFC	| 02F9A2
 	ori.b	#0x1,0x70(a0)	| 02F9A6
 loc_02FCCA:
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 02F9AC
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 02F9AC
 	btst.b	#0x2,0x70(a0)	| 02F9B0
 	bne.w	loc_02FD42	| 02F9B6
 	jsr	(Player_IsThrowing).l	| 02F9BA
@@ -7800,7 +7800,7 @@ loc_02FCFC:
 	jsr	(Obj_GetSpriteOrDie).l	| 02F9DE
 	tst.w	d0	| 02F9E4
 	bne.w	loc_02FDE4	| 02F9E6
-	lea.l	(objPlayer1-A5_BASE,a5),a4	| 02F9EA
+	lea.l	(tObjPlayer1-A5_BASE,a5),a4	| 02F9EA
 	move.w	#0xF0,d0	| 02F9EE
 	and.b	0x3F(a4),d0	| 02F9F2
 	bne.w	loc_02FD24	| 02F9F6
@@ -7817,12 +7817,12 @@ loc_02FD24:
 loc_02FD42:
 	btst.b	#0x1,0x70(a0)	| 02FA24
 	bne.w	loc_02FD5E	| 02FA2A
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 02FA2E
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 02FA2E
 	tst.w	0x3C(a3)	| 02FA32
 	bne.w	loc_02FD90	| 02FA36
 	ori.b	#0x2,0x70(a0)	| 02FA3A
 loc_02FD5E:
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 02FA40
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 02FA40
 	btst.b	#0x3,0x70(a0)	| 02FA44
 	bne.w	loc_02FDDA	| 02FA4A
 	jsr	(Player_IsThrowing).l	| 02FA4E
@@ -7841,7 +7841,7 @@ loc_02FD90:
 	jsr	(Obj_GetSprite).l	| 02FA76
 	tst.w	d0	| 02FA7C
 	bne.w	loc_02FDE4	| 02FA7E
-	lea.l	(objPlayer2-A5_BASE,a5),a4	| 02FA82
+	lea.l	(tObjPlayer2-A5_BASE,a5),a4	| 02FA82
 	move.w	#0xF0,d0	| 02FA86
 	and.b	0x3F(a4),d0	| 02FA8A
 	bne.w	loc_02FDBC	| 02FA8E

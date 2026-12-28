@@ -32,7 +32,7 @@ The table is written by the tool; the rest was read by hand (2026-12-22). CD fil
   by the system ROM (tile bank `$B3`), soft DIPs Japan `$040000`, USA `$0401AC`, Europe `$040358`; entries USER
   `$000400`, PLAYER_START `$000A66`, DEMO_END `$000432` (a bare `rts`), COIN_SOUND `$000434`.
 - `a5` holds `$108000` for the whole program (C), as in Sengoku 2.
-- The main loop calls one routine per screen mode through `ScreenModeTable` (`$0004D8`), indexed by `wScreenMode` (`$101006`) (C, `$0004BA`).
+- The main loop calls one routine per screen mode through `Main_ScreenModeTable` (`$0004D8`), indexed by `wScreenMode` (`$101006`) (C, `$0004BA`).
 - Sound driver: "Ver 3.0 by MAKOTO", the text of the M1 ROM (C), as in Sengoku 2.
 - C1 and C2 are cut in two around C3 and C4: tiles 0 to 16,383 and 32,768 to 49,151, with a hole at 24,576 to 32,767. Compared with MAME's `:cslot1:sprites` region (C).
 

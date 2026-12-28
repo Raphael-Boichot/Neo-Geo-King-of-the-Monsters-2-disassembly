@@ -21,22 +21,22 @@ There are two planes, without the fix layer. Each column is a chain of 32 tiles,
 
 | Plane | Hardware sprites | Columns | Copy in RAM |
 |---|---|---|---|
-| back | 1 to 32 | 32 | `aBg2Tiles` |
+| back | 1 to 32 | 32 | `tBg2Tiles` |
 | front | 33 to 96 | 64 (1,024 pixels) | `aBgTiles` |
 
-- A background is a map of screens of 320 x 256 pixels (`BgMap1` for the front, `BgMap2` for the back, $100 bytes per background: 8 screens wide).
-  A screen is 20 x 16 tiles in `BgBlocks`, 4 bytes per tile.
+- A background is a map of screens of 320 x 256 pixels (`Bg_Map1` for the front, `Bg_Map2` for the back, $100 bytes per background: 8 screens wide).
+  A screen is 20 x 16 tiles in `Bg_Blocks`, 4 bytes per tile.
 - While the camera moves, the new column or row is put in a queue (`tBgQueue`) and written in the blank, 32 at most per frame (`Bg_UploadQueue`). Only
   21 columns of each plane are shown at a time (`Bg_ShowColumns`).
 - The heavy landings write the next tile number in place (`Bg_CrushGround`): the crushed tile always follows the good one in the ROM. A broken part
-  of the background is replaced by one of the `BgPatches`.
+  of the background is replaced by one of the `Bg_Patches`.
 - The two planes may move at different speeds (`Camera_FollowBack`).
 
 The camera (`Camera_Follow`) goes to the average of the players, and of the bosses that have finished their way in, at up to 8 pixels per frame. `Camera_Quake` adds a table to its y: 24 steps, or 51 steps for a landing.
 
 ## Kinds of ground
 
-`Bg_GetTerrain` reads the tile under a point in the video memory. `BgTerrain` gives a number to each tile and `BgTerrainFlags` its flags:
+`Bg_GetTerrain` reads the tile under a point in the video memory. `Bg_Terrain` gives a number to each tile and `Bg_TerrainFlags` its flags:
 
 | Bits | Meaning | Backgrounds |
 |---|---|---|
@@ -48,7 +48,7 @@ The camera (`Camera_Follow`) goes to the average of the players, and of the boss
 
 Other ground effects:
 
-- **High ground** (MAME): backgrounds 3 and 5 have a second map, one bit per 16 x 16 square (`aHighGround`, from `HighGroundCanyon` and `HighGroundLava`). Where
+- **High ground** (MAME): backgrounds 3 and 5 have a second map, one bit per 16 x 16 square (`tHighGround`, from `Bg_HighGroundCanyon` and `Bg_HighGroundLava`). Where
   the bit is set the ground is 48 pixels higher. The first notes called these bits holes, which was wrong: over 3,457 frames in battle 3, the
   standing player was at height 48 on every set bit and at 0 on every other. Breaking a cliff changes the map with the picture (`Bg_PatchHighGround`).
 - **Sand pits** (MAME): the desert (background 4) has three, at x 160, 480 and 800. `Player_SandPull` draws a player who stands or walks

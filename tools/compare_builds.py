@@ -7,11 +7,11 @@ Prints a Markdown table: delays between the groups of enemies, places of enemies
 """
 import sys
 
-SCROLL, WAVES, TYPES = 0x049CF8, 0x04ABAE, 0x04CE0E      # EnemyLists, the lists read by $01BDC2, EnemyTypes
+SCROLL, WAVES, TYPES = 0x049CF8, 0x04ABAE, 0x04CE0E      # Enemy_Lists, the lists read by $01BDC2, Enemy_Types
 SCROLL_BACKGROUNDS, SCROLL_STEPS = 8, 120                # background 8 has no full index
 WAVE_LISTS, WAVE_STEPS = 45, 8
-SAME = [('GrappleMaskByDifficulty', 0x0043F0, 0x30), ('GrappleMasks', 0x004420, 0x20), ('boss and enemy settings', 0x029F0A, 7 * 128), ('HiddenItemSpots', 0x040976, 0x20),
-        ('SceneryTypes', 0x052A22, 85 * 4), ('ItemScores', 0x03015C, 0x40)]
+SAME = [('Grapple_MaskByDifficulty', 0x0043F0, 0x30), ('Grapple_Masks', 0x004420, 0x20), ('boss and enemy settings', 0x029F0A, 7 * 128), ('HiddenItem_Spots', 0x040976, 0x20),
+        ('Scenery_Types', 0x052A22, 85 * 4), ('Item_Scores', 0x03015C, 0x40)]
 
 
 def word(b, a):

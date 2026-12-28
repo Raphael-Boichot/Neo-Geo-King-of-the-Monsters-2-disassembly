@@ -6,7 +6,7 @@ Usage: scenery.py PROGRAM_IN_68000_ORDER OUT.md   (see docs/scenery.md for the f
 import sys
 
 BACKGROUNDS, TYPES, SETUP, BEHAVIOUR = 0x04BA28, 0x052A22, 0x052B76, 0x052C66
-LAST_INDEX = 0x04C4B4  # PlayerActionLists follows the index of background 8
+LAST_INDEX = 0x04C4B4  # Player_ActionLists follows the index of background 8
 ITEMS = {1: 'P', 2: 'power down', 3: 'energy +8', 4: 'energy +24', 5: 'energy +40', 6: '100', 7: '500',
          8: '1000', 9: 'item 9', 10: '1-up'}
 PLACES = {0: 'American city', 1: 'sea bed', 2: 'French city', 3: 'Grand Canyon', 4: 'desert', 5: 'lava zone', 6: 'hide-out', 7: 'versus game'}
@@ -14,7 +14,7 @@ BEHAVIOURS = {0: '', 1: 'jet of fire every 7 s', 2: 'hatch: 3 enemies during the
               4: 'cliff in three parts: items 7, 8, 7, ground changed', 5: 'bubbles', 6: 'empty pedestal once a boss is there',
               7: 'smoke: balls of fire every 10 s', 8: 'explosions', 9: 'rubble, debris', 10: 'falls, rubble, debris',
               11: 'explodes part by part', 12: 'gripped: explosions, rubble', 13: 'explodes, nothing left'}
-STEPS = 0x01CF3A    # BuildingSteps: 8 bytes per picture $30 and up
+STEPS = 0x01CF3A    # Scenery_BuildingSteps: 8 bytes per picture $30 and up
 
 
 def main(src, out):

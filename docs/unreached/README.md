@@ -73,7 +73,7 @@ Some frames mix tiles of unrelated pictures (12:76, 43:5, 50:4, 58:2): their til
 
 *Forced: chosen in the hidden sprite viewer over the paused first battle. `$5FC`, `$351`, `$65`; `$17F`, `$2B5`, `$230`.*
 
-A sprite can only show the pictures of the lists behind `SpriteActionTables`: `Sprite_SetAction` (`$006C9E`) is the only place that loads them. Of the 1,584 picture
+A sprite can only show the pictures of the lists behind `Sprite_ActionTables`: `Sprite_SetAction` (`$006C9E`) is the only place that loads them. Of the 1,584 picture
 numbers, 73 have valid frames but are in none of these lists ([list](unused_pictures.csv), `make unused-pictures`). 59 of them only repeat frames that are used. The other 14
 hold 326 tiles that no used picture and no background shows; these tiles are in the forced list, since the hidden viewer can show them.
 
@@ -138,12 +138,12 @@ One boss action (Famardy, `$26`) and one speed changed too. No picture of the ol
 
 ## How the lists work (C)
 
-- `PictureTable` (`$086000`): 2,048 picture numbers, each the start of a list of frames at `PictureFrames` (`$0F5000`, offset x 16). A frame
+- `Sprite_PictureTable` (`$086000`): 2,048 picture numbers, each the start of a list of frames at `Sprite_PictureFrames` (`$0F5000`, offset x 16). A frame
   is 4 bytes: flags and frame number, then width - 1 and height - 1. The list ends at flag `$1000` (stop) or `$4000` (loop).
-- Width and height give a size number (`FrameSizeIndex`, `$0549AC`); each of the 106 sizes has its own block of tile lists (`FrameSizeData`,
+- Width and height give a size number (`Sprite_FrameSizeIndex`, `$0549AC`); each of the 106 sizes has its own block of tile lists (`Sprite_FrameSizeData`,
   `$054B80`), 4 bytes per tile, by columns.
 - 2,134 frames are shown by a picture and 687 are not; most of those 687 only reuse tiles seen elsewhere ([list](unused_frames.csv)).
-- Backgrounds are blocks of 20 x 16 tiles at `BgBlocks` (`$0D6000`), placed by two maps (`$052EDC`, `$053ADC`). Crushed ground is the same
-  tile + 1. 16 parts are replaced after an event (`BgPatches`, `$05C912`).
+- Backgrounds are blocks of 20 x 16 tiles at `Bg_Blocks` (`$0D6000`), placed by two maps (`$052EDC`, `$053ADC`). Crushed ground is the same
+  tile + 1. 16 parts are replaced after an event (`Bg_Patches`, `$05C912`).
 
 A picture number that the program defines but never asks for still counts as reached here: see [animations never played](unused_animations.md).

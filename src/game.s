@@ -58,10 +58,10 @@ Mode0B_Game:
 	move.w	(wStep-A5_BASE,a5),d0	| 001860
 	add.w	d0,d0	| 001864
 	add.w	d0,d0	| 001866
-	lea.l	(GameSetupTable).l,a0	| 001868
+	lea.l	(Game_SetupTable).l,a0	| 001868
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00186E
 	beq.w	loc_00187C	| 001872
-	lea.l	(VersusSetupTable).l,a0	| 001876
+	lea.l	(Versus_SetupTable).l,a0	| 001876
 loc_00187C:
 	movea.l	(a0,d0.w),a0	| 00187C
 	jsr	(a0)	| 001880
@@ -69,10 +69,10 @@ loc_001882:
 	move.w	(wStep-A5_BASE,a5),d0	| 001882
 	add.w	d0,d0	| 001886
 	add.w	d0,d0	| 001888
-	lea.l	(GameUpdateTable).l,a0	| 00188A
+	lea.l	(Game_UpdateTable).l,a0	| 00188A
 	tst.b	(bVersusMode-A5_BASE,a5)	| 001890
 	beq.w	loc_00189E	| 001894
-	lea.l	(VersusUpdateTable).l,a0	| 001898
+	lea.l	(Versus_UpdateTable).l,a0	| 001898
 loc_00189E:
 	movea.l	(a0,d0.w),a0	| 00189E
 	jsr	(a0)	| 0018A2
@@ -160,7 +160,7 @@ loc_001974:
 	move.w	#0x3C0,d1	| 0019C8
 	move.w	#0xA00,d2	| 0019CC
 	jsr	(Bg_Setup).l	| 0019D0
-	lea.l	(objPlayer1-A5_BASE,a5),a0	| 0019D6
+	lea.l	(tObjPlayer1-A5_BASE,a5),a0	| 0019D6
 	move.b	d7,0x2(a0)	| 0019DA
 	move.b	#0x1,0x1(a0)	| 0019DE
 	jsr	(Player_SpawnNew).l	| 0019E4
@@ -317,7 +317,7 @@ GameStep_GameOverUpdate:
 	bra.w	loc_001D94	| 001C42
 loc_001C46:
 	lsl.w	#0x7,d0	| 001C46
-	lea.l	(sprPool4).l,a0	| 001C48
+	lea.l	(tSprPool4).l,a0	| 001C48
 	adda.w	d0,a0	| 001C4E
 	addi.b	#0x10,0x2A(a0)	| 001C50
 	bcc.w	loc_001EA0	| 001C56
@@ -457,7 +457,7 @@ loc_001EA0:
 	move.w	(wStepVar0-A5_BASE,a5),d0	| 001EA0
 	bmi.w	loc_001EC6	| 001EA4
 	lsl.w	#0x7,d0	| 001EA8
-	lea.l	(sprPool4).l,a0	| 001EAA
+	lea.l	(tSprPool4).l,a0	| 001EAA
 	adda.w	d0,a0	| 001EB0
 	tst.b	(0.w,a0)	| 001EB2
 	beq.w	loc_001EC6	| 001EB6
@@ -505,15 +505,15 @@ loc_001F30:
 	rts	| 001F46
 | GameStep_ResultUpdate [C] result and bonus points
 GameStep_ResultUpdate:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 001F48
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 001F48
 	beq.w	loc_001F5C	| 001F4C
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 001F50
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 001F50
 	moveq	#0x42,d0	| 001F54
 	jsr	(Player_ResultPose).l	| 001F56
 loc_001F5C:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 001F5C
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 001F5C
 	beq.w	loc_001F70	| 001F60
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 001F64
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 001F64
 	moveq	#0x42,d0	| 001F68
 	jsr	(Player_ResultPose).l	| 001F6A
 loc_001F70:
@@ -550,12 +550,12 @@ loc_001FCA:
 	add.w	d0,d0	| 001FD2
 	lea.l	(dat_040A82).l,a0	| 001FD4
 	move.l	(a0,d0.w),(lBonusPoints-A5_BASE,a5)	| 001FDA
-	tst.b	(objPlayer1-A5_BASE,a5)	| 001FE0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 001FE0
 	beq.w	loc_001FF0	| 001FE4
 	moveq	#0x0,d0	| 001FE8
 	jsr	(Score_Add).l	| 001FEA
 loc_001FF0:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 001FF0
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 001FF0
 	beq.w	loc_002000	| 001FF4
 	moveq	#-0x1,d0	| 001FF8
 	jsr	(Score_Add).l	| 001FFA
@@ -576,20 +576,20 @@ loc_002028:
 	beq.w	loc_002100	| 002038
 	tst.b	(bStateP1-A5_BASE,a5)	| 00203C
 	beq.w	loc_00204C	| 002040
-	tst.b	(objPlayer1-A5_BASE,a5)	| 002044
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 002044
 	beq.w	loc_002100	| 002048
 loc_00204C:
 	tst.b	(bStateP2-A5_BASE,a5)	| 00204C
 	beq.w	loc_00205C	| 002050
-	tst.b	(objPlayer2-A5_BASE,a5)	| 002054
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 002054
 	beq.w	loc_002100	| 002058
 loc_00205C:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 00205C
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 00205C
 	beq.w	loc_00206E	| 002060
 	cmpi.w	#0x32,(wActionP1-A5_BASE,a5)	| 002064
 	beq.w	loc_002106	| 00206A
 loc_00206E:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 00206E
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 00206E
 	beq.w	loc_002080	| 002072
 	cmpi.w	#0x32,(wActionP2-A5_BASE,a5)	| 002076
 	beq.w	loc_002106	| 00207C
@@ -626,8 +626,8 @@ loc_0020FC:
 loc_002100:
 	jsr	(Select_Player1).l	| 002100
 loc_002106:
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 002106
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 00210A
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 002106
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 00210A
 	beq.w	loc_002116	| 00210E
 	jsr	(Battle_Update,pc)	| 002112
 loc_002116:
@@ -642,24 +642,24 @@ loc_00211E:
 	rts	| 00212A
 loc_00212C:
 	move.b	#0xF,(bFightState-A5_BASE,a5)	| 00212C
-	tst.b	(objPlayer1-A5_BASE,a5)	| 002132
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 002132
 	beq.w	loc_002146	| 002136
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 00213A
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 00213A
 	moveq	#0x42,d0	| 00213E
 	jsr	(Player_ResultPose).l	| 002140
 loc_002146:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 002146
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 002146
 	beq.w	loc_00215A	| 00214A
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 00214E
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 00214E
 	moveq	#0x42,d0	| 002152
 	jsr	(Player_ResultPose).l	| 002154
 loc_00215A:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 00215A
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 00215A
 	beq.w	loc_00216C	| 00215E
 	cmpi.w	#0x42,(wActionP1-A5_BASE,a5)	| 002162
 	bne.w	loc_002284	| 002168
 loc_00216C:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 00216C
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 00216C
 	beq.w	loc_00217E	| 002170
 	cmpi.w	#0x42,(wActionP2-A5_BASE,a5)	| 002174
 	bne.w	loc_002284	| 00217A
@@ -687,15 +687,15 @@ loc_00217E:
 	move.b	#0xFF,0x4D(a1)	| 0021E6
 	move.b	#0xFF,(0.w,a1)	| 0021EC
 loc_0021F2:
-	move.b	(objPlayer1-A5_BASE,a5),d1	| 0021F2
-	move.b	(objPlayer2-A5_BASE,a5),d0	| 0021F6
+	move.b	(tObjPlayer1-A5_BASE,a5),d1	| 0021F2
+	move.b	(tObjPlayer2-A5_BASE,a5),d0	| 0021F6
 	eor.b	d1,d0	| 0021FA
 	beq.w	loc_002218	| 0021FC
-	tst.b	(objPlayer1-A5_BASE,a5)	| 002200
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 002200
 	beq.w	loc_00220C	| 002204
 	addq.b	#0x1,(bHeroesP1-A5_BASE,a5)	| 002208
 loc_00220C:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 00220C
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 00220C
 	beq.w	loc_002218	| 002210
 	addq.b	#0x1,(bHeroesP2-A5_BASE,a5)	| 002214
 loc_002218:
@@ -733,22 +733,22 @@ loc_002286:
 	move.w	(wStepVar0-A5_BASE,a5),d0	| 00228E
 	bmi.w	loc_0022BE	| 002292
 	lsl.w	#0x7,d0	| 002296
-	lea.l	(sprPool4).l,a0	| 002298
+	lea.l	(tSprPool4).l,a0	| 002298
 	adda.w	d0,a0	| 00229E
 	move.l	(lCameraX).l,0x1C(a0)	| 0022A0
 	addi.w	#0x9B,0x1C(a0)	| 0022A8
 	move.l	(lCameraY).l,0x20(a0)	| 0022AE
 	move.l	#0x660000,0x24(a0)	| 0022B6
 loc_0022BE:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0022BE
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0022BE
 	beq.w	loc_0022D2	| 0022C2
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 0022C6
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 0022C6
 	moveq	#0x42,d0	| 0022CA
 	jsr	(Player_ResultPose).l	| 0022CC
 loc_0022D2:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0022D2
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0022D2
 	beq.w	loc_0022E6	| 0022D6
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 0022DA
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 0022DA
 	moveq	#0x42,d0	| 0022DE
 	jsr	(Player_ResultPose).l	| 0022E0
 loc_0022E6:
@@ -965,15 +965,15 @@ GameStep_ResultSetup7:
 	rts	| 00261C
 | GameStep_ResultUpdate7 [C] after battle 7
 GameStep_ResultUpdate7:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 00261E
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 00261E
 	beq.w	loc_002632	| 002622
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 002626
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 002626
 	moveq	#0x0,d0	| 00262A
 	jsr	(Player_ResultPose).l	| 00262C
 loc_002632:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 002632
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 002632
 	beq.w	loc_002646	| 002636
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 00263A
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 00263A
 	moveq	#0x0,d0	| 00263E
 	jsr	(Player_ResultPose).l	| 002640
 loc_002646:
@@ -1009,12 +1009,12 @@ loc_0026A6:
 	beq.w	loc_002778	| 0026B6
 	tst.b	(bStateP1-A5_BASE,a5)	| 0026BA
 	beq.w	loc_0026CA	| 0026BE
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0026C2
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0026C2
 	beq.w	loc_002778	| 0026C6
 loc_0026CA:
 	tst.b	(bStateP2-A5_BASE,a5)	| 0026CA
 	beq.w	loc_0026DA	| 0026CE
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0026D2
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0026D2
 	beq.w	loc_002778	| 0026D6
 loc_0026DA:
 	clr.b	(bFightState-A5_BASE,a5)	| 0026DA
@@ -1060,8 +1060,8 @@ loc_002794:
 	jsr	(Camera_QuakeLong).l	| 002794
 loc_00279A:
 	jsr	(Select_Player1).l	| 00279A
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 0027A0
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 0027A4
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 0027A0
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 0027A4
 	beq.w	loc_0027B0	| 0027A8
 	jsr	(Battle_Update,pc)	| 0027AC
 loc_0027B0:
@@ -1234,7 +1234,7 @@ Stage_Init:
 	and.w	(wBackground-A5_BASE,a5),d0	| 002A6A
 	add.w	d0,d0	| 002A6E
 	add.w	d0,d0	| 002A70
-	lea.l	(HiddenItemSpots).l,a4	| 002A72
+	lea.l	(HiddenItem_Spots).l,a4	| 002A72
 	tst.l	(a4,d0.w)	| 002A78
 	beq.w	loc_002A86	| 002A7C
 	move.b	#0xFF,(bHiddenItemReady-A5_BASE,a5)	| 002A80
@@ -1243,8 +1243,8 @@ loc_002A86:
 | GameStep_BattleUpdate [C] the same for the seven battles
 GameStep_BattleUpdate:
 	jsr	(Battle_IntroStep,pc)	| 002A88
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 002A8C
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 002A90
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 002A8C
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 002A90
 	beq.w	loc_002B52	| 002A94
 | Battle_Update [C] one frame of a battle: players, enemies, camera, scenery, effects, sprites, hits, waves; also the debug buttons
 Battle_Update:
@@ -1517,8 +1517,8 @@ loc_002EAC:
 	rts	| 002EB0
 | Stage_CountFrames [C] adds one to wStageFrames or wBossFrames while a player is alive
 Stage_CountFrames:
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 002EB2
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 002EB6
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 002EB2
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 002EB6
 	beq.w	loc_002EE6	| 002EBA
 	tst.b	(bBossFight-A5_BASE,a5)	| 002EBE
 	bmi.w	loc_002ED8	| 002EC2
@@ -1765,7 +1765,7 @@ loc_0031FA:
 	rts	| 003208
 | PalEdit_Restore [C] palette editor: puts the saved palettes back
 PalEdit_Restore:
-	lea.l	(aPalEditSaved-A5_BASE,a5),a3	| 00320A
+	lea.l	(tPalEditSaved-A5_BASE,a5),a3	| 00320A
 	lea.l	(0x400000).l,a4	| 00320E
 	moveq	#0x1F,d7	| 003214
 loc_003216:
@@ -1799,7 +1799,7 @@ loc_003256:
 | PalEdit_Save [C] palette editor: saves palettes 0 to 3 and takes them for its own colours
 PalEdit_Save:
 	lea.l	(0x400000).l,a3	| 003268
-	lea.l	(aPalEditSaved-A5_BASE,a5),a4	| 00326E
+	lea.l	(tPalEditSaved-A5_BASE,a5),a4	| 00326E
 	moveq	#0x1F,d7	| 003272
 loc_003274:
 	move.l	(a3)+,(a4)+	| 003274
@@ -1884,7 +1884,7 @@ loc_00334E:
 	move.b	(bPalEditPalette-A5_BASE,a5),d0	| 003356
 	cmpi.b	#0x3,d0	| 00335A
 	bhi.w	loc_003366	| 00335E
-	lea.l	(aPalEditSaved-A5_BASE,a5),a3	| 003362
+	lea.l	(tPalEditSaved-A5_BASE,a5),a3	| 003362
 loc_003366:
 	lsl.w	#0x5,d0	| 003366
 	adda.w	d0,a3	| 003368
@@ -1999,19 +1999,19 @@ Tool8_SpriteViewer:
 	andi.w	#0x7,(bPalEditGreen-A5_BASE,a5)	| 003498
 	move.w	(bPalEditGreen-A5_BASE,a5),d0	| 00349E
 	lsl.w	#0x7,d0	| 0034A2
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 0034A4
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 0034A4
 	adda.w	d0,a0	| 0034A8
 	bra.w	loc_0034B6	| 0034AA
 loc_0034AE:
 	clr.w	(bPalEditGreen-A5_BASE,a5)	| 0034AE
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 0034B2
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 0034B2
 loc_0034B6:
 	jsr	(SpriteList_Clear).l	| 0034B6
 	move.w	#0x0,0x44(a0)	| 0034BC
 	move.w	#0xFFFF,0x28(a0)	| 0034C2
 	move.w	#0xFFFF,0x2A(a0)	| 0034C8
 	clr.b	0x4A(a0)	| 0034CE
-	move.l	#objPlayer1,0x7C(a0)	| 0034D2
+	move.l	#tObjPlayer1,0x7C(a0)	| 0034D2
 	move.b	#0xFF,(0.w,a0)	| 0034DA
 	move.w	(lCameraX-A5_BASE,a5),d0	| 0034E0
 	addi.w	#0xA0,d0	| 0034E4
@@ -2027,7 +2027,7 @@ loc_0034B6:
 loc_00350E:
 	move.w	(bPalEditGreen-A5_BASE,a5),d0	| 00350E
 	lsl.w	#0x7,d0	| 003512
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 003514
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 003514
 	adda.w	d0,a0	| 003518
 	move.b	#0xFF,0x3(a0)	| 00351A
 	move.w	(wPadRepeatP1-A5_BASE,a5),d0	| 003520
@@ -2215,7 +2215,7 @@ tbl_0037B0:
 	dc.b	0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46
 | Tool7_SpriteViewer [C] hidden viewer of any sprite picture number (forced in MAME)
 Tool7_SpriteViewer:
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 0037C0
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 0037C0
 	tst.b	(bPauseState-A5_BASE,a5)	| 0037C4
 	beq.w	loc_003A22	| 0037C8
 	bpl.w	loc_003820	| 0037CC
@@ -2224,7 +2224,7 @@ Tool7_SpriteViewer:
 	move.w	#0xFFFF,0x28(a0)	| 0037DC
 	move.w	#0xFFFF,0x2A(a0)	| 0037E2
 	clr.b	0x4A(a0)	| 0037E8
-	move.l	#objPlayer1,0x7C(a0)	| 0037EC
+	move.l	#tObjPlayer1,0x7C(a0)	| 0037EC
 	move.b	#0xFF,(0.w,a0)	| 0037F4
 	move.w	(lCameraX-A5_BASE,a5),d0	| 0037FA
 	addi.w	#0xA0,d0	| 0037FE

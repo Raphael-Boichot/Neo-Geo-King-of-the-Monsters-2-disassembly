@@ -24,7 +24,7 @@ The newest move is always on A, and the older ones shift to B and C:
 ![Atomic Guy](screens/moves_atomic.png)
 ![Cyber Woo](screens/moves_woo.png)
 
-- `ChargeButtonMask` holds the buttons accepted at each level: A, then A + B, then A + B + C.
+- `Player_ChargeButtonMask` holds the buttons accepted at each level: A, then A + B, then A + B + C.
 - After 8 frames of holding, action 4 (charge) starts. In the runs, a release after about 55 frames of charge did nothing, and one after about 130 frames gave the move.
 - With the sword, Super Geon can walk; A and B are two different attacks (code read, only A seen) and C jumps out of the stance.
 
@@ -41,8 +41,8 @@ The newest move is always on A, and the older ones shift to B and C:
 
 ## How it works
 
-The action number of a player (word at +$04 of its object) selects a list of up to 8 steps: `PlayerActionLists` (one list per monster) points into `ActionSteps`. Each step has
-an init and a run routine (`StepInitTable`, `StepRunTable`). The special moves are actions $10, $12 and $14: level x 2 + $10 for A.
+The action number of a player (word at +$04 of its object) selects a list of up to 8 steps: `Player_ActionLists` (one list per monster) points into `Player_ActionSteps`. Each step has
+an init and a run routine (`StepInit_Table`, `StepRun_Table`). The special moves are actions $10, $12 and $14: level x 2 + $10 for A.
 
 ## Power level
 

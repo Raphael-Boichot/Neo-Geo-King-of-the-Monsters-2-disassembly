@@ -62,13 +62,13 @@ loc_0004BA:
 	move.w	(wScreenMode-A5_BASE,a5),d0	| 0004BA
 	add.w	d0,d0	| 0004BE
 	add.w	d0,d0	| 0004C0
-	movea.l	(ScreenModeTable,pc,d0.w),a0	| 0004C2
+	movea.l	(Main_ScreenModeTable,pc,d0.w),a0	| 0004C2
 	jsr	(a0)	| 0004C6
 	jsr	(PalFx_Update).l	| 0004C8
 	jsr	(TextTask_Update).l	| 0004CE
 	bra.w	Main_WaitVBlank	| 0004D4
-| ScreenModeTable [C] 12 routines indexed by wScreenMode; entry 0 is SYSTEM_RETURN
-ScreenModeTable:
+| Main_ScreenModeTable [C] 12 routines indexed by wScreenMode; entry 0 is SYSTEM_RETURN
+Main_ScreenModeTable:
 	dc.l	0xC00444
 	dc.l	Mode01_Init
 	dc.l	Mode02_IntroInit
@@ -111,12 +111,12 @@ loc_000548:
 	andi.w	#0xF,d0	| 000560
 	add.w	d0,d0	| 000564
 	add.w	d0,d0	| 000566
-	lea.l	(PauseToolTable).l,a3	| 000568
+	lea.l	(Pause_ToolTable).l,a3	| 000568
 	movea.l	(a3,d0.w),a0	| 00056E
 	jsr	(a0)	| 000572
 	move.w	#0xFFFF,(wMinFreeTime-A5_BASE,a5)	| 000574
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 00057A
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 00057E
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 00057A
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 00057E
 	beq.w	loc_0005F4	| 000582
 	jsr	(Video_SetAutoAnim).l	| 000586
 	bra.w	loc_0005F4	| 00058C
@@ -138,8 +138,8 @@ loc_0005B0:
 loc_0005BC:
 	ori.b	#0xC0,d0	| 0005BC
 	move.b	d0,(bPauseState-A5_BASE,a5)	| 0005C0
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 0005C4
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 0005C8
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 0005C4
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 0005C8
 	beq.w	loc_0005E2	| 0005CC
 	move.b	(bAutoAnimSpeed-A5_BASE,a5),d0	| 0005D0
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 0005D4
@@ -150,12 +150,12 @@ loc_0005E2:
 	andi.w	#0xF,d0	| 0005E6
 	add.w	d0,d0	| 0005EA
 	add.w	d0,d0	| 0005EC
-	movea.l	(PauseToolTable,pc,d0.w),a0	| 0005EE
+	movea.l	(Pause_ToolTable,pc,d0.w),a0	| 0005EE
 	jsr	(a0)	| 0005F2
 loc_0005F4:
 	rts	| 0005F4
-| PauseToolTable [C] pause and hidden tools: 0 pause, 1 sound test, 2 palette editor, 7 and 8 sprite viewers, 3-6 empty
-PauseToolTable:
+| Pause_ToolTable [C] pause and hidden tools: 0 pause, 1 sound test, 2 palette editor, 7 and 8 sprite viewers, 3-6 empty
+Pause_ToolTable:
 	dc.l	Pause_Tool0
 	dc.l	Tool1_SoundTest
 	dc.l	Tool2_PaletteEditor
@@ -173,8 +173,8 @@ Pause_Tool0:
 	bne.w	loc_000646	| 000628
 loc_00062C:
 	clr.b	(bPauseState-A5_BASE,a5)	| 00062C
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 000630
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 000634
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 000630
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 000634
 	beq.w	loc_000696	| 000638
 	jsr	(Video_SetAutoAnim).l	| 00063C
 	bra.w	loc_000696	| 000642
@@ -183,8 +183,8 @@ loc_000646:
 	bpl.w	loc_000696	| 00064A
 	move.w	#0x63,(wSoundCode-A5_BASE,a5)	| 00064E
 	jsr	(Sound_Request).l	| 000654
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 00065A
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 00065E
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 00065A
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 00065E
 	beq.w	loc_000678	| 000662
 	move.b	(bAutoAnimSpeed-A5_BASE,a5),d0	| 000666
 	clr.b	(bAutoAnimSpeed-A5_BASE,a5)	| 00066A
@@ -255,7 +255,7 @@ Mode01_Init:
 	clr.w	(bToolSelect-A5_BASE,a5)	| 000716
 	move.l	#0x20000,(lHighScoreVersus-A5_BASE,a5)	| 00071A
 	lea.l	(tRanking).l,a0	| 000722
-	lea.l	(DefaultHighScores,pc),a1	| 000728
+	lea.l	(Ranking_DefaultScores,pc),a1	| 000728
 	move.l	(a1),(lHighScore-A5_BASE,a5)	| 00072C
 	clr.l	(lScoreP1-A5_BASE,a5)	| 000730
 	clr.l	(lScoreP2-A5_BASE,a5)	| 000734
@@ -267,9 +267,9 @@ loc_00073C:
 	clr.l	(a0)+	| 000744
 	clr.l	(a0)	| 000746
 	jmp	(SYSTEM_RETURN).l	| 000748
-| DefaultHighScores [C] default high scores (BCD), each followed by letters and small values (layout I)
+| Ranking_DefaultScores [C] default high scores (BCD), each followed by letters and small values (layout I)
 | row [C]: longs (read at $00072C)
-DefaultHighScores:
+Ranking_DefaultScores:
 	dc.l	0x00024480,0x48414D01,0x00018190,0x4D1B5401
 	dc.l	0x00016450,0x4D454701,0x00016200,0x49544F01
 	dc.l	0x00014650,0x554D4500,0x00013110,0x481B5400
@@ -362,7 +362,7 @@ Palette_LoadSet:
 	bpl.w	loc_0008E8	| 0008DE
 	move.b	#0x4,(bPaletteLoad-A5_BASE,a5)	| 0008E2
 loc_0008E8:
-	lea.l	(PaletteSetTable).l,a0	| 0008E8
+	lea.l	(Palette_SetTable).l,a0	| 0008E8
 	lea.l	(0x400000).l,a1	| 0008EE
 	move.w	(wPaletteSet-A5_BASE,a5),d0	| 0008F4
 	ror.w	#0x7,d0	| 0008F8
@@ -393,7 +393,7 @@ loc_00091A:
 	move.b	d0,(REG_PALBANK0).l	| 000934
 	move.w	(a0)+,d0	| 00093A
 	lsl.w	#0x5,d0	| 00093C
-	lea.l	(Palettes).l,a2	| 00093E
+	lea.l	(Palette_Data).l,a2	| 00093E
 	adda.w	d0,a2	| 000944
 	move.l	(a2)+,(a1)+	| 000946
 	move.l	(a2)+,(a1)+	| 000948
@@ -445,35 +445,35 @@ loc_0009BE:
 Obj_ClearAll:
 	moveq	#0x0,d0	| 0009D2
 	moveq	#-0x1,d1	| 0009D4
-	lea.l	(objPlayer1-A5_BASE,a5),a0	| 0009D6
+	lea.l	(tObjPlayer1-A5_BASE,a5),a0	| 0009D6
 	moveq	#0x3,d7	| 0009DA
 loc_0009DC:
 	move.b	d0,(0.w,a0)	| 0009DC
 	move.b	d0,0x3F(a0)	| 0009E0
 	lea.l	0x80(a0),a0	| 0009E4
 	dbra	d7,loc_0009DC	| 0009E8
-	lea.l	(objPool2-A5_BASE,a5),a0	| 0009EC
+	lea.l	(tObjPool2-A5_BASE,a5),a0	| 0009EC
 	moveq	#0xF,d7	| 0009F0
 loc_0009F2:
 	move.b	d0,(0.w,a0)	| 0009F2
 	move.b	d0,0x3F(a0)	| 0009F6
 	lea.l	0x80(a0),a0	| 0009FA
 	dbra	d7,loc_0009F2	| 0009FE
-	lea.l	(objPool3-A5_BASE,a5),a0	| 000A02
+	lea.l	(tObjPool3-A5_BASE,a5),a0	| 000A02
 	moveq	#0xF,d7	| 000A06
 loc_000A08:
 	move.w	d0,(0.w,a0)	| 000A08
 	move.b	d0,0x3F(a0)	| 000A0C
 	lea.l	0x80(a0),a0	| 000A10
 	dbra	d7,loc_000A08	| 000A14
-	lea.l	(objPool4-A5_BASE,a5),a0	| 000A18
+	lea.l	(tObjPool4-A5_BASE,a5),a0	| 000A18
 	moveq	#0xF,d7	| 000A1C
 loc_000A1E:
 	move.w	d0,(0.w,a0)	| 000A1E
 	move.b	d0,0x3F(a0)	| 000A22
 	lea.l	0x80(a0),a0	| 000A26
 	dbra	d7,loc_000A1E	| 000A2A
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 000A2E
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 000A2E
 	move.w	#0x6F,d7	| 000A32
 loc_000A36:
 	move.w	d0,(0.w,a0)	| 000A36
@@ -646,7 +646,7 @@ Player_SpawnWaiting:
 	move.l	a0,-(a7)	| 000C9E
 	cmpi.b	#0xFF,(bStateP1-A5_BASE,a5)	| 000CA0
 	bne.w	loc_000CD8	| 000CA6
-	lea.l	(objPlayer1-A5_BASE,a5),a0	| 000CAA
+	lea.l	(tObjPlayer1-A5_BASE,a5),a0	| 000CAA
 	tst.b	(0.w,a0)	| 000CAE
 	bne.w	loc_000CD8	| 000CB2
 	move.b	#0x1,0x1(a0)	| 000CB6
@@ -662,7 +662,7 @@ loc_000CD0:
 loc_000CD8:
 	cmpi.b	#0xFF,(bStateP2-A5_BASE,a5)	| 000CD8
 	bne.w	loc_000D10	| 000CDE
-	lea.l	(objPlayer2-A5_BASE,a5),a0	| 000CE2
+	lea.l	(tObjPlayer2-A5_BASE,a5),a0	| 000CE2
 	tst.b	(0.w,a0)	| 000CE6
 	bne.w	loc_000D10	| 000CEA
 	move.b	#0x2,0x1(a0)	| 000CEE
@@ -691,7 +691,7 @@ loc_000D2E:
 	moveq	#0x3,d0	| 000D2E
 	and.w	0x8(a0),d0	| 000D30
 	add.w	d0,d0	| 000D34
-	lea.l	(EnergyMaxByLevel).l,a1	| 000D36
+	lea.l	(Player_EnergyMaxByLevel).l,a1	| 000D36
 	move.w	(a1,d0.w),0x3C(a0)	| 000D3C
 	jsr	(Timer_Reset).l	| 000D42
 loc_000D48:
@@ -762,10 +762,10 @@ loc_000E3E:
 loc_000E58:
 	cmpi.w	#0x0,(lCameraY-A5_BASE,a5)	| 000E58
 	ble.w	loc_000E98	| 000E5E
-	lea.l	(objPlayer1).l,a1	| 000E62
+	lea.l	(tObjPlayer1).l,a1	| 000E62
 	cmpi.b	#0x1,0x1(a0)	| 000E68
 	bne.w	loc_000E78	| 000E6E
-	lea.l	(objPlayer2).l,a1	| 000E72
+	lea.l	(tObjPlayer2).l,a1	| 000E72
 loc_000E78:
 	tst.b	(0.w,a1)	| 000E78
 	beq.w	loc_000E98	| 000E7C
@@ -1008,7 +1008,7 @@ Intro_CheatCode:
 	beq.w	loc_001264	| 001222
 	moveq	#0x0,d0	| 001226
 	move.b	(bCheatIndex-A5_BASE,a5),d0	| 001228
-	lea.l	(CheatCodeInputs).l,a3	| 00122C
+	lea.l	(Intro_CheatCodeInputs).l,a3	| 00122C
 	cmp.b	(a3,d0.w),d1	| 001232
 	bne.w	loc_001260	| 001236
 	addq.w	#0x1,d0	| 00123A
@@ -1023,9 +1023,9 @@ loc_001260:
 	clr.b	(bCheatIndex-A5_BASE,a5)	| 001260
 loc_001264:
 	rts	| 001264
-| CheatCodeInputs [C] button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end
+| Intro_CheatCodeInputs [C] button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end
 | row [C]: bytes (read at $001232)
-CheatCodeInputs:
+Intro_CheatCodeInputs:
 	dc.b	0x20,0x10,0x20,0x01,0x20,0x10,0x20,0x01,0xFF,0xFF
 | Mode08_SelectInit [C] screen seen after it: select
 Mode08_SelectInit:
@@ -1111,7 +1111,7 @@ loc_0013B6:
 	btst.b	#0x4,(bPadChangeP1-A5_BASE,a5)	| 0013C6
 	beq.w	loc_001458	| 0013CC
 loc_0013D0:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0013D0
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0013D0
 	beq.w	loc_0013E8	| 0013D4
 	move.b	(bMonsterP1-A5_BASE,a5),d0	| 0013D8
 	cmp.b	(bMonsterP2-A5_BASE,a5),d0	| 0013DC
@@ -1126,7 +1126,7 @@ loc_0013E8:
 	bls.w	loc_001406	| 0013FE
 	clr.b	(bMonsterP2-A5_BASE,a5)	| 001402
 loc_001406:
-	lea.l	(objPlayer1-A5_BASE,a5),a0	| 001406
+	lea.l	(tObjPlayer1-A5_BASE,a5),a0	| 001406
 	move.b	#0x1,0x1(a0)	| 00140A
 	btst.b	#0x0,(bStateP1-A5_BASE,a5)	| 001410
 	beq.w	loc_001424	| 001416
@@ -1205,7 +1205,7 @@ loc_00152E:
 	btst.b	#0x4,(bPadChangeP2-A5_BASE,a5)	| 00153E
 	beq.w	loc_0015D0	| 001544
 loc_001548:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 001548
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 001548
 	beq.w	loc_001560	| 00154C
 	move.b	(bMonsterP2-A5_BASE,a5),d0	| 001550
 	cmp.b	(bMonsterP1-A5_BASE,a5),d0	| 001554
@@ -1220,7 +1220,7 @@ loc_001560:
 	bls.w	loc_00157E	| 001576
 	clr.b	(bMonsterP1-A5_BASE,a5)	| 00157A
 loc_00157E:
-	lea.l	(objPlayer2-A5_BASE,a5),a0	| 00157E
+	lea.l	(tObjPlayer2-A5_BASE,a5),a0	| 00157E
 	move.b	#0x2,0x1(a0)	| 001582
 	btst.b	#0x0,(bStateP2-A5_BASE,a5)	| 001588
 	beq.w	loc_00159C	| 00158E
@@ -1341,14 +1341,14 @@ Mode05_Demo:
 	move.w	(wStep-A5_BASE,a5),d0	| 00175A
 	add.w	d0,d0	| 00175E
 	add.w	d0,d0	| 001760
-	lea.l	(DemoSetupTable).l,a0	| 001762
+	lea.l	(Demo_SetupTable).l,a0	| 001762
 	movea.l	(a0,d0.w),a0	| 001768
 	jsr	(a0)	| 00176C
 loc_00176E:
 	move.w	(wStep-A5_BASE,a5),d0	| 00176E
 	add.w	d0,d0	| 001772
 	add.w	d0,d0	| 001774
-	lea.l	(DemoUpdateTable).l,a0	| 001776
+	lea.l	(Demo_UpdateTable).l,a0	| 001776
 	movea.l	(a0,d0.w),a0	| 00177C
 	jsr	(a0)	| 001780
 loc_001782:
