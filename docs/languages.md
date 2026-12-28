@@ -51,6 +51,8 @@ HUGE KEAL (seen, [guide](unibios_guide.md#spanish-or-japanese-texts)).
 
 ![The seven Japanese name plates, UNKNOWN and CLAWHEAD](screens/japanese_boss_names.png)
 
+SNK's Japanese manual writes YAM A MORDON in three words ([names](game_terms.md)).
+
 The pictures come from the hidden viewer (forced), type `$2F`, actions `$1B` to `$22` and `$54`.
 
 ## Operator settings (C)

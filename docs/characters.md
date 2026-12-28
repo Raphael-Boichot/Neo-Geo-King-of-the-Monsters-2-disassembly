@@ -20,6 +20,7 @@ To make them again: `python3 tools/type_sheets.py list` gives what to ask for, `
 ## The types
 
 The game names the monsters and the bosses. The other names only say what the picture looks like (I), because the game never names its small enemies.
+SNK's manual names twelve of them: [names](game_terms.md#small-enemies).
 Types `$28` to `$2B` are left out: `$28` and `$2A` are the same tables as `$2E`, `$29` and `$2B` the same as `$2F`.
 Names and settings are in [`symbols/sprite_types.csv`](../symbols/sprite_types.csv); places and energy of each enemy are in the [enemy table](enemy_table.md).
 
