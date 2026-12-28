@@ -1,7 +1,7 @@
--- Simple King of the Monsters 2 bot for mame_run.lua / mame_trace.lua (BOT=1), seeded and reproducible.
--- Environment: SEED (default 1), P2=1 (second player too), COIN_AT (700), START_AT (900).
+-- Simple bot for any game for mame_run.lua / mame_trace.lua (BOT=1), seeded and reproducible.
+-- Environment: SEED (default 1), P2=1 (second player too), COIN_AT (700), START_AT (900): check both on a snapshot first.
 -- Coins and Start again every 600 frames (continues). Moves: 40-frame plans among walk in each direction,
--- one button (A punch / B jump / C kick names not checked), two buttons together, or nothing.
+-- one button (A, B or C), two buttons together, or nothing.
 local seed = tonumber(os.getenv("SEED") or "1")
 local two = os.getenv("P2") == "1"
 local coin_at, start_at = tonumber(os.getenv("COIN_AT") or "700"), tonumber(os.getenv("START_AT") or "900")

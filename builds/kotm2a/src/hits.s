@@ -115,11 +115,11 @@ loc_0074C0:
 	bne.w	loc_00752A	| 007504
 	cmpi.b	#0x1,0x1(a4)	| 007508
 	bne.w	loc_007516	| 00750E
-	lea.l	(objPlayer1).l,a4	| 007512
+	lea.l	(tObjPlayer1).l,a4	| 007512
 loc_007516:
 	cmpi.b	#0x2,0x1(a4)	| 007518
 	bne.w	loc_007526	| 00751E
-	lea.l	(objPlayer2).l,a4	| 007522
+	lea.l	(tObjPlayer2).l,a4	| 007522
 loc_007526:
 	move.l	a4,0x38(a3)	| 007528
 loc_00752A:
@@ -127,11 +127,11 @@ loc_00752A:
 	bne.w	loc_007558	| 007532
 	cmpi.b	#0x1,0x1(a3)	| 007536
 	bne.w	loc_007544	| 00753C
-	lea.l	(objPlayer1).l,a3	| 007540
+	lea.l	(tObjPlayer1).l,a3	| 007540
 loc_007544:
 	cmpi.b	#0x2,0x1(a3)	| 007546
 	bne.w	loc_007554	| 00754C
-	lea.l	(objPlayer2).l,a3	| 007550
+	lea.l	(tObjPlayer2).l,a3	| 007550
 loc_007554:
 	move.l	a3,0x38(a4)	| 007556
 loc_007558:
@@ -156,7 +156,7 @@ Hit_TouchBoss:
 	tst.b	(bVersusMode-A5_BASE,a5)	| 00759A
 	beq.w	loc_0075C0	| 00759E
 loc_0075A0:
-	lea.l	(sprPool0).l,a1	| 0075A2
+	lea.l	(tSprPool0).l,a1	| 0075A2
 	move.w	#0x7,d7	| 0075A8
 loc_0075AA:
 	btst.b	#0x6,0x4B(a1)	| 0075AC
@@ -173,7 +173,7 @@ loc_0075C0:
 	tst.b	(bVersusMode-A5_BASE,a5)	| 0075D6
 	beq.w	loc_0075FC	| 0075DA
 loc_0075DC:
-	lea.l	(sprPool1).l,a1	| 0075DE
+	lea.l	(tSprPool1).l,a1	| 0075DE
 	move.w	#0x7,d7	| 0075E4
 loc_0075E6:
 	btst.b	#0x6,0x4B(a1)	| 0075E8
@@ -200,7 +200,7 @@ loc_00762C:
 	cmpi.b	#0xFF,d0	| 007632
 	beq.w	loc_00765A	| 007636
 	lsl.w	#0x7,d0	| 00763A
-	lea.l	(sprPool2).l,a1	| 00763C
+	lea.l	(tSprPool2).l,a1	| 00763C
 	adda.w	d0,a1	| 007642
 	btst.b	#0x6,0x4B(a1)	| 007644
 	beq.w	loc_00765A	| 00764A
@@ -225,7 +225,7 @@ loc_007684:
 	cmpi.b	#0xFF,d0	| 00768A
 	beq.w	loc_0076B2	| 00768E
 	lsl.w	#0x7,d0	| 007692
-	lea.l	(sprPool2).l,a1	| 007694
+	lea.l	(tSprPool2).l,a1	| 007694
 	adda.w	d0,a1	| 00769A
 	btst.b	#0x6,0x4B(a1)	| 00769C
 	beq.w	loc_0076B2	| 0076A2
@@ -465,7 +465,7 @@ Hit_AllScenery:
 	moveq	#0xF,d0	| 0079C8
 	and.b	0x3F(a3),d0	| 0079CA
 	bne.w	loc_0079F0	| 0079CE
-	lea.l	(sprPool3).l,a1	| 0079D2
+	lea.l	(tSprPool3).l,a1	| 0079D2
 	move.w	#0x1F,d7	| 0079D8
 loc_0079DA:
 	cmpi.w	#0x7F,0x4(a0)	| 0079DC
@@ -491,13 +491,13 @@ Hit_AreaP1:
 	move.w	0x6(a2,d0.w),0x54(a1)	| 007A1C
 	clr.w	0x56(a1)	| 007A22
 	move.w	#0x10,0x58(a1)	| 007A26
-	lea.l	(sprPool2).l,a2	| 007A2C
+	lea.l	(tSprPool2).l,a2	| 007A2C
 	move.w	#0x1F,d7	| 007A32
 loc_007A34:
 	jsr	(Hit_AreaP2,pc)	| 007A36
 	lea.l	0x80(a2),a2	| 007A3A
 	dbra	d7,loc_007A34	| 007A3E
-	lea.l	(sprPool3).l,a2	| 007A42
+	lea.l	(tSprPool3).l,a2	| 007A42
 	move.w	#0x1F,d7	| 007A48
 loc_007A4A:
 	moveq	#0x0,d0	| 007A4C
@@ -630,7 +630,7 @@ loc_007BC6:
 	tst.w	d0	| 007BDA
 	bne.w	loc_007C0C	| 007BDC
 	moveq	#-0x1,d1	| 007BE0
-	lea.l	(sprPool3).l,a2	| 007BE2
+	lea.l	(tSprPool3).l,a2	| 007BE2
 	move.w	#0x1F,d7	| 007BE8
 loc_007BEA:
 	tst.b	(0.w,a2)	| 007BEC
@@ -1211,7 +1211,7 @@ loc_008370:
 	and.b	0x2(a3),d1	| 008382
 	add.w	d1,d1	| 008386
 	add.w	d1,d1	| 008388
-	lea.l	(PlayerDamage).l,a2	| 00838A
+	lea.l	(Hit_PlayerDamage).l,a2	| 00838A
 	movea.l	(a2,d1.w),a2	| 008390
 	move.b	(a2,d0.w),d0	| 008394
 	sub.w	d0,0x3C(a4)	| 008398
@@ -1241,7 +1241,7 @@ loc_0083B2:
 	moveq	#0x7,d1	| 0083DE
 	and.b	(bDifficulty-A5_BASE,a5),d1	| 0083E0
 	add.w	d1,d0	| 0083E4
-	lea.l	(DamageByDifficulty).l,a2	| 0083E6
+	lea.l	(Hit_DamageByDifficulty).l,a2	| 0083E6
 	move.b	(a2,d0.w),d1	| 0083EC
 loc_0083EE:
 	sub.w	d1,0x3C(a4)	| 0083F0
@@ -1318,7 +1318,7 @@ loc_0084D2:
 	and.b	0x2(a0),d1	| 0084E4
 	add.w	d1,d1	| 0084E8
 	add.w	d1,d1	| 0084EA
-	lea.l	(PlayerDamage).l,a1	| 0084EC
+	lea.l	(Hit_PlayerDamage).l,a1	| 0084EC
 	movea.l	(a1,d1.w),a1	| 0084F2
 	move.b	(a1,d0.w),d0	| 0084F6
 	sub.w	d0,0x3C(a3)	| 0084FA
@@ -1351,7 +1351,7 @@ loc_008510:
 	moveq	#0x7,d1	| 00854C
 	and.b	(bDifficulty-A5_BASE,a5),d1	| 00854E
 	add.w	d1,d0	| 008552
-	lea.l	(DamageByDifficulty).l,a1	| 008554
+	lea.l	(Hit_DamageByDifficulty).l,a1	| 008554
 	move.b	(a1,d0.w),d1	| 00855A
 loc_00855C:
 	sub.w	d1,0x3C(a3)	| 00855E
@@ -1390,22 +1390,22 @@ loc_0085A0:
 	and.b	0x2(a0),d1	| 0085CA
 	add.w	d1,d1	| 0085CE
 	add.w	d1,d1	| 0085D0
-	lea.l	(PlayerScoreRows).l,a1	| 0085D2
+	lea.l	(Score_PlayerRows).l,a1	| 0085D2
 	movea.l	(a1,d1.w),a1	| 0085D8
 	move.b	(a1,d0.w),d0	| 0085DC
 	add.w	d0,d0	| 0085E0
 	add.w	d0,d0	| 0085E2
-	lea.l	(ScoreValues).l,a1	| 0085E4
+	lea.l	(Score_Values).l,a1	| 0085E4
 	lea.l	0x4(a1,d0.w),a1	| 0085EA
 	bra.w	loc_00860E	| 0085EE
 loc_0085F0:
 	moveq	#0x7F,d0	| 0085F2
 	and.b	0x2(a1),d0	| 0085F4
-	lea.l	(EnemyScoreRows).l,a1	| 0085F8
+	lea.l	(Score_EnemyRows).l,a1	| 0085F8
 	move.b	(a1,d0.w),d0	| 0085FE
 	add.w	d0,d0	| 008602
 	add.w	d0,d0	| 008604
-	lea.l	(ScoreValues).l,a1	| 008606
+	lea.l	(Score_Values).l,a1	| 008606
 	lea.l	0x4(a1,d0.w),a1	| 00860C
 loc_00860E:
 	lea.l	(lScoreP2-A5_BASE,a5),a2	| 008610

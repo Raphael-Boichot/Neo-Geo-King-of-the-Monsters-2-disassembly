@@ -1,6 +1,6 @@
 # Animations the game never plays (retail program, 2026-12-22)
 
-An animation is a pair (type, action) of a sprite block. `SpriteActionTables` (`$055358`) gives one table of picture numbers per type: 0 to 2 the
+An animation is a pair (type, action) of a sprite block. `Sprite_ActionTables` (`$055358`) gives one table of picture numbers per type: 0 to 2 the
 three monsters, 3 to 9 the bosses, $30 and more the buildings. `Sprite_SetAction` (`$006C9E`) reads it (C).
 
 Three kinds of evidence are kept apart:
@@ -13,10 +13,10 @@ Three kinds of evidence are kept apart:
 
 | | Count |
 |---|---|
-| animations asked for by the game in the runs | 1,743 (500 play, 1,243 helped), [list](actions_seen.csv) |
-| animations with a frame that no run displayed | 74, [list](unused_actions.csv) |
+| animations asked for by the game in the runs | 1,744 (500 play, 1,244 helped), [list](actions_seen.csv) |
+| animations with a frame that no run displayed | 73, [list](unused_actions.csv) |
 | of which a building carried by a monster | 39 |
-| others | 35 |
+| others | 34 |
 
 The runs (`tools/mame_battle.lua`): every battle with each monster, not cut short; all bosses beaten up to the ending with each monster; all special
 moves at full power against each boss; versus game; two players; game over; attract mode; European and Japanese system ROM. An earlier count, made with
@@ -29,7 +29,7 @@ battles ended by the debug switch, was much too high: most of what looked unused
 *Top: the statue put in the list of the first city (emulated ROM patched), then its two pictures forced on a building: whole, and broken pedestal.
 Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
 
-- Element type 8 of `SceneryTypes` is the statue (sprite type $38). No list of any background uses type 8, in the cartridge, the prototype or the
+- Element type 8 of `Scenery_Types` is the statue (sprite type $38). No list of any background uses type 8, in the cartridge, the prototype or the
   Neo Geo CD version (C).
 - With the first element of the first city changed from type 9 to type 8 (`$04BA90`), the statue stands there (forced). It can't be knocked down: its hit box is empty, so
   punches and walking go through it.
@@ -39,7 +39,7 @@ Bottom: three of the pictures in the set of Huge Frogger, forced on his sprite.*
 
 | | Twin Towers | Statue |
 |---|---|---|
-| steps once hit (`BuildingSteps`) | $08, $0A | $08, $0D; nothing else uses $0D |
+| steps once hit (`Scenery_BuildingSteps`) | $08, $0A | $08, $0D; nothing else uses $0D |
 | what they show | three explosions, the tower sinks in dust, fire, four blocks fly off | three explosions, one more, then nothing left |
 | pictures of the blocks (actions $06, $07) | drawn for the two towers only | the empty picture |
 
@@ -63,7 +63,7 @@ Nothing like a collapse is in the tiles that no list uses, nor in the 2,094 tile
 Read in the code and seen in MAME (C):
 
 - the set of Huge Frogger, the boss of the first city, holds pictures of the statue without its pedestal ($40 to $43, $46 to $4A), and one of the whole statue ($44);
-- a boss can have a second sprite. `Boss_SetPicture` gives it the picture that `BossPartPictures` (`$03B514`) lists for the picture of the body. For Huge Frogger, these are
+- a boss can have a second sprite. `Boss_SetPicture` gives it the picture that `Boss_PartPictures` (`$03B514`) lists for the picture of the body. For Huge Frogger, these are
   the pictures of the statue, or the empty picture $45:
 
 | Huge Frogger | Statue |
@@ -114,7 +114,7 @@ have played since.*
 | Beetle Master | $06, $11, $33 | $06 and $33 play for other bosses. Forced in his battle on the second try |
 | small enemies and objects | $0C, $19, $1A, $1D, $23, $48 | not studied; some are asked for by code (`$021D22`, `$021DBA`) |
 | panels | $29: $3C, $4F | "THE NEXT THING" in colour (its grey copy, $3D, is shown), a fireball |
-| items | $2D: $0A, $40, $41 | $0A is the 1-up, seen in the earlier forced test |
+| items | $2D: $40, $41 | the 1-up, $0A, has played since |
 
 These can still turn up in a situation that the runs did not reach. Only the statue and the pictures below are shown to be out of reach by the program itself.
 

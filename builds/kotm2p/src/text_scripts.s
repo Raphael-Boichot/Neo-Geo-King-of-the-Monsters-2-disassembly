@@ -242,13 +242,13 @@ Text_42_Start:
 	rts	| 03C362
 | Text_43_Start [C] wTextTask value $43 of table $04360A
 Text_43_Start:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 03C364
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 03C364
 	beq.w	loc_03C814	| 03C368
 	move.l	#dat_04940E,0xC(a0)	| 03C36C
 	move.b	#0x1,(0.w,a0)	| 03C374
 	addq.w	#0x1,(wTextTask-A5_BASE,a5)	| 03C37A
 	jsr	(TextTask_Start).l	| 03C37E
-	tst.b	(objPlayer2-A5_BASE,a5)	| 03C384
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 03C384
 	beq.w	loc_03C834	| 03C388
 	addq.w	#0x1,(wTextTask-A5_BASE,a5)	| 03C38C
 	jsr	(TextTask_Start).l	| 03C390
@@ -256,7 +256,7 @@ Text_43_Start:
 	jsr	(TextTask_Start).l	| 03C39A
 	bra.w	loc_03C834	| 03C3A0
 loc_03C814:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 03C3A4
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 03C3A4
 	beq.w	loc_03C834	| 03C3A8
 	move.l	#dat_049428,0xC(a0)	| 03C3AC
 	move.b	#0x1,(0.w,a0)	| 03C3B4
@@ -287,7 +287,7 @@ Text_46_Start:
 	rts	| 03C418
 | Text_47_Start [C] wTextTask value $47 of table $04360A
 Text_47_Start:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 03C41A
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 03C41A
 	beq.w	loc_03C8DE	| 03C41E
 	move.l	#dat_049416,0xC(a0)	| 03C422
 	move.b	#0x1,(0.w,a0)	| 03C42A
@@ -295,7 +295,7 @@ Text_47_Start:
 	jsr	(TextTask_Start).l	| 03C434
 	addq.w	#0x1,(wTextTask-A5_BASE,a5)	| 03C43A
 	jsr	(TextTask_Start).l	| 03C43E
-	tst.b	(objPlayer2-A5_BASE,a5)	| 03C444
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 03C444
 	beq.w	loc_03C908	| 03C448
 	addq.w	#0x1,(wTextTask-A5_BASE,a5)	| 03C44C
 	jsr	(TextTask_Start).l	| 03C450
@@ -305,7 +305,7 @@ Text_47_Start:
 	jsr	(TextTask_Start).l	| 03C464
 	bra.w	loc_03C908	| 03C46A
 loc_03C8DE:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 03C46E
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 03C46E
 	beq.w	loc_03C908	| 03C472
 	move.l	#dat_049430,0xC(a0)	| 03C476
 	move.b	#0x1,(0.w,a0)	| 03C47E
@@ -388,8 +388,8 @@ Text_51_Start:
 	rts	| 03C5A8
 | Text_52_Start [C] wTextTask value $52 of table $04360A
 Text_52_Start:
-	move.b	(objPlayer1-A5_BASE,a5),d7	| 03C5AA
-	move.b	(objPlayer2-A5_BASE,a5),d0	| 03C5AE
+	move.b	(tObjPlayer1-A5_BASE,a5),d7	| 03C5AA
+	move.b	(tObjPlayer2-A5_BASE,a5),d0	| 03C5AE
 	eor.b	d7,d0	| 03C5B2
 	bne.w	loc_03CA34	| 03C5B4
 	move.l	#dat_0495B7,0x8(a0)	| 03C5B8
@@ -415,8 +415,8 @@ loc_03CA6E:
 	rts	| 03C60C
 | Text_53_Start [C] wTextTask value $53 of table $04360A
 Text_53_Start:
-	move.b	(objPlayer1-A5_BASE,a5),d7	| 03C60E
-	move.b	(objPlayer2-A5_BASE,a5),d0	| 03C612
+	move.b	(tObjPlayer1-A5_BASE,a5),d7	| 03C60E
+	move.b	(tObjPlayer2-A5_BASE,a5),d0	| 03C612
 	eor.b	d7,d0	| 03C616
 	beq.w	loc_03CAB6	| 03C618
 	tst.b	d7	| 03C61C
@@ -943,8 +943,8 @@ Text_2F_Start:
 	rts	| 03CCCA
 | Text_30_Start [C] wTextTask value $30 of table $04360A
 Text_30_Start:
-	move.b	(objPlayer1-A5_BASE,a5),d7	| 03CCCC
-	move.b	(objPlayer2-A5_BASE,a5),d0	| 03CCD0
+	move.b	(tObjPlayer1-A5_BASE,a5),d7	| 03CCCC
+	move.b	(tObjPlayer2-A5_BASE,a5),d0	| 03CCD0
 	eor.b	d7,d0	| 03CCD4
 	bne.w	loc_03D156	| 03CCD6
 	move.l	#dat_049BF4,0x8(a0)	| 03CCDA

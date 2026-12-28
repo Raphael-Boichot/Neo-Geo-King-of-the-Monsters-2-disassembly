@@ -1,15 +1,17 @@
 -- Sound test: sends each sound command to the Z80 driver and logs what the driver does with the YM2610.
 -- From frame START (default 1200) the game's own writes to REG_SOUND ($320000) are replaced by $00 (the
--- driver's no-op), then for each command: $03 (driver reset), 30 frames later the command, and SLOT frames
+-- driver's no-op), then for each command: $03 (driver reset), $07 (allow music and effects: after $03 the drivers
+-- refuse everything until then), 30 frames after the reset the command, and SLOT frames
 -- (default 480) of listening. Run MAME with -wavwrite to record the sound; the slots are cut by
 -- tools/sound_split.py from SOUNDLOG.
 -- CMDS entries above $FF are sent as two bytes on two frames (prefix $18, $1A, $14, $0A then the code).
 -- Env: SOUNDLOG=<csv> "cmd,frame,fm_keyon,ssg,adpcma_keyon,adpcmb_start,ym_writes,last_note";
 --      last_note: frames from the command to the last note or sample started
---      CMDS="20,21,..." (hex; default: every command the driver's type table at $6836 gives a handler,
+--      CMDS="20,21,..." (hex; default: every command the driver's type table at TYPES (hex address, required then) gives a handler,
 --      $20-$FF); SLOT, START.
 --      SAMPLES=<csv> "cmd,unit,start,end,delta": every ADPCM sample started (addresses in 256-byte units), once per command.
--- From the Sengoku 2 disassembly (same sound driver, other table address).
+-- RESETCMD=<hex>: one command instead of $03 and $07; notes of the command before may then be counted.
+-- For the drivers "by MAKOTO" and "by Mr.Pac". TYPES is $6836 in King of the Monsters 2.
 local sp = manager.machine.devices[":maincpu"].spaces["program"]
 local zio = manager.machine.devices[":audiocpu"].spaces["io"]
 local scr = manager.machine.screens[":screen"]
@@ -19,8 +21,9 @@ local cmds = {}
 if os.getenv("CMDS") then
   for h in string.gmatch(os.getenv("CMDS"), "%x+") do cmds[#cmds + 1] = tonumber(h, 16) end
 else
+  local TYPES = assert(tonumber(os.getenv("TYPES") or "", 16), "give CMDS or TYPES")
   local m1 = manager.machine.memory.regions[":cslot1:audiocpu"]
-  for c = 0x20, 0xFF do if m1:read_u8(0x6836 + c) ~= 0 then cmds[#cmds + 1] = c end end
+  for c = 0x20, 0xFF do if m1:read_u8(TYPES + c) ~= 0 then cmds[#cmds + 1] = c end end
 end
 local mine = false
 SND_TAP = nil
@@ -93,6 +96,7 @@ emu.register_frame_done(function()
   local r = k % slot
   if n > #cmds then flush(); cur = nil; log:close(); manager.machine:exit(); return end
   if r == 0 then flush(); cur = nil; if not os.getenv("NORESET") then send(tonumber(os.getenv("RESETCMD") or "03", 16)) end end
+  if r == 20 and not os.getenv("NORESET") and not os.getenv("RESETCMD") then send(0x07) end      -- allow all, as the system ROM does
   -- a command above $FF is a pair sent on two frames, as the game does: prefix (high byte), then low byte
   if r == 30 then
     cur = {cmd = cmds[n], frame = f, fm = 0, ssg = 0, ada = 0, adb = 0, ym = 0, last = 0}

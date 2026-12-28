@@ -17,62 +17,36 @@ This game is ridiculously difficult, but I still have a guilty pleasure in getti
 
 Let the ultra-violence start!
 
-### Why is this game so stupidly unfair?
-It is not just you: the program really is written against you. The numbers below are for the default difficulty of the arcade board (level 4 of 8). One second is about 60 frames.
-
-- **Your life bar is a joke.** You start with 48 points of energy (64 at most, after two power-ups). The bosses have 128 to 320:
-
-  | You | Huge Frogger | Eifflelyte | Clawhead, Aqua Slug, Beetle Master | Lavicus | Famardy |
-  |---|---|---|---|---|---|
-  | **48** | 128 | 128 (+32 for its head alone) | 192 | 256 | 320, then 15 pieces to destroy |
-
-- **You tickle, they crush.** Your punch takes 1 point, your kick 2 or 3, your throw 16. A boss's throw takes 22 or 23, its big attacks 20 to 32. So two or three good hits and you are dead, while Famardy needs 320 punches.
-- **Grappling is rigged.** Who grabs whom is a coin flip on the exact frame of contact. After that:
-  - If you hold the boss, only your *first* press of A or B counts. It works on 24 frames out of 32; on the other 8, the boss turns the hold around.
-  - If the boss holds you, again only your first press counts, but it works on 8 frames out of 32 (1 chance in 4). Mashing does nothing at all. The boss has no button to press: after 60 frames, it throws you.
-  - If you win two throws in a row, you *always* lose the next one. The only mercy: after three losses in a row, the next one is yours if you press a button.
-  - So Huge Frogger, who dies in 8 throws, can't be beaten by throws alone: they would cost you at least 3 throws, 66 points, more than your biggest life bar.
-  - The last boss, Famardy, can't be grabbed. He can swallow you, though: when he has less than 200 points left, he may turn red and throw a long arm out of his mouth. If it catches you, you lose a life, whatever your energy.
-- **Your special moves take forever.** Hold the button for 116 or 117 frames (nearly 2 seconds) without walking. One frame less gives nothing, one hit taken and you start again, and if you hold for too long (about 390 frames) the charge is lost. The bosses charge nothing: most of their shots leave 24 to 63 frames after they decide to fire.
-- **Almost everything is faster than you.** You walk at 2.1 to 2.6 pixels per frame. Bosses walk at 2.5 to 3.1 and go up to 4.1 when they run, leap at 5.5 and dive at 7 to 8. Their shots fly at 6 to 8 pixels per frame and cross the whole screen in less than a second.
-- **They react like machines, because they are.** A boss looks at what you are doing every 1 to 6 frames. Nobody has reflexes like that.
-- **And some extra cruelty.** Some blows reverse your joystick for 10 seconds, others slow you down for 4 seconds, and smaller enemies come to help the boss after about 30 seconds.
-
-A higher difficulty makes the hits harder and the grapples worse, but the life bars of the bosses never change. How this was measured: [docs/difficulty.md](docs/difficulty.md).
-
-### What is the prototype?
-The prototype (`kotm2p` in MAME) is an earlier build of the cartridge, very close to the final game. It is **slightly harder**, not easier: life bars, damage, speeds and grapple odds are the same, but it is less patient with you.
-
-| | Prototype | Final game |
-|---|---|---|
-| Helpers join the boss after | 15 seconds (battles 1 and 3), 20 seconds (battles 2 and 4) | 30 and 35 seconds |
-| Energy of Eifflelyte's head | 64 | 32 |
-| One of the holds | lasts until you press left and right 16 times | lets you go by itself after 80 frames |
-| Hidden 1-ups (the only easier thing) | at any energy | only with 24 points of energy or less |
-
-So the final game is a little easier than this build. The full comparison: [docs/prototype.md](docs/prototype.md).
-
-### The Twin Towers fall, the Statue of Liberty never appears
-![The Twin Towers fall](docs/screens/twin_towers.gif) ![Huge Frogger carries the Statue of Liberty](docs/screens/frogger_statue.gif)
-
-*Left: the towers, as anybody can destroy them in the game. Right, forced: Huge Frogger was given the second sprite that the game never gives him; the program then puts the statue in his hand by itself.
-Enemies were removed for both films.*
-
-Flattening an American city was harmless fun in 1992 (1994 on Neo Geo CD). Two grey towers that look just like the Twin Towers are in the final game, side by side, worth 1,000 points each. They explode, sink in dust and leave fire and flying blocks.
-The Statue of Liberty is in the cartridge too, but it never appears in the game. It is ready as a building, with its own ending (explosions, then nothing left), and placed nowhere. The program also has a list that puts it in the hand of Huge Frogger, the boss of this city, but never uses it.
-Nothing in the program says why. The irony is hard to miss: the statue was left out, and the towers were left in, to be knocked down for points nine years before 2001.
-
-More on the statue, and what is only a guess: [docs/unreached/unused_animations.md](docs/unreached/unused_animations.md).
+Why it is so unfair, how the prototype differs, and what became of the Twin Towers and the Statue of Liberty: [elements of gameplay and trivia](docs/gameplay_and_trivia.md).
 
 ## Summary
-The plan is in [ROADMAP.md](ROADMAP.md): the MVS cartridge first, then the Neo Geo CD release. [SKILL.md](SKILL.md) is the working method (levels L0-L6,
-toolchain, pitfalls), and [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md) the practical guide (install, dumps, commands, MAME, traps). What the dumps are:
-[docs/intake.md](docs/intake.md).
+King of the Monsters 2 - The Next Thing is an SNK game of 1992 for the Neo Geo. This repository holds the source code of its program, recovered from the cartridge: every routine has a
+name, and the source gives back exactly the bytes of the original ROMs. No game file is included: you need your own dumps.
 
-In short: the MVS program is fully named and rebuilt from source. The game hides a sound test, a palette editor, two sprite viewers, a button code for 99 credits,
-a Spanish version, a bad ending, 21 small portraits and 1-ups. Never used: a Statue of Liberty, 27 behaviours of enemies and bosses, and 14 pictures.
+In short: the cartridge program is fully named and rebuilt from source. **Hidden** (no mode of the game reaches it): a sound test, a palette editor, two sprite viewers and eight debug
+switches; a Statue of Liberty, 27 behaviours of enemies and bosses and 14 pictures were left unused. **Secrets that a player can find**: a button code for 99 credits, a monster that inflates, a bad ending,
+21 small portraits and 1-ups. **Not done**: the Neo Geo CD version, and [what was left on purpose](ROADMAP.md#left-on-purpose).
 
-## Status (2026-12-22)
+## Rebuild it
+
+On Debian or Ubuntu, with the MAME `kotm2` set unzipped in `roms/mvs/`:
+
+```sh
+sudo apt-get install -y binutils-m68k-linux-gnu z80asm python3-pil python3-numpy && pip install capstone
+make source check        # program: writes src/, assembles it, compares with the original
+make m1-source m1-check gfx-source gfx-check samples-source samples-check
+```
+
+Each check prints `OK` when the ROM is identical. The rest (older revision, prototype, MAME) is in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md).
+
+| To read | |
+|---|---|
+| `src/`, `m1/m1.asm` | the program and the sound program |
+| [docs/intake.md](docs/intake.md) | what the dumps are |
+| [ROADMAP.md](ROADMAP.md) | plan, state of each ROM, what is left |
+| [SKILL.md](SKILL.md) | the working method, levels L0 to L6, pitfalls |
+
+## Status (2026-12-28)
 The MVS cartridge and the AES home console run the same program, so they share one column. Levels L0-L6: [SKILL.md](SKILL.md).
 
 | Level | Retail P ROMs (`039-p1.p1`, `039-p2.p2`) | Older revision, prototype | M1, S1, C, V ROMs | NGCD |
@@ -80,7 +54,7 @@ The MVS cartridge and the AES home console run the same program, so they share o
 | L0 identical rebuild | done: `make check` gives both SHA-1s | done: `make builds-check`, [builds/](builds/README.md) | done: `make m1-check`, `make gfx-check`, `make samples-check` | not started (files extracted) |
 | L1 every byte typed | done: code, data, free split; [pointer tables](symbols/pointers.csv) typed; all the data written as [tables and texts](symbols/data_layout.csv) | done, from the retail tables | S1, C and V done; M1 partial: music data decoded ([music.md](docs/music.md)) but not typed in the source | not started |
 | L2 trace + observed | partial: 0<!--f:unresolved--> unresolved jumps; 48,518<!--f:covered--> addresses run in 8<!--f:coverage_runs--> [groups of MAME runs](coverage/README.md) (86.5<!--f:coverage_pct--> % of the traced instructions) | traced (0 unresolved jumps); played in MAME but not logged | M1 partial: traced, every sound code played in MAME | not started |
-| L3 names | done: every routine named; 1,976<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 94 names | not started |
+| L3 names | done: every routine named; 1,976<!--f:rom_names--> routines and tables named, tagged C / I | the names of the retail program, carried over | M1 partial: 103 names | not started |
 | L4 RAM names applied | done: 325<!--f:ram_names--> names, every address the code uses except `$108000`, the base of a5; [object blocks](docs/objects.md) | done: same RAM names and addresses | not started | not started |
 | L5 editable tree | done: 16 files, no address left as a number in the parts that ran; [moved build](HOW_TO_DISASSEMBLE.md) plays like the original in MAME | partial: split source, not moved | not started | not started |
 | L6 understanding | partial: hidden content, enemies and bosses, [drawing](docs/drawing.md), scenery, scenes between the fights | not started | partial: sound codes, music, unused samples and instruments | not started |
@@ -106,16 +80,19 @@ data and tables do not run, so that area has none. How they were checked: [SKILL
 | Tables and data | $03D2DA-$0FFFFF | 76<!--f:tag_dat_c--> | 1<!--f:tag_dat_i--> | 0<!--f:tag_dat_q--> | 77<!--f:tag_dat_n--> | 0<!--f:tag_dat_r--> |
 | **All of the 68000 program** |  | 1,975<!--f:tag_all_c--> | 1<!--f:tag_all_i--> | 0<!--f:tag_all_q--> | 1,976<!--f:tag_all_n--> | 1,667<!--f:tag_all_r--> |
 | Work RAM | $100000-$10FFFF | 325<!--f:tag_ram_c--> | 0<!--f:tag_ram_i--> | 0<!--f:tag_ram_q--> | 325<!--f:tag_ram_n--> | |
-| Sound program (Z80) | $0000-$6A37 of the M1 ROM | 94<!--f:tag_snd_c--> | 0<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 94<!--f:tag_snd_n--> | |
+| Sound program (Z80) | $0000-$6A37 of the M1 ROM | 100<!--f:tag_snd_c--> | 3<!--f:tag_snd_i--> | 0<!--f:tag_snd_q--> | 103<!--f:tag_snd_n--> | |
 
 Findings so far:
-- [Undocumented contents](docs/undocumented.md): a button code for 99 credits on the AES, a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Undocumented contents](docs/undocumented.md): a sound test, a palette editor, two sprite viewers, 21 hidden portraits and hidden 1-ups
+- [Codes](docs/codes.md): 99 credits on the AES, and a button combination that inflates the monster
+- [Menus](docs/menus.md): every screen that a player or an operator can reach, on the AES and on the MVS
+- [Names](docs/game_terms.md): what SNK's Japanese manual calls the moves, the items and twelve small enemies
 - [Universe BIOS 4.0 guide](docs/unibios_guide.md): hidden tools, debug switches, level select, languages and 99 credits, with a picture of each step
 - [Characters](docs/characters.md): a sheet of frames for each monster, boss and enemy, taken in the hidden viewer of the game
 - [Enemies and bosses](docs/enemies.md): what each of the 238 behaviours does, how bosses choose, bosses that split in two, the last boss that breaks into 15 parts, and 27 behaviours never used (Eifflelyte taking its head off and growing a new body)
-- [Unreached tiles](docs/unreached/README.md): 1,498 <!--f:tiles_never--> sprite tiles [never seen](docs/Unreached_tiles.png) and 1,251 <!--f:tiles_forced--> [seen only in forced runs](docs/Unreached_tiles_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
+- [Unreached tiles](docs/unreached/README.md): 1,497 <!--f:tiles_never--> sprite tiles never seen, drawn [in colour](docs/pictures/unused_colour.png) and [raw](docs/pictures/unused_raw.png), and 1,172 <!--f:tiles_forced--> [seen only in forced runs](docs/pictures/unreached_forced_only.png), with [frames in context](docs/unreached/unreached_in_context_1.png)
 - [MVS and AES paths](docs/mvs_aes.md): what the program does differently on the home console
-- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`
+- [Debug switches](docs/debug_switches.md): the eight bits of `$100001`, and the byte that opens the hidden tools
 - [Sound](docs/sound.md): three samples never played, the sound codes and the music of each place
 - [Objects](docs/objects.md): the object and sprite blocks and what each field holds
 - [Engrish](docs/engrish.md): mistakes in the texts, and the staff names
@@ -132,6 +109,7 @@ More pages on this game:
 - [Save states](docs/save_states.md): a script that makes one at every battle and boss, for one and two players
 - [Special moves](docs/special_moves.md): three held-button moves per monster, by power level
 - [Destructible elements and items](docs/scenery.md): what each one drops and triggers
+- [Graphics](docs/graphics.md): the ROMs, tile numbers, palettes, and the pages about pictures
 - [How the picture is made](docs/drawing.md): sprites, backgrounds, camera, and the ground: lava, sand pits, high ground
 - [Stage scripts](docs/stage_scripts.md): the scenes between the fights, line by line
 - [Dead code](docs/dead_code.md): 90 places that nothing reaches

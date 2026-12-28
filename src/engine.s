@@ -73,11 +73,11 @@ Sprite_SetFrame:
 	moveq	#0x0,d0	| 003B3E
 	move.w	0x4(a0),d0	| 003B40
 	add.w	d0,d0	| 003B44
-	lea.l	(PictureTable).l,a3	| 003B46
+	lea.l	(Sprite_PictureTable).l,a3	| 003B46
 	move.w	(a3,d0.w),d0	| 003B4C
 	lsl.l	#0x4,d0	| 003B50
-	lea.l	(PictureFrames).l,a3	| 003B52
-	lea.l	(PictureOffsets).l,a4	| 003B58
+	lea.l	(Sprite_PictureFrames).l,a3	| 003B52
+	lea.l	(Sprite_PictureOffsets).l,a4	| 003B58
 	adda.l	d0,a3	| 003B5E
 	adda.l	d0,a4	| 003B60
 	move.w	0xC(a0),d0	| 003B62
@@ -103,7 +103,7 @@ Sprite_SetFrame:
 ToolSprite_SetSpeed:
 	move.w	0x4(a0),d0	| 003BB6
 	moveq	#0x0,d1	| 003BBA
-	lea.l	(PictureSpeeds).l,a3	| 003BBC
+	lea.l	(Sprite_PictureSpeeds).l,a3	| 003BBC
 	move.b	(a3,d0.w),d1	| 003BC2
 	move.w	d1,d2	| 003BC6
 	andi.w	#0x7F,d1	| 003BC8
@@ -116,7 +116,7 @@ ToolSprite_SetOrigin:
 	move.w	0x4(a0),d0	| 003BDA
 	add.w	d0,d0	| 003BDE
 	add.w	d0,d0	| 003BE0
-	lea.l	(PictureOrigins).l,a3	| 003BE2
+	lea.l	(Sprite_PictureOrigins).l,a3	| 003BE2
 	move.w	(a3,d0.w),0x2C(a0)	| 003BE8
 	move.w	0x2(a3,d0.w),0x2E(a0)	| 003BEE
 	clr.w	0xE(a0)	| 003BF4
@@ -125,7 +125,7 @@ ToolSprite_SetOrigin:
 	rts	| 003C00
 | ToolSprite_SetTiles [C] address and length of the tile list from the size of the frame
 ToolSprite_SetTiles:
-	lea.l	(FrameSizeIndex).l,a3	| 003C02
+	lea.l	(Sprite_FrameSizeIndex).l,a3	| 003C02
 	move.w	0x6(a0),d0	| 003C08
 	move.w	d0,d1	| 003C0C
 	andi.w	#0xF,d0	| 003C0E
@@ -133,10 +133,10 @@ ToolSprite_SetTiles:
 	lsr.w	#0x4,d1	| 003C16
 	or.w	d1,d0	| 003C18
 	move.b	(a3,d0.w),d0	| 003C1A
-	lea.l	(FrameSizeBytes).l,a3	| 003C1E
+	lea.l	(Sprite_FrameSizeBytes).l,a3	| 003C1E
 	add.w	d0,d0	| 003C24
 	move.w	(a3,d0.w),0x14(a0)	| 003C26
-	lea.l	(FrameSizeData).l,a3	| 003C2C
+	lea.l	(Sprite_FrameSizeData).l,a3	| 003C2C
 	add.w	d0,d0	| 003C32
 	move.l	(a3,d0.w),0x18(a0)	| 003C34
 	rts	| 003C3A
@@ -194,7 +194,7 @@ loc_003C8E:
 	jsr	(Fix_PrintHex,pc)	| 003CD2
 	exg	d1,d4	| 003CD6
 	andi.w	#0x3FFF,d1	| 003CD8
-	lea.l	(BgTerrain).l,a3	| 003CDC
+	lea.l	(Bg_Terrain).l,a3	| 003CDC
 	moveq	#0x0,d0	| 003CE2
 	move.b	(a3,d1.w),d0	| 003CE4
 	exg	d0,d1	| 003CE8
@@ -202,7 +202,7 @@ loc_003C8E:
 	jsr	(Fix_PrintHex,pc)	| 003CEE
 	exg	d0,d1	| 003CF2
 	add.w	d0,d0	| 003CF4
-	lea.l	(BgTerrainFlags).l,a3	| 003CF6
+	lea.l	(Bg_TerrainFlags).l,a3	| 003CF6
 	move.w	(a3,d0.w),d0	| 003CFC
 	and.w	d3,d0	| 003D00
 	exg	d0,d1	| 003D02
@@ -214,7 +214,7 @@ loc_003C8E:
 | Obj_Alloc [C] finds a free object block in pool d0: a1 = block, d0 = index or -1
 Obj_Alloc:
 	move.l	d1,-(a7)	| 003D14
-	lea.l	(ObjPoolTable,pc),a1	| 003D16
+	lea.l	(Obj_PoolTable,pc),a1	| 003D16
 	andi.w	#0x7,d0	| 003D1A
 	add.w	d0,d0	| 003D1E
 	move.w	d0,d1	| 003D20
@@ -236,7 +236,7 @@ loc_003D46:
 | Sprite_Alloc [C] finds a free $80-byte sprite block in pool d0: a1 = block, d0 = index or -1
 Sprite_Alloc:
 	move.l	d1,-(a7)	| 003D4A
-	lea.l	(SpritePoolTable,pc),a1	| 003D4C
+	lea.l	(Sprite_PoolTable,pc),a1	| 003D4C
 	andi.w	#0x7,d0	| 003D50
 	add.w	d0,d0	| 003D54
 	move.w	d0,d1	| 003D56
@@ -258,15 +258,15 @@ loc_003D76:
 loc_003D84:
 	move.l	(a7)+,d1	| 003D84
 	rts	| 003D86
-| ObjPoolTable [C] address and count - 1 of each object pool
+| Obj_PoolTable [C] address and count - 1 of each object pool
 | row [C]: words (read at $003D26)
-ObjPoolTable:
+Obj_PoolTable:
 	dc.w	0x0010,0x13DA,0x0001,0x0010,0x14DA,0x0001,0x0010,0x15DA
 	dc.w	0x000F,0x0010,0x1DDA,0x000F,0x0010,0x25DA,0x000F,0x0010
 	dc.w	0x25DA,0x000F,0x0010,0x25DA,0x000F,0x0010,0x25DA,0x000F
-| SpritePoolTable [C] address and count - 1 of each sprite pool
+| Sprite_PoolTable [C] address and count - 1 of each sprite pool
 | row [C]: words (read at $003D5C)
-SpritePoolTable:
+Sprite_PoolTable:
 	dc.w	0x0010,0x2DE4,0x0007,0x0010,0x31E4,0x0007,0x0010,0x35E4
 	dc.w	0x001F,0x0010,0x45E4,0x001F,0x0010,0x55E4,0x001F,0x0010
 	dc.w	0x55E4,0x001F,0x0010,0x55E4,0x001F,0x0010,0x55E4,0x001F
@@ -514,11 +514,11 @@ loc_004026:
 	move.w	-0x2(a6),d1	| 004048
 	clr.b	(bVideoBusy-A5_BASE,a5)	| 00404C
 	andi.w	#0x3FFF,d1	| 004050
-	lea.l	(BgTerrain).l,a3	| 004054
+	lea.l	(Bg_Terrain).l,a3	| 004054
 	moveq	#0x0,d0	| 00405A
 	move.b	(a3,d1.w),d0	| 00405C
 	add.w	d0,d0	| 004060
-	lea.l	(BgTerrainFlags).l,a3	| 004062
+	lea.l	(Bg_TerrainFlags).l,a3	| 004062
 	move.w	(a3,d0.w),d0	| 004068
 	and.w	d3,d0	| 00406C
 	movem.l	(a7)+,d2-d3/a3	| 00406E
@@ -606,14 +606,14 @@ loc_00414A:
 	rts	| 004156
 | Player_Nearest [C] a1 = the player alone or the closest in x to object a0
 Player_Nearest:
-	lea.l	(objPlayer1-A5_BASE,a5),a1	| 004158
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 00415C
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 004160
+	lea.l	(tObjPlayer1-A5_BASE,a5),a1	| 004158
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 00415C
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 004160
 	beq.w	loc_0041A6	| 004164
-	tst.b	(objPlayer2-A5_BASE,a5)	| 004168
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 004168
 	beq.w	loc_0041A6	| 00416C
-	lea.l	(objPlayer2-A5_BASE,a5),a1	| 004170
-	tst.b	(objPlayer1-A5_BASE,a5)	| 004174
+	lea.l	(tObjPlayer2-A5_BASE,a5),a1	| 004170
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 004174
 	beq.w	loc_0041A6	| 004178
 	move.w	(lPlayer1X-A5_BASE,a5),d0	| 00417C
 	move.w	(lPlayer2X-A5_BASE,a5),d1	| 004180
@@ -625,26 +625,26 @@ loc_00418E:
 	bpl.w	loc_004198	| 004192
 	neg.w	d1	| 004196
 loc_004198:
-	lea.l	(objPlayer1-A5_BASE,a5),a1	| 004198
+	lea.l	(tObjPlayer1-A5_BASE,a5),a1	| 004198
 	cmp.w	d1,d0	| 00419C
 	blt.w	loc_0041A6	| 00419E
-	lea.l	(objPlayer2-A5_BASE,a5),a1	| 0041A2
+	lea.l	(tObjPlayer2-A5_BASE,a5),a1	| 0041A2
 loc_0041A6:
 	rts	| 0041A6
 | Player_Other [C] a1 = the player that object a0 does not aim at, or the only one there
 Player_Other:
-	lea.l	(objPlayer1-A5_BASE,a5),a1	| 0041A8
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 0041AC
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 0041B0
+	lea.l	(tObjPlayer1-A5_BASE,a5),a1	| 0041A8
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 0041AC
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 0041B0
 	beq.w	loc_0041D8	| 0041B4
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0041B8
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0041B8
 	beq.w	loc_0041D8	| 0041BC
-	lea.l	(objPlayer2-A5_BASE,a5),a1	| 0041C0
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0041C4
+	lea.l	(tObjPlayer2-A5_BASE,a5),a1	| 0041C0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0041C4
 	beq.w	loc_0041D8	| 0041C8
 	cmpa.l	0x38(a0),a1	| 0041CC
 	bne.w	loc_0041D8	| 0041D0
-	lea.l	(objPlayer1-A5_BASE,a5),a1	| 0041D4
+	lea.l	(tObjPlayer1-A5_BASE,a5),a1	| 0041D4
 loc_0041D8:
 	rts	| 0041D8
 | Obj_TurnTo [C] turns the angle +$24 towards d0 by d1 at most
@@ -810,11 +810,11 @@ loc_0043C4:
 	moveq	#0x7,d0	| 0043C6
 	and.b	(bDifficulty-A5_BASE,a5),d0	| 0043C8
 	add.w	d1,d0	| 0043CC
-	move.b	(GrappleMaskByDifficulty,pc,d0.w),d0	| 0043CE
+	move.b	(Grapple_MaskByDifficulty,pc,d0.w),d0	| 0043CE
 	add.w	d0,d0	| 0043D2
 	add.w	d0,d0	| 0043D4
 loc_0043D6:
-	move.l	(GrappleMasks,pc,d0.w),d0	| 0043D6
+	move.l	(Grapple_Masks,pc,d0.w),d0	| 0043D6
 	move.w	(wVBlankCount-A5_BASE,a5),d1	| 0043DA
 	btst.l	d1,d0	| 0043DE
 	bne.w	loc_0043EA	| 0043E0
@@ -825,15 +825,15 @@ loc_0043EA:
 loc_0043EC:
 	move.l	(a7)+,d1	| 0043EC
 	rts	| 0043EE
-| GrappleMaskByDifficulty [C] 6 enemy types x 8 difficulties: mask number
+| Grapple_MaskByDifficulty [C] 6 enemy types x 8 difficulties: mask number
 | row [C]: bytes (read at $0043CE)
-GrappleMaskByDifficulty:
+Grapple_MaskByDifficulty:
 	dc.b	0x01,0x02,0x03,0x03,0x04,0x05,0x06,0x07,0x00,0x02,0x03,0x03,0x04,0x05,0x06,0x07
 	dc.b	0x03,0x04,0x04,0x04,0x05,0x06,0x07,0x07,0x01,0x02,0x03,0x03,0x04,0x05,0x06,0x07
 	dc.b	0x01,0x02,0x03,0x03,0x04,0x05,0x06,0x07,0x03,0x03,0x04,0x04,0x05,0x06,0x07,0x07
-| GrappleMasks [C] 8 masks of 32 bits, 30 to 12 bits set
+| Grapple_Masks [C] 8 masks of 32 bits, 30 to 12 bits set
 | row [C]: longs (read at $0043D6)
-GrappleMasks:
+Grapple_Masks:
 	dc.l	0xFFEFF7FF,0xBFEFF7FB,0xF7EF5EFB,0xD6DEBEFB
 	dc.l	0xD6DEBEDB,0xD6DEB6DB,0xAD2275D5,0x8A8A5511
 | Sprite_AnimRunning [C] d0 = 0 when sprite a1 shows the end of its last frame, else -1
@@ -1137,26 +1137,26 @@ loc_0047D0:
 loc_0047E2:
 	movem.l	(a7)+,d1-d4	| 0047E2
 	rts	| 0047E6
-| Bg_LoadHighGround [C] fills aHighGround for backgrounds 3 and 5
+| Bg_LoadHighGround [C] fills tHighGround for backgrounds 3 and 5
 Bg_LoadHighGround:
 	movem.l	d0-d1/d6-d7/a3-a4,-(a7)	| 0047E8
 	moveq	#0x7,d0	| 0047EC
 	and.w	(wBackground-A5_BASE,a5),d0	| 0047EE
 	cmpi.w	#0x3,d0	| 0047F2
 	bne.w	loc_004808	| 0047F6
-	lea.l	(HighGroundCanyon).l,a3	| 0047FA
+	lea.l	(Bg_HighGroundCanyon).l,a3	| 0047FA
 	moveq	#0x3,d6	| 004800
 	moveq	#0x77,d7	| 004802
 	bra.w	loc_00481A	| 004804
 loc_004808:
 	cmpi.w	#0x5,d0	| 004808
 	bne.w	loc_004838	| 00480C
-	lea.l	(HighGroundLava).l,a3	| 004810
+	lea.l	(Bg_HighGroundLava).l,a3	| 004810
 	moveq	#0x21,d6	| 004816
 	moveq	#0x3B,d7	| 004818
 loc_00481A:
 	move.l	(a3),d0	| 00481A
-	lea.l	(aHighGround).l,a4	| 00481C
+	lea.l	(tHighGround).l,a4	| 00481C
 loc_004822:
 	move.l	(a3)+,(a4)+	| 004822
 	dbra	d7,loc_004822	| 004824
@@ -1171,17 +1171,17 @@ loc_004832:
 loc_004838:
 	movem.l	(a7)+,d0-d1/d6-d7/a3-a4	| 004838
 	rts	| 00483C
-| Bg_PatchHighGround [C] replaces columns of aHighGround by patch d2 at d0,d1 (backgrounds 3 and 5)
+| Bg_PatchHighGround [C] replaces columns of tHighGround by patch d2 at d0,d1 (backgrounds 3 and 5)
 Bg_PatchHighGround:
 	movem.l	d7/a3,-(a7)	| 00483E
 	andi.w	#0x7F0,d0	| 004842
 	lsr.w	#0x2,d0	| 004846
 	lsr.w	#0x4,d1	| 004848
-	lea.l	(aHighGround-A5_BASE,a5),a3	| 00484A
+	lea.l	(tHighGround-A5_BASE,a5),a3	| 00484A
 	adda.w	d0,a3	| 00484E
 	add.w	d2,d2	| 004850
 	add.w	d2,d2	| 004852
-	lea.l	(HighGroundPatches).l,a4	| 004854
+	lea.l	(Bg_HighGroundPatches).l,a4	| 004854
 	movea.l	(a4,d2.w),a4	| 00485A
 	move.w	(a4)+,d7	| 00485E
 	sub.w	(a4)+,d1	| 004860
@@ -1194,7 +1194,7 @@ loc_004866:
 	dbra	d7,loc_004866	| 004872
 	movem.l	(a7)+,d7/a3	| 004876
 	rts	| 00487A
-| Obj_SetGround [C] height of object a0: 48 on high ground (aHighGround), else not below 0
+| Obj_SetGround [C] height of object a0: 48 on high ground (tHighGround), else not below 0
 Obj_SetGround:
 	movem.l	d0-d1/a3,-(a7)	| 00487C
 	moveq	#0x7,d0	| 004880
@@ -1204,7 +1204,7 @@ Obj_SetGround:
 	cmpi.w	#0x5,d0	| 00488E
 	bne.w	loc_0048C2	| 004892
 loc_004896:
-	lea.l	(aHighGround).l,a3	| 004896
+	lea.l	(tHighGround).l,a3	| 004896
 	move.w	0xA(a0),d0	| 00489C
 	move.w	0xE(a0),d1	| 0048A0
 	andi.w	#0x7F0,d0	| 0048A4
@@ -1232,7 +1232,7 @@ Bg_GroundHeight:
 	cmpi.w	#0x5,d2	| 0048E8
 	bne.w	loc_004910	| 0048EC
 loc_0048F0:
-	lea.l	(aHighGround).l,a3	| 0048F0
+	lea.l	(tHighGround).l,a3	| 0048F0
 	andi.w	#0x7F0,d0	| 0048F6
 	lsr.w	#0x2,d0	| 0048FA
 	lsr.w	#0x4,d1	| 0048FC
@@ -1257,7 +1257,7 @@ Obj_LostGround:
 	cmpi.w	#0x5,d1	| 00492C
 	bne.w	loc_004962	| 004930
 loc_004934:
-	lea.l	(aHighGround).l,a3	| 004934
+	lea.l	(tHighGround).l,a3	| 004934
 	move.w	0xA(a0),d1	| 00493A
 	move.w	0xE(a0),d2	| 00493E
 	andi.w	#0x7F0,d1	| 004942
@@ -1286,7 +1286,7 @@ Point_LostGround:
 	moveq	#0x0,d0	| 004982
 	bra.w	loc_0049AE	| 004984
 loc_004988:
-	lea.l	(aHighGround).l,a3	| 004988
+	lea.l	(tHighGround).l,a3	| 004988
 	andi.w	#0x7F0,d0	| 00498E
 	lsr.w	#0x2,d0	| 004992
 	lsr.w	#0x4,d1	| 004994
@@ -1404,7 +1404,7 @@ Obj_AddEnergy:
 	moveq	#0x3,d1	| 004AC6
 	and.w	0x8(a3),d1	| 004AC8
 	add.w	d1,d1	| 004ACC
-	lea.l	(EnergyMaxByLevel).l,a1	| 004ACE
+	lea.l	(Player_EnergyMaxByLevel).l,a1	| 004ACE
 	cmp.w	(a1,d1.w),d0	| 004AD4
 	bls.w	loc_004AEA	| 004AD8
 	bpl.w	loc_004AE6	| 004ADC
@@ -1604,7 +1604,7 @@ loc_004D3E:
 	move.w	#0xF0,d0	| 004D3E
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004D42
 	beq.w	loc_004DE4	| 004D46
-	lea.l	(aBgHeights-A5_BASE,a5),a3	| 004D4A
+	lea.l	(tBgHeights-A5_BASE,a5),a3	| 004D4A
 	moveq	#0x0,d0	| 004D4E
 	move.w	(lCameraY-A5_BASE,a5),d1	| 004D50
 	sub.w	d1,d0	| 004D54
@@ -1628,7 +1628,7 @@ loc_004D88:
 	move.w	d0,(0.w,a6)	| 004D88
 	addi.w	#0x800,d0	| 004D8C
 	dbra	d7,loc_004D88	| 004D90
-	lea.l	(aBg2Heights-A5_BASE,a5),a3	| 004D94
+	lea.l	(tBg2Heights-A5_BASE,a5),a3	| 004D94
 	moveq	#0x0,d0	| 004D98
 	move.w	(lCamera2Y-A5_BASE,a5),d1	| 004D9A
 	sub.w	d1,d0	| 004D9E
@@ -1677,14 +1677,14 @@ loc_004DFE:
 	move.w	#0x840,d6	| 004E1E
 	move.w	#0x800,d5	| 004E22
 	move.w	#0x1000,d4	| 004E26
-	lea.l	(aBgHeights).l,a4	| 004E2A
+	lea.l	(tBgHeights).l,a4	| 004E2A
 	bra.w	loc_004E48	| 004E30
 loc_004E34:
 	moveq	#0x27,d7	| 004E34
 	move.w	#0x1840,d6	| 004E36
 	move.w	#0x1000,d5	| 004E3A
 	move.w	#0x2000,d4	| 004E3E
-	lea.l	(aBg2Tiles).l,a4	| 004E42
+	lea.l	(tBg2Tiles).l,a4	| 004E42
 loc_004E48:
 	move.w	#0x1,0x2(a6)	| 004E48
 	move.w	0x2(a3,d0.w),d1	| 004E4E
@@ -1746,13 +1746,13 @@ Bg_ShowColumns:
 	move.w	#0xF0,d0	| 004EF4
 	and.b	(bBgRedraw-A5_BASE,a5),d0	| 004EF8
 	bne.w	loc_004F78	| 004EFC
-	lea.l	(aBgHeights-A5_BASE,a5),a3	| 004F00
+	lea.l	(tBgHeights-A5_BASE,a5),a3	| 004F00
 	moveq	#0xF,d7	| 004F04
 	moveq	#0x0,d1	| 004F06
 loc_004F08:
 	move.l	d1,(a3)+	| 004F08
 	dbra	d7,loc_004F08	| 004F0A
-	lea.l	(aBg2Heights-A5_BASE,a5),a3	| 004F0E
+	lea.l	(tBg2Heights-A5_BASE,a5),a3	| 004F0E
 	moveq	#0x7,d7	| 004F12
 	moveq	#0x0,d1	| 004F14
 loc_004F16:
@@ -1761,7 +1761,7 @@ loc_004F16:
 	moveq	#0xF,d0	| 004F1C
 	and.b	(bBgVisible-A5_BASE,a5),d0	| 004F1E
 	beq.w	loc_004F46	| 004F22
-	lea.l	(aBgHeights-A5_BASE,a5),a3	| 004F26
+	lea.l	(tBgHeights-A5_BASE,a5),a3	| 004F26
 	move.w	(lCameraX-A5_BASE,a5),d0	| 004F2A
 	andi.w	#0x3F0,d0	| 004F2E
 	lsr.w	#0x4,d0	| 004F32
@@ -1775,7 +1775,7 @@ loc_004F46:
 	move.w	#0xF0,d0	| 004F46
 	and.b	(bBgVisible-A5_BASE,a5),d0	| 004F4A
 	beq.w	loc_004F72	| 004F4E
-	lea.l	(aBg2Heights-A5_BASE,a5),a3	| 004F52
+	lea.l	(tBg2Heights-A5_BASE,a5),a3	| 004F52
 	move.w	(lCamera2X-A5_BASE,a5),d0	| 004F56
 	andi.w	#0x1F0,d0	| 004F5A
 	lsr.w	#0x4,d0	| 004F5E
@@ -2019,7 +2019,7 @@ Bg_ScreenNumber:
 | Bg_BlockAddress [C] a4 = tiles of screen d3 at d1,d2
 Bg_BlockAddress:
 	movem.l	d0-d2,-(a7)	| 005236
-	lea.l	(BgBlocks).l,a4	| 00523A
+	lea.l	(Bg_Blocks).l,a4	| 00523A
 	lsl.l	#0x8,d3	| 005240
 	move.l	d3,d4	| 005242
 	lsl.l	#0x2,d3	| 005244
@@ -2058,8 +2058,8 @@ Bg_MapAddress:
 	movem.l	(a7)+,d0-d2	| 00529A
 	rts	| 00529E
 dat_0052A0:
-	dc.l	BgMap1
-	dc.l	BgMap2
+	dc.l	Bg_Map1
+	dc.l	Bg_Map2
 dat_0052A8:
 	dc.l	tbl_0052B0
 	dc.l	tbl_0052F0
@@ -2316,7 +2316,7 @@ loc_0055EA:
 	move.w	(a3,d0.w),d0	| 005602
 	add.w	d1,d1	| 005606
 	add.w	d1,d1	| 005608
-	lea.l	(BgPatches).l,a3	| 00560A
+	lea.l	(Bg_Patches).l,a3	| 00560A
 	movea.l	(a3,d1.w),a3	| 005610
 	move.w	(a3)+,d7	| 005614
 	move.w	(a3)+,d5	| 005616
@@ -2713,8 +2713,8 @@ Camera_GetDirections:
 	movem.l	(a7)+,d3/a0	| 005B7E
 	rts	| 005B82
 tbl_005B84:
-	dc.l	BgCameraLine1
-	dc.l	BgCameraLine2
+	dc.l	Bg_CameraLine1
+	dc.l	Bg_CameraLine2
 | Camera_Follow [C] front camera: middle of the players and bosses, speed and limits
 Camera_Follow:
 	btst.b	#0x2,(bScroll-A5_BASE,a5)	| 005B8C
@@ -2726,27 +2726,27 @@ Camera_Follow:
 	move.w	(wScroll-A5_BASE,a5),d0	| 005BA4
 	andi.w	#0x3,d0	| 005BA8
 	bne.w	loc_005EBE	| 005BAC
-	tst.b	(objPlayer1-A5_BASE,a5)	| 005BB0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 005BB0
 	beq.w	loc_005BD0	| 005BB4
-	tst.b	(objPlayer2-A5_BASE,a5)	| 005BB8
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 005BB8
 	bne.w	loc_005BD0	| 005BBC
 	move.w	(lPlayer1X-A5_BASE,a5),d0	| 005BC0
 	move.w	(lPlayer1Y-A5_BASE,a5),d1	| 005BC4
 	move.w	(lPlayer1Height-A5_BASE,a5),d4	| 005BC8
 	bra.w	loc_005C1E	| 005BCC
 loc_005BD0:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 005BD0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 005BD0
 	bne.w	loc_005BF0	| 005BD4
-	tst.b	(objPlayer2-A5_BASE,a5)	| 005BD8
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 005BD8
 	beq.w	loc_005BF0	| 005BDC
 	move.w	(lPlayer2X-A5_BASE,a5),d0	| 005BE0
 	move.w	(lPlayer2Y-A5_BASE,a5),d1	| 005BE4
 	move.w	(lPlayer2Height-A5_BASE,a5),d4	| 005BE8
 	bra.w	loc_005C1E	| 005BEC
 loc_005BF0:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 005BF0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 005BF0
 	beq.w	loc_005EF6	| 005BF4
-	tst.b	(objPlayer2-A5_BASE,a5)	| 005BF8
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 005BF8
 	beq.w	loc_005EF6	| 005BFC
 	move.w	(lPlayer1X-A5_BASE,a5),d0	| 005C00
 	add.w	(lPlayer2X-A5_BASE,a5),d0	| 005C04
@@ -3210,7 +3210,7 @@ SpriteList_BuildVisible:
 	move.w	(lCameraY-A5_BASE,a5),d3	| 00623E
 	addi.w	#0xFF80,d3	| 006242
 	andi.w	#0xFFFE,d3	| 006246
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 00624A
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 00624A
 	lea.l	(tDrawOrder-A5_BASE,a5),a1	| 00624E
 	moveq	#0x0,d5	| 006252
 	move.w	#0x6F,d7	| 006254
@@ -3319,7 +3319,7 @@ loc_006372:
 SpriteList_Build:
 	moveq	#-0x1,d4	| 006380
 	move.b	d4,(bDrawOrderEnd-A5_BASE,a5)	| 006382
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 006386
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 006386
 	lea.l	(tDrawOrder-A5_BASE,a5),a1	| 00638A
 	moveq	#0x0,d5	| 00638E
 	move.w	#0x6F,d7	| 006390
@@ -3364,7 +3364,7 @@ loc_0063F0:
 	beq.w	loc_006438	| 0063F6
 	move.b	(a1,d0.w),d1	| 0063FA
 	move.b	d4,(a1,d0.w)	| 0063FE
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 006402
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 006402
 	lsl.w	#0x7,d1	| 006406
 	adda.w	d1,a0	| 006408
 	cmp.w	0x12(a0),d5	| 00640A
@@ -3400,7 +3400,7 @@ SpriteList_WriteTiles:
 	beq.w	loc_006470	| 006468
 	move.w	#0xF0,d4	| 00646C
 loc_006470:
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 006470
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 006470
 	move.w	#0x6F,d7	| 006474
 loc_006478:
 	cmpi.w	#0xFFFF,0x12(a0)	| 006478
@@ -3624,7 +3624,7 @@ loc_006700:
 	or.w	d1,d0	| 006700
 	move.w	0x12(a0),d5	| 006702
 	add.w	d5,d5	| 006706
-	lea.l	(aSpriteY).l,a3	| 006708
+	lea.l	(tSpriteY).l,a3	| 006708
 	adda.w	d5,a3	| 00670E
 	move.w	d0,(a3)+	| 006710
 	moveq	#0x0,d7	| 006712
@@ -3675,7 +3675,7 @@ SpriteList_UploadY:
 	sub.w	d0,d7	| 00678A
 	bmi.w	loc_0067A2	| 00678C
 	add.w	d0,d0	| 006790
-	lea.l	(aSpriteY).l,a3	| 006792
+	lea.l	(tSpriteY).l,a3	| 006792
 	adda.w	d0,a3	| 006798
 	moveq	#0x0,d0	| 00679A
 loc_00679C:
@@ -3690,7 +3690,7 @@ loc_0067B2:
 	move.w	#0x1,0x2(a6)	| 0067B2
 	addi.w	#0x8201,d0	| 0067B8
 	move.w	d0,-0x2(a6)	| 0067BC
-	lea.l	(aSpriteY).l,a3	| 0067C0
+	lea.l	(tSpriteY).l,a3	| 0067C0
 	jsr	(Vram_CopyWords,pc)	| 0067C6
 	rts	| 0067CA
 | SpriteList_ClearOther [C] empties the half of the sprite list that is not shown
@@ -4006,7 +4006,7 @@ loc_006B4E:
 	rts	| 006B4E
 | Sprite_UpdateAll [C] animates the 112 sprite blocks
 Sprite_UpdateAll:
-	lea.l	(sprPool0-A5_BASE,a5),a0	| 006B50
+	lea.l	(tSprPool0-A5_BASE,a5),a0	| 006B50
 	move.w	#0x6F,d7	| 006B54
 loc_006B58:
 	tst.b	(0.w,a0)	| 006B58
@@ -4078,11 +4078,11 @@ Sprite_LoadFrame:
 	add.w	d0,d0	| 006C26
 	move.w	(a3,d0.w),d0	| 006C28
 	add.w	d0,d0	| 006C2C
-	lea.l	(PictureTable).l,a3	| 006C2E
+	lea.l	(Sprite_PictureTable).l,a3	| 006C2E
 	move.w	(a3,d0.w),d0	| 006C34
 	lsl.l	#0x4,d0	| 006C38
-	lea.l	(PictureFrames).l,a3	| 006C3A
-	lea.l	(PictureOffsets).l,a4	| 006C40
+	lea.l	(Sprite_PictureFrames).l,a3	| 006C3A
+	lea.l	(Sprite_PictureOffsets).l,a4	| 006C40
 	adda.l	d0,a3	| 006C46
 	adda.l	d0,a4	| 006C48
 	move.w	0xC(a0),d0	| 006C4A
@@ -4106,7 +4106,7 @@ Sprite_LoadFrame:
 	rts	| 006C9C
 | Sprite_SetAction [C] picture, speed, offset and boxes from type +$02 and action +$04
 Sprite_SetAction:
-	lea.l	(SpriteActionTables).l,a3	| 006C9E
+	lea.l	(Sprite_ActionTables).l,a3	| 006C9E
 	move.b	0x2(a0),d0	| 006CA4
 	andi.w	#0x7F,d0	| 006CA8
 	add.w	d0,d0	| 006CAC
@@ -4118,7 +4118,7 @@ Sprite_SetAction:
 	add.w	d0,d0	| 006CC2
 	move.w	(a3,d0.w),d0	| 006CC4
 	moveq	#0x0,d1	| 006CC8
-	lea.l	(PictureSpeeds).l,a3	| 006CCA
+	lea.l	(Sprite_PictureSpeeds).l,a3	| 006CCA
 	move.b	(a3,d0.w),d1	| 006CD0
 	move.w	d1,d2	| 006CD4
 	andi.w	#0x7F,d1	| 006CD6
@@ -4126,14 +4126,14 @@ Sprite_SetAction:
 	andi.w	#0x80,d2	| 006CDE
 	move.b	d2,0x49(a0)	| 006CE2
 	add.w	d0,d0	| 006CE6
-	lea.l	(PictureHitFlags).l,a3	| 006CE8
+	lea.l	(Hit_PictureFlags).l,a3	| 006CE8
 	move.b	(a3,d0.w),0x4B(a0)	| 006CEE
 	clr.b	0x4C(a0)	| 006CF4
 	add.w	d0,d0	| 006CF8
-	lea.l	(PictureOrigins).l,a3	| 006CFA
+	lea.l	(Sprite_PictureOrigins).l,a3	| 006CFA
 	move.w	(a3,d0.w),0x2C(a0)	| 006D00
 	move.w	0x2(a3,d0.w),0x2E(a0)	| 006D06
-	lea.l	(PictureBoxes).l,a3	| 006D0C
+	lea.l	(Hit_PictureBoxes).l,a3	| 006D0C
 	move.w	(a3,d0.w),d1	| 006D12
 	move.w	0x2(a3,d0.w),d2	| 006D16
 	add.w	d1,d1	| 006D1A
@@ -4141,7 +4141,7 @@ Sprite_SetAction:
 	move.w	d1,d0	| 006D1E
 	add.w	d1,d1	| 006D20
 	add.w	d0,d1	| 006D22
-	lea.l	(HitBoxes).l,a3	| 006D24
+	lea.l	(Hit_Boxes).l,a3	| 006D24
 	adda.w	d1,a3	| 006D2A
 	move.w	(0.w,a3),0x4E(a0)	| 006D2C
 	move.w	0x2(a3),0x50(a0)	| 006D32
@@ -4154,7 +4154,7 @@ Sprite_SetAction:
 	move.w	d2,d0	| 006D54
 	add.w	d2,d2	| 006D56
 	add.w	d0,d2	| 006D58
-	lea.l	(HitBoxes).l,a3	| 006D5A
+	lea.l	(Hit_Boxes).l,a3	| 006D5A
 	adda.w	d2,a3	| 006D60
 	move.w	(0.w,a3),0x5A(a0)	| 006D62
 	move.w	0x2(a3),0x5C(a0)	| 006D68
@@ -4212,7 +4212,7 @@ loc_006E10:
 	rts	| 006E1C
 | Sprite_SetTiles [C] address and length of the tile list from the size of the frame
 Sprite_SetTiles:
-	lea.l	(FrameSizeIndex).l,a3	| 006E1E
+	lea.l	(Sprite_FrameSizeIndex).l,a3	| 006E1E
 	move.w	0x6(a0),d0	| 006E24
 	move.w	d0,d1	| 006E28
 	andi.w	#0xF,d0	| 006E2A
@@ -4220,10 +4220,10 @@ Sprite_SetTiles:
 	lsr.w	#0x4,d1	| 006E32
 	or.w	d1,d0	| 006E34
 	move.b	(a3,d0.w),d0	| 006E36
-	lea.l	(FrameSizeBytes).l,a3	| 006E3A
+	lea.l	(Sprite_FrameSizeBytes).l,a3	| 006E3A
 	add.w	d0,d0	| 006E40
 	move.w	(a3,d0.w),0x14(a0)	| 006E42
-	lea.l	(FrameSizeData).l,a3	| 006E48
+	lea.l	(Sprite_FrameSizeData).l,a3	| 006E48
 	add.w	d0,d0	| 006E4E
 	move.l	(a3,d0.w),0x18(a0)	| 006E50
 	rts	| 006E56
@@ -4239,15 +4239,15 @@ Hit_Update:
 loc_006E76:
 	btst.b	#0x0,(bFrameCountLow-A5_BASE,a5)	| 006E76
 	bne.w	loc_006E9C	| 006E7C
-	lea.l	(objPlayer1).l,a3	| 006E80
-	lea.l	(sprPool0).l,a2	| 006E86
+	lea.l	(tObjPlayer1).l,a3	| 006E80
+	lea.l	(tSprPool0).l,a2	| 006E86
 	jsr	(Hit_PlayerSprites,pc)	| 006E8C
 	movea.l	(lBossObjects-A5_BASE,a5),a3	| 006E90
 	jsr	(Hit_BossSprites,pc)	| 006E94
 	bra.w	loc_006EB4	| 006E98
 loc_006E9C:
-	lea.l	(objPlayer2).l,a3	| 006E9C
-	lea.l	(sprPool1).l,a2	| 006EA2
+	lea.l	(tObjPlayer2).l,a3	| 006E9C
+	lea.l	(tSprPool1).l,a2	| 006EA2
 	jsr	(Hit_PlayerSprites,pc)	| 006EA8
 	movea.l	(lBossObject2-A5_BASE,a5),a3	| 006EAC
 	jsr	(Hit_BossSprites,pc)	| 006EB0
@@ -4307,7 +4307,7 @@ loc_006F3E:
 	cmpi.b	#0xFF,d0	| 006F42
 	beq.w	loc_006F62	| 006F46
 	lsl.w	#0x7,d0	| 006F4A
-	lea.l	(sprPool2).l,a0	| 006F4C
+	lea.l	(tSprPool2).l,a0	| 006F4C
 	adda.w	d0,a0	| 006F52
 	cmpi.b	#0x8,0x1(a0)	| 006F54
 	bne.w	loc_006F62	| 006F5A
@@ -4323,7 +4323,7 @@ Hit_TestSprite:
 	beq.w	loc_006FE8	| 006F72
 	cmpi.b	#0x1,0x1(a0)	| 006F76
 	beq.w	loc_006FA8	| 006F7C
-	lea.l	(sprPool0).l,a1	| 006F80
+	lea.l	(tSprPool0).l,a1	| 006F80
 	move.w	#0x7,d7	| 006F86
 loc_006F8A:
 	tst.b	(0.w,a1)	| 006F8A
@@ -4337,7 +4337,7 @@ loc_006FA0:
 loc_006FA8:
 	cmpi.b	#0x2,0x1(a0)	| 006FA8
 	beq.w	loc_006FDA	| 006FAE
-	lea.l	(sprPool1).l,a1	| 006FB2
+	lea.l	(tSprPool1).l,a1	| 006FB2
 	move.w	#0x7,d7	| 006FB8
 loc_006FBC:
 	tst.b	(0.w,a1)	| 006FBC
@@ -4355,7 +4355,7 @@ loc_006FDA:
 loc_006FE8:
 	btst.b	#0x1,0x4B(a0)	| 006FE8
 	beq.w	loc_00704C	| 006FEE
-	lea.l	(sprPool2).l,a1	| 006FF2
+	lea.l	(tSprPool2).l,a1	| 006FF2
 	move.w	#0x1F,d7	| 006FF8
 loc_006FFC:
 	tst.b	(0.w,a1)	| 006FFC
@@ -4397,7 +4397,7 @@ loc_00707C:
 	cmpi.b	#0xFF,d0	| 007080
 	beq.w	loc_007124	| 007084
 	lsl.w	#0x7,d0	| 007088
-	lea.l	(sprPool2).l,a1	| 00708A
+	lea.l	(tSprPool2).l,a1	| 00708A
 	adda.w	d0,a1	| 007090
 	move.w	#0x7F,d0	| 007092
 	and.w	0x4(a1),d0	| 007096
@@ -4448,7 +4448,7 @@ loc_007134:
 	cmpi.b	#0xFF,d0	| 007138
 	beq.w	loc_0071AA	| 00713C
 	lsl.w	#0x7,d0	| 007140
-	lea.l	(sprPool2).l,a1	| 007142
+	lea.l	(tSprPool2).l,a1	| 007142
 	adda.w	d0,a1	| 007148
 	tst.b	(0.w,a1)	| 00714A
 	beq.w	loc_0071AA	| 00714E
@@ -4495,7 +4495,7 @@ loc_0071E2:
 	cmpi.b	#0xFF,d0	| 0071E6
 	beq.w	loc_00728A	| 0071EA
 	lsl.w	#0x7,d0	| 0071EE
-	lea.l	(sprPool2).l,a1	| 0071F0
+	lea.l	(tSprPool2).l,a1	| 0071F0
 	adda.w	d0,a1	| 0071F6
 	move.w	#0x7F,d0	| 0071F8
 	and.w	0x4(a1),d0	| 0071FC
@@ -4546,7 +4546,7 @@ loc_00729A:
 	cmpi.b	#0xFF,d0	| 00729E
 	beq.w	loc_007310	| 0072A2
 	lsl.w	#0x7,d0	| 0072A6
-	lea.l	(sprPool2).l,a1	| 0072A8
+	lea.l	(tSprPool2).l,a1	| 0072A8
 	adda.w	d0,a1	| 0072AE
 	tst.b	(0.w,a1)	| 0072B0
 	beq.w	loc_007310	| 0072B4
@@ -4580,7 +4580,7 @@ loc_007314:
 loc_007322:
 	btst.b	#0x3,0x4B(a0)	| 007322
 	beq.w	loc_007368	| 007328
-	lea.l	(sprPool3).l,a1	| 00732C
+	lea.l	(tSprPool3).l,a1	| 00732C
 	move.w	#0x1F,d7	| 007332
 loc_007336:
 	tst.b	(0.w,a1)	| 007336

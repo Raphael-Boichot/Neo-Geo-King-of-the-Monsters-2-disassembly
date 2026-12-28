@@ -12,12 +12,16 @@ local vaddr, vmod = 0, 1
 local scb1 = {}
 local seen = {}
 local dirty = {}
--- Tile numbers as the hardware sees them (MAME's sprite region, 6 MB = 49,152 tiles , same layout as Sengoku 2):
--- 0-16383 = first MB of C1/C2, 16384-24575 = C3/C4, 24576-32767 = empty, 32768-49151 = second MB of
--- C1/C2 (read from MAME's region :cslot1:sprites). A number in the empty part, or above, is not logged.
+-- Tile numbers as the hardware sees them (MAME's region :cslot1:sprites). TILES_IN_ROM, TILES_HOLE_LO and
+-- TILES_HOLE_HI are set from game.json by tools/mame.py; the defaults are those of King of the Monsters 2 and Sengoku 2. A number in the empty part, or above, is not logged.
 local ntiles = tonumber(os.getenv("TILES_IN_ROM") or "49152")
 local hole_lo, hole_hi = tonumber(os.getenv("TILES_HOLE_LO") or "24576"), tonumber(os.getenv("TILES_HOLE_HI") or "32767")
 local outside = 0
+-- The video chip has 20 bits of tile number, but the bits above the C ROMs are not connected: MAME keeps the bits under the next power of two
+-- (m_sprite_gfx_address_mask, neogeo_spr.cpp), so a number with such bits shows a real tile.
+local tmask = 1
+while tmask < ntiles do tmask = tmask * 2 end
+tmask = tmask - 1
 -- TILEWATCH=lo-hi (hex): log the frames that write a tile of that range, with a snapshot (at most 40 frames)
 local wlo, whi = (os.getenv("TILEWATCH") or ""):match("^(%x+)-(%x+)$")
 wlo, whi = wlo and tonumber(wlo, 16), whi and tonumber(whi, 16)
@@ -39,7 +43,7 @@ function TILE_FLUSH()
   PENDING = {}
 end
 local function note(even_word, odd_word)
-  local tile = even_word | ((odd_word & 0xF0) << 12)
+  local tile = (even_word | ((odd_word & 0xF0) << 12)) & tmask
   local pal = (odd_word >> 8) & 0xFF
   local n = 1
   if odd_word & 0x8 ~= 0 then tile = tile & ~7; n = 8 elseif odd_word & 0x4 ~= 0 then tile = tile & ~3; n = 4 end

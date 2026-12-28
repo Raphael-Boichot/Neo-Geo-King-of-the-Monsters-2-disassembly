@@ -4,14 +4,14 @@ addr,name,tag,note
 000434,Game_CoinSound,C,COIN_SOUND entry: sets bCoinSound
 00043E,Main_WaitVBlank,C,waits for the VBlank flag at $101000 and shows the free time on screen when bit 7 of $100001 is set
 0004A0,Main_Loop,C,"one pass per frame: coin sound, starts, pause and tools, the screen mode routine, palette effects, text tasks"
-0004D8,ScreenModeTable,C,12 routines indexed by wScreenMode; entry 0 is SYSTEM_RETURN
+0004D8,Main_ScreenModeTable,C,12 routines indexed by wScreenMode; entry 0 is SYSTEM_RETURN
 000508,Coin_PlaySound,C,plays sound $7F when COIN_SOUND was called
 00052E,Pause_Update,C,"AES only: Select pauses the game, or opens the hidden tool chosen by $100000 (forced in MAME)"
-0005F6,PauseToolTable,C,"pause and hidden tools: 0 pause, 1 sound test, 2 palette editor, 7 and 8 sprite viewers, 3-6 empty"
+0005F6,Pause_ToolTable,C,"pause and hidden tools: 0 pause, 1 sound test, 2 palette editor, 7 and 8 sprite viewers, 3-6 empty"
 00061A,Pause_Tool0,C,pause with the PAUSE! text
 0006A6,Pause_DrawRow,C,draws a block of fix-layer tiles of the pause screen (pause state 0 to 15)
 00070E,Mode01_Init,C,"clears the switches and the scores, sets the default high scores, returns to the BIOS"
-00074E,DefaultHighScores,C,"default high scores (BCD), each followed by letters and small values (layout I)"
+00074E,Ranking_DefaultScores,C,"default high scores (BCD), each followed by letters and small values (layout I)"
 00079E,VBlank_Handler,C,vector $64
 00083E,Timer_Handler,C,vector $68: acknowledges and returns
 000848,Input_Copy,C,"copies the BIOS joypad bytes to the game, or replays the demo inputs in mode 5"
@@ -32,7 +32,7 @@ addr,name,tag,note
 0011A0,Mode07_Title,C,title screen with the start countdown (seen in MAME)
 0011B6,Country_Read,C,"country, 50 Hz flag and bLanguage from the system ROM and the settings"
 001212,Intro_CheatCode,C,"AES only, during the intro: B A B Up B A B Up gives 99 credits (seen in MAME with the AES flag forced)"
-001266,CheatCodeInputs,C,"button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end"
+001266,Intro_CheatCodeInputs,C,"button bytes of Intro_CheatCode: $10 A, $20 B, $01 Up, $FF end"
 001270,Mode08_SelectInit,C,screen seen after it: select
 00134A,Mode09_Select,C,"level select (AES), game type and monster select (seen in MAME)"
 001360,Select_Player1,C,player 1 cursor of the monster select
@@ -97,8 +97,8 @@ addr,name,tag,note
 003C3C,Tool7_ShowTerrain,C,"sprite viewer: writes the background tile, its palette and its terrain at point d0,d1"
 003D14,Obj_Alloc,C,"finds a free object block in pool d0: a1 = block, d0 = index or -1"
 003D4A,Sprite_Alloc,C,"finds a free $80-byte sprite block in pool d0: a1 = block, d0 = index or -1"
-003D88,ObjPoolTable,C,address and count - 1 of each object pool
-003DB8,SpritePoolTable,C,address and count - 1 of each sprite pool
+003D88,Obj_PoolTable,C,address and count - 1 of each object pool
+003DB8,Sprite_PoolTable,C,address and count - 1 of each sprite pool
 003DE8,Math_AngleTo,C,"angle from point (d2,d3) to point (d0,d1)"
 003E7E,Math_Polar,C,angle d0 and distance d1 of a vector already short enough
 003E88,Math_PolarDiv2,C,as Math_Polar for a vector twice as long
@@ -121,15 +121,15 @@ addr,name,tag,note
 004252,Boss_Register,C,"puts boss a1 in lBossObjects: ripples, timer, text and music of the battle"
 004318,Boss_Unregister,C,takes boss a0 out of lBossObjects; the last one ends the battle
 0043AA,Grapple_Chance,C,d0 = -1 when the frame counter picks a set bit of the mask for this enemy and difficulty
-0043F0,GrappleMaskByDifficulty,C,6 enemy types x 8 difficulties: mask number
-004420,GrappleMasks,C,"8 masks of 32 bits, 30 to 12 bits set"
+0043F0,Grapple_MaskByDifficulty,C,6 enemy types x 8 difficulties: mask number
+004420,Grapple_Masks,C,"8 masks of 32 bits, 30 to 12 bits set"
 004440,Sprite_AnimRunning,C,"d0 = 0 when sprite a1 shows the end of its last frame, else -1"
 004464,Obj_MoveInTerrain,C,moves object a0 by its speeds where the terrain lets it
 0044D2,Obj_MoveInBounds,C,"as Obj_MoveInTerrain, also stopped by scenery and the edges of the screen; three quarters of the speed in deep water"
 00462A,Obj_StopAtWalls,C,stops the speeds of a0 at walls and at the edges of the screen; d0 = 0 when free
-0047E8,Bg_LoadHighGround,C,fills aHighGround for backgrounds 3 and 5
-00483E,Bg_PatchHighGround,C,"replaces columns of aHighGround by patch d2 at d0,d1 (backgrounds 3 and 5)"
-00487C,Obj_SetGround,C,"height of object a0: 48 on high ground (aHighGround), else not below 0"
+0047E8,Bg_LoadHighGround,C,fills tHighGround for backgrounds 3 and 5
+00483E,Bg_PatchHighGround,C,"replaces columns of tHighGround by patch d2 at d0,d1 (backgrounds 3 and 5)"
+00487C,Obj_SetGround,C,"height of object a0: 48 on high ground (tHighGround), else not below 0"
 0048D6,Bg_GroundHeight,C,"d0 = 48 if the point d0,d1 is on high ground, else 0"
 004918,Obj_LostGround,C,d0 = -1 when the height of a0 no longer fits the high ground under it
 004968,Point_LostGround,C,"as Obj_LostGround for x d0, y d1, height d2; called by nobody"
@@ -216,7 +216,7 @@ addr,name,tag,note
 0086AE,PalFx_Clear,C,stops the 32 palette effects
 0086D0,PalFx_Update,C,"runs the 32 palette effects (fades, flashes)"
 008746,PalFx_00_Update,C,"palette effect type $00 of table $008748, shared by 8 numbers"
-008748,PalFxTable,C,routine of each palette effect type
+008748,PalFx_Table,C,routine of each palette effect type
 008788,PalFx_01_Update,C,palette effect type $01 of table $008748
 0087A6,PalFx_02_Update,C,palette effect type $02 of table $008748
 0087E8,PalFx_03_Update,C,"palette effect type $03 of table $008748, shared by 4 numbers"
@@ -228,14 +228,14 @@ addr,name,tag,note
 008A2A,PalFx_Stop,C,stops the effect of type bPalFxType on palette bPalFxPalette
 008A5A,PalFx_Start,C,starts palette effect $106F0E in a free slot
 008B18,TextTask_Update,C,runs the 16 fix-layer tasks
-008B4A,TextTaskUpdateTable,C,update routine of each fix-layer task type
+008B4A,TextTask_UpdateTable,C,update routine of each fix-layer task type
 008BCA,TextTask_Draw,C,VBlank: draws the fix-layer tasks
-008BFA,TextTaskDrawTable,C,draw routine of each fix-layer task type
+008BFA,TextTask_DrawTable,C,draw routine of each fix-layer task type
 008C7A,TextUpdate_00,C,"kind of fix-layer task $00 of table $008B4A, shared by 19 numbers"
 008C7C,TextDraw_01,C,kind of fix-layer task $01 of table $008BFA
 008CA2,TextDraw_02,C,kind of fix-layer task $02 of table $008BFA
 008D74,TextUpdate_03,C,kind of fix-layer task $03 of table $008B4A
-008E8C,Text_ClearRows,C,empties the text buffer aTextRows
+008E8C,Text_ClearRows,C,empties the text buffer tTextRows
 008FA6,TextDraw_03,C,kind of fix-layer task $03 of table $008BFA
 009018,TextUpdate_04,C,"kind of fix-layer task $04 of table $008B4A, shared by 2 numbers"
 009080,TextUpdate_08,C,kind of fix-layer task $08 of table $008B4A
@@ -672,7 +672,7 @@ addr,name,tag,note
 0111E0,Player1_Update,C,player 1 and its double: one step of the action
 01122E,Player2_Update,C,player 2 and its double: one step of the action
 01127C,Player_ChooseAction,C,"new action from the buttons, the scroll and the counters of the player"
-011558,ChargeButtonMask,C,"buttons that can be held for a special move at power level 0, 1, 2, 3"
+011558,Player_ChargeButtonMask,C,"buttons that can be held for a special move at power level 0, 1, 2, 3"
 01155C,Player_RunAction,C,runs the current step of the player action
 01161A,Player_ClampToScreen,C,keeps the player inside the screen
 0117A0,Player_ScrollLimit,C,the bottom of the screen stops the player and locks the scroll
@@ -940,9 +940,9 @@ addr,name,tag,note
 01C6AA,HiddenPortrait_Check,C,item $20 + 4 x background + monster when a player in action $33 is on the spot
 01C796,Behaviour_74_Init,C,"behaviour $74 of table $03D2DA, shared by 18 numbers, not seen in the logged runs"
 01C79C,Behaviour_74_Run,C,"behaviour $74 of table $03D6DA, shared by 17 numbers, not seen in the logged runs"
-01C7A4,BossHitReactions,C,bytes: behaviour of a boss after each kind of hit
-01C7C0,BossHitReactions2,C,"as BossHitReactions, second set"
-01C99C,EnemyHitReactions,C,8 bytes per enemy type - $0A: behaviours once destroyed
+01C7A4,Boss_HitReactions,C,bytes: behaviour of a boss after each kind of hit
+01C7C0,Boss_HitReactions2,C,"as Boss_HitReactions, second set"
+01C99C,Enemy_HitReactions,C,8 bytes per enemy type - $0A: behaviours once destroyed
 01CB34,Scenery_SpawnColumn,C,calls Scenery_QueueColumn
 01CB3A,Scenery_QueueColumn,C,puts the scenery of the current stage column in tSceneryWaiting
 01CB88,Scenery_FindFree,C,"a1 = free entry of tSceneryWaiting, d0 = 0 if found"
@@ -951,12 +951,12 @@ addr,name,tag,note
 01CD0C,Scenery_UpdateOne,C,"one frame of a scenery object: set-up, then behaviours, or its destruction"
 01CD82,Scenery_StartSetup,C,set-up script +$4A and first sprite
 01CDE2,Scenery_StartBehaviour,C,behaviour script +$46
-01CE00,Scenery_CheckHit,C,once hit: steps of BuildingSteps
+01CE00,Scenery_CheckHit,C,once hit: steps of Scenery_BuildingSteps
 01CE3E,Scenery_RunSetup,C,runs set-up step +$52
 01CE60,Scenery_RunBehaviour,C,runs behaviour +$52
 01CE82,Scenery_PutAway,C,far from the screen: back in tSceneryWaiting
 01CF0A,Scenery_NextStep,C,next number of the script in +$52
-01CF3A,BuildingSteps,C,"8 bytes per building type, copied to object +$28"
+01CF3A,Scenery_BuildingSteps,C,"8 bytes per building type, copied to object +$28"
 01D252,ScenerySetup_00_Init,C,setup script value $00 of table $01D0E2
 01D25C,ScenerySetup_03_Init,C,setup script value $03 of table $01D0E2
 01D26E,ScenerySetup_04_Init,C,setup script value $04 of table $01D0E2
@@ -1310,14 +1310,14 @@ addr,name,tag,note
 027FE0,Boss_Stand,C,stands still for half a second
 028084,Boss_AfterMove,C,end of a move: back to the choice of behaviours
 02813C,Boss_FallsInHole,C,over a hole: behaviour $B2
-028160,Boss_CheckEnergy,C,"energy 0: $FE, or $FB for the head of Eifflelyte; else BossLowEnergy"
-0281D0,BossLowEnergy,C,"7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master"
+028160,Boss_CheckEnergy,C,"energy 0: $FE, or $FB for the head of Eifflelyte; else Boss_LowEnergyTable"
+0281D0,Boss_LowEnergyTable,C,"7 routines, one per boss type - 3, called after a hit: walk-off of the first Huge Frogger, growth and split of Eifflelyte, split of Beetle Master"
 0282A8,Boss_HideSprites,C,does not draw sprites 0 to 2 this frame
 0282F2,Boss_Clone,C,"makes object a1 a copy of boss a0, with its own energy: Beetle Master and the heads of Eifflelyte"
 0283F2,Boss_FreeExtraSprites,C,frees the sprites that boss a0 only uses in some actions
 0284C0,Clawhead_FollowGrip,C,the sprite follows the monster that is held
 0284D8,Boss_JumpSpeeds,C,takes speed and jump of boss a0 from the table $029F0A
-028528,Boss_LoadStats,C,"speed, energy and damage of a boss for the difficulty (BossStats)"
+028528,Boss_LoadStats,C,"speed, energy and damage of a boss for the difficulty (Boss_Stats)"
 028576,Boss_LongArmOpen,C,Clawhead and Famardy: the boss gets the parts of its long arm
 028856,Boss_LongArmBack,C,Clawhead and Famardy: the long arm comes back
 028970,Boss_LongArmMove,C,moves sprites 1 to 7 of the long arm one after the other
@@ -1339,9 +1339,9 @@ addr,name,tag,note
 029C3C,Boss_SoundBreak,C,two sounds of a boss that breaks up
 029C6E,Eifflelyte_SpawnParts2,C,creates 2 parts with behaviour $DF
 029CA4,Eifflelyte_SpawnParts4,C,creates 4 parts with behaviour $9F
-029D4A,BossGripOffsets,C,"32 bytes per boss: x, height added to its position (code at $027DEA)"
-029F0A,BossStats,C,"128 bytes per boss, 16 per difficulty"
-02A28A,EifflelyteGrowthEnergy,C,"energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)"
+029D4A,Boss_GripOffsets,C,"32 bytes per boss: x, height added to its position (code at $027DEA)"
+029F0A,Boss_Stats,C,"128 bytes per boss, 16 per difficulty"
+02A28A,Eifflelyte_GrowthEnergy,C,"energy after each growth step of the small Eifflelyte: 4, 4, then 128 (first word)"
 02A566,Obj_SetVelocity,C,sets the speeds +$16 / +$1A from angle +$24 and speed +$25
 02A86A,Spiral_Init,C,enemies that spiral out of the screen ($30 to $32): set-up
 02A918,Spiral_Run,C,enemies that spiral out of the screen: each frame
@@ -1462,8 +1462,8 @@ addr,name,tag,note
 02FDE6,Player_IsThrowing,C,"d0 = -1 during player action $2B, $31, $32 or $3D"
 02FE1C,Enemy_23_Init,C,behaviour $23 of table $03D2DA
 02FEBC,Enemy_23_Run,C,behaviour $23 of table $03D6DA
-02FF04,ItemEffects,C,routine of each item
-03015C,ItemScores,C,points of each item
+02FF04,Item_EffectTable,C,routine of each item
+03015C,Item_Scores,C,points of each item
 0303AC,Three_AngleToPlayer,C,enemy $4E: direction of the part to the player
 0303F8,Three_TargetP1,C,"enemy $4E: target player 1, or 2 if alone"
 030428,Three_TargetP2,C,"enemy $4E: target player 2, or 1 if alone"
@@ -1489,7 +1489,7 @@ addr,name,tag,note
 030E0A,Enemy_AddShadow,C,gives the object a shadow (sprite 7)
 030E32,Obj_FreeSprites2And3,C,dead code: frees sprites 2 and 3
 030E48,Enemy_Flicker,C,does not draw the sprite 3 frames out of 4
-030E5E,Egg_Hatch,C,"creates the enemies of an egg (EggEnemies, list d5)"
+030E5E,Egg_Hatch,C,"creates the enemies of an egg (Egg_Enemies, list d5)"
 030F0E,Player_NearestByDistance,C,dead code: a1 = nearest player by distance
 030FA2,Item_FlyToPanel,C,a taken item flies to the panel at the top; d0 = -1 while it flies
 031018,Item_WhoTook,C,d7 = 0 or 1 for player 1 or 2
@@ -1746,9 +1746,9 @@ addr,name,tag,note
 03A2D6,Behaviour_BC_Init,C,"behaviour $BC of table $03D2DA, not seen in the logged runs"
 03A31A,Sprite_InitFromObj,C,clears sprite block a1 and copies the position of object a0
 03A382,Boss_AnimDone,C,d0 = -1 when sprite 0 shows the last picture of its animation
-03A3C2,Boss_React,C,every +$70 frames: may answer to what the player does (BossReactions)
+03A3C2,Boss_React,C,every +$70 frames: may answer to what the player does (Boss_Reactions)
 03A490,Boss_FindReaction,C,"what the boss can answer to: 0 = two players on both sides, close; else a number by the action of its target (table $03C21C), -1 = nothing"
-03A564,Boss_PickReaction,C,draws one of the reactions of BossReactionCounts
+03A564,Boss_PickReaction,C,draws one of the reactions of Boss_ReactionCounts
 03A5B2,Boss_FaceTarget,C,"turns towards the target +$38, with the turning animation"
 03A64C,Boss_TargetSide,C,d1 = side of the target
 03A67E,Boss_FaceTargetNow,C,turns towards the target +$38 at once
@@ -1784,8 +1784,8 @@ addr,name,tag,note
 03B280,Boss_PlaceArms,C,sprites 1 and 2 move away from the body
 03B42C,Debug_DrawObject,C,bit 2 of $100001: shows fields of the current enemies in hex (forced in MAME)
 03B4C0,Debug_DrawHex,C,debug display: draws d1 with 4 hexadecimal digits
-03B514,BossPartPictures,C,pictures of the parts that go with a picture of the body
-03BC1C,BossPartDepths,C,depth of each part of a boss (sprite +$46)
+03B514,Boss_PartPictures,C,pictures of the parts that go with a picture of the body
+03BC1C,Boss_PartDepths,C,depth of each part of a boss (sprite +$46)
 03C45C,Text_62_Start,C,"wTextTask value $62 of table $04360E, shared by 11 numbers"
 03C45E,Text_03_Start,C,wTextTask value $03 of table $04360E
 03C482,Text_06_Start,C,wTextTask value $06 of table $04360E
@@ -1899,79 +1899,79 @@ addr,name,tag,note
 03D26A,Text_6A_Start,C,wTextTask value $6A of table $04360E
 03D2A2,Text_6B_Start,C,wTextTask value $6B of table $04360E
 040728,Header_SecurityCode,W,fixed routine that every cartridge must hold: the system ROM compares it through the pointer at $000182; it is never run by the game
-0407E2,DemoSetupTable,C,setup routine of each demo step
-0407FE,DemoUpdateTable,C,update routine of each demo step
-04081A,GameSetupTable,C,setup routine of each game step
-040892,GameUpdateTable,C,update routine of each game step
-04090A,VersusSetupTable,C,setup routines of the versus game
-04093A,VersusUpdateTable,C,update routines of the versus game
-040976,HiddenItemSpots,C,"x, y of the hidden item spot of each stage (4 words per stage)"
-0410C2,CardTitles,C,"title of the save, one per country"
-0410D2,DemoInputTable,C,recorded inputs of the demo
-0411A4,DemoInputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
-041EC0,StageCommands,C,commands of the stage scripts (docs/stage_scripts.md)
-0420DC,StepInitTable,C,init routine of each action step
-042258,StepRunTable,C,run routine of each action step
-0423D4,BossEnergyPhase,C,"64 bytes per boss type - 3, index energy / 8: phase 0 to 7, first of the 8 sequences to draw from"
-042594,HiddenPortraitSpots,C,"backgrounds 0-6: x, y of the hidden portrait"
-0425B4,DoorEnemies,C,"4 bytes: behaviours of the enemies that a building lets out ($1E, $1F, $15), or always $4A"
-042960,PaletteSetTable,C,256 palette numbers per screen
-04360E,TextTaskTable,C,setup routine of each fix-layer task
-049CF8,EnemyLists,C,"same format as SceneryLists, for the enemies"
-04ABAE,EnemyWaves,C,offsets of the 45 lists of waves
-04B9E8,EggEnemies,C,"8 bytes each: three enemy numbers let out by the egg $EC, $FFFF"
-04BA28,SceneryLists,C,"9 backgrounds: index address, data address"
-04C4B4,PlayerActionLists,C,address of the action list of each monster (3 lists)
-04C686,ActionSteps,C,"steps of each action: 8 bytes, $FF = end"
-04C946,StageScripts,C,script of each background 0 to 7 (docs/stage_scripts.md)
-04CE06,EnergyMaxByLevel,C,maximum energy per power level
-04CE0E,EnemyTypes,C,8 bytes each; byte 6 = item dropped
-04DA56,EnemyEntryScripts,C,8 behaviours each: how an enemy comes in
-04DBA6,EnemyMoveSets,C,"2 bytes each: set in the normal state, set while wrestling"
-04DC5A,BossMoves,C,64 bytes per set: 32 sequence numbers; 8 are open at a time
-04E05A,BossGripMoves,C,"as BossMoves, while the boss holds a monster; also second form of Eifflelyte"
-04E45A,EnemyMoves,C,"32 bytes per set: 16 sequence numbers, in turn"
-04ED9A,EnemyGripMoves,C,"as EnemyMoves, while wrestling"
-04F6DA,BehaviourSequences,C,"393 sequences of 8 behaviours, 0 = end"
-050322,BossReactions,C,"512 bytes per set: sequence for each of 16 situations of the player, 16 choices"
-052322,BossReactionCounts,C,how many of the 16 choices are open
-052A22,SceneryTypes,C,"85 types x 4: owner, picture, setup script, behaviour script"
-052B76,ScenerySetupScripts,C,8 bytes each; value - 3 = item dropped
-052C66,SceneryBehaviourScripts,C,8 bytes each; event run by the element
-052CBC,SceneryBlastOffsets,C,where the explosion of a building is drawn
-052E64,SmallBlastOffsets,C,same for the two small types $30 and $31
-052E9E,SceneryDepths,C,depth of a building (sprite +$46)
-052EDC,BgMap1,C,number of the block of BgBlocks shown at each screen of the plane
-0536DC,BgCameraLine1,C,read by $005B4C to follow the player
-053ADC,BgMap2,C,same as BgMap1 for the second plane
-0542DC,BgCameraLine2,C,same as BgCameraLine1 for the second plane
-0546DC,HighGroundCanyon,C,copied to aHighGround when background 3 is loaded
-0548BC,HighGroundLava,C,copied to aHighGround when background 5 is loaded
-0549AC,FrameSizeIndex,C,width and height to size number
-054AAC,FrameSizeBytes,C,bytes of one tile list per size number
-054B80,FrameSizeData,C,tile lists of each size number
-054D28,PictureSpeeds,C,frames between two frames of a picture; bit 7 flag
-055358,SpriteActionTables,C,table of picture numbers by action for each of 101 sprite types
-05914C,PlayerScoreRows,C,one list per monster: row of ScoreValues by action
-05918C,EnemyScoreRows,C,row of ScoreValues by enemy type
-0591F2,ScoreValues,C,points in BCD
-059272,PictureHitFlags,C,"2 bytes per picture: flags, damage; bit 7 of the damage = row of DamageByDifficulty"
-059ED2,PictureBoxes,C,two box numbers per picture
-05B792,HitBoxes,C,boxes of 12 bytes
-05C752,PlayerDamage,C,one list per monster: damage by action
-05C792,DamageByDifficulty,C,damage at each of the 8 difficulties
-05C912,BgPatches,C,16 background parts replaced after an event
-05C932,HighGroundPatches,C,same parts as BgPatches: high ground once the part is broken
-080000,Palettes,C,512 palettes of 16 colours
-084000,PictureOrigins,C,x and y offset of each picture
-086000,PictureTable,C,2048 picture numbers: start of the frame list (x 16 from PictureFrames)
-087000,PictureOffsets,C,x and y offset of each frame
-0CD94C,OldTileLists1,C,left from an older build; nothing reads it (docs/unreached/README.md)
-0CE000,OldPictureSpeeds,C,older copy of PictureSpeeds; nothing reads it
-0CE630,OldSpriteActionTables,C,older copy of SpriteActionTables; nothing reads it
-0CE7C4,OldActionPictures,C,older copy of the picture lists by action; nothing reads it
-0D1DB4,OldTileLists2,C,left from an older build; nothing reads it
-0D6000,BgBlocks,C,background blocks of 20 x 16 tiles
-0F2800,BgTerrainFlags,C,flags of each terrain number
-0F3000,BgTerrain,C,terrain number of each background tile
-0F5000,PictureFrames,C,"frame lists: flags and frame number, width - 1, height - 1"
+0407E2,Demo_SetupTable,C,setup routine of each demo step
+0407FE,Demo_UpdateTable,C,update routine of each demo step
+04081A,Game_SetupTable,C,setup routine of each game step
+040892,Game_UpdateTable,C,update routine of each game step
+04090A,Versus_SetupTable,C,setup routines of the versus game
+04093A,Versus_UpdateTable,C,update routines of the versus game
+040976,HiddenItem_Spots,C,"x, y of the hidden item spot of each stage (4 words per stage)"
+0410C2,Card_Titles,C,"title of the save, one per country"
+0410D2,Demo_InputTable,C,recorded inputs of the demo
+0411A4,Demo_InputTableAlt,C,"second set of demo inputs, used only when bit 5 of $100001 is set"
+041EC0,StageCmd_Table,C,commands of the stage scripts (docs/stage_scripts.md)
+0420DC,StepInit_Table,C,init routine of each action step
+042258,StepRun_Table,C,run routine of each action step
+0423D4,Boss_EnergyPhase,C,"64 bytes per boss type - 3, index energy / 8: phase 0 to 7, first of the 8 sequences to draw from"
+042594,HiddenPortrait_Spots,C,"backgrounds 0-6: x, y of the hidden portrait"
+0425B4,Scenery_DoorEnemies,C,"4 bytes: behaviours of the enemies that a building lets out ($1E, $1F, $15), or always $4A"
+042960,Palette_SetTable,C,256 palette numbers per screen
+04360E,TextTask_SetupTable,C,setup routine of each fix-layer task
+049CF8,Enemy_Lists,C,"same format as Scenery_Lists, for the enemies"
+04ABAE,Enemy_Waves,C,offsets of the 45 lists of waves
+04B9E8,Egg_Enemies,C,"8 bytes each: three enemy numbers let out by the egg $EC, $FFFF"
+04BA28,Scenery_Lists,C,"9 backgrounds: index address, data address"
+04C4B4,Player_ActionLists,C,address of the action list of each monster (3 lists)
+04C686,Player_ActionSteps,C,"steps of each action: 8 bytes, $FF = end"
+04C946,StageScript_Table,C,script of each background 0 to 7 (docs/stage_scripts.md)
+04CE06,Player_EnergyMaxByLevel,C,maximum energy per power level
+04CE0E,Enemy_Types,C,8 bytes each; byte 6 = item dropped
+04DA56,Enemy_EntryScripts,C,8 behaviours each: how an enemy comes in
+04DBA6,Enemy_MoveSets,C,"2 bytes each: set in the normal state, set while wrestling"
+04DC5A,Boss_Moves,C,64 bytes per set: 32 sequence numbers; 8 are open at a time
+04E05A,Boss_GripMoves,C,"as Boss_Moves, while the boss holds a monster; also second form of Eifflelyte"
+04E45A,Enemy_Moves,C,"32 bytes per set: 16 sequence numbers, in turn"
+04ED9A,Enemy_GripMoves,C,"as Enemy_Moves, while wrestling"
+04F6DA,Behaviour_Sequences,C,"393 sequences of 8 behaviours, 0 = end"
+050322,Boss_Reactions,C,"512 bytes per set: sequence for each of 16 situations of the player, 16 choices"
+052322,Boss_ReactionCounts,C,how many of the 16 choices are open
+052A22,Scenery_Types,C,"85 types x 4: owner, picture, setup script, behaviour script"
+052B76,Scenery_SetupScripts,C,8 bytes each; value - 3 = item dropped
+052C66,Scenery_BehaviourScripts,C,8 bytes each; event run by the element
+052CBC,Scenery_BlastOffsets,C,where the explosion of a building is drawn
+052E64,Scenery_SmallBlastOffsets,C,same for the two small types $30 and $31
+052E9E,Scenery_Depths,C,depth of a building (sprite +$46)
+052EDC,Bg_Map1,C,number of the block of Bg_Blocks shown at each screen of the plane
+0536DC,Bg_CameraLine1,C,read by $005B4C to follow the player
+053ADC,Bg_Map2,C,same as Bg_Map1 for the second plane
+0542DC,Bg_CameraLine2,C,same as Bg_CameraLine1 for the second plane
+0546DC,Bg_HighGroundCanyon,C,copied to tHighGround when background 3 is loaded
+0548BC,Bg_HighGroundLava,C,copied to tHighGround when background 5 is loaded
+0549AC,Sprite_FrameSizeIndex,C,width and height to size number
+054AAC,Sprite_FrameSizeBytes,C,bytes of one tile list per size number
+054B80,Sprite_FrameSizeData,C,tile lists of each size number
+054D28,Sprite_PictureSpeeds,C,frames between two frames of a picture; bit 7 flag
+055358,Sprite_ActionTables,C,table of picture numbers by action for each of 101 sprite types
+05914C,Score_PlayerRows,C,one list per monster: row of Score_Values by action
+05918C,Score_EnemyRows,C,row of Score_Values by enemy type
+0591F2,Score_Values,C,points in BCD
+059272,Hit_PictureFlags,C,"2 bytes per picture: flags, damage; bit 7 of the damage = row of Hit_DamageByDifficulty"
+059ED2,Hit_PictureBoxes,C,two box numbers per picture
+05B792,Hit_Boxes,C,boxes of 12 bytes
+05C752,Hit_PlayerDamage,C,one list per monster: damage by action
+05C792,Hit_DamageByDifficulty,C,damage at each of the 8 difficulties
+05C912,Bg_Patches,C,16 background parts replaced after an event
+05C932,Bg_HighGroundPatches,C,same parts as Bg_Patches: high ground once the part is broken
+080000,Palette_Data,C,512 palettes of 16 colours
+084000,Sprite_PictureOrigins,C,x and y offset of each picture
+086000,Sprite_PictureTable,C,2048 picture numbers: start of the frame list (x 16 from Sprite_PictureFrames)
+087000,Sprite_PictureOffsets,C,x and y offset of each frame
+0CD94C,Old_TileLists1,C,left from an older build; nothing reads it (docs/unreached/README.md)
+0CE000,Old_PictureSpeeds,C,older copy of Sprite_PictureSpeeds; nothing reads it
+0CE630,Old_SpriteActionTables,C,older copy of Sprite_ActionTables; nothing reads it
+0CE7C4,Old_ActionPictures,C,older copy of the picture lists by action; nothing reads it
+0D1DB4,Old_TileLists2,C,left from an older build; nothing reads it
+0D6000,Bg_Blocks,C,background blocks of 20 x 16 tiles
+0F2800,Bg_TerrainFlags,C,flags of each terrain number
+0F3000,Bg_Terrain,C,terrain number of each background tile
+0F5000,Sprite_PictureFrames,C,"frame lists: flags and frame number, width - 1, height - 1"

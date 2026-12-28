@@ -18,7 +18,7 @@ addr,name,tag,note
 101003,bIs50Hz,C,$FF when bit 3 of REG_LSPCMODE is set (PAL)
 101004,bCountry,C,country code
 101005,bLanguage,C,"0 Japanese, 1 English (USA), 2 English (Europe), 3 Spanish; set by Country_Read"
-101006,wScreenMode,C,index in ScreenModeTable
+101006,wScreenMode,C,index in Main_ScreenModeTable
 101007,bScreenMode,C,low byte of wScreenMode
 101008,wVBlankCount,C,counts VBlanks
 101009,bVBlankCount,C,low byte of wVBlankCount
@@ -41,19 +41,19 @@ addr,name,tag,note
 101020,lStepVar3,C,as above: $FFFF locks the monster choice; position of the rock (16.16)
 101024,bJoinTextP1,C,bonus round on the rock: the text of player 1 (task $31) is shown
 101025,bJoinTextP2,C,the same for player 2 (task $32)
-101028,aPressesP1,C,"bonus round on the rock: presses of A of player 1 in the last 64 frames, 16 slots of 4 frames"
-10102C,aPressesP1_4,C,inside aPressesP1
-101030,aPressesP1_8,C,inside aPressesP1
-101034,aPressesP1_C,C,inside aPressesP1
-101038,aPressesP2,C,the same for player 2
-10103C,aPressesP2_4,C,inside aPressesP2
-101040,aPressesP2_8,C,inside aPressesP2
-101044,aPressesP2_C,C,inside aPressesP2
+101028,tPressesP1,C,"bonus round on the rock: presses of A of player 1 in the last 64 frames, 16 slots of 4 frames"
+10102C,tPressesP1_4,C,inside tPressesP1
+101030,tPressesP1_8,C,inside tPressesP1
+101034,tPressesP1_C,C,inside tPressesP1
+101038,tPressesP2,C,the same for player 2
+10103C,tPressesP2_4,C,inside tPressesP2
+101040,tPressesP2_8,C,inside tPressesP2
+101044,tPressesP2_C,C,inside tPressesP2
 101054,wChooseTimerP1,C,frames left to choose a monster when player 1 joins (300)
 101056,wMinFreeTime,C,lowest free time counted by Main_WaitVBlank
 101058,bCheatState,C,"$FF waiting, $0F code entered, 0 on MVS"
 101059,bCheatIndex,C,buttons of the code entered so far
-10105A,bHiddenItemReady,C,$FF: the hidden item of the stage (HiddenItemSpots) has not come out yet
+10105A,bHiddenItemReady,C,$FF: the hidden item of the stage (HiddenItem_Spots) has not come out yet
 10105B,bAutoAnimSpeed,C,"auto-animation speed + 1, 0 stops it"
 10105C,bFightState,C,"$FF the fight runs; $0F a scene plays: no joystick, no blows; 0 outside the battles"
 10105D,bBonusRound,C,"0 battle, $0F bonus round on the sea, $F0 bonus round on the rock"
@@ -121,8 +121,8 @@ addr,name,tag,note
 1012ED,bPalEditRed,C,"palette editor: red, 0 to 31"
 1012EE,bPalEditGreen,C,palette editor: green (tool 1 and the sprite viewers use the word for their own choices)
 1012EF,bPalEditBlue,C,palette editor: blue
-1012F0,aPalEditSaved,C,"palette editor: palettes 0 to 3 of the game, put back when it closes"
-101370,aCardSave,C,the 64 bytes of the memory card save
+1012F0,tPalEditSaved,C,"palette editor: palettes 0 to 3 of the game, put back when it closes"
+101370,tCardSave,C,the 64 bytes of the memory card save
 101384,wCardBattle,C,battle number of the memory card save (+20)
 1013B0,bDifficulty,C,difficulty 0 to 7
 1013B2,bPlayersStarted,C,"players who have come into the game since it began: $0F player 1, $F0 player 2"
@@ -154,7 +154,7 @@ addr,name,tag,note
 1013D4,wStageFrames,C,frames spent in the stage before the boss
 1013D6,wBossFrames,C,frames spent with the boss
 1013D8,wBossHits,C,blows taken by the bosses of the stage; nothing uses the count
-1013DA,objPlayer1,C,object block of player 1 ($100 bytes)
+1013DA,tObjPlayer1,C,object block of player 1 ($100 bytes)
 1013DB,bSideP1,C,side of player 1 (object +$01)
 1013DC,bMonsterP1,C,"monster of player 1: 0 Super Geon, 1 Atomic Guy, 2 Cyber Woo"
 1013DD,bPaletteP1,C,added to the palette number of the monster (object +$03)
@@ -176,7 +176,7 @@ addr,name,tag,note
 101439,bBlockedP1,C,result of Obj_MoveInBounds (object +$5F): not 0 when the player could not move; during a stage command it then goes to action $02
 10144A,wActionVar70P1,C,counter of the current action (object +$70)
 101458,wActionVar7EP1,C,counter of the current action (object +$7E)
-1014DA,objPlayer2,C,object block of player 2 ($100 bytes)
+1014DA,tObjPlayer2,C,object block of player 2 ($100 bytes)
 1014DB,bSideP2,C,as player 1
 1014DC,bMonsterP2,C,as player 1
 1014DD,bPaletteP2,C,as player 1
@@ -197,38 +197,38 @@ addr,name,tag,note
 101531,bBlinkP2,C,as player 1
 101539,bBlockedP2,C,as player 1
 101558,wActionVar7EP2,C,as player 1
-1015DA,objPool2,C,16 object blocks: enemies and scenery
-101DDA,objPool3,C,16 object blocks
-1025DA,objPool4,C,"16 object blocks, shared by pools 4 to 7"
+1015DA,tObjPool2,C,16 object blocks: enemies and scenery
+101DDA,tObjPool3,C,16 object blocks
+1025DA,tObjPool4,C,"16 object blocks, shared by pools 4 to 7"
 102DDA,lBossObjects,C,"objects of the two current bosses, negative = none"
 102DDE,lBossObject2,C,second of the two current bosses
 102DE2,bBossCount,C,number of bosses on screen
-102DE4,sprPool0,C,first $80-byte sprite block
-102E64,sprPool0_1,C,block 1 of sprite pool 0
-102EE4,sprPool0_2,C,block 2 of sprite pool 0
-102F64,sprPool0_3,C,block 3 of sprite pool 0
-102FE4,sprPool0_4,C,block 4 of sprite pool 0
-103064,sprPool0_5,C,block 5 of sprite pool 0
-1031E4,sprPool1,C,8 sprite blocks
-103264,sprPool1_1,C,block 1 of sprite pool 1
-1032E4,sprPool1_2,C,block 2 of sprite pool 1
-103464,sprPool1_5,C,block 5 of sprite pool 1
-1034E4,sprPool1_6,C,block 6 of sprite pool 1
-1034E8,sprPool1_6Anim,C,+$04 of block 6 of sprite pool 1
-1035E4,sprPool2,C,32 sprite blocks
-103664,sprPool2_1,C,block 1 of sprite pool 2
-1036E4,sprPool2_2,C,block 2 of sprite pool 2
-1036E8,sprPool2_2Anim,C,+$04 of block 2 of sprite pool 2
-103864,sprPool2_5,C,block 5 of sprite pool 2
-1045E4,sprPool3,C,32 sprite blocks
-1055E4,sprPool4,C,"32 sprite blocks, shared by pools 4 to 7"
+102DE4,tSprPool0,C,first $80-byte sprite block
+102E64,tSprPool0_1,C,block 1 of sprite pool 0
+102EE4,tSprPool0_2,C,block 2 of sprite pool 0
+102F64,tSprPool0_3,C,block 3 of sprite pool 0
+102FE4,tSprPool0_4,C,block 4 of sprite pool 0
+103064,tSprPool0_5,C,block 5 of sprite pool 0
+1031E4,tSprPool1,C,8 sprite blocks
+103264,tSprPool1_1,C,block 1 of sprite pool 1
+1032E4,tSprPool1_2,C,block 2 of sprite pool 1
+103464,tSprPool1_5,C,block 5 of sprite pool 1
+1034E4,tSprPool1_6,C,block 6 of sprite pool 1
+1034E8,lSprPool1_6Anim,C,+$04 of block 6 of sprite pool 1
+1035E4,tSprPool2,C,32 sprite blocks
+103664,tSprPool2_1,C,block 1 of sprite pool 2
+1036E4,tSprPool2_2,C,block 2 of sprite pool 2
+1036E8,lSprPool2_2Anim,C,+$04 of block 2 of sprite pool 2
+103864,tSprPool2_5,C,block 5 of sprite pool 2
+1045E4,tSprPool3,C,32 sprite blocks
+1055E4,tSprPool4,C,"32 sprite blocks, shared by pools 4 to 7"
 1065E2,tDrawOrderPre,C,tDrawOrder - 8: start of loops that add 8 first
 1065E4,wSpritesDrawn,C,"hardware sprites used by the list being shown, 140 at most"
 1065E6,wSpritesBuilt,C,hardware sprites used by the list just built
 1065E8,bEvenFrame,C,inverted at each sprite list; also used to flicker
 1065E9,bDrawOrderEnd,C,always $FF: end mark just before tDrawOrder
 1065EA,tDrawOrder,C,"256 depths of 8 bytes: up to 7 sprite block numbers each, $FF = free"
-106DEA,aSpriteY,C,"140 words: vertical position and height of the hardware sprites, copied in the VBlank"
+106DEA,tSpriteY,C,"140 words: vertical position and height of the hardware sprites, copied in the VBlank"
 106F02,bSpritesReady,C,$FF: a sprite list waits for the VBlank
 106F03,bVideoBusy,C,$FF while the main loop writes to video memory: the VBlank handler keeps out
 106F04,bEnemy23Hit,C,"bit 0: the shot $23 has hit a player; its owner, enemy $16, clears and tests it"
@@ -251,11 +251,11 @@ addr,name,tag,note
 106F17,bPalFxArg6,C,"argument of PalFx_Start type 8, copied to +$06"
 106F18,tPalFx,C,32 palette effects of 8 bytes
 107018,tPalFxBuffer,C,32 palettes waiting for the VBlank copy
-107618,aPalFxWork,C,16 bytes of work data for each of the 32 palette effects
+107618,tPalFxWork,C,16 bytes of work data for each of the 32 palette effects
 107A18,wTextTask,C,argument of TextTask_Start
 107A1A,bTextTaskFailed,C,$FF after TextTask_Start when no task is free
 107A1C,tTextTasks,C,16 fix-layer tasks of 20 bytes
-107B5C,aTextRows,C,two rows of 32 fix tiles built by the text task 3
+107B5C,tTextRows,C,two rows of 32 fix tiles built by the text task 3
 107BDC,bTextDone,C,$FF when a text task has finished or been stopped
 107BDD,bSoundOff,C,set when the demo sound is off: Sound_Request does nothing
 107BDE,wSoundCode,C,argument of Sound_Request
@@ -276,9 +276,9 @@ addr,name,tag,note
 1080F4,lCamera2X,C,x of the back background (16.16)
 1080F8,lCamera2Y,C,y of the back background (16.16)
 1080F9,bCamera2YLow,C,low byte of the integer part of lCamera2Y
-10A0FC,aBg2Tiles,C,tile map of the back background; the one of the front ends here
-10B0FC,aBgHeights,C,"64 bytes: height of each column of the front background ($20 shown, 0 hidden)"
-10B13C,aBg2Heights,C,32 bytes: the same for the back background
+10A0FC,tBg2Tiles,C,tile map of the back background; the one of the front ends here
+10B0FC,tBgHeights,C,"64 bytes: height of each column of the front background ($20 shown, 0 hidden)"
+10B13C,tBg2Heights,C,32 bytes: the same for the back background
 10B15C,bBgVisible,C,"low bits front background, high bits back one: 0 when the camera is outside it"
 10B15D,bLiftSound,C,$FF once the sound $DB of the moving back background of battle 4 has been asked
 10B15E,tCrushQueue,C,32 words: ground tiles to crush at the next VBlank
@@ -313,7 +313,7 @@ addr,name,tag,note
 10B1DF,bBossFight,C,"0 stage, $0F the boss comes, $FF boss fight"
 10B1E0,bScrollLock,C,"bit 0 down, 1 up, 2 left, 3 right: the camera may not move that way"
 10B1E1,bBgFullRedraw,C,$FF: draw the whole background
-10B1E2,aHighGround,C,"128 longs, one per 16-pixel column: a bit set where the ground is 48 pixels higher (backgrounds 3 and 5)"
+10B1E2,tHighGround,C,"128 longs, one per 16-pixel column: a bit set where the ground is 48 pixels higher (backgrounds 3 and 5)"
 10FD88,bSetTime,C,setting BATTLE TIME
 10FD8A,bSetHero,C,setting HERO (lives)
 10FD8B,bSetContinue,C,setting CONTINUE

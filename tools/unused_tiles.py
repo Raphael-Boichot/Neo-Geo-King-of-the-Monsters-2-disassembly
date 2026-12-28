@@ -10,7 +10,7 @@ The lists are kept in the repository and only change with new logs of tools/mame
 `why` comes from the program, whose tile lists are all known (docs/unreached/README.md): "no list", "unused frame" and "unused background
 block" are referred to by nothing, so a log that shows one of them is an error; "no action" is in a picture that no action asks for;
 "not seen" is used by the program, but no run showed it. `label` is type:action, or the picture number when it has no action.
-Also writes ../Unreached_tiles.png and ../Unreached_tiles_forced_only.png (grey levels), unused_frames.csv and unreached_in_context_N.png:
+Also writes ../pictures/unreached_forced_only.png (grey levels), unused_frames.csv and unreached_in_context_N.png:
 the frames no picture shows that hold tiles nothing else shows, in the ROM palettes, those tiles framed in red.
 """
 import collections
@@ -224,14 +224,15 @@ def main(src, out, *args):
     grey = (pix.astype(np.uint16) * 17).astype(np.uint8)
     top = os.path.dirname(out) or '.'
     for path, head, body, tiles, sheet in (
-            (never_csv, ['tile', 'why', 'label'], rows, sorted(never), 'Unreached_tiles.png'),
+            (never_csv, ['tile', 'why', 'label'], rows, None, None),
             (forced_csv, ['tile', 'label', 'forced_by'], [(f'{t:05X}', label(t), forced[t]) for t in sorted(forced)],
-             sorted(forced), 'Unreached_tiles_forced_only.png')):
+             sorted(forced), 'pictures/unreached_forced_only.png')):
         with open(path, 'w', newline='') as f:
             w = csv.writer(f, lineterminator='\n')
             w.writerow(head)
             w.writerows(body)
-        Image.fromarray(T.sheet(grey[tiles])).save(f'{top}/{sheet}')
+        if sheet:
+            Image.fromarray(T.sheet(grey[tiles])).save(f'{top}/{sheet}')
     # frames no picture shows, that hold at least one tile nothing else shows
     keep = [(n, f) for n, f in unused if any(not blank[t] and t not in shown for t in tiles_of(rom, at(n, f), size(n)))]
     with open(f'{out}/unused_frames.csv', 'w', newline='') as f:

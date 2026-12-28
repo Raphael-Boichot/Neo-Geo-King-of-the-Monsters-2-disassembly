@@ -58,14 +58,14 @@ PalFx_Update:
 	bne.w	loc_00870E	| 0086F6
 	tst.b	(bBonusRound-A5_BASE,a5)	| 0086FA
 	bne.w	loc_00870E	| 0086FE
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 008702
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 008706
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 008702
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 008706
 	beq.w	PalFx_00_Update	| 00870A
 loc_00870E:
 	move.w	#0x1F,d7	| 00870E
 	lea.l	(tPalFx).l,a2	| 008712
 	lea.l	(tPalFxBuffer).l,a3	| 008718
-	lea.l	(aPalFxWork).l,a4	| 00871E
+	lea.l	(tPalFxWork).l,a4	| 00871E
 loc_008724:
 	tst.w	(a3)	| 008724
 	bpl.w	loc_008738	| 008726
@@ -73,7 +73,7 @@ loc_008724:
 	and.b	(a2),d0	| 00872C
 	add.w	d0,d0	| 00872E
 	add.w	d0,d0	| 008730
-	movea.l	(PalFxTable,pc,d0.w),a0	| 008732
+	movea.l	(PalFx_Table,pc,d0.w),a0	| 008732
 	jsr	(a0)	| 008736
 loc_008738:
 	addq.w	#0x8,a2	| 008738
@@ -83,8 +83,8 @@ loc_008738:
 | PalFx_00_Update [C] palette effect type $00 of table $008748, shared by 8 numbers
 PalFx_00_Update:
 	rts	| 008746
-| PalFxTable [C] routine of each palette effect type
-PalFxTable:
+| PalFx_Table [C] routine of each palette effect type
+PalFx_Table:
 	dc.l	PalFx_00_Update
 	dc.l	PalFx_01_Update
 	dc.l	PalFx_02_Update
@@ -119,7 +119,7 @@ PalFx_01_Update:
 	rts	| 0087A4
 | PalFx_02_Update [C] palette effect type $02 of table $008748
 PalFx_02_Update:
-	lea.l	(PaletteSetTable).l,a1	| 0087A6
+	lea.l	(Palette_SetTable).l,a1	| 0087A6
 	move.w	(wPaletteSet-A5_BASE,a5),d0	| 0087AC
 	ror.w	#0x7,d0	| 0087B0
 	adda.w	d0,a1	| 0087B2
@@ -128,7 +128,7 @@ PalFx_02_Update:
 	move.w	d0,d1	| 0087BA
 	add.w	d0,d0	| 0087BC
 	move.w	(a1,d0.w),d0	| 0087BE
-	lea.l	(Palettes).l,a1	| 0087C2
+	lea.l	(Palette_Data).l,a1	| 0087C2
 	lsl.w	#0x5,d0	| 0087C8
 	addq.w	#0x2,d0	| 0087CA
 	adda.w	d0,a1	| 0087CC
@@ -195,7 +195,7 @@ loc_00886C:
 	rts	| 008886
 | PalFade_Split [C] splits a palette in red, green and blue bytes
 PalFade_Split:
-	lea.l	(PaletteSetTable).l,a0	| 008888
+	lea.l	(Palette_SetTable).l,a0	| 008888
 	move.w	(wPaletteSet-A5_BASE,a5),d0	| 00888E
 	ror.w	#0x7,d0	| 008892
 	adda.w	d0,a0	| 008894
@@ -203,7 +203,7 @@ PalFade_Split:
 	move.b	0x1(a2),d0	| 008898
 	add.w	d0,d0	| 00889C
 	move.w	(a0,d0.w),d0	| 00889E
-	lea.l	(Palettes).l,a0	| 0088A2
+	lea.l	(Palette_Data).l,a0	| 0088A2
 	lsl.w	#0x5,d0	| 0088A8
 	adda.w	d0,a0	| 0088AA
 	move.w	#0xF,d6	| 0088AC
@@ -320,7 +320,7 @@ PalFx_08_Update:
 	add.w	d0,d0	| 0089D8
 	move.w	(a1,d0.w),d0	| 0089DA
 	lsl.w	#0x5,d0	| 0089DE
-	lea.l	(Palettes).l,a0	| 0089E0
+	lea.l	(Palette_Data).l,a0	| 0089E0
 	adda.w	d0,a0	| 0089E6
 	movea.l	a3,a1	| 0089E8
 	addq.w	#0x2,a0	| 0089EA
@@ -437,7 +437,7 @@ loc_008B1E:
 	beq.w	loc_008B40	| 008B24
 	add.w	d0,d0	| 008B28
 	add.w	d0,d0	| 008B2A
-	movea.l	(TextTaskUpdateTable,pc,d0.w),a1	| 008B2C
+	movea.l	(TextTask_UpdateTable,pc,d0.w),a1	| 008B2C
 	move.b	#0xFF,0x1(a0)	| 008B30
 	move.l	d7,-(a7)	| 008B36
 	jsr	(a1)	| 008B38
@@ -447,8 +447,8 @@ loc_008B40:
 	lea.l	0x14(a0),a0	| 008B40
 	dbra	d7,loc_008B1E	| 008B44
 	rts	| 008B48
-| TextTaskUpdateTable [C] update routine of each fix-layer task type
-TextTaskUpdateTable:
+| TextTask_UpdateTable [C] update routine of each fix-layer task type
+TextTask_UpdateTable:
 	dc.l	TextUpdate_00
 	dc.l	TextUpdate_00
 	dc.l	TextUpdate_00
@@ -493,7 +493,7 @@ loc_008BD0:
 	bne.w	loc_008BF0	| 008BDE
 	add.w	d0,d0	| 008BE2
 	add.w	d0,d0	| 008BE4
-	movea.l	(TextTaskDrawTable,pc,d0.w),a1	| 008BE6
+	movea.l	(TextTask_DrawTable,pc,d0.w),a1	| 008BE6
 	move.l	d7,-(a7)	| 008BEA
 	jsr	(a1)	| 008BEC
 	move.l	(a7)+,d7	| 008BEE
@@ -501,8 +501,8 @@ loc_008BF0:
 	lea.l	0x14(a0),a0	| 008BF0
 	dbra	d7,loc_008BD0	| 008BF4
 	rts	| 008BF8
-| TextTaskDrawTable [C] draw routine of each fix-layer task type
-TextTaskDrawTable:
+| TextTask_DrawTable [C] draw routine of each fix-layer task type
+TextTask_DrawTable:
 	dc.l	TextUpdate_00
 	dc.l	TextDraw_01
 	dc.l	TextDraw_02
@@ -666,7 +666,7 @@ loc_008DE6:
 	add.w	d0,d0	| 008DF0
 	lea.l	(dat_046076).l,a4	| 008DF2
 	adda.w	d0,a4	| 008DF8
-	lea.l	(aTextRows-A5_BASE,a5),a2	| 008DFA
+	lea.l	(tTextRows-A5_BASE,a5),a2	| 008DFA
 	add.w	d1,d1	| 008DFE
 	adda.w	d1,a2	| 008E00
 	move.b	0xE(a0),d0	| 008E02
@@ -685,7 +685,7 @@ loc_008E26:
 	lsl.w	#0x3,d0	| 008E26
 	lea.l	(dat_0463F6).l,a4	| 008E28
 	adda.w	d0,a4	| 008E2E
-	lea.l	(aTextRows-A5_BASE,a5),a2	| 008E30
+	lea.l	(tTextRows-A5_BASE,a5),a2	| 008E30
 	add.w	d1,d1	| 008E34
 	adda.w	d1,a2	| 008E36
 	move.b	0xE(a0),d0	| 008E38
@@ -716,11 +716,11 @@ loc_008E6E:
 	tst.b	0xD(a0)	| 008E80
 	beq.w	loc_008EBE	| 008E84
 	bra.w	loc_008DA2	| 008E88
-| Text_ClearRows [C] empties the text buffer aTextRows
+| Text_ClearRows [C] empties the text buffer tTextRows
 Text_ClearRows:
 	move.w	#0x3,d7	| 008E8C
 	move.l	#0xFF00FF,d2	| 008E90
-	lea.l	(aTextRows-A5_BASE,a5),a2	| 008E96
+	lea.l	(tTextRows-A5_BASE,a5),a2	| 008E96
 loc_008E9A:
 	move.l	d2,(a2)+	| 008E9A
 	move.l	d2,(a2)+	| 008E9C
@@ -823,7 +823,7 @@ TextDraw_03:
 	beq.w	loc_009016	| 008FAA
 	move.w	0x4(a0),d0	| 008FAE
 	move.w	d0,-0x2(a6)	| 008FB2
-	lea.l	(aTextRows-A5_BASE,a5),a3	| 008FB6
+	lea.l	(tTextRows-A5_BASE,a5),a3	| 008FB6
 	move.w	#0x20,0x2(a6)	| 008FBA
 	moveq	#0x1,d6	| 008FC0
 loc_008FC2:
@@ -897,7 +897,7 @@ TextUpdate_08:
 	bne.w	loc_0090CA	| 00909E
 	move.w	#0x6DA3,0x8(a0)	| 0090A2
 	dc.w	0x117C,0xFFED,0x000E	| 0090A8: move.b #$ed, $e(a0)
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0090AE
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0090AE
 	beq.w	loc_0090EE	| 0090B2
 	cmpi.b	#0x1,(bSideP1-A5_BASE,a5)	| 0090B6
 	bne.w	loc_0090EE	| 0090BC
@@ -907,7 +907,7 @@ TextUpdate_08:
 loc_0090CA:
 	move.w	#0x74E3,0x8(a0)	| 0090CA
 	move.b	#0x13,0xE(a0)	| 0090D0
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0090D6
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0090D6
 	beq.w	loc_0090EE	| 0090DA
 	cmpi.b	#0x2,(bSideP2-A5_BASE,a5)	| 0090DE
 	bne.w	loc_0090EE	| 0090E4
@@ -1139,14 +1139,14 @@ loc_0093A0:
 loc_0093B6:
 	btst.b	#0x2,0x6(a0)	| 0093B6
 	beq.w	loc_0093DA	| 0093BC
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0093C0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0093C0
 	bne.w	loc_009408	| 0093C4
 	tst.b	(bVersusMode-A5_BASE,a5)	| 0093C8
 	bne.w	loc_009408	| 0093CC
 	bclr.b	#0x2,0x6(a0)	| 0093D0
 	bra.w	loc_009408	| 0093D6
 loc_0093DA:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0093DA
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0093DA
 	beq.w	loc_009408	| 0093DE
 	cmpi.b	#0xFF,(bStateP1-A5_BASE,a5)	| 0093E2
 	bne.w	loc_009408	| 0093E8
@@ -1263,14 +1263,14 @@ loc_009584:
 loc_00959A:
 	btst.b	#0x2,0x6(a0)	| 00959A
 	beq.w	loc_0095BE	| 0095A0
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0095A4
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0095A4
 	bne.w	loc_0095EC	| 0095A8
 	tst.b	(bVersusMode-A5_BASE,a5)	| 0095AC
 	bne.w	loc_0095EC	| 0095B0
 	bclr.b	#0x2,0x6(a0)	| 0095B4
 	bra.w	loc_0095EC	| 0095BA
 loc_0095BE:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0095BE
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0095BE
 	beq.w	loc_0095EC	| 0095C2
 	cmpi.b	#0xFF,(bStateP2-A5_BASE,a5)	| 0095C6
 	bne.w	loc_0095EC	| 0095CC
@@ -2090,8 +2090,8 @@ loc_00A07A:
 	beq.w	loc_00A18A	| 00A07C
 	tst.b	(bFightState-A5_BASE,a5)	| 00A080
 	beq.w	loc_00A18A	| 00A084
-	move.b	(objPlayer1-A5_BASE,a5),d1	| 00A088
-	or.b	(objPlayer2-A5_BASE,a5),d1	| 00A08C
+	move.b	(tObjPlayer1-A5_BASE,a5),d1	| 00A088
+	or.b	(tObjPlayer2-A5_BASE,a5),d1	| 00A08C
 	beq.w	loc_00A18A	| 00A090
 	subq.b	#0x1,(bTimerTick-A5_BASE,a5)	| 00A094
 	bgt.w	loc_00A18A	| 00A098
@@ -2207,7 +2207,7 @@ loc_00A21A:
 	moveq	#0xF,d0	| 00A222
 	and.b	0x5(a0),d0	| 00A224
 	bne.w	loc_00A24A	| 00A228
-	tst.b	(objPlayer1-A5_BASE,a5)	| 00A22C
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 00A22C
 	beq.w	loc_00A24A	| 00A230
 	ori.b	#0xF,0x5(a0)	| 00A234
 	move.b	(wStepVar0-A5_BASE,a5),d0	| 00A23A
@@ -2218,7 +2218,7 @@ loc_00A24A:
 	move.b	#0xF0,d0	| 00A24A
 	and.b	0x5(a0),d0	| 00A24E
 	bne.w	loc_00A274	| 00A252
-	tst.b	(objPlayer2-A5_BASE,a5)	| 00A256
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 00A256
 	beq.w	loc_00A274	| 00A25A
 	ori.b	#0xF0,0x5(a0)	| 00A25E
 	move.b	(wStepTimer-A5_BASE,a5),d0	| 00A264
@@ -2559,12 +2559,12 @@ loc_00A6A8:
 loc_00A6B4:
 	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a3	| 00A6B4
 	moveq	#0x0,d0	| 00A6B8
-	lea.l	(objPlayer1-A5_BASE,a5),a2	| 00A6BA
+	lea.l	(tObjPlayer1-A5_BASE,a5),a2	| 00A6BA
 	lea.l	(bStateP1-A5_BASE,a5),a1	| 00A6BE
 	cmpi.b	#0x1,0x5(a0)	| 00A6C2
 	bne.w	loc_00A6D6	| 00A6C8
 	moveq	#0x1,d0	| 00A6CC
-	lea.l	(objPlayer2-A5_BASE,a5),a2	| 00A6CE
+	lea.l	(tObjPlayer2-A5_BASE,a5),a2	| 00A6CE
 	lea.l	(bStateP2-A5_BASE,a5),a1	| 00A6D2
 loc_00A6D6:
 	cmpi.b	#0x1,(a3,d0.w)	| 00A6D6
@@ -2759,12 +2759,12 @@ loc_00A964:
 loc_00A9AE:
 	lea.l	(BIOS_PLAYER_MOD1-A5_BASE,a5),a3	| 00A9AE
 	moveq	#0x0,d0	| 00A9B2
-	lea.l	(objPlayer1-A5_BASE,a5),a2	| 00A9B4
+	lea.l	(tObjPlayer1-A5_BASE,a5),a2	| 00A9B4
 	lea.l	(bStateP1-A5_BASE,a5),a1	| 00A9B8
 	cmpi.b	#0x1,0x5(a0)	| 00A9BC
 	bne.w	loc_00A9D0	| 00A9C2
 	moveq	#0x1,d0	| 00A9C6
-	lea.l	(objPlayer2-A5_BASE,a5),a2	| 00A9C8
+	lea.l	(tObjPlayer2-A5_BASE,a5),a2	| 00A9C8
 	lea.l	(bStateP2-A5_BASE,a5),a1	| 00A9CC
 loc_00A9D0:
 	cmpi.b	#0x1,(a3,d0.w)	| 00A9D0
@@ -3272,7 +3272,7 @@ loc_00B0A6:
 	move.b	d0,0x2(a0)	| 00B0AA
 	add.w	d0,d0	| 00B0AE
 	add.w	d0,d0	| 00B0B0
-	lea.l	(TextTaskTable).l,a1	| 00B0B2
+	lea.l	(TextTask_SetupTable).l,a1	| 00B0B2
 	movea.l	(a1,d0.w),a1	| 00B0B8
 	move.b	#0xFF,0x1(a0)	| 00B0BC
 	clr.b	0x3(a0)	| 00B0C2
@@ -3325,7 +3325,7 @@ Card_Load:
 	move.b	#0x2,(BIOS_CRDF-A5_BASE,a5)	| 00B144
 	move.w	#0x39,(BIOS_CRDNGH-A5_BASE,a5)	| 00B14A
 	clr.b	(BIOS_CRDFILE-A5_BASE,a5)	| 00B150
-	move.l	#aCardSave,(BIOS_CRDPTR-A5_BASE,a5)	| 00B154
+	move.l	#tCardSave,(BIOS_CRDPTR-A5_BASE,a5)	| 00B154
 	move.w	#0x40,(BIOS_CRDSIZE-A5_BASE,a5)	| 00B15C
 	movem.l	a5-a6,-(a7)	| 00B162
 	jsr	(CARD).l	| 00B166
@@ -3334,7 +3334,7 @@ Card_Load:
 	tst.b	(BIOS_CRDRESULT-A5_BASE,a5)	| 00B172
 	bne.w	loc_00B198	| 00B176
 	moveq	#0x0,d1	| 00B17A
-	lea.l	(aCardSave-A5_BASE,a5),a3	| 00B17C
+	lea.l	(tCardSave-A5_BASE,a5),a3	| 00B17C
 	move.w	#0x3F,d7	| 00B180
 loc_00B184:
 	add.b	(a3)+,d1	| 00B184
@@ -3349,12 +3349,12 @@ loc_00B198:
 | Card_Save [C] memory card: formats a blank card, writes the 64-byte save (docs/memory_card.md)
 Card_Save:
 	movem.l	d0-d7/a0-a6,-(a7)	| 00B19E
-	lea.l	(aCardSave-A5_BASE,a5),a3	| 00B1A2
+	lea.l	(tCardSave-A5_BASE,a5),a3	| 00B1A2
 	moveq	#0x3,d0	| 00B1A6
 	and.b	(bCountry-A5_BASE,a5),d0	| 00B1A8
 	add.w	d0,d0	| 00B1AC
 	add.w	d0,d0	| 00B1AE
-	lea.l	(CardTitles).l,a4	| 00B1B0
+	lea.l	(Card_Titles).l,a4	| 00B1B0
 	movea.l	(a4,d0.w),a4	| 00B1B6
 	move.w	#0x3,d7	| 00B1BA
 loc_00B1BE:
@@ -3369,7 +3369,7 @@ loc_00B1D8:
 	dbra	d7,loc_00B1D8	| 00B1DA
 	clr.w	(a3)	| 00B1DE
 	moveq	#0x0,d0	| 00B1E0
-	lea.l	(aCardSave-A5_BASE,a5),a3	| 00B1E2
+	lea.l	(tCardSave-A5_BASE,a5),a3	| 00B1E2
 	move.w	#0x3F,d7	| 00B1E6
 loc_00B1EA:
 	add.b	(a3)+,d0	| 00B1EA
@@ -3396,7 +3396,7 @@ loc_00B23A:
 	move.b	#0x3,(BIOS_CRDF-A5_BASE,a5)	| 00B23A
 	move.w	#0x39,(BIOS_CRDNGH-A5_BASE,a5)	| 00B240
 	clr.b	(BIOS_CRDFILE-A5_BASE,a5)	| 00B246
-	move.l	#aCardSave,(BIOS_CRDPTR-A5_BASE,a5)	| 00B24A
+	move.l	#tCardSave,(BIOS_CRDPTR-A5_BASE,a5)	| 00B24A
 	move.w	#0x40,(BIOS_CRDSIZE-A5_BASE,a5)	| 00B252
 	movem.l	d7/a5-a6,-(a7)	| 00B258
 	jsr	(CARD).l	| 00B25C

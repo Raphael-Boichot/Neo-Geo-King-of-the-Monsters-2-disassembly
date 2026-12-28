@@ -1,15 +1,15 @@
-Retail program (-) to older revision (+), without comments: made by tools/port.py from src/ and builds/kotm2a/src/
+Main version (-) to older revision (+), without comments: made by tools/port.py from src/ and builds/kotm2a/src/
 --- src/bonus_story.s
 +++ builds/kotm2a/src/bonus_story.s
 @@ -859,10 +859,10 @@
  	beq.w	loc_00BFD2
- 	tst.b	(objPlayer1-A5_BASE,a5)
+ 	tst.b	(tObjPlayer1-A5_BASE,a5)
 -	beq.w	loc_00C016
 +	beq.w	loc_00C01C
  loc_00BFD2:
  	tst.b	(bStateP2-A5_BASE,a5)
  	beq.w	loc_00BFE2
- 	tst.b	(objPlayer2-A5_BASE,a5)
+ 	tst.b	(tObjPlayer2-A5_BASE,a5)
 -	beq.w	loc_00C016
 +	beq.w	loc_00C01C
  loc_00BFE2:
@@ -77,8 +77,8 @@ Retail program (-) to older revision (+), without comments: made by tools/port.p
 @@ -939,4 +936,7 @@
  	addq.w	#0x1,(wSubStep-A5_BASE,a5)
  loc_0025E4:
-+	move.b	(objPlayer1-A5_BASE,a5),d0
-+	or.b	(objPlayer2-A5_BASE,a5),d0
++	move.b	(tObjPlayer1-A5_BASE,a5),d0
++	or.b	(tObjPlayer2-A5_BASE,a5),d0
 +	beq.w	loc_0025E8
  	jsr	(Battle_Update,pc)
  loc_0025E8:

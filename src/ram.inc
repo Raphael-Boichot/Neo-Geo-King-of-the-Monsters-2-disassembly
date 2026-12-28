@@ -42,14 +42,14 @@
 	.equ	lStepVar3,0x101020
 	.equ	bJoinTextP1,0x101024
 	.equ	bJoinTextP2,0x101025
-	.equ	aPressesP1,0x101028
-	.equ	aPressesP1_4,0x10102C
-	.equ	aPressesP1_8,0x101030
-	.equ	aPressesP1_C,0x101034
-	.equ	aPressesP2,0x101038
-	.equ	aPressesP2_4,0x10103C
-	.equ	aPressesP2_8,0x101040
-	.equ	aPressesP2_C,0x101044
+	.equ	tPressesP1,0x101028
+	.equ	tPressesP1_4,0x10102C
+	.equ	tPressesP1_8,0x101030
+	.equ	tPressesP1_C,0x101034
+	.equ	tPressesP2,0x101038
+	.equ	tPressesP2_4,0x10103C
+	.equ	tPressesP2_8,0x101040
+	.equ	tPressesP2_C,0x101044
 	.equ	wChooseTimerP1,0x101054
 	.equ	wMinFreeTime,0x101056
 	.equ	bCheatState,0x101058
@@ -122,8 +122,8 @@
 	.equ	bPalEditRed,0x1012ED
 	.equ	bPalEditGreen,0x1012EE
 	.equ	bPalEditBlue,0x1012EF
-	.equ	aPalEditSaved,0x1012F0
-	.equ	aCardSave,0x101370
+	.equ	tPalEditSaved,0x1012F0
+	.equ	tCardSave,0x101370
 	.equ	wCardBattle,0x101384
 	.equ	bDifficulty,0x1013B0
 	.equ	bPlayersStarted,0x1013B2
@@ -155,7 +155,7 @@
 	.equ	wStageFrames,0x1013D4
 	.equ	wBossFrames,0x1013D6
 	.equ	wBossHits,0x1013D8
-	.equ	objPlayer1,0x1013DA
+	.equ	tObjPlayer1,0x1013DA
 	.equ	bSideP1,0x1013DB
 	.equ	bMonsterP1,0x1013DC
 	.equ	bPaletteP1,0x1013DD
@@ -177,7 +177,7 @@
 	.equ	bBlockedP1,0x101439
 	.equ	wActionVar70P1,0x10144A
 	.equ	wActionVar7EP1,0x101458
-	.equ	objPlayer2,0x1014DA
+	.equ	tObjPlayer2,0x1014DA
 	.equ	bSideP2,0x1014DB
 	.equ	bMonsterP2,0x1014DC
 	.equ	bPaletteP2,0x1014DD
@@ -198,38 +198,38 @@
 	.equ	bBlinkP2,0x101531
 	.equ	bBlockedP2,0x101539
 	.equ	wActionVar7EP2,0x101558
-	.equ	objPool2,0x1015DA
-	.equ	objPool3,0x101DDA
-	.equ	objPool4,0x1025DA
+	.equ	tObjPool2,0x1015DA
+	.equ	tObjPool3,0x101DDA
+	.equ	tObjPool4,0x1025DA
 	.equ	lBossObjects,0x102DDA
 	.equ	lBossObject2,0x102DDE
 	.equ	bBossCount,0x102DE2
-	.equ	sprPool0,0x102DE4
-	.equ	sprPool0_1,0x102E64
-	.equ	sprPool0_2,0x102EE4
-	.equ	sprPool0_3,0x102F64
-	.equ	sprPool0_4,0x102FE4
-	.equ	sprPool0_5,0x103064
-	.equ	sprPool1,0x1031E4
-	.equ	sprPool1_1,0x103264
-	.equ	sprPool1_2,0x1032E4
-	.equ	sprPool1_5,0x103464
-	.equ	sprPool1_6,0x1034E4
-	.equ	sprPool1_6Anim,0x1034E8
-	.equ	sprPool2,0x1035E4
-	.equ	sprPool2_1,0x103664
-	.equ	sprPool2_2,0x1036E4
-	.equ	sprPool2_2Anim,0x1036E8
-	.equ	sprPool2_5,0x103864
-	.equ	sprPool3,0x1045E4
-	.equ	sprPool4,0x1055E4
+	.equ	tSprPool0,0x102DE4
+	.equ	tSprPool0_1,0x102E64
+	.equ	tSprPool0_2,0x102EE4
+	.equ	tSprPool0_3,0x102F64
+	.equ	tSprPool0_4,0x102FE4
+	.equ	tSprPool0_5,0x103064
+	.equ	tSprPool1,0x1031E4
+	.equ	tSprPool1_1,0x103264
+	.equ	tSprPool1_2,0x1032E4
+	.equ	tSprPool1_5,0x103464
+	.equ	tSprPool1_6,0x1034E4
+	.equ	lSprPool1_6Anim,0x1034E8
+	.equ	tSprPool2,0x1035E4
+	.equ	tSprPool2_1,0x103664
+	.equ	tSprPool2_2,0x1036E4
+	.equ	lSprPool2_2Anim,0x1036E8
+	.equ	tSprPool2_5,0x103864
+	.equ	tSprPool3,0x1045E4
+	.equ	tSprPool4,0x1055E4
 	.equ	tDrawOrderPre,0x1065E2
 	.equ	wSpritesDrawn,0x1065E4
 	.equ	wSpritesBuilt,0x1065E6
 	.equ	bEvenFrame,0x1065E8
 	.equ	bDrawOrderEnd,0x1065E9
 	.equ	tDrawOrder,0x1065EA
-	.equ	aSpriteY,0x106DEA
+	.equ	tSpriteY,0x106DEA
 	.equ	bSpritesReady,0x106F02
 	.equ	bVideoBusy,0x106F03
 	.equ	bEnemy23Hit,0x106F04
@@ -252,11 +252,11 @@
 	.equ	bPalFxArg6,0x106F17
 	.equ	tPalFx,0x106F18
 	.equ	tPalFxBuffer,0x107018
-	.equ	aPalFxWork,0x107618
+	.equ	tPalFxWork,0x107618
 	.equ	wTextTask,0x107A18
 	.equ	bTextTaskFailed,0x107A1A
 	.equ	tTextTasks,0x107A1C
-	.equ	aTextRows,0x107B5C
+	.equ	tTextRows,0x107B5C
 	.equ	bTextDone,0x107BDC
 	.equ	bSoundOff,0x107BDD
 	.equ	wSoundCode,0x107BDE
@@ -278,9 +278,9 @@
 	.equ	lCamera2X,0x1080F4
 	.equ	lCamera2Y,0x1080F8
 	.equ	bCamera2YLow,0x1080F9
-	.equ	aBg2Tiles,0x10A0FC
-	.equ	aBgHeights,0x10B0FC
-	.equ	aBg2Heights,0x10B13C
+	.equ	tBg2Tiles,0x10A0FC
+	.equ	tBgHeights,0x10B0FC
+	.equ	tBg2Heights,0x10B13C
 	.equ	bBgVisible,0x10B15C
 	.equ	bLiftSound,0x10B15D
 	.equ	tCrushQueue,0x10B15E
@@ -315,7 +315,7 @@
 	.equ	bBossFight,0x10B1DF
 	.equ	bScrollLock,0x10B1E0
 	.equ	bBgFullRedraw,0x10B1E1
-	.equ	aHighGround,0x10B1E2
+	.equ	tHighGround,0x10B1E2
 	.equ	BIOS_SYSTEM_MODE,0x10FD80
 	.equ	BIOS_SYSRET_STATUS,0x10FD81
 	.equ	BIOS_MVS_FLAG,0x10FD82

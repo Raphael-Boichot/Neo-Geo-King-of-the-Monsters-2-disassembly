@@ -13,7 +13,7 @@ pip install capstone
 
 ## 2. Dumps (never in git)
 
-Use your own dumps. `roms/`, `build/` and `mame/` are git-ignored; `make roms-check` compares every file with `roms.sha1`.
+Use your own dumps. `game.json` says which file is what; `python3 tools/intake.py` wrote its first version. `roms/`, `build/` and `mame/` are git-ignored; `make roms-check` compares every file with `roms.sha1`.
 
 | Where | What |
 |---|---|
@@ -48,6 +48,8 @@ The other ROMs and the other builds:
 | Command | What it does |
 |---|---|
 | `make stats` / `make missed` | counts behind the status table / code that ran in MAME but was not traced |
+| `make doubtful` | numbers that could be addresses: 0 left to read |
+| `make hidden` | what looks like a switch or a tool nobody reaches, in `build/hidden.md` |
 
 - Dispatch is by tables of routine addresses whose base register is chosen by one or two `lea`; four tables hold pointers to other tables (`longtable2` hints).
 - Long immediates such as `#$2000` are speeds, not addresses: only `movea.l #` counts as a code pointer in the trace. The text tasks store data addresses with `move.l #`: each one has an `address` hint.
@@ -67,6 +69,7 @@ The other ROMs and the other builds:
 | Command | Output |
 |---|---|
 | `make rom-map` | [byte map of the program](docs/rom_map.png) |
+| `make unused` | [the two sheets of unused graphics](docs/unreached/README.md), raw and in colour |
 | `make unused-tiles`, `make unused-pictures`, `make unused-actions` | [what the game never shows](docs/unreached/README.md) |
 | `make enemies`, `make scenery`, `make stage-scripts`, `make music`, `make dead-code` | the tables generated in `docs/` |
 | `make compare-builds` | what the older revision and the prototype have different |
@@ -94,9 +97,9 @@ No ROM, no extracted CD file, no memory card image, no audio. Pictures in the do
 
 | Command | What it does |
 |---|---|
-| `make relocate` | test build with every file moved by 16 bytes, in `build/reloc/roms/kotm2` |
+| `make relocate-mame` | test build with every file moved by 16 bytes, as a MAME set in `build/reloc/roms/kotm2` |
 
-`make relocate` puts 16 bytes in front of every source file, so code and data all change place. Run it in MAME with
+`make relocate-mame` puts 16 bytes in front of every source file, so code and data all change place. Run it in MAME with
 `-rompath "build/reloc/roms;mame/roms"` and the same inputs as the original: any address still written as a number shows up as a
 broken picture or a different fight. Checked 2026-12-22 (`tools/mame_battle.lua`, same seeds): the pictures (one every 100 to 900 frames) and
 the fight logs were identical in the 7 battles, the run to the ending, the attract mode, a two-player game, and the Japanese and Spanish versions.

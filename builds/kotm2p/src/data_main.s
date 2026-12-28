@@ -178,8 +178,8 @@ dat_0407A2:
 	dc.w	0x0018,0xFFE8,0x0018,0x0018,0x0030,0x0000,0x0030,0xFFE8
 	dc.w	0x0030,0x0018,0x0030,0xFFD0,0x0030,0x0030,0x0048,0x0000
 	dc.w	0x0048,0xFFE8,0x0048,0x0018,0x0048,0xFFD0,0x0048,0x0030
-| DemoSetupTable [C] setup routine of each demo step
-DemoSetupTable:
+| Demo_SetupTable [C] setup routine of each demo step
+Demo_SetupTable:
 	dc.l	loc_00195C
 	dc.l	loc_0018F4
 	dc.l	loc_001964
@@ -187,8 +187,8 @@ DemoSetupTable:
 	dc.l	loc_00196E
 	dc.l	loc_0018F4
 	dc.l	Step_SetupDone
-| DemoUpdateTable [C] update routine of each demo step
-DemoUpdateTable:
+| Demo_UpdateTable [C] update routine of each demo step
+Demo_UpdateTable:
 	dc.l	loc_001A74
 	dc.l	loc_00194E
 	dc.l	loc_001A74
@@ -196,8 +196,8 @@ DemoUpdateTable:
 	dc.l	loc_001A74
 	dc.l	loc_00194E
 	dc.l	loc_0018B8
-| GameSetupTable [C] setup routine of each game step
-GameSetupTable:
+| Game_SetupTable [C] setup routine of each game step
+Game_SetupTable:
 	dc.l	GameStep_BattleIntro1
 	dc.l	GameStep_BattleSetup1
 	dc.l	GameStep_ResultSetup
@@ -228,8 +228,8 @@ GameSetupTable:
 	dc.l	GameStep_EndingSetup
 	dc.l	GameStep_28_Setup
 	dc.l	GameStep_GameOverSetup
-| GameUpdateTable [C] update routine of each game step
-GameUpdateTable:
+| Game_UpdateTable [C] update routine of each game step
+Game_UpdateTable:
 	dc.l	GameStep_BattleIntroUpdate
 	dc.l	GameStep_BattleUpdate
 	dc.l	GameStep_ResultUpdate
@@ -260,8 +260,8 @@ GameUpdateTable:
 	dc.l	GameStep_EndingUpdate
 	dc.l	GameStep_28_Update
 	dc.l	GameStep_GameOverUpdate
-| VersusSetupTable [C] setup routines of the versus game
-VersusSetupTable:
+| Versus_SetupTable [C] setup routines of the versus game
+Versus_SetupTable:
 	dc.l	loc_002118
 	dc.l	loc_0028AA
 	dc.l	loc_00212C
@@ -274,8 +274,8 @@ VersusSetupTable:
 	dc.l	loc_00290E
 	dc.l	loc_00212C
 	dc.l	GameStep_GameOverSetup
-| VersusUpdateTable [C] update routines of the versus game
-VersusUpdateTable:
+| Versus_UpdateTable [C] update routines of the versus game
+Versus_UpdateTable:
 	dc.l	loc_00211E
 	dc.l	GameStep_BattleUpdate
 	dc.l	loc_002286
@@ -294,9 +294,9 @@ dat_04096A:
 | row [C]: bytes (read at $002EE6)
 dat_040972:
 	dc.b	0x01,0x03,0x06,0x03
-| HiddenItemSpots [C] x, y of the hidden item spot of each stage (4 words per stage)
+| HiddenItem_Spots [C] x, y of the hidden item spot of each stage (4 words per stage)
 | row [C]: x, y of the hidden item of the stage, 0 = none
-HiddenItemSpots:
+HiddenItem_Spots:
 	dc.w	0x0720,0x002A
 	dc.w	0x0000,0x0000
 	dc.w	0x0740,0x007A
@@ -535,14 +535,14 @@ dat_0410B6:
 | row [C]: bytes (read at $0087AA)
 dat_0410BE:
 	dc.b	0x00,0x00,0x01,0x03
-| CardTitles [C] title of the save, one per country
-CardTitles:
+| Card_Titles [C] title of the save, one per country
+Card_Titles:
 	dc.l	dat_040000
 	dc.l	dat_0401AC
 	dc.l	dat_040358
 	dc.l	dat_040540
-| DemoInputTable [C] recorded inputs of the demo
-DemoInputTable:
+| Demo_InputTable [C] recorded inputs of the demo
+Demo_InputTable:
 	dc.l	dat_0410E2
 	dc.l	dat_041112
 	dc.l	dat_04115A
@@ -565,9 +565,9 @@ dat_04115A:
 	dc.w	0x0B84,0x0486,0x0202,0x038A,0x0288,0x0298,0x0C08,0x0248
 	dc.w	0x0058,0x0198,0x2508,0x0180,0x1A80,0x0444,0x0100,0x0422
 	dc.w	0xFFFF
-| DemoInputTableAlt [C] second set of demo inputs, used only when bit 5 of $100001 is set
+| Demo_InputTableAlt [C] second set of demo inputs, used only when bit 5 of $100001 is set
 | row [C]: addresses outside the cartridge RAM and ROM ($E01000...), used with debug switch 5
-DemoInputTableAlt:
+Demo_InputTableAlt:
 	dc.l	0x00E01000
 	dc.l	0x00E02000
 	dc.l	0x00E03000
@@ -1308,8 +1308,8 @@ dat_041E80:
 	dc.w	0xFFA8,0x0018,0xFF88,0x001F,0xFFB8,0x0014,0xFFA8,0x0018
 	dc.w	0xFFDA,0x0018,0xFFC8,0x0022,0xFFA8,0x0018,0xFF88,0x0023
 	dc.w	0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000,0x0000
-| StageCommands [C] commands of the stage scripts (docs/stage_scripts.md)
-StageCommands:
+| StageCmd_Table [C] commands of the stage scripts (docs/stage_scripts.md)
+StageCmd_Table:
 	dc.l	StageCmd_00_End
 	dc.l	StageCmd_01_MovePlayers
 	dc.l	StageCmd_02_Pads
@@ -1432,8 +1432,8 @@ dat_0420D0:
 	dc.w	0x00C2,0x00C8,0x00CE
 dat_0420D6:
 	dc.w	0x00C3,0x00C9,0x00CF
-| StepInitTable [C] init routine of each action step
-StepInitTable:
+| StepInit_Table [C] init routine of each action step
+StepInit_Table:
 	dc.l	Step_00_Init
 	dc.l	Step_01_Init
 	dc.l	Step_02_Init
@@ -1529,8 +1529,8 @@ StepInitTable:
 	dc.l	Step_5C_Init
 	dc.l	Step_5D_Init
 	dc.l	Step_5E_Init
-| StepRunTable [C] run routine of each action step
-StepRunTable:
+| StepRun_Table [C] run routine of each action step
+StepRun_Table:
 	dc.l	Step_00_Run
 	dc.l	Step_01_Run
 	dc.l	Step_02_Run
@@ -1626,9 +1626,9 @@ StepRunTable:
 	dc.l	Step_5C_Run
 	dc.l	Step_48_Run
 	dc.l	Step_4A_Run
-| BossEnergyPhase [C] 64 bytes per boss type - 3, index energy / 8: phase 0 to 7, first of the 8 sequences to draw from
+| Boss_EnergyPhase [C] 64 bytes per boss type - 3, index energy / 8: phase 0 to 7, first of the 8 sequences to draw from
 | row [C]: first sequence by energy / 8
-BossEnergyPhase:
+Boss_EnergyPhase:
 	dc.b	0x06,0x06,0x06,0x06,0x06,0x06,0x05,0x05,0x05,0x04,0x04,0x04,0x03,0x03,0x03,0x02
 	dc.b	0x02,0x02,0x01,0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -1657,14 +1657,14 @@ BossEnergyPhase:
 	dc.b	0x04,0x04,0x04,0x04,0x03,0x03,0x03,0x03,0x03,0x02,0x02,0x02,0x02,0x02,0x01,0x01
 	dc.b	0x01,0x01,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-| HiddenPortraitSpots [C] backgrounds 0-6: x, y of the hidden portrait
+| HiddenPortrait_Spots [C] backgrounds 0-6: x, y of the hidden portrait
 | row [C]: words (read at $01C492)
-HiddenPortraitSpots:
+HiddenPortrait_Spots:
 	dc.w	0x0580,0x00A0,0x0618,0x00F0,0x0588,0x0020,0x0430,0x0048
 	dc.w	0x0710,0x0060,0x0348,0x00B0,0x0048,0x00A8,0x0000,0x0000
-| DoorEnemies [C] 4 bytes: behaviours of the enemies that a building lets out ($1E, $1F, $15), or always $4A
+| Scenery_DoorEnemies [C] 4 bytes: behaviours of the enemies that a building lets out ($1E, $1F, $15), or always $4A
 | row [C]: bytes (read at $01D59E)
-DoorEnemies:
+Scenery_DoorEnemies:
 	dc.b	0x4A,0x15,0x1F,0x1E
 | row [C]: x, z, picture
 dat_0425B8:
@@ -1862,9 +1862,9 @@ dat_042904:
 	dc.l	Fx_14_Run
 	dc.l	Fx_15_Run
 	dc.l	Fx_16_Run
-| PaletteSetTable [C] 256 palette numbers per screen
+| Palette_SetTable [C] 256 palette numbers per screen
 | row [C]: palette numbers
-PaletteSetTable:
+Palette_SetTable:
 	dc.w	0x0000,0x0001,0x0002,0x0003,0x0004,0x0005,0x0006,0x0007	| #00
 	dc.w	0x0008,0x0009,0x000A,0x000B,0x000C,0x000D,0x000E,0x000F	| #08
 	dc.w	0x0010,0x0011,0x0012,0x0013,0x0014,0x0015,0x0016,0x0017	| #10
@@ -2142,8 +2142,8 @@ dat_0435F0:
 	dc.w	0x017C,0x017B
 dat_04360C:
 	dc.w	0x01B8
-| TextTaskTable [C] setup routine of each fix-layer task
-TextTaskTable:
+| TextTask_SetupTable [C] setup routine of each fix-layer task
+TextTask_SetupTable:
 	dc.l	Text_00_Start
 	dc.l	Text_01_Start
 	dc.l	Text_02_Start

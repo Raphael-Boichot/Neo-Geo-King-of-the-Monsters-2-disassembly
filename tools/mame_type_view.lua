@@ -20,8 +20,8 @@ for typ, pal, acts in (os.getenv("LIST") or ""):gmatch("(%x+):(%x+):([^;]+)") do
   end
 end
 local function clean()
-  for k = 0, 63 do s:write_u8(0x10B0FC + k, 0) end      -- aBgHeights
-  for k = 0, 31 do s:write_u8(0x10B13C + k, 0) end      -- aBg2Heights
+  for k = 0, 63 do s:write_u8(0x10B0FC + k, 0) end      -- tBgHeights
+  for k = 0, 31 do s:write_u8(0x10B13C + k, 0) end      -- tBg2Heights
   s:write_u8(0x107CE2, s:read_u8(0x107CE2) | 0xF0)      -- bBgRedraw
   s:write_u16(0x401FFE, 0x5686)                         -- backdrop colour
   s:write_u16(0x400022, 0x7FFF); s:write_u16(0x400024, 0)   -- the viewer's numbers in white on black

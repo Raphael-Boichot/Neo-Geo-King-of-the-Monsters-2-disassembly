@@ -34,7 +34,7 @@ the music data from `$6A37` on are read from your own dump. The kind of each cod
 |---|---|
 | `$00` to `$1B` | system: stop, fade, restart, two-byte codes |
 | `$20` to `$49` | music, 35 codes (`$20` is silence); address in `MusicTable` (`$40D4`) |
-| `$5F` | internal tune, played by the driver for code `$02` |
+| `$5F` | the jingle of the NEO-GEO logo, played for code `$02`, which the system ROM sends for its logo screen (W, SP-S2 BIOS disassembly, `$C1802E`): genuine, not a hidden tune |
 | `$60` to `$6B`, `$7F` | 13 SSG effects |
 | `$C0` to `$F9` | 57 ADPCM-A effects |
 | `$18` then `$20` to `$59` | 58 ADPCM-A effects, `EffectBank18` (`$5411`) |

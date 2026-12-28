@@ -18,7 +18,7 @@ loc_0111DE:
 	rts	| 0111DE
 | Player1_Update [C] player 1 and its double: one step of the action
 Player1_Update:
-	lea.l	(objPlayer1-A5_BASE,a5),a0	| 0111E0
+	lea.l	(tObjPlayer1-A5_BASE,a5),a0	| 0111E0
 	moveq	#0x1,d7	| 0111E4
 loc_0111E6:
 	tst.b	(0.w,a0)	| 0111E6
@@ -43,7 +43,7 @@ loc_011224:
 	rts	| 01122C
 | Player2_Update [C] player 2 and its double: one step of the action
 Player2_Update:
-	lea.l	(objPlayer2-A5_BASE,a5),a0	| 01122E
+	lea.l	(tObjPlayer2-A5_BASE,a5),a0	| 01122E
 	moveq	#0x1,d7	| 011232
 loc_011234:
 	tst.b	(0.w,a0)	| 011234
@@ -245,7 +245,7 @@ loc_0114DE:
 	beq.w	loc_011556	| 0114E4
 	move.w	0x8(a0),d1	| 0114E8
 	andi.w	#0x3,d1	| 0114EC
-	move.b	(ChargeButtonMask,pc,d1.w),d1	| 0114F0
+	move.b	(Player_ChargeButtonMask,pc,d1.w),d1	| 0114F0
 	move.w	0x2(a2),d0	| 0114F4
 	and.w	d1,d0	| 0114F8
 	beq.w	loc_011508	| 0114FA
@@ -275,9 +275,9 @@ loc_011546:
 	move.b	#0xFF,0x26(a0)	| 011550
 loc_011556:
 	rts	| 011556
-| ChargeButtonMask [C] buttons that can be held for a special move at power level 0, 1, 2, 3
+| Player_ChargeButtonMask [C] buttons that can be held for a special move at power level 0, 1, 2, 3
 | row [C]: bytes (read at $0114F0)
-ChargeButtonMask:
+Player_ChargeButtonMask:
 	dc.b	0x10,0x30,0x70,0x70
 | Player_RunAction [C] runs the current step of the player action
 Player_RunAction:
@@ -300,13 +300,13 @@ loc_011592:
 	andi.w	#0x3,d0	| 011596
 	add.w	d0,d0	| 01159A
 	add.w	d0,d0	| 01159C
-	lea.l	(PlayerActionLists).l,a3	| 01159E
+	lea.l	(Player_ActionLists).l,a3	| 01159E
 	movea.l	(a3,d0.w),a3	| 0115A4
 	move.w	0x4(a0),d0	| 0115A8
 	add.w	d0,d0	| 0115AC
 	move.w	(a3,d0.w),d0	| 0115AE
 	lsl.w	#0x3,d0	| 0115B2
-	lea.l	(ActionSteps).l,a3	| 0115B4
+	lea.l	(Player_ActionSteps).l,a3	| 0115B4
 	adda.w	d0,a3	| 0115BA
 	lea.l	0x28(a0),a4	| 0115BC
 	move.l	(a3)+,(a4)+	| 0115C0
@@ -323,7 +323,7 @@ loc_0115CE:
 	move.b	0x28(a0,d0.w),d0	| 0115E6
 	add.w	d0,d0	| 0115EA
 	add.w	d0,d0	| 0115EC
-	lea.l	(StepInitTable).l,a3	| 0115EE
+	lea.l	(StepInit_Table).l,a3	| 0115EE
 	movea.l	(a3,d0.w),a3	| 0115F4
 	jsr	(a3)	| 0115F8
 	clr.b	0x26(a0)	| 0115FA
@@ -333,7 +333,7 @@ loc_0115FE:
 	move.b	0x28(a0,d0.w),d0	| 011604
 	add.w	d0,d0	| 011608
 	add.w	d0,d0	| 01160A
-	lea.l	(StepRunTable).l,a3	| 01160C
+	lea.l	(StepRun_Table).l,a3	| 01160C
 	movea.l	(a3,d0.w),a3	| 011612
 	jsr	(a3)	| 011616
 	rts	| 011618
@@ -540,10 +540,10 @@ loc_011864:
 	move.w	(wFrameCount-A5_BASE,a5),d2	| 0118B4
 	andi.w	#0x3FF,d2	| 0118B8
 	bne.w	loc_011954	| 0118BC
-	lea.l	(objPlayer1).l,a1	| 0118C0
+	lea.l	(tObjPlayer1).l,a1	| 0118C0
 	cmpi.b	#0x1,0x1(a0)	| 0118C6
 	bne.w	loc_0118D6	| 0118CC
-	lea.l	(objPlayer2).l,a1	| 0118D0
+	lea.l	(tObjPlayer2).l,a1	| 0118D0
 loc_0118D6:
 	tst.b	(0.w,a1)	| 0118D6
 	beq.w	loc_0118FC	| 0118DA
@@ -628,10 +628,10 @@ loc_0119D2:
 	jsr	(Sprite_Alloc).l	| 0119D2
 	tst.w	d0	| 0119D8
 	bpl.w	loc_011A22	| 0119DA
-	lea.l	(sprPool0).l,a1	| 0119DE
+	lea.l	(tSprPool0).l,a1	| 0119DE
 	cmpi.b	#0x1,0x1(a0)	| 0119E4
 	beq.w	loc_0119F4	| 0119EA
-	lea.l	(sprPool1).l,a1	| 0119EE
+	lea.l	(tSprPool1).l,a1	| 0119EE
 loc_0119F4:
 	move.l	d7,-(a7)	| 0119F4
 	moveq	#0x7,d7	| 0119F6
@@ -732,8 +732,8 @@ Player_Die:
 loc_011B46:
 	tst.b	(bVersusMode-A5_BASE,a5)	| 011B46
 	beq.w	loc_011B64	| 011B4A
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 011B4E
-	or.b	(objPlayer2-A5_BASE,a5),d0	| 011B52
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 011B4E
+	or.b	(tObjPlayer2-A5_BASE,a5),d0	| 011B52
 	beq.w	loc_011BEC	| 011B56
 	move.b	#0xFF,(bStageDone-A5_BASE,a5)	| 011B5A
 	bra.w	loc_011BEC	| 011B60
@@ -1041,18 +1041,18 @@ loc_011F0C:
 	move.w	(wBackground-A5_BASE,a5),d0	| 011F0C
 	add.w	d0,d0	| 011F10
 	add.w	d0,d0	| 011F12
-	lea.l	(StageScripts).l,a3	| 011F14
+	lea.l	(StageScript_Table).l,a3	| 011F14
 	movea.l	(a3,d0.w),a3	| 011F1A
 	move.w	(wStepVar0-A5_BASE,a5),d0	| 011F1E
 	lsl.w	#0x3,d0	| 011F22
 	adda.w	d0,a3	| 011F24
 	move.w	(a3)+,d0	| 011F26
-	tst.b	(objPlayer1-A5_BASE,a5)	| 011F28
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 011F28
 	beq.w	loc_011F38	| 011F2C
 	cmp.w	(lPlayer1X-A5_BASE,a5),d0	| 011F30
 	ble.w	loc_011F48	| 011F34
 loc_011F38:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 011F38
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 011F38
 	beq.w	loc_011F64	| 011F3C
 	cmp.w	(lPlayer2X-A5_BASE,a5),d0	| 011F40
 	bgt.w	loc_011F64	| 011F44
@@ -1068,30 +1068,30 @@ loc_011F54:
 loc_011F64:
 	move.w	(wStepTimer-A5_BASE,a5),d0	| 011F64
 	bne.w	loc_011F98	| 011F68
-	tst.b	(objPlayer1-A5_BASE,a5)	| 011F6C
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 011F6C
 	beq.w	loc_011F80	| 011F70
 	tst.b	(bBlinkP1-A5_BASE,a5)	| 011F74
 	bne.w	loc_011F80	| 011F78
 	clr.b	(bInvincibleP1-A5_BASE,a5)	| 011F7C
 loc_011F80:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 011F80
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 011F80
 	beq.w	loc_011FD4	| 011F84
 	tst.b	(bBlinkP2-A5_BASE,a5)	| 011F88
 	bne.w	loc_011FD4	| 011F8C
 	clr.b	(bInvincibleP2-A5_BASE,a5)	| 011F90
 	bra.w	loc_011FD4	| 011F94
 loc_011F98:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 011F98
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 011F98
 	beq.w	loc_011FA6	| 011F9C
 	move.b	#0xFF,(bInvincibleP1-A5_BASE,a5)	| 011FA0
 loc_011FA6:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 011FA6
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 011FA6
 	beq.w	loc_011FB4	| 011FAA
 	move.b	#0xFF,(bInvincibleP2-A5_BASE,a5)	| 011FAE
 loc_011FB4:
 	add.w	d0,d0	| 011FB4
 	add.w	d0,d0	| 011FB6
-	lea.l	(StageCommands).l,a3	| 011FB8
+	lea.l	(StageCmd_Table).l,a3	| 011FB8
 	movea.l	(a3,d0.w),a3	| 011FBE
 	jsr	(a3)	| 011FC2
 	tst.w	(wStepTimer-A5_BASE,a5)	| 011FC4
@@ -1113,7 +1113,7 @@ StageCmd_01_MovePlayers:
 	moveq	#0xF,d2	| 011FEC
 	addi.w	#0x10,d0	| 011FEE
 	addi.w	#0xFFF0,d1	| 011FF2
-	tst.b	(objPlayer1-A5_BASE,a5)	| 011FF6
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 011FF6
 	bne.w	loc_012024	| 011FFA
 	cmpi.b	#0x2,(BIOS_PLAYER_MOD1-A5_BASE,a5)	| 011FFE
 	beq.w	loc_0120F0	| 012004
@@ -1182,7 +1182,7 @@ loc_0120E0:
 loc_0120F0:
 	addi.w	#0xFFE0,d0	| 0120F0
 	addi.w	#0x20,d1	| 0120F4
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0120F8
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0120F8
 	bne.w	loc_012126	| 0120FC
 	cmpi.b	#0x2,(BIOS_PLAYER_MOD2-A5_BASE,a5)	| 012100
 	beq.w	loc_0121F2	| 012106
@@ -1293,7 +1293,7 @@ loc_012278:
 	move.b	#0xFF,(bActionStartP2-A5_BASE,a5)	| 012286
 	bra.w	loc_0122EC	| 01228C
 loc_012290:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 012290
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 012290
 	beq.w	loc_0122BC	| 012294
 	lea.l	(dat_041F40).l,a3	| 012298
 	moveq	#0x3,d0	| 01229E
@@ -1306,7 +1306,7 @@ loc_012290:
 	move.b	(a3,d0.w),(bSpeedP1-A5_BASE,a5)	| 0122B0
 	move.b	#0xFF,(bFaceRightP1-A5_BASE,a5)	| 0122B6
 loc_0122BC:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0122BC
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0122BC
 	beq.w	loc_0122E8	| 0122C0
 	lea.l	(dat_041F40).l,a3	| 0122C4
 	moveq	#0x3,d0	| 0122CA
@@ -1324,14 +1324,14 @@ loc_0122EC:
 	rts	| 0122EC
 | StageCmd_02_Pads [C] stage command $02: joystick values given to the players for one frame
 StageCmd_02_Pads:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0122EE
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0122EE
 	beq.w	loc_012306	| 0122F2
 	clr.w	(wPadPrevP1-A5_BASE,a5)	| 0122F6
 	move.w	(wStepVar1-A5_BASE,a5),d0	| 0122FA
 	move.w	d0,(wPadP1-A5_BASE,a5)	| 0122FE
 	move.w	d0,(wPadChangeP1-A5_BASE,a5)	| 012302
 loc_012306:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 012306
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 012306
 	beq.w	loc_01231E	| 01230A
 	clr.w	(wPadPrevP2-A5_BASE,a5)	| 01230E
 	move.w	(wStepVar2-A5_BASE,a5),d0	| 012312
@@ -1423,13 +1423,13 @@ loc_012438:
 	rts	| 012438
 | StageCmd_05_MoveUpWater [C] stage command $05: as 1, players come out of the water
 StageCmd_05_MoveUpWater:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01243A
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01243A
 	beq.w	loc_012450	| 01243E
 	cmpi.w	#0xFFF0,(lPlayer1Height-A5_BASE,a5)	| 012442
 	bge.w	loc_012450	| 012448
 	addq.w	#0x1,(lPlayer1Height-A5_BASE,a5)	| 01244C
 loc_012450:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 012450
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 012450
 	beq.w	loc_012466	| 012454
 	cmpi.w	#0xFFF0,(lPlayer2Height-A5_BASE,a5)	| 012458
 	bge.w	loc_012466	| 01245E
@@ -1438,13 +1438,13 @@ loc_012466:
 	jmp	(StageCmd_01_MovePlayers,pc)	| 012466
 | StageCmd_06_MoveDownWater [C] stage command $06: as 1, players sink in the water
 StageCmd_06_MoveDownWater:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01246A
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01246A
 	beq.w	loc_012480	| 01246E
 	cmpi.w	#0xFFA0,(lPlayer1Height-A5_BASE,a5)	| 012472
 	ble.w	loc_012480	| 012478
 	subq.w	#0x1,(lPlayer1Height-A5_BASE,a5)	| 01247C
 loc_012480:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 012480
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 012480
 	beq.w	loc_012496	| 012484
 	cmpi.w	#0xFFA0,(lPlayer2Height-A5_BASE,a5)	| 012488
 	ble.w	loc_012496	| 01248E
@@ -1459,13 +1459,13 @@ StageCmd_07_Wait:
 loc_0124A8:
 	tst.b	(bStepVar2-A5_BASE,a5)	| 0124A8
 	beq.w	loc_0124D8	| 0124AC
-	tst.b	(objPlayer1-A5_BASE,a5)	| 0124B0
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 0124B0
 	beq.w	loc_0124C4	| 0124B4
 	tst.b	(bBlinkP1-A5_BASE,a5)	| 0124B8
 	bne.w	loc_0124C4	| 0124BC
 	clr.b	(bInvincibleP1-A5_BASE,a5)	| 0124C0
 loc_0124C4:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 0124C4
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 0124C4
 	beq.w	loc_0124D8	| 0124C8
 	tst.b	(bBlinkP2-A5_BASE,a5)	| 0124CC
 	bne.w	loc_0124D8	| 0124D0
@@ -1498,13 +1498,13 @@ loc_012524:
 	rts	| 012528
 | StageCmd_09_Whirlwind [C] stage command $09: waits for the camera, then effect $09 in the middle
 StageCmd_09_Whirlwind:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01252A
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01252A
 	beq.w	loc_01253E	| 01252E
 	tst.b	(bBlinkP1-A5_BASE,a5)	| 012532
 	bne.w	loc_01253E	| 012536
 	clr.b	(bInvincibleP1-A5_BASE,a5)	| 01253A
 loc_01253E:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 01253E
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 01253E
 	beq.w	loc_012552	| 012542
 	tst.b	(bBlinkP2-A5_BASE,a5)	| 012546
 	bne.w	loc_012552	| 01254A
@@ -1527,7 +1527,7 @@ loc_01258C:
 	rts	| 01258C
 | StageCmd_0A_Actions [C] stage command $0A: sets the actions of players 1 and 2
 StageCmd_0A_Actions:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01258E
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01258E
 	beq.w	loc_012610	| 012592
 	move.w	(wActionP1-A5_BASE,a5),d0	| 012596
 	beq.w	loc_0125BE	| 01259A
@@ -1564,7 +1564,7 @@ loc_012604:
 loc_012610:
 	move.w	#0xFFFF,(wStepVar1-A5_BASE,a5)	| 012610
 loc_012616:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 012616
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 012616
 	beq.w	loc_012698	| 01261A
 	move.w	(wActionP2-A5_BASE,a5),d0	| 01261E
 	beq.w	loc_012646	| 012622
@@ -1663,7 +1663,7 @@ loc_01275C:
 	rts	| 01275C
 | StageCmd_10_WaitBossBehaviour [C] stage command $10: waits until a boss runs a behaviour ($FC: and is at the right)
 StageCmd_10_WaitBossBehaviour:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 01275E
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 01275E
 	beq.w	loc_01278A	| 012762
 	tst.w	(wStepVar2-A5_BASE,a5)	| 012766
 	beq.w	loc_01277E	| 01276A
@@ -1676,7 +1676,7 @@ loc_01277E:
 	clr.w	(wPadP1-A5_BASE,a5)	| 012782
 	clr.w	(wPadChangeP1-A5_BASE,a5)	| 012786
 loc_01278A:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 01278A
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 01278A
 	beq.w	loc_0127B6	| 01278E
 	tst.w	(wStepVar2-A5_BASE,a5)	| 012792
 	beq.w	loc_0127AA	| 012796
@@ -1810,13 +1810,13 @@ StageCmd_17_LoadColumn:
 StageCmd_18_WaitTimer:
 	tst.b	(wStepVar2-A5_BASE,a5)	| 012930
 	beq.w	loc_012960	| 012934
-	tst.b	(objPlayer1-A5_BASE,a5)	| 012938
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 012938
 	beq.w	loc_01294C	| 01293C
 	tst.b	(bBlinkP1-A5_BASE,a5)	| 012940
 	bne.w	loc_01294C	| 012944
 	clr.b	(bInvincibleP1-A5_BASE,a5)	| 012948
 loc_01294C:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 01294C
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 01294C
 	beq.w	loc_012960	| 012950
 	tst.b	(bBlinkP2-A5_BASE,a5)	| 012954
 	bne.w	loc_012960	| 012958
@@ -1935,10 +1935,10 @@ Player_ChooseTarget:
 	movem.l	d0/a3,-(a7)	| 012AB8
 	tst.b	(bVersusMode-A5_BASE,a5)	| 012ABC
 	beq.w	loc_012AE2	| 012AC0
-	lea.l	(objPlayer1).l,a3	| 012AC4
+	lea.l	(tObjPlayer1).l,a3	| 012AC4
 	cmpi.b	#0x1,0x1(a0)	| 012ACA
 	bne.w	loc_012ADA	| 012AD0
-	lea.l	(objPlayer2).l,a3	| 012AD4
+	lea.l	(tObjPlayer2).l,a3	| 012AD4
 loc_012ADA:
 	move.l	a3,0x38(a0)	| 012ADA
 	bra.w	loc_012BFC	| 012ADE
@@ -1979,10 +1979,10 @@ loc_012B46:
 	move.l	a3,0x38(a0)	| 012B5A
 	bra.w	loc_012BFC	| 012B5E
 loc_012B62:
-	lea.l	(objPlayer1).l,a3	| 012B62
+	lea.l	(tObjPlayer1).l,a3	| 012B62
 	cmpi.b	#0x1,0x1(a0)	| 012B68
 	bne.w	loc_012B78	| 012B6E
-	lea.l	(objPlayer2).l,a3	| 012B72
+	lea.l	(tObjPlayer2).l,a3	| 012B72
 loc_012B78:
 	tst.b	(0.w,a3)	| 012B78
 	bne.w	loc_012BC8	| 012B7C
@@ -2110,7 +2110,7 @@ Player_ResultPose:
 Player_PaletteFx:
 	movem.l	d1/a4,-(a7)	| 012CF2
 	lea.l	(dat_041DE4).l,a4	| 012CF6
-	tst.b	(objPlayer1-A5_BASE,a5)	| 012CFC
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 012CFC
 	beq.w	loc_012D26	| 012D00
 	move.w	d0,(wPalFxType-A5_BASE,a5)	| 012D04
 	moveq	#0x3,d1	| 012D08
@@ -2121,7 +2121,7 @@ Player_PaletteFx:
 	move.w	#0x1,(wPalFxSpeed-A5_BASE,a5)	| 012D1A
 	jsr	(PalFx_Start).l	| 012D20
 loc_012D26:
-	tst.b	(objPlayer2-A5_BASE,a5)	| 012D26
+	tst.b	(tObjPlayer2-A5_BASE,a5)	| 012D26
 	beq.w	loc_012D50	| 012D2A
 	move.w	d0,(wPalFxType-A5_BASE,a5)	| 012D2E
 	moveq	#0x3,d1	| 012D32
@@ -3166,11 +3166,11 @@ Step_5E_Init:
 	clr.w	0x70(a0)	| 013C68
 	move.l	(lCameraX-A5_BASE,a5),0xA(a0)	| 013C6C
 	moveq	#0x70,d0	| 013C72
-	lea.l	(objPlayer2).l,a3	| 013C74
+	lea.l	(tObjPlayer2).l,a3	| 013C74
 	cmpi.b	#0x1,0x1(a0)	| 013C7A
 	beq.w	loc_013C8E	| 013C80
 	move.w	#0xD0,d0	| 013C84
-	lea.l	(objPlayer1).l,a3	| 013C88
+	lea.l	(tObjPlayer1).l,a3	| 013C88
 loc_013C8E:
 	add.w	d0,0xA(a0)	| 013C8E
 	move.l	#0x300000,0xE(a0)	| 013C92
@@ -3293,7 +3293,7 @@ Step_4B_Run:
 	addq.w	#0x1,0x70(a0)	| 013E36
 	cmpi.b	#0x1,0x1(a0)	| 013E3A
 	beq.w	loc_013E58	| 013E40
-	tst.b	(objPlayer1-A5_BASE,a5)	| 013E44
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 013E44
 	beq.w	loc_013E58	| 013E48
 	move.w	(wActionP1-A5_BASE,a5),d0	| 013E4C
 	cmp.w	0x4(a0),d0	| 013E50
@@ -3321,7 +3321,7 @@ loc_013E9E:
 	move.w	#0x1E,0x72(a0)	| 013EAC
 	bra.w	loc_014052	| 013EB2
 loc_013EB6:
-	tst.b	(objPlayer1-A5_BASE,a5)	| 013EB6
+	tst.b	(tObjPlayer1-A5_BASE,a5)	| 013EB6
 	beq.w	loc_013ED2	| 013EBA
 	cmpi.w	#0x41,(wActionP1-A5_BASE,a5)	| 013EBE
 	bne.w	loc_013ED2	| 013EC4
@@ -3976,10 +3976,10 @@ loc_0147FC:
 	move.b	#0xFF,0x26(a0)	| 01480A
 	bra.w	loc_014894	| 014810
 loc_014814:
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 014814
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 014814
 	cmpa.l	a3,a0	| 014818
 	bne.w	loc_014822	| 01481A
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 01481E
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 01481E
 loc_014822:
 	tst.b	0x27(a3)	| 014822
 	beq.w	loc_014832	| 014826
@@ -4062,10 +4062,10 @@ loc_014930:
 	move.b	#0xFF,0x26(a0)	| 01493E
 	bra.w	loc_0149E0	| 014944
 loc_014948:
-	lea.l	(objPlayer1-A5_BASE,a5),a3	| 014948
+	lea.l	(tObjPlayer1-A5_BASE,a5),a3	| 014948
 	cmpa.l	a3,a0	| 01494C
 	bne.w	loc_014956	| 01494E
-	lea.l	(objPlayer2-A5_BASE,a5),a3	| 014952
+	lea.l	(tObjPlayer2-A5_BASE,a5),a3	| 014952
 loc_014956:
 	moveq	#0x3,d0	| 014956
 	and.b	0x2(a0),d0	| 014958
@@ -5507,7 +5507,7 @@ loc_015D96:
 	and.w	(wBackground-A5_BASE,a5),d1	| 015DEA
 	add.w	d1,d1	| 015DEE
 	add.w	d1,d1	| 015DF0
-	lea.l	(HiddenItemSpots).l,a4	| 015DF2
+	lea.l	(HiddenItem_Spots).l,a4	| 015DF2
 	move.w	0xA(a0),d0	| 015DF8
 	sub.w	(a4,d1.w),d0	| 015DFC
 	addq.w	#0x8,d0	| 015E00
@@ -5772,7 +5772,7 @@ loc_0161A2:
 loc_0161CA:
 	move.w	0x8(a0),d1	| 0161CA
 	andi.w	#0x3,d1	| 0161CE
-	lea.l	(ChargeButtonMask).l,a4	| 0161D2
+	lea.l	(Player_ChargeButtonMask).l,a4	| 0161D2
 	move.b	(a4,d1.w),d1	| 0161D8
 	move.w	0x2(a2),d0	| 0161DC
 	and.w	d1,d0	| 0161E0
@@ -6724,10 +6724,10 @@ loc_016FB0:
 	beq.w	loc_016FF8	| 016FCA
 	move.w	#0xFFFF,0x74(a0)	| 016FCE
 	clr.b	0x63(a0)	| 016FD4
-	move.b	(objPlayer1-A5_BASE,a5),d0	| 016FD8
+	move.b	(tObjPlayer1-A5_BASE,a5),d0	| 016FD8
 	cmpi.b	#0x1,0x1(a0)	| 016FDC
 	bne.w	loc_016FEA	| 016FE2
-	move.b	(objPlayer2-A5_BASE,a5),d0	| 016FE6
+	move.b	(tObjPlayer2-A5_BASE,a5),d0	| 016FE6
 loc_016FEA:
 	tst.b	d0	| 016FEA
 	bne.w	loc_0170A6	| 016FEC
@@ -7885,10 +7885,10 @@ loc_01804A:
 	bmi.w	loc_0181C2	| 0180BC
 	move.b	d0,0x31(a0)	| 0180C0
 	jsr	(Fire_InitSprite,pc)	| 0180C4
-	lea.l	(objPlayer1).l,a2	| 0180C8
+	lea.l	(tObjPlayer1).l,a2	| 0180C8
 	cmpi.b	#0x1,0x1(a0)	| 0180CE
 	bne.w	loc_0180DE	| 0180D4
-	lea.l	(objPlayer2).l,a2	| 0180D8
+	lea.l	(tObjPlayer2).l,a2	| 0180D8
 loc_0180DE:
 	tst.b	(0.w,a2)	| 0180DE
 	beq.w	loc_0180FA	| 0180E2
